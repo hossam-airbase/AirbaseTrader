@@ -15,7 +15,7 @@
 | Markets/data | [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
 | Interfaces | [API contracts](interfaces/API-CONTRACTS.md) · [Event contracts](interfaces/EVENT-CONTRACTS.md) | Commands, queries, events and compatibility |
 | Broker/execution | [Capital.com adapter](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [OMS/EMS](trading/EXECUTION.md) | Broker boundary, verification and order lifecycle |
-| Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, thesis-aware position management, protection and financial records |
+| Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [ITME pre-trade, exits and reallocation](trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, pre-trade intelligence, thesis-aware position management, multi-factor exits, opportunity reallocation, protection and financial records |
 | Fleet/governance | [Seven-domain traceability](governance/SEVEN-DOMAIN-TRACEABILITY.md) | Requirement-to-domain/component/contract/test/evidence mapping |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) · [Design system](frontend/DESIGN-SYSTEM.md) | Responsive workstation, charting and interactions |
 | AI | [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model lifecycle and tool authorization |
