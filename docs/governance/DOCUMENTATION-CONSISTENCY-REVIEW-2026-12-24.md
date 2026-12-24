@@ -156,3 +156,10 @@ Capital.com DEMO and LIVE account existence/configuration must remain intact. Em
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial cross-document review and prioritized consistency findings. |
+
+
+## 8. Phase C readiness finding
+
+**Disposition:** BLOCKED — no executable trading implementation or runtime test harness exists in the reviewed repository snapshot. The branch contains 143 tracked files: 130 docs, 4 scripts and 5 GitHub configuration/template files; no tracked runtime source, test suite, physical migration, OpenAPI or event JSON Schema directories.
+
+The validation strategy now defines SYS-FAIL-001..012 and the Phase C entry gate. These are acceptance specifications, not executed tests. No reproducible simulation, broker DEMO execution, paper-trading evidence, failure-recovery drill, security qualification or performance benchmark is claimed. Phase C requires implementation and the exact evidence bundle before it can proceed.
