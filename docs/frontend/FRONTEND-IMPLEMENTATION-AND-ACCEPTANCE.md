@@ -1,6 +1,10 @@
 # Frontend Implementation Plan and Acceptance Criteria
 
-**Document ID:** AIRBASE-UX-PLAN-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-PLAN-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed frontend implementation/acceptance plan; no runtime implementation claimed  
+**Owner:** Frontend Engineering / Quality Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Delivery sequence
 
@@ -22,7 +26,7 @@ Do not build financial mutation controls before the backend contracts, IAM, risk
 - Component: semantics, keyboard, screen-reader labels, state variants.
 - Contract: generated schemas, API errors, event compatibility, idempotency.
 - Integration: auth, scoped queries, stream replay, workspace persistence.
-- E2E: all journeys J1–J9, environment mismatch, stale data, unknown order, partial fill, suspension and recovery.
+- E2E: all journeys J1–J9, environment mismatch, stale data, unknown order, partial fill, netting/hedging position transitions, correction, protection rejection, unsupported Capital.com partial-close rejection without full-close fallback, suspension and recovery.
 - Visual: theme, density, responsive breakpoints, chart overlays and regression.
 - Accessibility: automated axe checks plus manual assistive technology testing.
 - Security: XSS, CSRF, CSP, cross-account access, cache isolation, import fuzzing, token leakage.
@@ -63,3 +67,14 @@ Framework, router, query/cache library, component primitives, charting engine, s
 ## 6. Status
 
 Specified only. Each implementation epic must link requirement IDs, source commit, tests, screenshots/visual evidence, accessibility report, security scans and operational telemetry.
+
+
+## Canonical position acceptance
+
+Position UI acceptance is derived from AIR-TRD-POSITION-STATE-001 and AIR-EVT-POS-001..008. UI must never display CLOSED or ACTIVE_CONFIRMED from a local request/acknowledgement; position proposal commands bind position ID/version/watermark and await broker reconciliation.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds position lifecycle, account-mode and Capital.com capability acceptance criteria. |
