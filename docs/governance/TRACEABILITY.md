@@ -99,7 +99,7 @@ See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Can
 
 | Requirement ID | Requirement | Architecture / owner | Canonical schema | UI / operator documentation | Verification |
 |---|---|---|---|---|---|
-| REQ-DAT-005 | One canonical logical schema and one physical migration authority | Data Platform; bounded contexts own aggregates | `AIR-DATA-SCHEMA-001`; proposed `database/migrations/postgresql/`, not yet present | Schema/Release status and migration runbook | Unique schema owner, migration ordering/checksum, drift and authority tests |
+| REQ-DAT-005 | One canonical logical schema and one physical migration authority | Data Platform; bounded contexts own aggregates | `AIR-DATA-SCHEMA-001 / 2.3.0-proposed`; proposed `database/migrations/postgresql/`, not yet present | Schema/Release status and migration runbook | Unique schema owner, migration ordering/checksum, drift and authority tests |
 | REQ-DAT-006 | Persist OMS Order and append-only transitions separately from EMS attempts and broker execution facts | OMS / EMS / Adapter / Reconciliation | `orders`, `order_transition`, `execution_attempt`, `execution_attempt_transition`, `broker_execution_fact` | Orders / Black Box timeline | Optimistic concurrency, append-only history, uniqueness, projection rebuild and recovery tests |
 | REQ-DAT-007 | Migrations are immutable, ordered, checksummed and recoverable | Data Platform / Release Engineering | Proposed migration ledger and migration root | Release Status / migration runbook | Clean install, supported upgrade, checksum tamper, failure mid-migration, rollback/forward fix and restore tests |
 
@@ -165,3 +165,5 @@ The test IDs are acceptance specifications defined in [VALIDATION-STRATEGY.md](.
 | REQ-POS-005 | Financial corrections append compensating facts and preserve original history | `ledger_transaction`, `ledger_entry`, `audit_event` | Portfolio Accounting | Correction lineage and per-currency double-entry invariant |
  
 **Status:** SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The 18 POS tests in AIR-TRD-POSITION-STATE-001 are acceptance specifications only; no runtime tests were executed. Requirement IDs REQ-POS-001..005 are proposed and require Requirements owner approval before becoming accepted baselines.
+
+| 1.2.0-proposed | 2026-12-24 | Adds position lifecycle and financial ledger traceability; aligns schema contract version to 2.3.0. |
