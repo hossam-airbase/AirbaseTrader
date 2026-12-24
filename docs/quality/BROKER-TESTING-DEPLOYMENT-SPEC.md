@@ -242,35 +242,22 @@ stateDiagram-v2
   RECONCILING --> OPERATOR_REVIEW: unrecoverable gap
 ```
 
-### 6.3 Order state
+### 6.3 Canonical OMS/EMS order lifecycle
 
-```mermaid
-stateDiagram-v2
-  [*] --> CREATED
-  CREATED --> RISK_PENDING
-  RISK_PENDING --> REJECTED: risk denied
-  RISK_PENDING --> AUTHORIZED: risk + reservation committed
-  AUTHORIZED --> DISPATCH_PENDING
-  DISPATCH_PENDING --> SUBMISSION_UNKNOWN: timeout / connection loss
-  DISPATCH_PENDING --> BROKER_ACKNOWLEDGED
-  DISPATCH_PENDING --> BROKER_REJECTED
-  SUBMISSION_UNKNOWN --> RECONCILING
-  RECONCILING --> BROKER_ACKNOWLEDGED: matching broker order found
-  RECONCILING --> BROKER_REJECTED: authoritative rejection found
-  RECONCILING --> OPERATOR_REVIEW: state remains ambiguous
-  BROKER_ACKNOWLEDGED --> PARTIALLY_FILLED
-  BROKER_ACKNOWLEDGED --> FILLED
-  BROKER_ACKNOWLEDGED --> CANCEL_PENDING
-  PARTIALLY_FILLED --> FILLED
-  PARTIALLY_FILLED --> CANCEL_PENDING
-  CANCEL_PENDING --> CANCELLED: broker confirms remainder cancelled
-  CANCEL_PENDING --> PARTIALLY_FILLED: additional fill race
-  FILLED --> [*]
-  CANCELLED --> [*]
-  BROKER_REJECTED --> [*]
-```
+The Airbase order and execution-attempt state machines are defined exclusively in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). This broker testing specification MUST NOT define an alternative Airbase order state machine. The following table maps adapter-level outcomes to the canonical EMS attempt states:
 
-State transitions must be validated by aggregate version and broker evidence. No timer may independently transition an order to filled, cancelled or closed.
+| Adapter/broker outcome | Canonical EMS state | OMS projection | Required evidence |
+|---|---|---|---|
+| Request proved not transmitted | `ABORTED_PRE_SEND` | `FAILED_PRE_DISPATCH` or eligible for controlled reauthorization | Local transport proof; no bytes/request sent |
+| Broker definitively rejects | `BROKER_REJECTED` | `REJECTED` for this order version | Broker rejection code and raw response evidence |
+| Broker acknowledges but final status is asynchronous | `ACKNOWLEDGED_PENDING_CONFIRMATION` | `EXECUTION_PENDING` until reconciliation establishes working/filled/etc. | Broker acknowledgement and reference; not a fill |
+| Timeout/lost response after request may have been transmitted | `SUBMISSION_UNKNOWN` | `EXECUTION_UNCERTAIN` | Attempt identity, request digest and transport evidence |
+| Reconciliation finds broker working order | `WORKING` | `WORKING` | Matching broker order reference and current broker snapshot |
+| Reconciliation confirms partial/full execution | `PARTIALLY_FILLED` / `FILLED` | `PARTIALLY_FILLED` / `FILLED` | Unique broker execution facts |
+| Authoritative evidence proves no broker acceptance/execution | `RECONCILED_ABSENT` | `REQUIRES_REAUTHORIZATION` | Broker-specific consistency horizon and all required query surfaces |
+| Evidence remains contradictory/indeterminate | `MANUAL_REVIEW` | `RECONCILIATION_REQUIRED` / `MANUAL_REVIEW` | Discrepancy record and operator review |
+
+Broker-specific absence guarantees, asynchronous confirmation semantics, cancellation behavior and history retention remain `VERIFY_AGAINST_BROKER_SPEC` until official specification revision and controlled DEMO evidence are recorded. A broker ACK is not a confirmed working order unless the broker contract defines and evidence establishes that fact; it is never a fill.
 
 ## 7. Test environment strategy
 
