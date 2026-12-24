@@ -250,6 +250,40 @@ The event catalogue owner must assign immutable event IDs, payload schema IDs an
 - UI must distinguish “submission outcome unknown”, “broker acknowledgement awaiting confirmation”, “working”, “partially filled”, “cancel requested”, “cancelled” and “filled”. Never label acknowledgement as filled or local cancel request as cancelled.
 - Operator controls must not offer retry while an attempt is unresolved. Manual resolution requires reason, evidence, actor and review audit.
 
+## 7.1 Canonical UI state projection
+
+The Orders screen is a projection of the OMS aggregate. The following labels and action restrictions are normative:
+
+| OMS state | User-facing label | Permitted UI behavior |
+|---|---|---|
+| `DRAFT` / `VALIDATING` | Draft / Validating | Show submitted terms; no claim of broker submission |
+| `RISK_PENDING` | Risk review pending | Show pending; no dispatch/retry action |
+| `RISK_AUTHORIZED` | Risk authorized | Show policy/reservation expiry; dispatch is backend-controlled |
+| `READY_TO_DISPATCH` | Ready to submit | No client-side broker call; show exact authorized request |
+| `EXECUTION_PENDING` | Submission pending | Show pending; poll/subscribe; do not repeat command |
+| `EXECUTION_UNCERTAIN` | Submission outcome unknown | Persistent warning; disable retry and duplicate submit; provide reconciliation/evidence link |
+| `WORKING` | Working at broker | Show broker reference and last confirmation time; allow authorized cancel request |
+| `PARTIALLY_FILLED` | Partially filled | Show confirmed filled/remaining quantities and source time; allow policy-authorized cancel remaining |
+| `CANCEL_REQUESTED` | Cancellation requested | Do not label cancelled or release risk; show pending confirmation |
+| `REQUIRES_REAUTHORIZATION` | Broker absence confirmed — new authorization required | No one-click retry; a new request requires fresh risk evaluation and confirmation |
+| `RECONCILIATION_REQUIRED` | Reconciliation required | Block new exposure in affected scope; show discrepancy and freshness |
+| `MANUAL_REVIEW` | Manual review required | Disable retry; display accountable operator workflow and evidence |
+| `FILLED` | Filled | Display only confirmed fill quantity and execution evidence |
+| `CANCELLED` | Cancelled | Display confirmed cancelled remaining quantity; preserve prior fills |
+| `REJECTED` | Rejected | Show normalized reason and source; new order is a new authorized request |
+| `EXPIRED` | Expired | Distinguish local pre-dispatch expiry from broker-confirmed expiry |
+| `FAILED_PRE_DISPATCH` | Not sent — failed before dispatch | Show that broker request was not sent only when EMS proves this |
+
+EMS diagnostic states are not shown as OMS order states. Where privileged diagnostics are available, render a separate attempt timeline:
+- `ACKNOWLEDGED_PENDING_CONFIRMATION`: “Broker acknowledged — confirmation pending”; not “Working” or “Filled”.
+- `SUBMISSION_UNKNOWN`: “Submission outcome unknown”; retry disabled.
+- `RECONCILING`: “Checking broker orders, transactions and positions”.
+- `RECONCILED_ABSENT`: “No broker order found after required reconciliation”; any new attempt still requires fresh risk authorization.
+- `BROKER_REJECTED`: “Broker rejected”; display broker evidence and normalized reason.
+- `CANCEL_PENDING`: “Cancellation pending”; not “Cancelled”.
+
+All financial state displays include environment/account scope, source authority, as-of time, freshness and correlation/evidence reference. The UI MUST NOT optimistically mutate an order into a broker-confirmed state.
+
 ## 8. Required verification matrix
 
 | Test ID | Scenario | Expected invariant |
