@@ -1,5 +1,11 @@
 # Technology Evaluation
 
+**Document ID:** AIRBASE-ARCH-TECH-001  
+**Version:** 1.0.0-proposed  
+**Status:** Candidate stack; no final technology lock  
+**Owner:** System Architecture / Engineering  
+**Last reviewed:** 2026-12-24
+
 **Status:** Candidate stack, not locked.
 
 ## Selection criteria
