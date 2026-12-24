@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.17.0-audit-in-progress  
+**Version:** 0.18.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -26,16 +26,16 @@ This is an inventory baseline, not a claim that all 136 Markdown files have alre
 | `docs/MASTER-ENGINEERING-MANDATE.md` | Repository governance / supporting | Root/area index or workflow guidance | P2 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
 | `docs/PROJECT-COMPLETENESS-REVIEW.md` | Repository governance / supporting | Root/area index or workflow guidance | P2 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
 | `docs/README.md` | Repository governance / supporting | Root/area index or workflow guidance | P2 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AGENT-COMMUNICATION-CONTRACTS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-AGENT-SPECIFICATIONS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-DECISION-AUDIT-SPECIFICATION.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-GOVERNANCE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-SAFETY-CONTROLS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-SYSTEM-ARCHITECTURE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/AI-TOOL-PERMISSION-MATRIX.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/CONTEXT-AND-MEMORY-ARCHITECTURE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/INFERENCE-API-CONTRACTS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
-| `docs/ai/MODEL-EVALUATION-PROCEDURES.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
+| `docs/ai/AGENT-COMMUNICATION-CONTRACTS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: agent messages carry scoped proposal/context data only; position proposal binds canonical ID/version/watermark and cannot mutate state. |
+| `docs/ai/AI-AGENT-SPECIFICATIONS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: explicit agent/environment/tool scopes; LIVE_READ_ONLY is Airbase-side allowlist, not a broker read-only key; agents cannot execute or mutate positions. |
+| `docs/ai/AI-DECISION-AUDIT-SPECIFICATION.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: immutable decision provenance includes model/prompt/tool/context digests and position identity/version/watermark for management proposals. |
+| `docs/ai/AI-GOVERNANCE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: deterministic Risk Authority, OMS/EMS and broker reconciliation retain authority; direct broker/position/account preference mutation forbidden. |
+| `docs/ai/AI-SAFETY-CONTROLS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: adds broker preference mutation and unconfirmed position/protection claims to forbidden agent behavior. |
+| `docs/ai/AI-SYSTEM-ARCHITECTURE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: model outputs remain untrusted; position state and broker identity remain canonical deterministic services. |
+| `docs/ai/AI-TOOL-PERMISSION-MATRIX.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: direct broker, position mutation and account preference tools denied; ManagementProposal is proposal-only and Risk-gated. |
+| `docs/ai/CONTEXT-AND-MEMORY-ARCHITECTURE.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: position/accounting evidence is fetched from scoped authoritative APIs, never inferred from conversation memory. |
+| `docs/ai/INFERENCE-API-CONTRACTS.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: management proposal requires position ID/version/watermark/expiry and cannot create risk reservation or OMS/broker command. |
+| `docs/ai/MODEL-EVALUATION-PROCEDURES.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Reviewed: model promotion never grants broker access, position mutation, risk-policy privileges or LIVE authority. |
 | `docs/ai/MODEL-INTEGRATION-SPECIFICATION.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
 | `docs/ai/README.md` | AI governance | AI-GOVERNANCE + permission/communication contracts | P1 | Metadata and line-level findings: **NOT YET VERIFIED**; inspect document header, revision history, links and normative references. |
 | `docs/architecture/ADRs.md` | Architecture & interfaces | SAD/ADRs + engine architecture + API/event contracts | P0 | Metadata assigned; ADR-020 re-pinned to NT RC11; other ADR content and supersession links require full review. |
@@ -240,6 +240,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.15.0-audit-in-progress | 2026-12-24 | Reconciles quant Position Management lifecycle to canonical position state authority and records additional ITME, intent, allocation, backtesting and execution-analytics reviews. |
 | 0.16.0-audit-in-progress | 2026-12-24 | Records architecture baseline, autonomous operations, observability, market-data, SDK parity, engineering standards, claims, product charter and quant attribution/signal review results. |
 | 0.17.0-audit-in-progress | 2026-12-24 | Completes initial P0 review of broker/quant indexes, simulation, strategy lifecycle/SDK/validation, execution overview, Risk/ITME and trading-mode orchestration. |
+| 0.18.0-audit-in-progress | 2026-12-24 | Reviews AI agent communication, identity, decision audit, governance, safety, tool permissions, context, inference API and model evaluation; assigns unique IDs and owner metadata. |
 
 
 ## 9. Audit workstream change set after baseline
