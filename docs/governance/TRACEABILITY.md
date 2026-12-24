@@ -47,3 +47,38 @@ For every change: identify requirement and owner; list producers/consumers and p
 | RE-08 Simulation models | Simulation | FillModel, CostModel, RunManifest | Seed reproducibility and cost sensitivity |
 | RE-09 Reference assurance | Security / Legal | SPDX inventory, SBOM, pinned source refs | Written license/security disposition |
 | RE-10 Performance comparison | SRE / Engine | BenchmarkReport | Reproducible p50/p95/p99/max and workload evidence |
+
+
+## Required end-to-end traceability record
+
+The summary matrix above remains the index view. For each individual requirement (not merely a grouped range), maintain a detailed record using this minimum schema. The detailed record may be maintained in a structured CSV/YAML/JSON artifact as implementation scales, but this Markdown matrix remains the discoverable index.
+
+| Field | Required content |
+|---|---|
+| Requirement ID / version | Stable unique ID, source document and revision |
+| Requirement statement | Atomic, testable normative behavior and rationale |
+| Owner | Accountable domain, bounded context, service/module and named role |
+| Architecture | SAD section, C4 view/diagram ID, component and dependency |
+| API contract | Contract ID/version, operation/path, request/response or explicit N/A rationale |
+| Event contract | Event type/schema version, producer/consumers or explicit N/A rationale |
+| Data contract | Schema/table/aggregate/migration version and data owner or explicit N/A rationale |
+| State machine | Owning aggregate, allowed transitions and guards or explicit N/A rationale |
+| Implementation | Repository package/path, target release and commit; mark NOT_IMPLEMENTED until code exists |
+| UI | Route/screen ID, action/state/permission and help topic or explicit N/A rationale |
+| Verification | Test IDs by unit/property/contract/integration/E2E/security/failure/performance/UI/AI category |
+| Operational docs | Runbook, alert/dashboard, recovery procedure and user/operator documentation |
+| Acceptance evidence | CI run, immutable artifact, environment, test result, reviewer and date |
+| Assumptions / decisions | Explicit assumptions, unresolved ADR/decision IDs, risk and impact |
+
+### Traceability quality rules
+
+1. Requirement IDs MUST be unique and stable; never recycle retired IDs.
+2. Each requirement MUST be atomic or explicitly decomposed into child requirements.
+3. A range such as REQ-001..005 is an index convenience, not proof that each child requirement is covered.
+4. Every mapping must resolve to an existing artifact or carry an explicit NOT_YET_DEFINED / NOT_IMPLEMENTED status and accountable owner.
+5. Tests must identify the requirement IDs they verify. A passing test without a requirement mapping is orphaned evidence.
+6. UI and user documentation are required where a requirement affects operator-visible behavior; N/A requires rationale.
+7. Evidence must bind to exact commit, contract/schema version, environment and CI/test run. Never infer current evidence from a historical run.
+8. Changes update the record and every impacted artifact in the same change set or linked blocking changes.
+
+See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Canonical Glossary](GLOSSARY.md) and [Contract Registry](CONTRACT-REGISTRY.md) for ownership and compatibility rules.
