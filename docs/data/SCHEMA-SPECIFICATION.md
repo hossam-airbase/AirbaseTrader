@@ -1,7 +1,7 @@
 # Database and Persistence Specification
 
 **Document ID:** AIR-DATA-SCHEMA-001  
-**Version:** 2.3.0-proposed  
+**Version:** 2.4.0-proposed  
 **Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
 **Owner:** Data Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -28,23 +28,23 @@
 
 | Table | Principal fields | Constraints / indexes | Owner |
 |---|---|---|---|
-| broker_account_ref | id, broker, environment, external_ref_hash, label, status, verified_at | unique broker/env/hash; no disable command | Account Boundary |
-| instrument | id, canonical_symbol, asset_class, currencies, metadata_version | unique canonical identity | Catalog |
+| broker_account_ref | id, broker, environment, external_ref_hash, label, status, verified_at, capability_revision | unique broker/env/hash; no disable command | Account Boundary |
+| instrument | id, canonical_symbol, asset_class, currencies, price_scale, quantity_scale, metadata_version | unique canonical identity | Catalog |
 | broker_instrument | broker, env, instrument_id, broker_epic, precision, min_size, increment, capabilities, evidence_ref | unique broker/env/epic | Catalog |
 | strategy / strategy_version | id, name; version, artifact_digest, config_digest, approval | immutable version; unique strategy/version | Registry |
 | trade_intent | id, mission_id nullable, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status, request_digest | account/env/status/time indexes; immutable request terms | Intent Gateway |
 | risk_policy_version | id, version, digest, effective_at, approved_by | immutable | Risk |
-| risk_decision | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref | unique intent/evaluation sequence | Risk |
+| risk_decision | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref, evaluation_sequence | unique intent/evaluation sequence | Risk |
 | risk_reservation | id, decision_id, account_ref, currency, amount, exposure_vector, status, expiry, version | active reservation constraints and transactional locking | Risk |
 | orders | id, intent_id, env, account_ref, instrument, side, type, quantity, client_order_id, price, stop, TIF, state, version, idempotency_key | unique env/account/key | OMS |
 | order_transition | id, order_id, from/to, reason, source, event_ref, occurred_at | append-only; order/time index | OMS |
 | execution_attempt | id, order_id, attempt_no, command_type, request_hash, state, broker_ref, submitted_at, resolved_at, adapter_version, capability_revision | unique order/attempt; immutable attempt identity | EMS |
 | execution_attempt_transition | id, execution_attempt_id, aggregate_version, from/to, reason, source, event_ref, occurred_at | append-only; unique attempt/version | EMS |
 | broker_execution_fact | id, order_id nullable for external activity, account_ref, environment, broker_execution_ref, broker_order_ref, instrument, side, quantity, price, currency, fees/costs, broker_time, received_at, evidence_ref, adapter_version | unique broker/env/account/execution ref when stable; immutable; dedupe fingerprint fallback documented | EMS / Broker Reconciliation |
-| position_projection | id, account_ref, environment, instrument_id, position_mode, direction, quantity, average_price, stop/limit, broker_position_ref, state, aggregate_version, source_watermark, as_of | unique stable broker position ref within broker/account/environment; mode is NETTING, HEDGING or UNKNOWN until verified | Position / Reconciliation |
+| position_projection | id, account_ref, environment, instrument_id, position_mode, direction, quantity, average_price, stop, limit, broker_position_ref, state, aggregate_version, source_watermark, as_of | unique stable broker position ref within broker/account/environment; mode is NETTING, HEDGING or UNKNOWN until verified | Position / Reconciliation |
 | reconciliation_run | id, env, account_ref, start/end, status, snapshot_ref | account/time index | Reconciliation |
 | reconciliation_discrepancy | id, run_id, account_ref, environment, entity, internal_ref, broker_ref, classification, outcome, discrepancy_type, severity, delta_digest, evidence_refs, resolution_state, resolved_by, resolution_event_id | unresolved index | Reconciliation |
-| audit_event | id, aggregate/type/version, event type/schema, timestamps, actor, correlation, payload_ref, previous_hash, hash | unique aggregate/version; append-only | Black Box |
+| audit_event | id, aggregate_type, aggregate_id, aggregate_version, event_type, schema_version, occurred_at, recorded_at, actor_id, correlation_id, payload_ref, previous_hash, hash, action, resource_type, resource_id, payload_digest | unique aggregate/version; append-only | Black Box |
 | outbox_event / inbox_receipt | event payload and publish state; consumer/event receipt | unique consumer/event | Infrastructure |
 | config_version | id, namespace, version, digest, author, approval, activated_at | immutable | Config |
 | notification | id, dedupe_key, severity, category, subject, state, timestamps | unique active dedupe key | Notification |
@@ -150,6 +150,7 @@ Migration requirements:
 | 2.1.0-proposed | 2026-12-24 | Adds canonical logical entities for environment profiles, capability snapshots, allocations, protection, portfolio snapshots, double-entry ledger, financing/commission facts and agent decisions; maps AIR-DB-001 concepts to one schema authority. |
 | 2.2.0-proposed | 2026-12-24 | Adds ledger-account and position-mode/source-watermark fields, plus double-entry and unknown-position-mode invariants. |
 | 2.3.0-proposed | 2026-12-24 | Aligns environment, reservation, order, execution-attempt, broker fact, ledger source and reconciliation discrepancy fields with AIR-DB-001. |
+| 2.4.0-proposed | 2026-12-24 | Aligns broker-account, instrument precision, risk evaluation sequence, position aggregate version, accounting evidence and audit/configuration fields with AIR-DB-001. |
 
 
 ## Integrated trading database authority
