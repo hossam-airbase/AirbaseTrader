@@ -1,6 +1,10 @@
 # Notification Architecture and Canonical Event Taxonomy
 
-**Document ID:** AIRBASE-OPS-NOTIFY-002 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-002  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed notification architecture; payload schemas and delivery tests pending  
+**Owner:** Notifications / Event Platform  
+**Last reviewed:** 2026-12-24
 
 ## 1. Scope and invariants
 
@@ -143,3 +147,27 @@ For every candidate record repository URL, immutable commit SHA, exact paths, SP
 ## 11. Traceability
 
 Implements REQ-NOT-001–026, REQ-GOV-003, REQ-GOV-006–007, REQ-AUD-001–004 and applicable REQ-UX requirements. Acceptance requires exact code commit, schema version, automated test run and retained operational evidence.
+
+
+## 12. Canonical position event mapping
+
+Position notifications consume the source event catalogue; this document owns only classification and delivery. The mapping is:
+
+| Source event ID | Source event type | Notification meaning | Required evidence / rule |
+|---|---|---|---|
+| AIR-EVT-POS-001 | `position.reconciled` | Position snapshot refreshed | Notify only when a meaningful state/projection change occurred; retain source watermark. |
+| AIR-EVT-POS-002 | `position.opened` | Position opened | Broker-confirmed opening fact and reconciled position identity. |
+| AIR-EVT-POS-003 | `position.modified` | Position/protection modified | Broker-confirmed attribute change; requested value alone is not active. |
+| AIR-EVT-POS-004 | `position.partiallyclosed` | Position partially closed | Confirmed closing execution and residual quantity. |
+| AIR-EVT-POS-005 | `position.closed` | Position closed — reconciled | Broker-confirmed zero remaining quantity and current reconciliation only. |
+| AIR-EVT-POS-006 | `position.reconciliationrequired` | Position state requires reconciliation | Preserve discrepancy scope; escalate by risk/exposure policy. |
+| AIR-EVT-POS-007 | `position.correction.applied` | Position/ledger correction applied | Show correction lineage and original broker fact reference. |
+| AIR-EVT-POS-008 | `position.protectionstatechanged` | Protection state changed | Distinguish requested, unknown, rejected and ACTIVE_CONFIRMED. |
+
+AI/strategy proposals and OMS/EMS acknowledgements are separate semantic sources and MUST NOT be mapped to broker-confirmed position notifications.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Maps canonical AIR-EVT-POS-001..008 to notification semantics without duplicating domain event ownership. |
