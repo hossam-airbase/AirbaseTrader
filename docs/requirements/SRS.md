@@ -354,3 +354,23 @@ See [Broker Integration Engineering](../broker/README.md). Broker-specific facts
 - **REQ-UX-018 Performance and resilience:** UI budgets SHALL be measured on versioned device/browser/network profiles; failure of an optional panel SHALL not blank critical status or order/position monitoring.
 
 See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md). These requirements specify intended behavior and do not imply frontend implementation or accessibility certification.
+
+
+## Addendum — notification engineering requirements
+
+- **REQ-NOT-013** Canonical notification events shall preserve source event identity, source authority, semantic class/stage, schema version, source/recorded timestamps, recipient scope, environment/account references, correlation/causation IDs, dedupe key, replay marker and payload provenance.
+- **REQ-NOT-014** Signal, intent, order command, broker acknowledgement, partial/full execution, reconciled position, protection, accounting, strategy, mission and system events shall have distinct semantic labels; unknown outcomes shall remain explicitly unknown.
+- **REQ-NOT-015** Notification ingestion shall consume transactional outbox events with at-least-once delivery, idempotent processing, deterministic deduplication, bounded queues and recoverable dead-letter handling.
+- **REQ-NOT-016** Every read, delivery, stream, acknowledgement, preference update and deep-link resolution shall enforce tenant/user/workspace/environment/account authorization server-side; DEMO and LIVE scopes shall never cross.
+- **REQ-NOT-017** Priority and severity shall be separate versioned policy dimensions with explainable classification and recipient/channel routing.
+- **REQ-NOT-018** P0 critical notifications shall persist and route despite quiet hours and ordinary user filters; P0/P1 escalation shall be policy-driven, idempotent and observable.
+- **REQ-NOT-019** Deduplication/grouping shall preserve every source event and MUST NOT collapse distinct fills, order outcomes, position transitions or risk incidents.
+- **REQ-NOT-020** Acknowledgement, snooze, delivery receipt and authoritative incident resolution shall be distinct states; acknowledgement shall never resolve a source incident.
+- **REQ-NOT-021** Preferences shall be versioned and scoped, support optimistic concurrency and user customization, and shall not override mandatory critical routing, persistence or visual fallback.
+- **REQ-NOT-022** Audio catalogue entries shall map stable sound IDs to semantic class/stage, policy eligibility, accessible text, asset provenance/license and playback constraints; replay is silent by default.
+- **REQ-NOT-023** Visual notifications and inbox shall expose semantic stage, authority, freshness, environment/account scope, timestamps and status; applicable surfaces shall meet WCAG 2.2 AA target and reduced-motion requirements.
+- **REQ-NOT-024** Notification APIs and streams shall be versioned, authenticated, idempotent where mutating, cursor-resumable and schema-validated; notification actions shall not issue broker commands or mutate risk/account lifecycle/LIVE state.
+- **REQ-NOT-025** Channel failure, permission denial, client offline state, backpressure, retry exhaustion and escalation lateness shall be visible and measured; notification failure shall not affect execution or risk.
+- **REQ-NOT-026** Replayed events shall be explicitly labelled, isolated from live alert routing and shall not trigger live audio or external escalation by default.
+
+Detailed specifications: [Notification architecture and event taxonomy](../operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md), [Priority, escalation and delivery](../operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md), [Audio alert catalog and mapping](../operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md), [Visual notification and accessibility](../operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md), and [Notification API and preference contracts](../operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md).
