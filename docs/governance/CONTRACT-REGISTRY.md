@@ -23,7 +23,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Contract family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.1.0-detailed-design`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
+| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.2.0-proposed`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
 | Backend internal protocols | `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` | See owning document | Backend Platform | Proposed; protocol-to-canonical mapping review required |
 | Broker adapter port | `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md` | See owning documents | Broker Integration | Proposed; adapter contract tests and broker verification required |
 | Capital.com REST/WebSocket mapping | `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` and capability/session specifications | Broker revision must be recorded per evidence | Broker Integration | VERIFY_AGAINST_BROKER_SPEC; never infer live capability from this registry |
