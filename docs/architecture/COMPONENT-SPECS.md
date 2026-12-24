@@ -56,3 +56,10 @@ Initial deployment is a modular backend with explicit module boundaries, a separ
 
 ## Component acceptance
 Implementation readiness requires an owner, command/query/event contract, data ownership, permissions, failure behavior, telemetry, migration plan, unit/contract/integration tests and runbook entry.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns Position Projection event ownership with AIR-EVT-POS-001..008 and canonical position state authority. |
