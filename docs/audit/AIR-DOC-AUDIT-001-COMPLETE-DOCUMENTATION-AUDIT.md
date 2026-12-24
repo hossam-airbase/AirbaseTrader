@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.8.0-audit-in-progress  
+**Version:** 0.9.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -231,6 +231,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.6.0-audit-in-progress | 2026-12-24 | Updated AIR-AUD-002..008 dispositions after source-level TWAP/Python/event-store inspection, logical schema entity reconciliation and position event registration. |
 | 0.7.0-audit-in-progress | 2026-12-24 | Completed another field-level database reconciliation pass and aligned schema/traceability registry versions. |
 | 0.8.0-audit-in-progress | 2026-12-24 | Re-pinned the NautilusTrader evidence to v2.0.0rc11 and recorded the 28-path source/blob comparison and RC11-specific deviations. |
+| 0.9.0-audit-in-progress | 2026-12-24 | Completed another key-attribute reconciliation across AIR-DB-001, SCHEMA-SPECIFICATION, contract registry and traceability; schema baseline advanced to 2.4.0. |
 
 
 ## 9. Audit workstream change set after baseline
