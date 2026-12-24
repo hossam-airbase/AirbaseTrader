@@ -3,8 +3,8 @@
 **Document ID:** AIRBASE-QUANT-SIM-001  
 **Version:** 1.0.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
-**Owner:** Trading & Quantitative Engineering  
-**Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
+**Owner:** Simulation / Quantitative Engineering  
+**Last reviewed:** 2026-12-24  **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
 
 ## 1. Purpose and authority boundary
 
@@ -20,7 +20,7 @@ Lifecycle transitions SHALL be explicit, versioned, validated and audited. Each 
 
 ## 3. Required behavior and invariants
 
-Modes: deterministic component simulation; historical replay; stochastic Monte Carlo; paper broker; Capital.com DEMO integration. Each mode declares market/data, fill, latency, slippage, liquidity, fee, financing, margin and failure fidelity. Fault injector covers delay/drop/duplicate/out-of-order, disconnect, rate-limit, partial fill, reject, stale price and crash. Environment namespace and credentials are separate; simulation commands cannot route to LIVE endpoints.
+Modes: deterministic component simulation; historical replay; stochastic Monte Carlo; paper broker; Capital.com DEMO integration. Each mode declares market/data, fill, latency, slippage, liquidity, fee, financing, margin and failure fidelity. Fault injector covers delay/drop/duplicate/out-of-order, disconnect, rate-limit, partial fill, reject, stale price and crash. Environment namespace and credentials are separate; simulation commands cannot route to LIVE endpoints. A simulated fill/position is never a broker-confirmed execution fact and cannot be promoted into the live position ledger. Capital.com DEMO integration uses the actual broker DEMO endpoint and must retain broker-confirmed deal references and reconciliation evidence; it is not the same as a paper broker.
 
 Additional invariants:
 - Financial values use decimal/fixed-point representations with explicit currency, unit, scale and rounding policy. Binary floating point SHALL NOT be authoritative for money, price, quantity, margin or P&L.
