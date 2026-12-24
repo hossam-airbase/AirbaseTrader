@@ -2,11 +2,14 @@
 
 **Document ID:** AIRBASE-AI-MSG-001  
 **Version:** 1.0.0-proposed  
-**Status:** Normative messaging contract
+**Version:** 1.1.0-proposed  
+**Status:** Normative messaging contract  
+**Owner:** AI Platform / Messaging Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Communication rules
 
-Agents communicate through the orchestrator and versioned message bus. Direct agent-to-agent network calls are prohibited by default. Messages are data, not instructions with authority. All messages are authenticated, authorized, correlated, bounded and schema-validated.
+Agents communicate through the orchestrator and versioned message bus. Direct agent-to-agent network calls are prohibited by default. Messages are data, not instructions with authority. PositionAssessment and ManagementProposal messages carry canonical position ID, aggregate version and source watermark; they cannot mutate position state or authorize execution. All messages are authenticated, authorized, correlated, bounded and schema-validated.
 
 ## 2. Envelope
 
