@@ -1,5 +1,11 @@
 # Release Governance and Real-Capital Authorization
 
+**Document ID:** AIRBASE-OPS-RELEASE-001  
+**Version:** 1.0.0-proposed  
+**Status:** Mandatory proposed release-control specification; does not authorize LIVE trading  
+**Owner:** Release Engineering / Risk / Security / Operations  
+**Last reviewed:** 2026-12-24
+
 **Status:** Mandatory release-control specification. This document does not authorize LIVE trading.
 
 ## 1. Release state model
