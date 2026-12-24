@@ -103,11 +103,12 @@ if base_events_text is not None:
     old_types = {value[0] for value in old_events.values()}
     new_types = {value[0] for value in new_events.values()}
     removed_types, added_types = old_types - new_types, new_types - old_types
+    removed_ids, added_ids = old_events.keys() - new_events.keys(), new_events.keys() - old_events.keys()
     old_version, new_version = semver(base_events_text, "event catalogue"), semver(current_events_text, "event catalogue")
-    if removed_types:
-        require_major_bump(old_version, new_version, f"event types removed/renamed {sorted(removed_types)}")
-    elif added_types:
-        require_forward_bump(old_version, new_version, f"event types added {sorted(added_types)}")
+    if removed_types or removed_ids:
+        require_major_bump(old_version, new_version, f"event types/contract IDs removed or renamed; types={sorted(removed_types)}, IDs={sorted(removed_ids)}")
+    elif added_types or added_ids:
+        require_forward_bump(old_version, new_version, f"event types/contract IDs added; types={sorted(added_types)}, IDs={sorted(added_ids)}")
     for contract_id in old_events.keys() & new_events.keys():
         old_type, old_schema = old_events[contract_id]
         new_type, new_schema = new_events[contract_id]
