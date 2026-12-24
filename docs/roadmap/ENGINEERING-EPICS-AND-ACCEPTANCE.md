@@ -247,6 +247,17 @@ E19 is decomposed by the notification companion specifications under docs/operat
 **Additional E19 acceptance gates:** REQ-NOT-013–026 pass schema, property, contract, authorization, replay, idempotency, preference-concurrency, accessibility and fault-injection tests. Acknowledgement never resolves the source incident. Provider acceptance is not human receipt. P0 critical routing survives quiet hours and ordinary filters. Notification code has no dependency path to broker command, risk mutation, account lifecycle or LIVE activation ports. E19 completion does not authorize DEMO mutation or LIVE activation.
 
 
+## E27 — Interactive Tool Guidance and Contextual Help
+
+**Objective:** Deliver a secure, accessible, versioned Help and Guidance System across all significant workstation controls and operational workflows.
+
+**Scope:** Stable help identities; hover/focus/touch tooltips; contextual descriptions; first-use guidance; resumable onboarding; safe tutorials; configuration/indicator explanations; risk warnings; consequence summaries; digest-bound action review; shortcut reference; contextual documentation links; permission-aware search; content governance; AI-safe retrieval; privacy-minimized telemetry.
+
+**Dependencies:** E1–E7 for identity, domain and service contracts; E9–E11 for trading/risk/execution controls; E18–E20 for audit, notifications and operational readiness; E25 for frontend architecture; E26 for security and operational controls.
+
+**Acceptance:** HELP-001–020 pass; all significant controls are inventoried; H3/H4 actions enforce server-side authorization and digest-bound review; help content is inert and cannot invoke commands; critical warnings survive Help-service outage; tutorials are read-only/sandbox by default; WCAG 2.2 AA evidence and content ownership are approved. E27 does not authorize broker mutation, LIVE activation or account lifecycle operations.
+
+
 ### E28 — Production software engineering standards and technology qualification
 
 **Domains:** I–VII (cross-cutting)  
