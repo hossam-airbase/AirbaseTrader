@@ -225,3 +225,21 @@ A documentation PR is complete only when:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial integrated documentation governance framework. |
+
+
+## 9.1 Initial CI enforcement status
+
+The initial static enforcement is introduced in `scripts/check_docs.py` and `scripts/check_doc_impact.py`:
+- Required-document and local-link integrity.
+- Controlled metadata fields and unique controlled document IDs.
+- Unique requirement definitions at their source documents.
+- Unique event contract IDs/types and event schema SemVer format.
+- Unique service catalogue names and public REST method/path pairs.
+- Canonical OMS/EMS state-machine references and required state/event identifiers.
+- Canonical schema entity presence and explicit derivative/non-deployable backend DDL.
+- PostgreSQL migration filename/sequence checks when the approved migration root exists.
+- Structured change-impact fields on engineering pull requests.
+
+The following remain explicitly **pending**, not passed: OpenAPI compatibility against a released machine-readable baseline; JSON Schema/AsyncAPI payload compatibility; migration checksums/runner/schema drift; generated diagram conformance; model-checked state transition consistency; runtime producer/consumer contract tests. The checks report these gaps instead of silently treating absent artifacts as success.
+
+**Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
