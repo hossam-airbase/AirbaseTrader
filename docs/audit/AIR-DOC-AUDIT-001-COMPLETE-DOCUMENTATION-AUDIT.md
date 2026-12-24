@@ -265,3 +265,12 @@ The post-change Markdown count is expected to be 141 if no concurrent repository
 - Previous audited head `2860b7e8554555b1d19411cc9dac3552df908b10`: Documentation integrity and Airbase CI passed (runs 51647127033 and 51647126957).
 - Compatibility hardening commit `0f6a0ccd7220ff7d52c7b517ea495b354fcfa4a5` adds explicit no-risk-bypass, inferred-fill and snapshot-correction deviations plus three tests (NT-COMP-034..036). Documentation integrity run 51647231360 and Airbase CI run 51647231276 both passed on that head. These are repository governance checks, not trading runtime or NautilusTrader differential tests.
 - The audit remains incomplete: all baseline files are inventoried, but full per-document metadata extraction and line-level content review for all 136 baseline Markdown documents are not yet complete.
+
+
+## 14. Additional discrepancy DOC-008 — position account modes
+
+| ID | Severity | Finding | Evidence / impact | Required action | Status |
+|---|---|---|---|---|---|
+| DOC-008 | High | Existing OMS/EMS and ITME documents do not define complete independent netting and hedging position lifecycle state machines. | Review of `ORDER-LIFECYCLE-STATE-MACHINES.md` found order and attempt diagrams but no netting/hedging terms; position management defines states/protection but not separate account-mode aggregation state machines. | Create canonical position lifecycle spec with netting, hedging, protection, partial/full close, correction and reconciliation diagrams; link schema, event and test contracts; verify broker mode rather than infer it. | IN PROGRESS |
+
+Created `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md` with four state diagrams and 18 acceptance tests. The document is proposed; broker capability, event registry and database constraints remain unverified. The position specification is now registered in `docs/README.md` and linked from the ITME position-management specification.
