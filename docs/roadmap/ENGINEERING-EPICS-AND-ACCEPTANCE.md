@@ -180,3 +180,17 @@ Each implementation issue/PR must include:
 **Deliverables:** canonical chart query/realtime APIs; bars and indicator/feature engine; multi-chart workstation; drawing/annotation/templates; strategy/order/fill/position overlays; replay integration; portfolio, drawdown, correlation and execution-quality analytics.  
 **Acceptance:** indicators and analytics pass golden-vector/determinism/no-lookahead tests; chart overlays match reconciled OMS/ledger state; stale/gapped feeds are visible and block chart-originated exposure approvals; replay is isolated from live execution; performance is benchmarked under documented workload; custom indicators are sandboxed.  
 **Depends on:** E1, E2, E5, E6, E7, E10, E11 and canonical market-data/portfolio read models.
+
+
+### E18 — Black Box trade recorder and mission reconstruction
+**Domains:** I, II, III, IV, V, VI, VII  
+**Deliverables:** canonical event envelope and producer adapters; transactional outbox; append-only evidence store; integrity manifests/anchoring; trade/mission projections; reconstruction timeline; deterministic isolated replay; report/export service.  
+**Acceptance:** every mandatory risk/order/fill/position/accounting event is traceable to source authority; partial fills and unknown outcomes reconstruct correctly; hash/manifest verification and restore drills pass; recorder outage fails closed for new exposure at mandatory audit boundary; replay cannot reach live broker adapters; P&L remains sourced from accounting ledger.  
+**Depends on:** E1, E2, E3, E4, E5, E6, E7, E8, E10, E11 and E17.
+
+### E19 — Intelligent notifications and audio alerting
+**Domains:** I, III, IV, V, VI, VII  
+**Deliverables:** canonical event adapters; notification policy engine; persistent inbox/delivery store; desktop/in-app fanout; semantic audio catalogue; preference/rule service; deep-link resolver; escalation and observability.  
+**Acceptance:** signal/order/ack/fill/position semantics have distinct sounds and labels; P0 critical routing survives quiet hours and ordinary filters; deduplication preserves distinct fills/incidents; permission failures are visible; deep links enforce authorization; notification failure cannot affect execution or risk.  
+**Depends on:** E1, E2, E4, E6, E8, E11, E16 and E18.
+
