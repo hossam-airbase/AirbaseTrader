@@ -7,6 +7,7 @@
 | AI/governance | [Agent operating contract](../agent.md) | Repository-wide AI/human engineering rules and definition of done |
 | Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Mission, domain ownership, invariants and lifecycle |
 | Governance | [Completeness review](PROJECT-COMPLETENESS-REVIEW.md) | Whole-project coverage, gaps and implementation work packages |
+| Documentation governance | [Governance standard](engineering/DOCUMENTATION-GOVERNANCE.md) · [Canonical glossary](governance/GLOSSARY.md) · [Contract registry](governance/CONTRACT-REGISTRY.md) | Authority, naming, independent versioning, compatibility, impact analysis, diagrams and consistency validation |
 | Product/requirements | [Product charter](product/PRODUCT-CHARTER.md) · [SRS](requirements/SRS.md) · [Engine requirements](requirements/ENGINE-REQUIREMENTS.md) | Scope, functional and non-functional requirements |
 | Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Architecture implementation baseline](architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [Autonomous operations](architecture/AUTONOMOUS-OPERATIONS-SPEC.md) · [ADRs](architecture/ADRs.md) | System boundaries, implementation constraints, C4 views, NFRs, authority and decisions |
 | Deployment | [Deployment and environments](architecture/DEPLOYMENT-AND-ENVIRONMENTS.md) | Runtime topology, trust domains, promotion and recovery |
