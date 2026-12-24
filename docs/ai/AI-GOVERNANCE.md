@@ -82,3 +82,10 @@ This governance document is the policy overview. Detailed implementation contrac
 ## Position and broker authority
 
 Agents may read scoped, broker-reconciled position projections and may emit ManagementProposal against a position ID, aggregate version and source watermark. They cannot transition a position to CLOSED, claim protection ACTIVE_CONFIRMED, create or release a risk reservation, or invoke BrokerPort. Risk Authority decides; OMS/EMS dispatches; broker facts and reconciliation update position state.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds document identity, position state authority and explicit prohibitions on broker preference mutation and direct position changes. |
