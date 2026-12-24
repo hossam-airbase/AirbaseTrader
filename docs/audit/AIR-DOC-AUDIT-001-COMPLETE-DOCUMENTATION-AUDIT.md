@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.2.0-audit-in-progress  
+**Version:** 0.3.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -223,6 +223,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 |---|---|---|
 | 0.1.0-audit-baseline | 2026-12-24 | Captured complete recursive baseline inventory, provisional canonical map and verified initial discrepancies. |
 | 0.2.0-audit-in-progress | 2026-12-24 | Recorded new audit deliverables, source-level review expansion and updated discrepancy disposition. |
+| 0.3.0-audit-in-progress | 2026-12-24 | Recorded risk-bypass/inferred-fill compatibility deviations and CI evidence for the expanded compatibility matrix. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -261,5 +262,6 @@ The post-change Markdown count is expected to be 141 if no concurrent repository
 - Source-review expansion commit: `f1f688a55197e4f96f7a04205b768995f4292e33`.
 - Audit status update commit: `2860b7e8554555b1d19411cc9dac3552df908b10`.
 - Pull request: [#20](https://github.com/hossam-airbase/AirbaseTrader/pull/20), draft, not merged.
-- Current audited head `2860b7e8554555b1d19411cc9dac3552df908b10`: Documentation integrity and Airbase CI both passed (Documentation integrity run 51647127033; Airbase CI run 51647126957). These are repository governance checks, not trading runtime or NautilusTrader differential tests.
+- Previous audited head `2860b7e8554555b1d19411cc9dac3552df908b10`: Documentation integrity and Airbase CI passed (runs 51647127033 and 51647126957).
+- Compatibility hardening commit `0f6a0ccd7220ff7d52c7b517ea495b354fcfa4a5` adds explicit no-risk-bypass, inferred-fill and snapshot-correction deviations plus three tests (NT-COMP-034..036). Documentation integrity run 51647231360 and Airbase CI run 51647231276 both passed on that head. These are repository governance checks, not trading runtime or NautilusTrader differential tests.
 - The audit remains incomplete: all baseline files are inventoried, but full per-document metadata extraction and line-level content review for all 136 baseline Markdown documents are not yet complete.
