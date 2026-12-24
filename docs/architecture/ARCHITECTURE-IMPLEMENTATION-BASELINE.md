@@ -301,7 +301,9 @@ Targets below are initial engineering budgets, not measured production claims. B
 | NFR-ARCH-017 | Data quality | Missing, stale, out-of-order and contradictory data explicitly represented | Fault fixtures; no new exposure from invalid critical snapshots |
 | NFR-ARCH-018 | Maintainability | Every critical component has owner, runbook, health contract and recovery test | Release readiness checklist |
 
-### 9.1 SLO measurement rules\n\nDetailed stage boundaries, provisional budgets, benchmark profiles, broker-aware latency separation, overload behavior and recovery acceptance are specified in [Performance, Latency, Throughput and Reliability](../quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md).
+### 9.1 SLO measurement rules
+
+Detailed stage boundaries, provisional budgets, benchmark profiles, broker-aware latency separation, overload behavior and recovery acceptance are specified in [Performance, Latency, Throughput and Reliability](../quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md).
 
 - SLO clocks use monotonic time for durations and UTC for event correlation.
 - Define numerator, denominator, exclusions, aggregation window and alert threshold before claiming compliance.
