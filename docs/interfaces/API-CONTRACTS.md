@@ -1,7 +1,7 @@
 # Canonical API Contracts
 
 **Document ID:** AIR-API-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.
 
 ## 1. Contract policy
