@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.4.0-audit-in-progress  
+**Version:** 0.5.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -9,7 +9,7 @@
 
 ## 1. Executive status
 
-The recursive Git tree was retrieved at the exact baseline commit. It contains **170 tree entries**, comprising **143 tracked blobs**, including **136 Markdown files**, **4 repository scripts**, and **3 GitHub workflow/template/configuration files**. No tree truncation was reported.
+The recursive Git tree was retrieved at the exact baseline commit. It contains **170 tree entries**, comprising **143 tracked blobs**, including **136 Markdown files**, **4 repository scripts**, and **5 GitHub configuration/template/workflow files**. (The non-Markdown artifact table below contains seven paths because it also includes the four scripts and three workflow/template/configuration items separately; the tree count is the authoritative total.) No tree truncation was reported.
 
 This is an inventory baseline, not a claim that all 136 Markdown files have already received line-by-line review. Document versions, statuses, owners, dependencies and specific defects are recorded as `NOT YET VERIFIED` where their full contents have not been inspected. Unknown metadata is not inferred from filenames. This distinction is mandatory to avoid fabricating audit evidence.
 
@@ -189,15 +189,17 @@ Canonical roles above are provisional where two documents jointly define overlap
 
 ## 5. Discrepancies established from the baseline review
 
+**Finding-ID namespace correction:** The earlier audit draft reused `DOC-001` through `DOC-008`, which collide with the pre-existing `DOC-001` through `DOC-010` findings in `docs/governance/DOCUMENTATION-CONSISTENCY-REVIEW-2026-12-24.md`. The pre-existing consistency-review identifiers are retained unchanged as historical, stable finding IDs. Findings owned by this repository inventory/audit are renamed `AIR-AUD-001` through `AIR-AUD-008`. Do not cite an unqualified `DOC-00x` identifier across documents. This namespace correction is itself a governance finding and supersedes the ambiguous labels in earlier audit revisions.
+
 | ID | Severity | Finding | Evidence / impact | Required action | Status |
 |---|---|---|---|---|---|
-| DOC-001 | High | Prior repository-wide review's file counts do not match the current audited tree description. | Existing consistency review states 135 tracked files / 130 docs; this baseline has 143 blobs / 136 Markdown files. It also references an earlier baseline SHA. | Reconcile counts and review-baseline references; retain historical review as historical evidence. | OPEN |
-| DOC-002 | Critical | NautilusTrader source-level evidence was explicitly out of scope in the existing NT review. | Existing `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md` calls itself public-documentation analysis, not source audit. | Supersede its evidence limitation with pinned source-level report and compatibility matrix; retain as historical overview. | IN PROGRESS |
-| DOC-003 | High | Rust/Python architecture remains a proposed direction and is not mapped to pinned NT v2 contracts. | SAD, TECHNOLOGY and ENGINE-ARCHITECTURE defer final commitment to benchmark/FFI spike. | Add precise runtime/interface mapping, ownership, thread/process semantics and compatibility tests. | IN PROGRESS |
-| DOC-004 | High | Database ownership is split across canonical logical schema, backend physical guidance, execution facts and portfolio ledger semantics. | Existing docs explicitly identify `SCHEMA-SPECIFICATION.md` as logical schema authority and backend DDL as derivative/incomplete. | Preserve one canonical entity dictionary; add ledger semantics and source-of-truth rules; reconcile fields and FK relationships. | OPEN |
-| DOC-005 | High | OMS, EMS, Risk and Portfolio definitions exist across several files and need cross-contract proof. | Quant, trading, broker and backend docs cover overlapping order, execution, reservation, position and accounting concerns. | Create responsibility matrix and state/event traceability; validate every transition against contracts. | OPEN |
-| DOC-006 | High | Documentation governance checks are structural and explicitly lack full payload/runtime compatibility. | Governance standard lists OpenAPI payload, JSON Schema/AsyncAPI, migration runner, diagram conformance and model-checked state machine checks as pending. | Keep pending gaps explicit; define conformance additions and do not report absent checks as passing. | OPEN |
-| DOC-007 | High | Existing source review and compatibility conclusions cannot be treated as pinned implementation evidence. | Existing research references rolling docs and asks for future pinning. | Pin exact tag and commit; attach paths, test references and disposition to each NT finding. | IN PROGRESS |
+| AIR-AUD-001 | High | Prior repository-wide review's file counts do not match the current audited tree description. | Existing consistency review states 135 tracked files / 130 docs; this baseline has 143 blobs / 136 Markdown files. It also references an earlier baseline SHA. | Reconcile counts and review-baseline references; retain historical review as historical evidence. | OPEN |
+| AIR-AUD-002 | Critical | NautilusTrader source-level evidence was explicitly out of scope in the existing NT review. | Existing `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md` calls itself public-documentation analysis, not source audit. | Supersede its evidence limitation with pinned source-level report and compatibility matrix; retain as historical overview. | IN PROGRESS |
+| AIR-AUD-003 | High | Rust/Python architecture remains a proposed direction and is not mapped to pinned NT v2 contracts. | SAD, TECHNOLOGY and ENGINE-ARCHITECTURE defer final commitment to benchmark/FFI spike. | Add precise runtime/interface mapping, ownership, thread/process semantics and compatibility tests. | IN PROGRESS |
+| AIR-AUD-004 | High | Database ownership is split across canonical logical schema, backend physical guidance, execution facts and portfolio ledger semantics. | Existing docs explicitly identify `SCHEMA-SPECIFICATION.md` as logical schema authority and backend DDL as derivative/incomplete. | Preserve one canonical entity dictionary; add ledger semantics and source-of-truth rules; reconcile fields and FK relationships. | OPEN |
+| AIR-AUD-005 | High | OMS, EMS, Risk and Portfolio definitions exist across several files and need cross-contract proof. | Quant, trading, broker and backend docs cover overlapping order, execution, reservation, position and accounting concerns. | Create responsibility matrix and state/event traceability; validate every transition against contracts. | OPEN |
+| AIR-AUD-006 | High | Documentation governance checks are structural and explicitly lack full payload/runtime compatibility. | Governance standard lists OpenAPI payload, JSON Schema/AsyncAPI, migration runner, diagram conformance and model-checked state machine checks as pending. | Keep pending gaps explicit; define conformance additions and do not report absent checks as passing. | OPEN |
+| AIR-AUD-007 | High | Existing source review and compatibility conclusions cannot be treated as pinned implementation evidence. | Existing research references rolling docs and asks for future pinning. | Pin exact tag and commit; attach paths, test references and disposition to each NT finding. | IN PROGRESS |
 
 ## 6. Per-document audit record schema
 
@@ -224,7 +226,8 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.1.0-audit-baseline | 2026-12-24 | Captured complete recursive baseline inventory, provisional canonical map and verified initial discrepancies. |
 | 0.2.0-audit-in-progress | 2026-12-24 | Recorded new audit deliverables, source-level review expansion and updated discrepancy disposition. |
 | 0.3.0-audit-in-progress | 2026-12-24 | Recorded risk-bypass/inferred-fill compatibility deviations and CI evidence for the expanded compatibility matrix. |
-| 0.4.0-audit-in-progress | 2026-12-24 | Added DOC-008 and registered the netting/hedging position lifecycle specification and D0 roadmap gate. |
+| 0.4.0-audit-in-progress | 2026-12-24 | Added AIR-AUD-008 and registered the netting/hedging position lifecycle specification and D0 roadmap gate. |
+| 0.5.0-audit-in-progress | 2026-12-24 | Reconciled historical tree counts, corrected finding-ID namespace collision, and recorded concrete database/event/state traceability gaps. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -242,19 +245,20 @@ The baseline inventory above remains immutable evidence for commit `db7b5db9ba97
 
 Updated in place: `docs/README.md`, `docs/architecture/ADRs.md`, `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md`, `docs/engine/ENGINE-ARCHITECTURE.md`, `docs/architecture/C4.md`, `docs/architecture/TECHNOLOGY.md`, `docs/architecture/ADRs.md`, `docs/data/SCHEMA-SPECIFICATION.md`, OMS/EMS and portfolio accounting references, `docs/trading/POSITION-MANAGEMENT-ITME-SPEC.md`, and `docs/roadmap/ROADMAP.md`. The historical NautilusTrader review now points to the pinned source report and compatibility specification.
 
-The post-change Markdown count is expected to be 142 if no concurrent repository changes occurred; verify against the final branch tree before reporting the final count.
+Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown files (recursive tree not truncated). This is 6 additional Markdown files and 6 additional blobs over the 136-Markdown/143-blob baseline.
 
 ## 10. Updated discrepancy status
 
 | ID | Updated status | Evidence / remaining work |
 |---|---|---|
-| DOC-001 | OPEN | Baseline count mismatch recorded. Complete metadata extraction for every baseline file and update historical review references. |
-| DOC-002 | PARTIALLY RESOLVED | Pinned source report now includes line-level kernel, data, risk, execution, reconciliation, lifecycle and event-store call paths plus inspected test names; full execution-algorithm and Python ABI call-path review remains open. No third-party tests were run. |
-| DOC-003 | PARTIALLY RESOLVED | Compatibility target and ADR-020 added; benchmark/FFI implementation evidence and owner approval remain pending. |
-| DOC-004 | PARTIALLY RESOLVED | AIR-DB-001 created while retaining SCHEMA-SPECIFICATION as physical/logical schema owner; full field/FK reconciliation remains pending. |
-| DOC-005 | OPEN | Canonical state machine, event, API and portfolio contract reconciliation remains outstanding. |
-| DOC-006 | OPEN | Existing CI gap inventory retained; contract payload and diagram/state-machine conformance checks not executed in this documentation pass. |
-| DOC-007 | PARTIALLY RESOLVED | Exact reference commit pinned; license review is preliminary and no source reuse/dependency adoption is approved. |
+| AIR-AUD-001 | RESOLVED | Snapshot counts reconciled: historical review baseline `1100c8344f07bac5ce4cee179d200a242d692e7b` = 162 tree entries / 135 blobs / 130 Markdown; audit baseline `db7b5db9ba97fa6c8de99aeda71164d5af858e88` = 170 / 143 / 136; current branch = 176 / 149 / 142. Counts differ because baselines differ, not because the tree report is inconsistent. Finding-ID collision with the pre-existing DOC-001..010 series is resolved by the AIR-AUD namespace. |
+| AIR-AUD-002 | PARTIALLY RESOLVED | Pinned source report covers kernel, runtime, data, risk, execution, reconciliation, lifecycle and event-store call paths. Exact execution-algorithm inventory, detailed Python ABI/GIL/callback ownership, full test-source inspection and event-store crash-consistency review remain open. No third-party tests were run. |
+| AIR-AUD-003 | PARTIALLY RESOLVED | ADR-020 and component compatibility matrix define the proposed Rust/Python boundary. Actual build/FFI benchmark, thread ownership, async callback, GIL and crash-isolation evidence remain unverified; no final stack lock. |
+| AIR-AUD-004 | PARTIALLY RESOLVED — BLOCKED ON FIELD RECONCILIATION | AIR-DB-001 owns relational/ledger semantics; SCHEMA-SPECIFICATION owns canonical field-level logical schema and planned physical migration policy. Naming/shape mismatches remain: `broker_account` vs `broker_account_ref`, `oms_order` vs `orders`, `ems_order_attempt` vs `execution_attempt`, `position` vs `position_projection`; reconcile via explicit canonical mapping, not parallel table creation. Full FK, unique-key, currency and ledger posting review pending. |
+| AIR-AUD-005 | PARTIALLY RESOLVED | OMS/EMS state ownership is documented, and Risk/Portfolio boundaries are described. Full transition-to-event-to-schema-to-API-to-test traceability is not yet complete. `AIR-TRD-POSITION-STATE-001` proposes `position.opening/opened/partially_closed/closed` event names, while EVENT-CONTRACTS currently registers only `position.reconciled`; these must be registered or explicitly mapped before approval. |
+| AIR-AUD-006 | OPEN | Repository CI verifies structural metadata, links and selected identifier/catalogue compatibility. It does not yet validate full OpenAPI payloads, event JSON Schemas/AsyncAPI, database migrations, generated diagrams or model-checked state machines. Current documentation CI pass is not evidence for those checks. |
+| AIR-AUD-007 | PARTIALLY RESOLVED | Exact release and commit pinned (`v2.0.0rc9`, `da6b57aefdd62b44f675e434ffcfefca7f4025dd`); tag reports unsigned/unverified. Final stable 2.0.x re-review, independent provenance verification and complete transitive license/SBOM review remain open. |
+| AIR-AUD-008 | PARTIALLY RESOLVED | Position lifecycle document adds netting/hedging/protection diagrams and 18 tests. Schema/event mappings, account-mode verification and Capital.com DEMO evidence remain open. No broker capability is inferred.
 
 
 ## 13. Current branch and verification status
@@ -269,10 +273,10 @@ The post-change Markdown count is expected to be 142 if no concurrent repository
 - The audit remains incomplete: all baseline files are inventoried, but full per-document metadata extraction and line-level content review for all 136 baseline Markdown documents are not yet complete.
 
 
-## 14. Additional discrepancy DOC-008 — position account modes
+## 14. Additional discrepancy AIR-AUD-008 — position account modes
 
 | ID | Severity | Finding | Evidence / impact | Required action | Status |
 |---|---|---|---|---|---|
-| DOC-008 | High | Existing OMS/EMS and ITME documents do not define complete independent netting and hedging position lifecycle state machines. | Review of `ORDER-LIFECYCLE-STATE-MACHINES.md` found order and attempt diagrams but no netting/hedging terms; position management defines states/protection but not separate account-mode aggregation state machines. | Create canonical position lifecycle spec with netting, hedging, protection, partial/full close, correction and reconciliation diagrams; link schema, event and test contracts; verify broker mode rather than infer it. | IN PROGRESS |
+| AIR-AUD-008 | High | Existing OMS/EMS and ITME documents do not define complete independent netting and hedging position lifecycle state machines. | Review of `ORDER-LIFECYCLE-STATE-MACHINES.md` found order and attempt diagrams but no netting/hedging terms; position management defines states/protection but not separate account-mode aggregation state machines. | Create canonical position lifecycle spec with netting, hedging, protection, partial/full close, correction and reconciliation diagrams; link schema, event and test contracts; verify broker mode rather than infer it. | IN PROGRESS |
 
 Created `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md` with four state diagrams and 18 acceptance tests. The document is proposed; broker capability, event registry and database constraints remain unverified. The position specification is now registered in `docs/README.md` and linked from the ITME position-management specification.
