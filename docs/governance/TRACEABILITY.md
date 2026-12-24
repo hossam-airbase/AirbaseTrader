@@ -1,5 +1,11 @@
 # Requirements Traceability Matrix
 
+**Document ID:** AIRBASE-GOV-TRACE-001  
+**Version:** 1.2.0-proposed  
+**Status:** Proposed traceability baseline; complete atomic coverage and runtime evidence pending  
+**Owner:** Engineering Governance / System Architecture  
+**Last reviewed:** 2026-12-24
+
 | Requirement | Owning component | Contract/data | UI | Verification |
 |---|---|---|---|---|
 | REQ-GOV-001 | Account boundary / IAM | TradingAccountRef | Broker Connections | Account-preservation invariant and API-surface tests |
@@ -166,4 +172,9 @@ The test IDs are acceptance specifications defined in [VALIDATION-STRATEGY.md](.
  
 **Status:** SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The 18 POS tests in AIR-TRD-POSITION-STATE-001 are acceptance specifications only; no runtime tests were executed. Requirement IDs REQ-POS-001..005 are proposed and require Requirements owner approval before becoming accepted baselines.
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.2.0-proposed | 2026-12-24 | Adds position lifecycle and financial ledger traceability; aligns schema contract version to 2.3.0. |
