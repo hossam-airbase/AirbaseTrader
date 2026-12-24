@@ -35,11 +35,12 @@ The original conflict arose because the API, execution, OMS and broker specifica
 
 ### DOC-002 — Event naming and catalogue drift
 **Severity:** P1 — integration/contract inconsistency  
-**Evidence:** `docs/interfaces/EVENT-CONTRACTS.md` uses dot-separated names such as `risk.authorization.approved` and `broker.execution.confirmed`; `docs/architecture/COMPONENT-SPECS.md` lists names such as `RiskAuthorized`, `QuoteUpdated`, `TradeIntentProposed` and `ExecutionReportReceived`.
+**Disposition:** Documentation reconciliation completed in PR #19 as a proposed canonical taxonomy; domain-owner approval, machine-readable schemas and executable compatibility tests remain pending.  
+**Evidence:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/architecture/COMPONENT-SPECS.md`, broker messaging, WebSocket, notification and Black Box specifications.
 
-These may be illustrative domain event labels versus transport names, but no mapping is declared.
+**Resolution applied:** Canonical transport event IDs/types and proposed per-event schema versions are now registered in EVENT-CONTRACTS.md. Component PascalCase labels map to canonical wire types; OMS and EMS state changes use separate event types; broker facts retain source attribution. Event schema_version is a string SemVer, distinct from platform/document release. Broker messaging, WebSocket, notifications, audit and registry now reference the canonical event authority. ADR-017 records the proposed decision.
 
-**Required resolution:** Choose one canonical transport event naming convention, register stable event IDs/types and per-event schema versions, and map any domain-internal event type separately. Update producer/consumer matrices, AsyncAPI/JSON Schema artifacts when available, audit, replay and notification taxonomy. Test unknown, duplicate, out-of-order and incompatible events.
+**Remaining acceptance:** Event Platform and each producer/consumer owner must approve payload semantics and compatibility. Machine-readable JSON Schema/AsyncAPI files, producer/consumer inventory evidence and compatibility CI remain pending. No runtime producer/consumer behavior is claimed as implemented or verified.
 
 ### DOC-003 — Multiple schema authorities
 **Severity:** P1 — persistence correctness and migration risk  
