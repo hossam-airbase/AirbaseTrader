@@ -65,3 +65,8 @@ On breach, stale state, reconciliation drift, audit failure, unauthorized access
 ## 7. Jurisdiction and broker verification
 
 CFD eligibility, leverage, margin, investor classification, marketing, tax, reporting and automated trading permissions vary by jurisdiction and account. Verify current broker terms and obtain qualified legal/compliance advice for the operator's circumstances. Generic API availability does not prove account eligibility.
+
+
+## Operator-facing LIVE activation workflow
+
+The workstation may expose a prominent **Request LIVE Activation** action, but it starts the preflight/approval workflow and does not directly enable trading. The complete workflow is specified in [Broker Testing, Deployment and Operational Readiness](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) and [Command Center and Customizable Trading Workstation](../frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md). A signed, expiring activation record must bind exact account, environment, artifact/configuration digest, risk policy, instrument/strategy scope, limits and approving identities. The account remains intact and accessible when Airbase permission is denied, suspended or expired.

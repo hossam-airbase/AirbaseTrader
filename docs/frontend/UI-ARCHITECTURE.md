@@ -40,3 +40,8 @@ Use semantic tokens: surface, elevated surface, primary/muted text, border, posi
 
 ## Data states
 Every panel shows source and last update. Distinguish empty data from missing permission. Preserve last known value with stale marker where safe. Error state explains cause and retry semantics without secrets. Broker/internal divergence is explicit.
+
+
+## Detailed command-center and workspace specification
+
+The complete module behavior, data-state taxonomy, API architecture, customizable workspace model, import/export safety, one-click action semantics, LIVE activation workflow, charting, notifications, accessibility, E2E validation and implementation epics are specified in [Command Center and Customizable Trading Workstation Specification](COMMAND-CENTER-AND-WORKSPACE-SPEC.md). This document remains the concise screen inventory.

@@ -58,3 +58,8 @@ Measure with monotonic clocks at defined boundaries. SRS latency targets remain 
 
 ## 6. Production readiness
 Signed build provenance; pinned dependencies; secrets vault and rotation drill; least-privilege identities; backup/restore verification; event replay and reconciliation; dashboards and alert ownership; incident escalation; safe-mode and rollback tests; deployed-version runbooks; no unresolved critical/high security or financial correctness issue; all live evidence and approvals attached.
+
+
+## Broker-specific verification addendum
+
+Use [Broker Testing, Deployment and Operational Readiness Specification](BROKER-TESTING-DEPLOYMENT-SPEC.md) for canonical/broker wire contract layers, API schemas, instrument mapping, REST/WebSocket/order state machines, paper-trading fidelity, Capital.com DEMO integration, reconciliation, failure injection, deployment promotion and LIVE eligibility evidence.
