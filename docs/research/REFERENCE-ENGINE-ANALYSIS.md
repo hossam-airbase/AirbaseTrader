@@ -1,7 +1,7 @@
 # Reverse-Engineering Reference Engine Register
 
 **Document ID:** AIR-ENG-REF-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Status:** Candidate analysis plan; no third-party code is imported.
 
 ## 1. Method
@@ -62,3 +62,19 @@ REF-01 NautilusTrader order lifecycle and replay. REF-02 LEAN accounting, fee/sl
 
 ## 7. Gate
 No external engine is adopted until a component-level spike proves functional fit, test parity, performance, security and license compatibility. Airbase contracts remain the stable boundary.
+
+
+## 8. Current primary source links
+
+- NautilusTrader architecture: https://nautilustrader.io/docs/latest/concepts/architecture/
+- NautilusTrader overview and backtest/live caveats: https://nautilustrader.io/docs/latest/concepts/overview/
+- NautilusTrader source and license: https://github.com/nautechsystems/nautilus_trader
+- LEAN repository and license: https://github.com/QuantConnect/Lean
+- LEAN security/instrument model example: https://github.com/QuantConnect/Lean/blob/master/Common/Securities/Security.cs
+- Freqtrade strategy/backtesting documentation: https://www.freqtrade.io/en/stable/backtesting/
+- Freqtrade protection documentation: https://www.freqtrade.io/en/stable/plugins/
+- Freqtrade source and license metadata: https://github.com/freqtrade/freqtrade
+- Hummingbot connector architecture: https://hummingbot.org/connectors/connectors/architecture/
+- Hummingbot source and license: https://github.com/hummingbot/hummingbot
+
+Source links are mutable. A work package must record the exact inspected commit/tag, source file path, line/range or documentation version, retrieval date and findings before implementation begins.
