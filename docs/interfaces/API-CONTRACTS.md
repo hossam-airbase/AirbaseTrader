@@ -69,12 +69,15 @@ Decimal values are strings at JSON boundaries. Supported order types, time-in-fo
 
 Outcomes: AUTHORIZED, DENIED, REQUIRES_REVIEW, STALE_STATE, UNAVAILABLE. Only AUTHORIZED with a live reservation may reach dispatch.
 
-## 5. Canonical order state machine
-Normal path: DRAFT -> VALIDATING -> RISK_PENDING -> RISK_AUTHORIZED -> READY_TO_DISPATCH -> SUBMISSION_PENDING -> ACKNOWLEDGED -> PARTIALLY_FILLED -> FILLED.
+## 5. Canonical order lifecycle
 
-Exception/terminal states: REJECTED, CANCEL_PENDING, CANCELLED, EXPIRED, SUBMISSION_UNKNOWN, RECONCILIATION_REQUIRED, FAILED_PRE_DISPATCH.
+The public order resource exposes the **OMS Order aggregate** state only. It MUST NOT mix EMS transport states into the public order state vocabulary. The canonical definitions, transition guards, retry/cancel semantics and verification IDs are in [Canonical OMS Order and EMS Execution-Attempt State Machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
-ACKNOWLEDGED means broker accepted/recognized the request, not that it filled. PARTIALLY_FILLED records incremental and cumulative quantity. SUBMISSION_UNKNOWN blocks another submit until lookup/reconciliation resolves the attempt. Cancel is a request; a fill may race with cancel; broker-confirmed final state wins. Transitions are append-only and validated.
+OMS order states: `DRAFT`, `VALIDATING`, `RISK_PENDING`, `RISK_AUTHORIZED`, `READY_TO_DISPATCH`, `EXECUTION_PENDING`, `EXECUTION_UNCERTAIN`, `WORKING`, `PARTIALLY_FILLED`, `CANCEL_REQUESTED`, `REQUIRES_REAUTHORIZATION`, `RECONCILIATION_REQUIRED`, `MANUAL_REVIEW`, `FILLED`, `CANCELLED`, `REJECTED`, `EXPIRED`, `FAILED_PRE_DISPATCH`.
+
+EMS execution-attempt states (privileged diagnostics; not substitutes for OMS order state): `CREATED`, `DISPATCH_READY`, `SENDING`, `SUBMISSION_UNKNOWN`, `ACKNOWLEDGED_PENDING_CONFIRMATION`, `RECONCILING`, `WORKING`, `PARTIALLY_FILLED`, `FILLED`, `CANCEL_PENDING`, `CANCELLED`, `BROKER_REJECTED`, `RECONCILED_ABSENT`, `ABORTED_PRE_SEND`, `MANUAL_REVIEW`.
+
+An acknowledgement is not a fill; a cancel request is not a cancellation. Ambiguous submission blocks retries until authoritative reconciliation proves absence. A retry is a new execution attempt with fresh risk authorization/reservation. Only broker-confirmed unique fill facts change executed quantity.
 
 ## 6. Stable error taxonomy
 AUTH_REQUIRED, FORBIDDEN, ENVIRONMENT_MISMATCH, ACCOUNT_UNVERIFIED, INSTRUMENT_UNSUPPORTED, STALE_MARKET_DATA, STALE_ACCOUNT_STATE, RISK_DENIED, RISK_UNAVAILABLE, IDEMPOTENCY_CONFLICT, BROKER_RATE_LIMITED, BROKER_REJECTED, SUBMISSION_UNKNOWN, CONFLICT_VERSION.
