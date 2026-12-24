@@ -48,12 +48,11 @@
 | outbox_event / inbox_receipt | event payload and publish state; consumer/event receipt | unique consumer/event | Infrastructure |
 | config_version | id, namespace, version, digest, author, approval, activated_at | immutable | Config |
 | notification | id, dedupe_key, severity, category, subject, state, timestamps | unique active dedupe key | Notification |
-| environment_profile | id, environment, endpoint_profile, secret_ref, configuration_version | unique environment/profile; secret reference only; endpoint/environment explicitly bound; does not grant trading permission | Account Boundary |
+| environment_profile | id, environment, endpoint_profile, credential_secret_ref, configuration_version | unique environment/profile; secret reference only; endpoint/environment explicitly bound; does not grant trading permission | Account Boundary |
 | instrument_capability_snapshot | id, broker_instrument_ref, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size, capability_digest | immutable evidence snapshot; unique broker instrument/revision; no capability inferred across accounts | Catalog |
 | position_allocation | id, position_projection_id, strategy_version_id, trade_intent_id, allocated_quantity, allocation_version | allocation sum cannot exceed reconciled quantity unless explicit unallocated quantity is recorded | Position |
 | protection_order | id, position_projection_id, order_id, protection_type, trigger_price, quantity, state, broker_ref | broker-confirmed status only; position and OMS order FKs; account/environment scope enforced | Position / OMS |
 | portfolio_snapshot | id, account_ref, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | immutable source snapshot; account/environment/as-of index | Portfolio |
-| ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned | Portfolio Accounting |
 | ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned; immutable after first posting | Portfolio Accounting |
 | ledger_transaction | id, account_ref, environment, transaction_type, source_fact_id, effective_at, recorded_at, currency, status, correction_of | immutable posting batch; source fact or approved internal adjustment required; unique source posting idempotency | Portfolio Accounting |
 | ledger_entry | id, transaction_id, ledger_account_id, debit, credit, currency, instrument_id, position_projection_id | exactly one of debit/credit positive; transaction balances per currency; posted entries immutable | Portfolio Accounting |
