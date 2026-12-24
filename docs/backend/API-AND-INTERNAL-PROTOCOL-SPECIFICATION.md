@@ -16,26 +16,22 @@ No multiple transports for one boundary without ADR. No circular synchronous dep
 ## 2. REST conventions
 Base path /api/v1; JSON UTF-8; UTC RFC3339 timestamps; decimal financial values serialized as strings; opaque IDs. Mutation headers: Authorization Bearer, Idempotency-Key, X-Correlation-ID, If-Match aggregate version, Content-Type. Environment/account must match authenticated grant and immutable account ref. No client-supplied risk score, authorized flag or environment override.
 
-## 3. Endpoint inventory
-| Method/path | Purpose | Permission | Side effect |
-|---|---|---|---|
-| GET /accounts | preserved account refs | account:read | none |
-| POST /accounts/discovery | protected discovery | account:discover | read-only broker queries |
-| GET /instruments | catalog/capability | market:read | none |
-| GET /market/{id}/snapshot | quote/quality | market:read | none |
-| POST /intents | create intent | intent:create | intent only |
-| POST /risk/evaluations | evaluate | risk:evaluate | no dispatch |
-| POST /risk/reservations | reserve exact intent | risk:reserve | Airbase reservation |
-| POST /orders | OMS order from authorization | order:create | internal order; async dispatch |
-| POST /orders/{id}/cancel-requests | request cancel | order:cancel | pending external side effect |
-| GET /orders/{id} | state/history | order:read | none |
-| GET /positions | reconciled projection | position:read | none |
-| POST /reconciliation-runs | reconcile | reconciliation:run | read-only broker sync |
-| GET /audit/trades/{caseId} | evidence timeline | audit:read | none |
-| GET /notifications | durable inbox | notification:read | none |
-| POST /notifications/{id}/acknowledgements | acknowledge alert | notification:ack | inbox only |
+## 3. Internal command and interface inventory
 
-Broker account lifecycle endpoints (disable/delete/deactivate/close) MUST NOT exist in Airbase API or adapter ports.
+The public client REST route inventory is owned exclusively by [API-CONTRACTS.md](../interfaces/API-CONTRACTS.md). This document MUST NOT create a competing public path inventory. The classification of every interface surface is in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md).
+
+Internal application operations are typed commands/queries, initially in-process in the modular core; use gRPC only when an ADR justifies a remote boundary:
+| Internal operation | Caller | Owner | Side effect / invariant |
+|---|---|---|---|
+| `IntentGateway.accept_intent` | API/BFF or constrained Strategy Gateway | Intent Gateway | Creates validated intent only |
+| `RiskAuthority.evaluate_and_reserve` | Intent Gateway / authorized OMS workflow | Risk Authority | Deterministic decision and atomic reservation; never broker dispatch |
+| `OMS.create_authorized_order` | Authorized intent/risk workflow | OMS | Persists canonical order and outbox |
+| `EMS.create_execution_attempt_and_dispatch` | OMS outbox dispatcher only | EMS | New immutable attempt; exact pre-dispatch authorization |
+| `EMS.request_cancel` | OMS cancellation workflow | EMS | Dispatches authorized cancellation request; not confirmed cancellation |
+| `Reconciliation.run` | Authorized API application service / scheduler | Reconciliation | Read-only broker synchronization |
+| `BrokerPort.*` | EMS mutation methods; approved reconciliation/read consumers | Broker Adapter | Adapter-private; vendor REST/WebSocket never exposed to client |
+
+Internal operations are not public URLs. Do not expose risk reservation, order creation from arbitrary callers, EMS dispatch or BrokerPort mutation as public REST endpoints. Strategy workers emit TradeIntent only to the constrained Intent Gateway; AI tools cannot invoke execution operations.
 
 ## 4. Canonical intent example
 ~~~json
