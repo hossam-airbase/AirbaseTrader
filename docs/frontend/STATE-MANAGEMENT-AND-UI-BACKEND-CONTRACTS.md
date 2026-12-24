@@ -103,3 +103,8 @@ Map typed backend errors to UI outcomes: validation, unauthenticated, forbidden,
 - Stale quote, unknown submit, partial fill and close-not-flat UI tests.
 - XSS/CSRF/CSP/session-expiry and secret-leak scans.
 - Workspace import fuzzing and privilege-field rejection.
+
+
+## 8. Canonical OMS/EMS lifecycle projection
+
+Order and execution UI projections MUST conform to [Canonical OMS Order and EMS Execution-Attempt State Machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). The client stores OMS state as a server projection only. EMS attempt diagnostics are separately authorized. In particular, `HTTP 202 ACCEPTED` is not broker acknowledgement; broker acknowledgement is not a fill; cancellation request is not cancellation; timeout is unknown and cannot trigger a resend. See the canonical UI label/action table for safe copy, retry restrictions and operator evidence links.
