@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.6.0-proposed  
+**Version:** 1.7.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners  
 **Last reviewed:** 2026-12-24  
@@ -35,7 +35,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Event family | Canonical authority | Declared envelope baseline | Owner | Required controls |
 |---|---|---|---|---|
-| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 2.1.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
+| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 2.2.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
 | Broker execution and reconciliation | `docs/interfaces/EVENT-CONTRACTS.md` plus broker execution specification | Registered AIR-EVT-BRK-001..004; `1.0.0-proposed` | Broker Integration / OMS | Duplicate/out-of-order/partial/ambiguous execution tests |
 | Market data and quality | Event catalogue plus `docs/markets/DATA-CATALOG.md` and data architecture | Registered AIR-EVT-MKT-001..004; `1.0.0-proposed` | Market Data | Provenance, freshness, gaps, precision and replay |
 | Risk authorization and reservation | Event catalogue plus Risk Engine specification | Registered AIR-EVT-RSK-001..003; `1.0.0-proposed` | Risk Authority | Atomicity, policy version binding, denial and stale-state tests |
@@ -101,3 +101,4 @@ These are governance review findings, not assertions that runtime defects exist:
 | 1.4.0-proposed | 2026-12-24 | Registry links to AIR-NT-RE-002/AIR-NT-COMPAT-001 now reference the RC11 pinned source revision and 41-test compatibility plan. |
 | 1.5.0-proposed | 2026-12-24 | Updates the schema authority registry to logical schema version 2.4.0 after final key-attribute reconciliation. |
 | 1.6.0-proposed | 2026-12-24 | Updates public API contract version to 1.3.0 and records canonical position projection/management boundaries. |
+| 1.7.0-proposed | 2026-12-24 | Updates event catalogue to 2.2.0 after canonical event-type grammar validation. |
