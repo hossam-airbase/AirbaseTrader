@@ -154,3 +154,16 @@ Each implementation issue/PR must include:
 10. Complete E10/E11 research, workstation and AI.
 11. Complete E12 DEMO soak/security/recovery.
 12. Only then assess E13 LIVE approval.
+
+
+### E14 — Broker verification, deployment and paper trading
+**Domains:** IV, V, VI  
+**Deliverables:** versioned broker wire/canonical/OMS contracts; instrument mapping; REST/WebSocket/order state machines; paper-trading execution model; broker DEMO integration, reconciliation and fault-injection suites; environment config validation; signed release evidence.  
+**Acceptance:** `CAP_ENV` is immutable and isolated; `CAP_ALLOW_TRADING` cannot bypass independent gates; unknown submissions reconcile before retry; instrument constraints are verified; DEMO integration and paper-trading results are separately labeled; no broker-account lifecycle operation is exposed.  
+**Depends on:** E3, E4, E5 and E6; LIVE readiness remains blocked until E13.
+
+### E15 — Command Center and customizable workstation
+**Domains:** I, VI, VII  
+**Deliverables:** global shell; 20 modules; responsive terminal; workspace/layout service; drag/resize/dock; saved and multi-monitor layouts; watchlists/favorites/chart templates/alerts/shortcuts; safe import/export; accessibility and E2E workflows.  
+**Acceptance:** all modules distinguish broker facts from estimates and pending state; server-side authorization is enforced; account/environment/risk state cannot be hidden; workspace import cannot grant permissions or change account/risk settings; critical workflows pass accessibility and browser tests.  
+**Depends on:** E3, E7, E9, E10, E11 read models and command contracts.
