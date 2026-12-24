@@ -1,6 +1,6 @@
 # Frontend State Management and UI-to-Backend Integration Contracts
 
-**Document ID:** AIRBASE-UX-STATE-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-STATE-001 | **Version:** 1.1.0-proposed
 
 ## 1. State ownership
 
@@ -108,3 +108,28 @@ Map typed backend errors to UI outcomes: validation, unauthenticated, forbidden,
 ## 8. Canonical OMS/EMS lifecycle projection
 
 Order and execution UI projections MUST conform to [Canonical OMS Order and EMS Execution-Attempt State Machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). The client stores OMS state as a server projection only. EMS attempt diagnostics are separately authorized. In particular, `HTTP 202 ACCEPTED` is not broker acknowledgement; broker acknowledgement is not a fill; cancellation request is not cancellation; timeout is unknown and cannot trigger a resend. See the canonical UI label/action table for safe copy, retry restrictions and operator evidence links.
+
+
+## 9. Canonical position and protection lifecycle projection
+
+Position UI state MUST conform to [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). The client is a read-only projection of broker-confirmed facts and Airbase management state; it MUST NOT infer a position transition from a local command response or timeout.
+
+| Canonical state | User-visible label | Display rule | Permitted client behavior |
+|---|---|---|---|
+| ABSENT | No position confirmed | Show only when the scoped broker snapshot is fresh and confirms absence/flat | No close/modify action |
+| OPENING | Opening | Show confirmed filled quantity separately from unfilled order quantity | Cancel/modify only through authorized OMS command; do not imply full quantity opened |
+| OPEN | Open | Show source, quantity, average price, account mode and reconciliation freshness | Request risk-authorized close/modify |
+| MODIFYING | Modification pending | Preserve last broker-confirmed values alongside pending request | No optimistic mutation |
+| PARTIALLY_CLOSING | Partially closing | Show confirmed residual quantity and close attempt separately | No assumption that requested quantity has closed |
+| CLOSING | Closing pending | Continue displaying current confirmed exposure | Never label Closed until broker-confirmed zero |
+| CLOSED | Closed | Require broker-confirmed zero quantity and current reconciliation watermark | No new action on closed aggregate |
+| RECONCILIATION_REQUIRED | Reconciliation required | Prominent discrepancy, last confirmed values, source watermark and safe-action policy | Block exposure-increasing controls; risk-reducing action only if policy permits |
+| UNKNOWN | Outcome unknown | Explain that broker state is unresolved; show query/incident reference | No blind retry; no optimistic close/flat claim |
+
+Protection UI labels MUST distinguish NOT_REQUESTED, REQUESTED, SUBMISSION_UNKNOWN, ACTIVE_CONFIRMED, AMEND_PENDING, CANCEL_PENDING, REJECTED, TRIGGERED_CONFIRMED, CLOSED and RECONCILIATION_REQUIRED. A stop/take-profit value entered by a user is a desired setting until broker confirmation; only ACTIVE_CONFIRMED may be presented as active protection.
+
+Every position panel MUST show broker/account/environment scope, NETTING/HEDGING/UNKNOWN mode, data freshness, broker source timestamp, Airbase recorded timestamp and discrepancy state. UNKNOWN mode or stale reconciliation must visibly disable exposure-increasing actions. This client-side restriction is presentation only; Risk Authority and server-side authorization remain mandatory.
+
+Accessibility: state changes MUST be announced using the same semantic label and severity as the visible status; UNKNOWN and RECONCILIATION_REQUIRED require an explicit non-color indicator and screen-reader announcement. UI telemetry records state/event ID and correlation reference, not credentials or raw broker payloads.
+
+**Acceptance:** UI/API contract tests must prove local close request, timeout, stale snapshot, unconfirmed protection and cross-environment cache cannot display CLOSED, ACTIVE_CONFIRMED, flat or fresh state.
