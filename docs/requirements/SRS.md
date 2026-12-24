@@ -204,3 +204,29 @@ Detailed design: [Black Box Trade Recorder and Mission Reconstruction](../audit/
 - **REQ-NOT-012** Validate semantics, deduplication, critical routing, delivery fallback, access control, resilience, accessibility and rate-limited escalation.
 
 Detailed design: [Intelligent Event-Driven Notification and Audio Alerts](../operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md).
+
+
+## Addendum — Architecture non-functional requirements
+
+These requirements are provisional measurable targets. They must be benchmarked against a declared workload and retained as acceptance evidence; they are not production SLO claims until accepted.
+
+- **NFR-ARCH-001 — Risk authorization integrity:** 100% of exposure-increasing dispatches must carry valid, unexpired authorization bound to the exact canonical request digest, account, environment, instrument, strategy/mission, policy version and atomic reservation. Missing, mismatched, expired or reused authorization is rejected.
+- **NFR-ARCH-002 — Broker-account preservation:** Airbase exposes no code path or automated operation that disables, deletes, deactivates or closes Capital.com DEMO or LIVE accounts. Emergency controls restrict Airbase permissions only.
+- **NFR-ARCH-003 — Environment isolation:** zero successful cross-environment secret access or broker-route access. DEMO and LIVE use separate identities, secrets, network policy, storage scope and release gates.
+- **NFR-ARCH-004 — Audit durability:** no acknowledged critical risk, authorization, order, fill or position event may be lost after process crash. Prove with transactional-outbox fault injection and restore tests.
+- **NFR-ARCH-005 — Execution correctness:** ambiguous broker submission is never blindly retried; acknowledgement is never treated as fill; close request is never treated as confirmed flatness.
+- **NFR-ARCH-006 — Deterministic replay:** identical versioned input events, configuration, policy and clock produce identical deterministic domain outputs and event digests.
+- **NFR-ARCH-007 — Control-plane availability:** provisional monthly target 99.9% for Airbase-operated authenticated control-plane endpoints; external broker and public-network outages are reported separately.
+- **NFR-ARCH-008 — Recovery:** RPO/RTO are defined only after hosting and data-tier selection; new exposure remains blocked for an affected scope until broker reconciliation and integrity checks pass.
+- **NFR-ARCH-009 — Latency:** local UI feedback p95 <=200 ms and internal risk-decision p99 <=50 ms under a documented baseline workload. These budgets exclude broker round-trip and execution confirmation.
+- **NFR-ARCH-010 — Throughput:** sustain 3x measured expected peak event rate without loss of critical events; queue saturation triggers backpressure and safe admission control.
+- **NFR-ARCH-011 — Security:** MFA/step-up for account selection, policy mutation and LIVE release; least-privilege service identities and authorization at every service boundary.
+- **NFR-ARCH-012 — Observability:** 100% of material order/risk transitions correlate across intent, reservation, OMS, broker report and reconciled position; secrets and full account identifiers are redacted.
+- **NFR-ARCH-013 — Contract compatibility:** APIs and events are versioned; compatibility tests gate producer/consumer changes; breaking changes require migration and deprecation plan.
+- **NFR-ARCH-014 — Reproducible builds:** clean-checkout builds use pinned toolchains and dependencies; release artifacts carry source commit, SBOM and provenance.
+- **NFR-ARCH-015 — Worker isolation:** strategy and AI workers have CPU, memory, process, file and event-rate limits; runaway workers are quarantined without stopping central position management.
+- **NFR-ARCH-016 — Accessibility:** core operator workflows target WCAG 2.2 AA, verified by automated and manual review.
+- **NFR-ARCH-017 — Data quality:** missing, stale, out-of-order and contradictory market/account data are explicitly represented; invalid critical snapshots cannot authorize new exposure.
+- **NFR-ARCH-018 — Operational maintainability:** every critical component has a named owner, health/readiness contract, dashboard, alert policy, runbook and tested recovery procedure.
+
+Detailed architecture constraints and measurement rules: [Architecture Implementation Baseline](../architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md).
