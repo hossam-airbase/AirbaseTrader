@@ -4,6 +4,7 @@
 
 | Area | Document | Authority |
 |---|---|---|
+| Product | [Product charter](product/PRODUCT-CHARTER.md) | Vision, principles, claims policy and scope |
 | Requirements | [SRS](requirements/SRS.md) | Scope, functional and quality requirements |
 | Architecture | [SAD](architecture/SAD.md) | System boundaries and architecture |
 | Architecture | [C4](architecture/C4.md) | Context, containers, sequences and deployment |
@@ -11,6 +12,11 @@
 | Domain model | [Domain model](architecture/DOMAIN-MODEL.md) | Bounded contexts and ownership |
 | Decisions | [ADRs](architecture/ADRs.md) | Decision rationale and consequences |
 | Technology | [Technology evaluation](architecture/TECHNOLOGY.md) | Candidate stack and benchmark plan |
+| Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) | Rust core, Python interface, lifecycle and failure model |
+| Engine | [Clock and replay](engine/CLOCK-EVENT-REPLAY.md) | Time semantics, event sourcing and deterministic replay |
+| Engine | [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Strategy API, sandbox and research/live parity |
+| Markets | [Instrument model](markets/INSTRUMENT-MODEL.md) | Multi-asset identity, payoff and capability model |
+| Markets | [Data catalog](markets/DATA-CATALOG.md) | Versioned data ingestion, quality and lineage |
 | Data | [Data architecture](data/DATA-ARCHITECTURE.md) | Persistence and audit principles |
 | Data | [Schema specification](data/SCHEMA-SPECIFICATION.md) | Logical entities, constraints and migrations |
 | Messaging | [Event contracts](interfaces/EVENT-CONTRACTS.md) | Envelope, delivery and evolution |
@@ -23,6 +29,8 @@
 | Frontend | [Design system](frontend/DESIGN-SYSTEM.md) | Workstation shell, components, charts and notifications |
 | Research | [Reference engine analysis](research/REFERENCE-ENGINE-ANALYSIS.md) | Reverse-engineering register and quantitative evaluation |
 | Quality | [Validation strategy](quality/VALIDATION-STRATEGY.md) | Test layers, financial safety tests and release gates |
+| Quality | [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | Seeded concurrency, network fault and replay testing |
+| Security | [Supply-chain and release assurance](security/SUPPLY-CHAIN-RELEASE.md) | SBOM, provenance, signing and release evidence |
 | Governance | [Traceability](governance/TRACEABILITY.md) | Requirement-to-test mapping |
 | Delivery | [Roadmap](roadmap/ROADMAP.md) | Dependency gates |
 
