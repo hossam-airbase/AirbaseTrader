@@ -96,5 +96,4 @@ These are governance review findings, not assertions that runtime defects exist:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial canonical registry and reconciliation backlog. |
-
 | 1.2.0-proposed | 2026-12-24 | Updates event/schema versions and registers canonical position lifecycle state and entity mapping. |
