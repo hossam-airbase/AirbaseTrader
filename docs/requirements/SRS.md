@@ -58,6 +58,9 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 - **REQ-EXE-005** Unknown submit outcome triggers lookup/reconciliation before retry.
 - **REQ-EXE-006** Duplicate and out-of-order broker events are idempotent.
 - **REQ-EXE-007** Reconciliation compares broker positions/orders/transactions to internal projections.
+- **REQ-EXE-008** OMS Order and EMS ExecutionAttempt SHALL be separate aggregates with independently owned state machines; public order state SHALL not expose or conflate EMS transport states.
+- **REQ-EXE-009** Each broker dispatch attempt SHALL have a unique immutable identity; ambiguous outcomes SHALL block retry, and any retry after authoritative absence SHALL use a new attempt identity and fresh risk authorization/reservation.
+- **REQ-EXE-010** Broker-confirmed executions SHALL be immutable, uniquely deduplicated facts; cumulative fill quantity SHALL derive from accepted facts, and late fills/corrections SHALL be appended and reconciled.
 
 ### ITME and Black Box
 - **REQ-ITM-001** Continuously assess positions against thesis, regime, momentum, volatility, liquidity, P&L, risk and portfolio context.
@@ -352,6 +355,7 @@ See [Broker Integration Engineering](../broker/README.md). Broker-specific facts
 - **REQ-UX-016 AI presentation:** AI recommendations SHALL be visibly labelled, sourced/versioned and non-authoritative; UI SHALL not convert model output into a command without the normal permission and risk workflow.
 - **REQ-UX-017 Evidence and audit:** Consequential operator actions, command correlation IDs, approval digest and result/evidence references SHALL be auditable without logging credentials or sensitive secrets.
 - **REQ-UX-018 Performance and resilience:** UI budgets SHALL be measured on versioned device/browser/network profiles; failure of an optional panel SHALL not blank critical status or order/position monitoring.
+- **REQ-UX-019 Order lifecycle projection:** Orders UI SHALL map canonical OMS states to user-facing labels/actions, expose EMS attempt diagnostics only under separate authorization, disable retry for unresolved attempts, and never represent acknowledgement as fill or cancel request as cancellation.
 
 See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md). These requirements specify intended behavior and do not imply frontend implementation or accessibility certification.
 
