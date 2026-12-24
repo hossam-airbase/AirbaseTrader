@@ -132,3 +132,38 @@ Each requirement maps to implementation owner, contract/schema, automated test, 
 - **REQ-DEP-010** Never disable, delete, deactivate, close or change the existence/configuration of the broker DEMO or LIVE account during deploy, rollback, emergency suspension or permission revocation.
 
 Detailed acceptance is in [Broker Testing and Deployment](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) and [Command Center and Workspace](../frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md).
+
+
+## Addendum — trading mode orchestration
+
+### Mode requirements
+- **REQ-MOD-001** Support Manual, Assisted and Autonomous modes as explicit server-authoritative policy assignments scoped to operator, environment, account, strategy/agent, instrument universe and action class.
+- **REQ-MOD-002** Require audited, authorized state-machine transitions with optimistic concurrency, idempotency, expiry and rejection reasons.
+- **REQ-MOD-003** Route all exposure-increasing intents in every mode through the same deterministic Risk Authority, atomic reservation and OMS/EMS path.
+- **REQ-MOD-004** Assisted approval shall bind to an immutable proposal hash, exact account/environment and bounded order/protection/risk fields; approval expires and any material change invalidates it.
+- **REQ-MOD-005** Provide a single deliberate Approve and Execute action for a fully previewed Assisted proposal, without bypassing server-side identity, freshness, policy, risk, reservation or instrument checks.
+- **REQ-MOD-006** Autonomous execution requires a scoped, expiring, revocable grant bound to strategy/agent artifact digest, environment/account, instruments, actions and risk limits.
+- **REQ-MOD-007** AI/strategy agents shall not access broker credentials, raw broker endpoints or self-grant authority; their intents remain untrusted proposals subject to central policy and risk.
+- **REQ-MOD-008** Operator suspension shall immediately block new autonomous exposure at the authorization boundary while preserving existing-position supervision, reconciliation and bounded risk reduction.
+- **REQ-MOD-009** Mode changes and emergency intervention shall never disable, delete, deactivate, close or alter the existence/configuration of broker DEMO or LIVE accounts.
+- **REQ-MOD-010** Resume requires fresh readiness, reconciliation, grant validity and audited operator approval; it cannot reuse stale approvals or restore revoked/expired grants.
+
+Detailed contracts, state machines, race semantics, failure behavior and acceptance tests are in [Trading Mode Orchestration and Authorization](../trading/TRADING-MODE-ORCHESTRATION-SPEC.md).
+
+## Addendum — advanced charting and analytics
+
+### Charting and analytics requirements
+- **REQ-CHT-001** Provide real-time and historical chart series with multiple timeframes, session-aware aggregation and explicit source/time provenance.
+- **REQ-CHT-002** Support candlestick/OHLC, line, area, bar and clearly labeled derived chart types, including volume only where source data supports it.
+- **REQ-CHT-003** Support multi-chart layouts, synchronized navigation, technical/custom indicators, drawing tools, support/resistance, trendlines, Fibonacci, market structure, volatility and momentum analysis.
+- **REQ-CHT-004** Overlay strategy signals, proposed/approved intents, orders, broker acknowledgements, fills, positions, protection levels and historical trades as distinct lifecycle states.
+- **REQ-CHT-005** Support deterministic historical replay and simulation using the canonical event log, injected clock and stable event ordering; replay shall be isolated from live broker execution.
+- **REQ-CHT-006** Support chart templates, workspace integration, watchlists, favorites, annotations and saved user preferences without granting execution permissions.
+- **REQ-CHT-007** Provide versioned market regime, trade performance, risk/reward, equity, drawdown, strategy comparison, execution quality, correlation, exposure and realized/unrealized P&L analytics.
+- **REQ-CHT-008** Every metric shall expose formula/version, account/environment, currency convention, time range, data watermark, costs treatment, completeness and source lineage.
+- **REQ-CHT-009** Indicator and feature computations shall be deterministic/versioned, expose warm-up and missing-data behavior, and prevent look-ahead bias.
+- **REQ-CHT-010** Custom indicators shall run in resource-limited isolation without broker credentials, unrestricted network/filesystem access or trading mutation authority.
+- **REQ-CHT-011** Detect stale data, sequence gaps, backpressure and analytics lag; show explicit stale/divergent/unknown states and block chart-originated exposure approvals when critical freshness is unknown.
+- **REQ-CHT-012** Validate chart/analytics correctness with golden vectors, property tests, replay parity, reconciliation, security, load and accessibility tests.
+
+Detailed architecture, data contracts, formulas, service boundaries and acceptance evidence are in [Advanced Charting, Market Analysis and Performance Analytics](../markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md).
