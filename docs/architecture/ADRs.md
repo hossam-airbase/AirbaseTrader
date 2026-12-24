@@ -37,3 +37,33 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 ## ADR-009 — Open contribution, bounded financial authority
 **Decision:** Public repo and open contributor workflow during foundation; no branch restrictions imposed now. Tests, secret protection, risk controls and live release approval remain mandatory.  
 **Trade-off:** Faster contributions require stronger review and supply-chain controls.
+
+## ADR-010 — Rust-native deterministic engine with Python control interface
+**Status:** Proposed; implementation spike required.  
+**Decision:** Prefer Rust for typed engine state, event sequencing, clock, cache, order lifecycle, simulation and performance-sensitive data paths. Expose stable Python APIs for quantitative research, strategy authoring and orchestration; allow pure Rust strategies.  
+**Rationale:** Rust offers strong memory safety and predictable systems-level control; Python has a mature quant ecosystem.  
+**Trade-offs:** FFI complexity, dual toolchains, packaging and debugging overhead. Do not assume Rust alone guarantees low latency or correctness. Benchmark before committing all control-plane services to Rust.
+
+## ADR-011 — Shared event semantics across backtest, simulation and live
+**Status:** Proposed.  
+**Decision:** Use shared domain events, injected clocks and strategy lifecycle contracts. Environment-specific adapters provide data and execution sinks.  
+**Rationale:** Reduce research-to-production semantic drift.  
+**Trade-offs:** Simulation must model venue uncertainty; identical code does not imply identical live fills.
+
+## ADR-012 — Deterministic replay and explicit time domains
+**Status:** Proposed.  
+**Decision:** Separate event, receive, process, persist and monotonic time; assign stable sequence numbers; record all state-affecting inputs; provide cache restore, strategy replay and full simulation as separate modes.  
+**Rationale:** Reproducible research and incident reconstruction.  
+**Trade-offs:** Storage, lineage and ordering-policy complexity; live network behavior remains nondeterministic.
+
+## ADR-013 — Typed multi-asset contracts with capability gating
+**Status:** Proposed.  
+**Decision:** Shared instrument identity plus typed asset-specific economics and per-account/venue capability records. Unknown payoff or order capability is unsupported.  
+**Rationale:** Extensibility without flattening distinct financial semantics.  
+**Trade-offs:** More complex model and adapter work; initial live scope remains verified Capital.com products only.
+
+## ADR-014 — Evidence-based supply-chain assurance
+**Status:** Proposed.  
+**Decision:** Pin toolchains/dependencies, generate SBOMs, attest provenance, sign immutable releases and verify post-publish artifacts. Certification attaches to exact release evidence.  
+**Rationale:** Protect contributor and production supply chain.  
+**Trade-offs:** Signing-key operations, CI complexity and maintenance burden; no assurance level is claimed before evidence exists.
