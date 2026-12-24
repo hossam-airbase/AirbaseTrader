@@ -1,7 +1,7 @@
 # Canonical Event Contracts and Event Type Catalogue
 
 **Document ID:** AIR-IF-EVENT-001  
-**Version:** 2.1.0-proposed  
+**Version:** 2.2.0-proposed  
 **Status:** Proposed canonical transport taxonomy; payload schemas and compatibility automation pending  
 **Owner:** Event Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -188,3 +188,4 @@ Required tests: duplicate/out-of-order delivery; missing aggregate sequence; inc
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish a breaking canonical transport taxonomy, stable event contract IDs, per-event schema version baselines and legacy label mapping. |
 | 2.1.0-proposed | 2026-12-24 | Registers position lifecycle fact event IDs AIR-EVT-POS-002..008 and adds scoped payload requirements for position event family AIR-EVT-POS-001..008. |
+| 2.2.0-proposed | 2026-12-24 | Normalizes proposed position event type names to canonical lowercase alphanumeric dotted segments. |
