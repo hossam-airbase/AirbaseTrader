@@ -51,4 +51,4 @@ The implementation specifications are indexed in [Trading & Quantitative Enginee
 
 ## Broker integration engineering
 
-The Capital.com broker integration package is indexed in [Broker Integration Engineering](broker/README.md). It defines the adapter architecture, authentication/session lifecycle, endpoint and wire-schema mapping, instrument/market-data ingestion, execution and position synchronization, error/rate-limit/recovery policy, integration testing and independent LIVE activation gates. All unverified broker semantics remain `VERIFY_AGAINST_BROKER_SPEC`.
+The Capital.com broker integration package is indexed in [Broker Integration Engineering](broker/README.md). Component-level reverse engineering is documented in [Broker Adapter Reference Component Review](research/BROKER-ADAPTER-REFERENCE-COMPONENT-REVIEW.md). It defines the adapter architecture, authentication/session lifecycle, endpoint and wire-schema mapping, instrument/market-data ingestion, execution and position synchronization, error/rate-limit/recovery policy, integration testing and independent LIVE activation gates. All unverified broker semantics remain `VERIFY_AGAINST_BROKER_SPEC`.
