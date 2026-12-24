@@ -419,8 +419,6 @@ Detailed definitions, provisional budgets, benchmark methods, degradation behavi
 - **PERF-015–018** Reconciliation exposes age/mismatch/convergence; availability separates service and safe-trading availability; acknowledged critical events are durable/replayable; affected exposure remains blocked until evidence-backed recovery completes.
 - **PERF-019–023** UI feedback and remote freshness are separate; degradation is fail-safe; performance changes include reproducible before/after evidence; no HFT/guaranteed ultra-low-latency claims without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved through all optimization, test, failover and rollback paths.
 
-| 1.4.0-proposed | 2026-12-24 | Links the detailed engine/position requirement supplement and atomic traceability authority. |
-
 
 ## Change history
 
