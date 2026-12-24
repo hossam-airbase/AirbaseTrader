@@ -99,3 +99,8 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Compatibility and canonical lifecycle references
+
+EMS owns dispatch attempts, broker mutation transport and normalized broker response ingestion; it does not own canonical intent/risk authorization or business order lifecycle. Canonical transitions are in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). NautilusTrader's integrated ExecutionEngine is mapped to the separate Airbase OMS/EMS boundary in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Dispatch persistence and unknown-submit behavior follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
