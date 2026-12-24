@@ -2,12 +2,14 @@
 
 **Document ID:** AIRBASE-RESEARCH-ENG-002  
 **Version:** 1.0.0-proposed  
-**Status:** Preliminary source inspection; full pinned-commit and test-suite audit pending  
+**Status:** Superseded for NautilusTrader by AIR-NT-RE-002 RC11 source audit; other engine pinned-commit/test-suite audit pending  
+**Owner:** Engineering Research / System Architecture  
+**Last reviewed:** 2026-12-24  
 **Decision:** Continue pattern-level reverse engineering. Adopt no upstream runtime dependency or copied source in this review.
 
 ## 1. Review method and evidence limits
 
-This review supplements REFERENCE-ENGINE-EVALUATION.md. It records source files and official documentation inspected during the current review window. Git blob SHAs below identify retrieved LICENSE/source file contents, not repository commit SHAs. A production adoption review must resolve and record an immutable upstream commit/tag, then repeat the source, test, dependency and security inspection at that exact revision.
+This is a historical preliminary review and is superseded for NautilusTrader source-level claims by [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md). This review supplements REFERENCE-ENGINE-EVALUATION.md. It records source files and official documentation inspected during the current review window. Git blob SHAs below identify retrieved LICENSE/source file contents, not repository commit SHAs. A production adoption review must resolve and record an immutable upstream commit/tag, then repeat the source, test, dependency and security inspection at that exact revision.
 
 Evidence classes:
 - **Observed:** directly present in the retrieved upstream source or official documentation.
