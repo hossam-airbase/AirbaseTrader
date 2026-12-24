@@ -4,6 +4,8 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed governance standard; adoption and enforcement evidence pending  
 **Owner:** Engineering Governance / System Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Applies to:** All requirements, architecture, diagrams, services, APIs, events, schemas, state machines, UI specifications, tests, runbooks, research, generated artifacts and AI-assisted contributions.
 
 ## 1. Purpose and governing principle
