@@ -31,7 +31,7 @@
 
 SRS defines requirements; SAD/C4/ADRs define architecture; component specs define ownership; API/event/schema docs define contracts; code/tests implement and verify; deployment/runbooks describe actual deployed behavior. A proposed document does not imply implementation. Conflicts require impact analysis and an ADR.
 
-Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operational, Production-approved. Every implementation claim must reference exact commit and evidence.
+Status vocabulary is governed by [Documentation Governance](engineering/DOCUMENTATION-GOVERNANCE.md): Draft, Proposed, Approved, Implemented, Verified, Deprecated and Retired. These statuses are distinct; a green documentation CI run does not imply implementation, verification or production approval. Every implementation/verification claim must reference exact commit and evidence.
 
 | Trading modes | [Trading Mode Orchestration](trading/TRADING-MODE-ORCHESTRATION-SPEC.md) | Manual/Assisted/Autonomous policy, authorization, single-action approval and human intervention |
 
