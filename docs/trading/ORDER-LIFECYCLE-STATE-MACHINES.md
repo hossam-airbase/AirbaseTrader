@@ -237,7 +237,7 @@ stateDiagram-v2
 
 ## 6. Canonical event mapping
 
-Canonical transport event types and payload schema versions are owned by [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). OMS transitions emit `order.state.changed`; EMS attempt transitions emit `execution_attempt.state.changed`. Broker facts remain separate source-attributed events such as `broker.order.acknowledged`, `broker.order.rejected`, `broker.execution.confirmed` and `broker.order.cancelled`. The generic state-change payload carries `from_state`, `to_state`, `transition_id`, `reason_code`, aggregate version and evidence references.
+Canonical transport event types and payload schema versions are owned by [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). OMS transitions emit `order.state.changed`; EMS attempt transitions emit `execution.attempt.state.changed`. Broker facts remain separate source-attributed events such as `broker.order.acknowledged`, `broker.order.rejected`, `broker.execution.confirmed` and `broker.order.cancelled`. The generic state-change payload carries `from_state`, `to_state`, `transition_id`, `reason_code`, aggregate version and evidence references.
 
 The canonical event catalogue defines proposed schema versions and compatibility rules. Do not publish production wire events until each event's machine-readable schema and producer/consumer contract are frozen. An EMS state change to `SENDING` is not a broker confirmation; a broker acknowledgement does not imply OMS `WORKING`; only broker-confirmed execution facts update fills.
  
