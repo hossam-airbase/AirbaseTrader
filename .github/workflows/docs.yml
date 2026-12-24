@@ -5,7 +5,7 @@ on:
     paths:
       - "**/*.md"
       - "scripts/check_docs.py"
-      - "scripts/check_doc_impact.py"
+      - "scripts/check_doc_impact.py"\n      - "scripts/check_contract_compatibility.py"
       - ".github/PULL_REQUEST_TEMPLATE.md"
       - ".github/workflows/docs.yml"
   push:
@@ -27,5 +27,7 @@ jobs:
           fetch-depth: 0
       - name: Validate documentation integrity and semantic governance
         run: python3 scripts/check_docs.py
+      - name: Validate API, event and logical-schema compatibility
+        run: python3 scripts/check_contract_compatibility.py
       - name: Validate PR change-impact record
         run: python3 scripts/check_doc_impact.py
