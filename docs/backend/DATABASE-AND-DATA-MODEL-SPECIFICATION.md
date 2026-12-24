@@ -1,5 +1,5 @@
 # Database Architecture, Schemas and Data Models
-**Document ID:** AIRBASE-BE-DATA-001 | **Version:** 1.0.0-proposed | **Status:** Logical/physical baseline; migrations require review.
+**Document ID:** AIRBASE-BE-DATA-001 | **Version:** 1.1.0-proposed | **Status:** Derivative database implementation guide; canonical logical schema and migration authority is `docs/data/SCHEMA-SPECIFICATION.md`.
 
 ## 1. Storage topology and authority
 | Store | Contents | Authority |
@@ -71,11 +71,11 @@ CREATE INDEX risk_reservation_active_idx ON risk_reservation(account_ref, capaci
  WHERE state = 'ACTIVE';
 CREATE TABLE outbox_event (
  event_id uuid PRIMARY KEY, aggregate_type text NOT NULL, aggregate_id uuid NOT NULL,
- aggregate_version bigint NOT NULL, event_type text NOT NULL, schema_version integer NOT NULL,
+ aggregate_version bigint NOT NULL, event_type text NOT NULL, schema_version text NOT NULL,
  occurred_at timestamptz NOT NULL, payload jsonb NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now(), published_at timestamptz
 );
-CREATE INDEX outbox_unpublished_idx ON outbox_event(created_at) WHERE published_at IS NULL;
+CREATE INDEX outbox_unpublished_idx ON outbox_event(created_at) WHERE published_at IS NULL;\n\nCREATE TABLE orders (\n id uuid PRIMARY KEY, intent_id uuid NOT NULL REFERENCES trade_intent(id),\n environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),\n instrument_id uuid NOT NULL, state text NOT NULL, aggregate_version bigint NOT NULL,\n request_digest bytea NOT NULL, idempotency_key text NOT NULL,\n created_at timestamptz NOT NULL DEFAULT now(),\n UNIQUE(environment, account_ref, idempotency_key)\n);\nCREATE TABLE order_transition (\n id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),\n aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,\n reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,\n UNIQUE(order_id, aggregate_version)\n);\nCREATE TABLE execution_attempt (\n id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),\n attempt_no integer NOT NULL CHECK (attempt_no > 0), state text NOT NULL,\n request_digest bytea NOT NULL, broker_order_ref text, adapter_version text NOT NULL,\n created_at timestamptz NOT NULL DEFAULT now(), submitted_at timestamptz, resolved_at timestamptz,\n UNIQUE(order_id, attempt_no)\n);\nCREATE TABLE execution_attempt_transition (\n id uuid PRIMARY KEY, execution_attempt_id uuid NOT NULL REFERENCES execution_attempt(id),\n aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,\n reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,\n UNIQUE(execution_attempt_id, aggregate_version)\n);\nCREATE TABLE broker_execution_fact (\n id uuid PRIMARY KEY, order_id uuid REFERENCES orders(id),\n broker text NOT NULL, environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),\n broker_execution_ref text, instrument_id uuid NOT NULL, quantity numeric(28,10) NOT NULL,\n price numeric(28,10) NOT NULL, currency char(3) NOT NULL, costs jsonb NOT NULL DEFAULT '{}'::jsonb,\n broker_time timestamptz, received_at timestamptz NOT NULL, evidence_ref text NOT NULL,\n UNIQUE(broker, environment, account_ref, broker_execution_ref)\n);
 CREATE TABLE inbox_receipt (
  consumer_name text NOT NULL, event_id uuid NOT NULL,
  processed_at timestamptz NOT NULL DEFAULT now(), result_digest bytea,
@@ -89,3 +89,12 @@ Risk decision + reservation + outbox commit atomically. OMS order intent + idemp
 
 ## 6. Lifecycle and migrations
 Classify public/internal/confidential/restricted-financial/secret. Secrets never enter SQL payloads/events/logs/traces/prompts/exports. Retention, privacy and legal hold require jurisdictional review. Each migration has immutable version/checksum, owner, forward plan, rollback/restore strategy and compatibility window. CI tests clean install, upgrade, fixtures, constraints, concurrency, RLS and restore.
+
+
+## 7. Canonical schema and migration ownership
+
+This document is derivative. [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md) owns the canonical logical entities, field semantics, constraints, table names and migration policy. This document owns storage topology, database operational controls and illustrative implementation guidance only. Any disagreement must be resolved in the canonical schema and reflected here in the same change.
+
+The proposed physical migration root is `database/migrations/postgresql/`; it is not present yet. Do not create or apply production DDL from this document. The outbox `schema_version` is a string semantic version for the registered event contract, matching [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md).
+
+The DDL above is intentionally incomplete and non-deployable; it demonstrates relational constraints only. Production migrations must include the full canonical model, indexes, RLS/role grants, encryption, constraints, rollback/forward recovery and automated migration tests.
