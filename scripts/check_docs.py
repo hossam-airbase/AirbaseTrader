@@ -129,7 +129,7 @@ if event_doc.is_file():
             errors.append(f"Duplicate event contract ID {contract_id}: {event_ids[contract_id]} and EVENT-CONTRACTS.md:{line_no}")
         if event_type in event_types:
             errors.append(f"Duplicate canonical event type {event_type}: {event_types[event_type]} and EVENT-CONTRACTS.md:{line_no}")
-        if not re.match(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9]*)+$", event_type):
+        if not re.match(r"^[a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*)+$", event_type):
             errors.append(f"EVENT-CONTRACTS.md:{line_no}: invalid canonical event type '{event_type}'")
         if not re.match(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$", version):
             errors.append(f"EVENT-CONTRACTS.md:{line_no}: invalid event schema version '{version}'")
