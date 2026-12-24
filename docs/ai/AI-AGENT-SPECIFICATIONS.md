@@ -1,6 +1,8 @@
 # AI Agent Specifications
 
 **Document ID:** AIRBASE-AI-AGENT-001  
+
+**Document ID:** AIRBASE-AI-AGENT-001  
 **Version:** 1.1.0-proposed  
 **Status:** Normative agent contract; agent inventory is capability-scoped  
 **Owner:** AI Platform / Agent Runtime  
