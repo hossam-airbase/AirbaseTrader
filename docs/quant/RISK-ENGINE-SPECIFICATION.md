@@ -36,7 +36,7 @@ Additional invariants:
 
 Risk decisions and reservations emit only the canonical event types in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). Risk Authority does not dispatch broker commands; the order/attempt lifecycle remains owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
-The implementation SHALL expose versioned commands/queries/events through the API and messaging standards in `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`.
+Commands/queries follow the public/internal boundary in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md); domain facts use the canonical event names and envelope in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This domain specification owns its aggregate semantics only and MUST NOT redefine transport event names.
 
 Minimum command envelope:
 ```json
@@ -55,7 +55,7 @@ Minimum command envelope:
 }
 ```
 
-The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the shared API contract. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
+The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the canonical API and interface contracts. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
 
 ## 5. Persistence, consistency and recovery
 
