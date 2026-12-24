@@ -1,7 +1,7 @@
 # Supply-Chain Security, CI/CD and Release Assurance
 
 **Document ID:** AIR-SEC-SUPPLY-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-detailed-design
 **Status:** Proposed controls; certification not yet achieved.  
 **Owner:** Security Engineering / Release Engineering  
 **Last reviewed:** 2026-12-24
@@ -37,3 +37,9 @@ Publish security contact and responsible disclosure process. Define severity, ac
 
 ## Acceptance
 Secret scan catches test fixtures; pinned dependency audit; provenance subject matches release artifact; signature verifies; SBOM generated; release cannot be overwritten; rollback and key-rotation drill; vulnerability remediation SLA defined and measured.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-detailed-design | 2026-12-24 | Adds release/security owner and review metadata. |
