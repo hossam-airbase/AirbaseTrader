@@ -45,7 +45,7 @@ Event names are immutable facts, not command names. A breaking payload change re
 | Schema family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
 | Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 1.2.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
-| Backend persistence and entities | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | See owning document | Data Platform | Reconcile entity names/ownership with canonical schema before implementation |
+| Backend storage topology and DB implementation guide | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | `AIRBASE-BE-DATA-001 / 1.1.0-proposed` | Data Platform | Derivative; illustrative DDL only, no independent schema authority |
 | Market data/catalog schema | `docs/markets/DATA-CATALOG.md`, `docs/markets/INSTRUMENT-MODEL.md`, `docs/data/DATA-ARCHITECTURE.md` | See owning documents | Market Data | Proposed; provenance/precision/retention validation pending |
 | Portfolio/accounting ledger | `docs/trading/PORTFOLIO-ACCOUNTING.md` | See owning document | Portfolio Accounting | Proposed; accounting golden fixtures and broker reconciliation pending |
 | Audit/evidence store | `docs/audit/BLACK-BOX-TRADE-RECORDER-SPEC.md` | See owning document | Black Box | Proposed; append-only/tamper/restore evidence pending |
@@ -57,7 +57,8 @@ Schema changes require immutable migration IDs, ordering, checksums, lock/availa
 
 | State machine | Canonical owner | Authority documents | Critical invariants |
 |---|---|---|---|
-| OMS order lifecycle | OMS | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; API projection in `docs/interfaces/API-CONTRACTS.md` | Public order state; ACK is not fill; unknown outcome blocks dispatch until reconciliation and fresh authorization |\n| EMS execution-attempt lifecycle | EMS / Broker Adapter | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; broker mapping in `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md` | Immutable attempt; no blind resend; asynchronous ack and ambiguous submit reconcile before new attempt |
+| OMS order lifecycle | OMS | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; API projection in `docs/interfaces/API-CONTRACTS.md` | Public order state; ACK is not fill; unknown outcome blocks dispatch until reconciliation and fresh authorization |
+| EMS execution-attempt lifecycle | EMS / Broker Adapter | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; broker mapping in `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md` | Immutable attempt; no blind resend; asynchronous ack and ambiguous submit reconcile before new attempt |
 | Execution attempt | EMS / Broker Adapter | Broker execution and adapter specifications | One logical attempt identity; no blind retry; broker response is evidence |
 | Risk decision/reservation | Risk Authority | `docs/quant/RISK-ENGINE-SPECIFICATION.md`, schema specification | Atomic reservation; policy/request digest binding; stale state fails closed |
 | Position/protection | Position Management / ITME | `docs/quant/POSITION-MANAGEMENT-SPECIFICATION.md`, trading ITME specs | Broker-confirmed position truth; desired vs confirmed protection distinguished |
