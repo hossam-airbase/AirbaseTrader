@@ -1,6 +1,6 @@
 # System Architecture Description
 
-**Baseline:** 1.0.0-foundation | **Status:** proposed
+**Baseline:** 1.1.0-detailed-design | **Status:** proposed
 
 ## Drivers
 Preserve broker accounts while independently controlling Airbase trading permission; enforce independent deterministic risk; model broker execution as asynchronous/uncertain; reconstruct state after failures; support multiple strategies and brokers; isolate research from live execution; avoid premature distributed complexity.
@@ -8,7 +8,7 @@ Preserve broker accounts while independently controlling Airbase trading permiss
 ## Architecture style
 Use domain-driven design, bounded contexts, ports/adapters, event-driven integration and explicit transactional boundaries. Begin as a modular core with isolated strategy and market-data workers. Extract microservices only when measured scale, resilience or team boundaries justify the operational cost.
 
-### Logical planes
+## Logical planes
 - **Control:** identity, policy, configuration, mission and fleet.
 - **Intelligence:** market data, normalization, features, regime and opportunity analysis.
 - **Trading:** trade intent, risk, OMS, EMS, positions and ITME.
@@ -16,6 +16,9 @@ Use domain-driven design, bounded contexts, ports/adapters, event-driven integra
 - **Research:** history, backtest, simulation, walk-forward and model evaluation.
 
 Research must not share live credentials or mutable live order state.
+
+## Engine technology direction
+The preferred engine direction is Rust-native for typed domain models, event sequencing, clock abstraction, cache, deterministic scheduler, order state machine and simulation primitives. Python provides strategy authoring, quant research, model experimentation and orchestration through a versioned API/FFI boundary. Pure Rust strategies are supported as an advanced path. The choice remains subject to a benchmark and FFI safety spike; the application control plane language is not yet locked.
 
 ## Command path
 1. Strategy/operator submits canonical TradeIntent.
@@ -32,6 +35,12 @@ Research must not share live credentials or mutable live order state.
 
 No UI, strategy or AI component calls broker adapter directly.
 
+## Event engine and time
+Commands express requests; events express facts. In-process event dispatch is distinct from durable inter-process transport. Strategies receive an injected clock and immutable events; direct system-clock reads are prohibited in deterministic strategy handlers. Event, receive, process, persist and monotonic time are separately represented. Stable per-run/partition sequence ordering supports replay. Nanosecond timestamp representation is not a promise of nanosecond timing accuracy or end-to-end execution.
+
+## Research/live parity
+Backtest, replay, simulation and live share strategy-facing domain contracts and lifecycle semantics. They use distinct data/execution adapters and isolated permission domains. Cache restore does not run strategies or connect to venues. Full simulation uses virtual time and seeded venue/fill models. Live fills are not expected to match simulation.
+
 ## Consistency and failure semantics
 - PostgreSQL is transactional authority for Airbase-owned risk reservations, order intents, permissions and state transitions.
 - Use transactional outbox and idempotent consumers.
@@ -45,7 +54,7 @@ No UI, strategy or AI component calls broker adapter directly.
 Authenticated web client; API gateway; control/trading modules; isolated strategy workers; market-data ingestion; PostgreSQL; durable event transport/outbox; broker adapter with scoped secrets; audit/analytics stores; observability. Local development may use containers. Cloud, region, HA, RPO/RTO and hosting remain open ADRs.
 
 ## Security boundaries
-Strategy workers receive projections and submit intents only. AI has scoped read/recommendation tools and no secrets or direct execution. Broker adapter alone receives credentials. Risk policy writes are tightly controlled. Operator and developer permissions are separate. Logs/traces redact credentials and sensitive identifiers.
+Strategy workers receive projections and submit intents only. AI has scoped read/recommendation tools and no secrets or direct execution. Broker adapter alone receives credentials. Risk policy writes are tightly controlled. Operator and developer permissions are separate. Logs/traces redact credentials and sensitive identifiers. Python native bindings validate every input and isolate untrusted strategies.
 
 ## Quality tactics
 | Attribute | Tactic |
@@ -54,9 +63,9 @@ Strategy workers receive projections and submit intents only. AI has scoped read
 | Reliability | Outbox, idempotency, reconciliation, bounded retry |
 | Auditability | Append-only events, correlation IDs, signed checkpoints |
 | Modifiability | Ports/adapters, bounded contexts, versioned contracts |
-| Performance | In-process calls in modular core; async market fanout |
+| Performance | In-process dispatch in measured hot paths; async market fanout |
 | Scalability | Horizontally scale ingestion and strategy workers |
 | Security | Least privilege, isolated credentials, signed releases |
-| Testability | Deterministic clock, simulator, contract tests and replay |
+| Testability | Deterministic clock, seeded simulator, property tests and replay |
 
 Capital.com endpoints, quotas, session behavior, instrument eligibility and order capabilities require current official documentation and demo verification: **VERIFY_AGAINST_BROKER_SPEC**. No SOR or HFT performance is assumed. Stack and hosting require benchmarks and ADR approval.

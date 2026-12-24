@@ -30,3 +30,11 @@ These are research references, not dependencies or certifications. Before reuse,
 Replay representative market data at expected peak and 3× burst; measure ingest-to-feature p50/p95/p99 and loss; run concurrent risk reservations at portfolio limit; inject delayed broker responses and duplicate fills; measure OMS contention and restart recovery; benchmark strategy sandbox limits; profile multi-panel chart rendering. Store dataset, environment, commit, config and raw results.
 
 No HFT, exchange co-location or guaranteed execution performance is claimed.
+
+
+## Rust-native engine and Python interface direction
+Preferred engine spike: Rust workspace for typed models, event sequencing, clock, cache, order state machine and deterministic simulation. Python remains the primary quant research and strategy-authoring interface, exposed through a versioned binding layer (PyO3/maturin are candidates). Pure Rust strategies are an advanced option. The application control plane language remains open until comparative benchmark and delivery-cost review.
+
+Measure Rust/Python boundary overhead for event batches, serialization and strategy callbacks; verify memory ownership, panic/exception containment, cancellation and leak behavior. Avoid per-tick FFI crossings if profiling shows they dominate. Keep Python strategy workers isolated when code is untrusted or resource control is required.
+
+This is a proposed direction recorded in ADR-010, not a locked technology decision.

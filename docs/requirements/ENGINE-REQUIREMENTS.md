@@ -1,0 +1,47 @@
+# Engine, Research and Release Requirements Supplement
+
+**Document ID:** AIR-SRS-ENG-001  
+**Version:** 1.1.0-detailed-design  
+**Parent:** docs/requirements/SRS.md  
+**Status:** Proposed requirements; owners and tests to be assigned during implementation.
+
+## Rust-native engine
+- **REQ-ENG-001:** Engine domain values shall use validated types for price, quantity, money, currency, instrument, order, execution and position.
+- **REQ-ENG-002:** Engine components shall use injected clock interfaces; strategy code shall not access host wall-clock directly.
+- **REQ-ENG-003:** Engine shall assign stable sequence identity to state-affecting events within a declared ordering partition.
+- **REQ-ENG-004:** Engine cache shall be reconstructable from durable state-affecting events without running strategy handlers or connecting to venues.
+- **REQ-ENG-005:** Rust/Python boundary shall validate all incoming values and define ownership, error, cancellation and ABI compatibility.
+- **REQ-ENG-006:** Strategy workers shall be resource-limited and unable to access broker secrets or execution network paths.
+- **REQ-ENG-007:** Engine performance reports shall distinguish timestamp resolution, measured clock precision, internal processing latency and external broker latency.
+
+## Determinism and parity
+- **REQ-REP-001:** Given identical pinned inputs, clock, ordering policy, seeds, strategy artifact, configuration, instrument metadata and simulation models, deterministic simulation shall produce identical state/output digests.
+- **REQ-REP-002:** Cache restore, strategy replay and full simulation shall be separate explicit modes with separate permissions.
+- **REQ-REP-003:** Replay and simulation shall never invoke a live broker adapter or use live credentials.
+- **REQ-REP-004:** Same strategy API and lifecycle semantics shall be available in backtest, simulation and live environments.
+- **REQ-REP-005:** Every experiment shall preserve dataset, artifact, config, model, toolchain and engine digests.
+- **REQ-REP-006:** Data corrections shall create immutable dataset revisions; historical runs shall remain reproducible.
+
+## Multi-asset extensibility
+- **REQ-MDL-001:** Instrument identity shall be venue-neutral and linked to versioned venue-specific metadata.
+- **REQ-MDL-002:** Asset-specific contract economics shall be represented by typed specifications.
+- **REQ-MDL-003:** Unknown payoff, margin, order or protection semantics shall be rejected rather than inferred.
+- **REQ-MDL-004:** Trading capabilities shall be verified per account, environment and instrument.
+- **REQ-MDL-005:** Initial live scope shall be limited to verified Capital.com account/instrument capabilities.
+
+## Market data catalog
+- **REQ-DAT-001:** Every dataset shall have a manifest with source, instrument mapping, schema, units, time ranges, checksum, quality and licensing metadata.
+- **REQ-DAT-002:** Raw source evidence and normalized records shall remain traceable.
+- **REQ-DAT-003:** Data quality pipeline shall detect stale, duplicate, out-of-order, missing, malformed and unit-inconsistent observations.
+- **REQ-DAT-004:** Volume semantics and price basis shall be explicit; CFD tick volume shall not be labeled consolidated exchange volume.
+
+## Assurance
+- **REQ-SEC-010:** Builds shall pin toolchains, dependencies, actions and base image digests.
+- **REQ-SEC-011:** Release pipeline shall produce SBOM and provenance evidence and verify artifact signatures where configured.
+- **REQ-SEC-012:** Any certification claim shall identify an immutable release and evidence bundle.
+- **REQ-QA-010:** Property and seeded simulation failures shall persist reproducible seeds and event traces.
+- **REQ-QA-011:** Financial fault scenarios shall include ambiguous submit, partial fill/cancel race, crash recovery and concurrent risk reservation.
+- **REQ-QA-012:** Benchmark results shall record workload, hardware, commit, toolchain and distribution percentiles.
+
+## Verification method
+Each requirement maps to a component owner, contract, schema, test ID, CI job, operational evidence and reviewer in the traceability matrix. Performance and availability targets remain provisional until measured. No requirement is considered verified solely because documentation or a diagram exists.
