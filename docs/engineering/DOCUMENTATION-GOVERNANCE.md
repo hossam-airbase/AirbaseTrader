@@ -239,6 +239,8 @@ A documentation PR is complete only when:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial integrated documentation governance framework. |
+| 1.1.0-proposed | 2026-12-24 | Establishes finding-ID namespace isolation and cross-register traceability requirements. |
+| 1.2.0-proposed | 2026-12-24 | Separates artifact lifecycle status from evidence-backed capability maturity and defines promotion criteria. |
 
 
 ## 9.1 Initial CI enforcement status
@@ -258,6 +260,3 @@ The initial static enforcement is introduced in `scripts/check_docs.py` and `scr
 The following remain explicitly **pending**, not passed: OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration checksums/runner/schema drift; generated diagram conformance; model-checked state transition consistency; runtime producer/consumer contract tests. The checks report these gaps instead of silently treating absent artifacts as success.
 
 **Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
-
-| 1.1.0-proposed | 2026-12-24 | Establishes finding-ID namespace isolation and cross-register traceability requirements. |
-| 1.2.0-proposed | 2026-12-24 | Separates artifact lifecycle status from evidence-backed capability maturity and defines promotion criteria. |
