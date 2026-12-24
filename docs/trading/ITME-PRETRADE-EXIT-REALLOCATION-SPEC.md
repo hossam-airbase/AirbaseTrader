@@ -126,7 +126,17 @@ For a verified linear instrument, a sizing approximation is:
 
 `risk_per_unit = abs(entry_reference - stop_reference) × contract_value_per_price_unit + stressed_cost_per_unit`
 
-`available_trade_risk = min(strategy_budget, mission_budget, portfolio_headroom, account_policy_headroom) - already_committed_risk`
+`remaining_strategy_budget = max(0, strategy_gross_budget - committed_strategy_risk)`
+
+`remaining_mission_budget = max(0, mission_gross_budget - committed_mission_risk)`
+
+`remaining_portfolio_budget = max(0, portfolio_gross_budget - committed_portfolio_risk)`
+
+`remaining_account_policy_budget = max(0, account_policy_gross_ceiling - committed_account_policy_risk)`
+
+`available_trade_risk = min(remaining_strategy_budget, remaining_mission_budget, remaining_portfolio_budget, remaining_account_policy_budget)`
+
+All `*_gross_budget` / `*_gross_ceiling` values are explicit pre-commitment ceilings. Each `committed_*_risk` value is subtracted exactly once at its corresponding scope. If an upstream API instead supplies remaining/headroom values, it must be named `remaining_*` and must not have commitments subtracted again.
 
 `raw_quantity = available_trade_risk / risk_per_unit`
 
