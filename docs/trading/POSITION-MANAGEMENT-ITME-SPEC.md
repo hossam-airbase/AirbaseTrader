@@ -1,7 +1,7 @@
 # Active Position Management and ITME Specification
 
 **Document ID:** AIRBASE-TRD-ITME-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed; quantitative validation and architecture review required  
 **Owner:** Domain V — Defense & Risk Management  
 **Collaborators:** Domains II, III, IV and VII
@@ -197,3 +197,14 @@ Acceptance requires test artifacts, dataset manifests, code/config digests, envi
 ## Canonical position lifecycle and account modes
 
 Position aggregate identity, netting/hedging semantics, partial/full close, protection lifecycle and reconciliation transitions are owned by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). This ITME document owns management evaluation/proposal behavior and must not redefine broker position identity or position state transitions. Broker-specific position mode and close-by-ID semantics remain VERIFY_AGAINST_BROKER_SPEC until verified independently for Capital.com DEMO and LIVE.
+
+
+## Canonical position state authority
+
+All position states, netting/hedging modes, protection states and broker-confirmed close rules are defined in AIR-TRD-POSITION-STATE-001. ITME emits proposals against a specific position ID, aggregate version and source watermark; Risk Authority authorizes, OMS/EMS dispatch, and broker reconciliation updates the position projection. Broker-specific partial-close support is capability-gated.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Delegates position state authority to AIR-TRD-POSITION-STATE-001 and clarifies ITME proposal-only responsibility. |
