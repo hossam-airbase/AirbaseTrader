@@ -1,7 +1,7 @@
 # Order Management System Specification
 
 **Document ID:** AIRBASE-QUANT-OMS-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
 **Owner:** Trading & Quantitative Engineering  
 **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
@@ -99,6 +99,12 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
 
 
+## Position lifecycle boundary
+
+OMS owns position-management request normalization into a canonical order/close command after Risk Authority approval; it does not mutate the broker position projection. Position identity, NETTING/HEDGING/UNKNOWN aggregation, partial/full close, correction and protection states are canonical in [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Position facts are registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md) as AIR-EVT-POS-001..008 and persisted using [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). A position is not CLOSED because OMS accepted a close command; it closes only on broker-confirmed zero quantity after reconciliation.
+
 ## Compatibility and canonical lifecycle references
 
 The canonical state definitions are owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); this document owns OMS responsibilities and implementation requirements, not a competing state vocabulary. NautilusTrader execution mapping is specified in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Durable order/attempt/fill relationships follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
+
+| 1.1.0-proposed | 2026-12-24 | Links OMS management commands to canonical position state, registered position events and broker-confirmed close semantics. |
