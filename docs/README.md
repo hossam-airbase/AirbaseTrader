@@ -4,7 +4,8 @@
 
 | Area | Document | Authority |
 |---|---|---|
-| Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Product mission translated into domain ownership, invariants, lifecycle, contracts, risk, UI, verification and delivery gates |\n| Product | [Product charter](product/PRODUCT-CHARTER.md) | Vision, principles, claims policy and scope |
+| Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Product mission translated into domain ownership, invariants, lifecycle, contracts, risk, UI, verification and delivery gates |
+| Product | [Product charter](product/PRODUCT-CHARTER.md) | Vision, principles, claims policy and scope |
 | Requirements | [SRS](requirements/SRS.md) | System scope and baseline requirements |
 | Requirements | [Engine requirements supplement](requirements/ENGINE-REQUIREMENTS.md) | Rust core, parity, data catalog and assurance requirements |
 | Architecture | [SAD](architecture/SAD.md) | System boundaries and architecture |
