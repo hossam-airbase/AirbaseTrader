@@ -33,3 +33,11 @@ Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operatio
 
 | Audit and reconstruction | [Black Box Trade Recorder](audit/BLACK-BOX-TRADE-RECORDER-SPEC.md) | Tamper-evident trade lifecycle evidence, mission reconstruction, replay and reporting |
 | Notifications and audio | [Intelligent Notifications and Audio](operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md) | Event semantics, audio profiles, critical routing, persistent inbox and escalation |
+
+| Backend services | [Service and module specifications](backend/SERVICE-AND-MODULE-SPECIFICATIONS.md) | Service ownership, module boundaries, command contracts, lifecycle and extraction gates |
+| Backend data | [Database and data models](backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md) | Storage authority, relational model, reference PostgreSQL DDL, consistency and migration controls |
+| Backend APIs | [API and internal protocols](backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md) | REST endpoint inventory, idempotency, gRPC rules, errors and authorization tests |
+| Streaming | [WebSocket and streaming](backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md) | Authenticated topics, event frames, sequence/replay, backpressure and semantic labels |
+| Broker/messaging | [Broker adapter and internal messaging](backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md) | BrokerPort, authorization envelope, ambiguous submit, capabilities and event delivery |
+| IAM/configuration | [Authentication, authorization and configuration](backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md) | OIDC, RBAC/ABAC, environment isolation, secret references and immutable config activation |
+| Operations/recovery | [Observability, backup and recovery](backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md) | Logging, metrics, traces, backup tiers, restore procedures and recovery verification |
