@@ -1,7 +1,7 @@
 # AI Agent Specifications
 
 **Document ID:** AIRBASE-AI-AGENT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Normative agent contract; agent inventory is capability-scoped  
 **Owner:** AI Platform / Agent Runtime  
 **Last reviewed:** 2026-12-24
@@ -88,3 +88,10 @@ Persist task state, checkpoints and artifact references, not hidden chain-of-tho
 - Quarantine stops new tasks and safely cancels active inference.
 - Resource exhaustion terminates worker without affecting OMS, risk or reconciliation.
 - Agent outputs are schema-valid, provenance-linked and non-authoritative.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies LIVE_READ_ONLY as Airbase-side access scope and prohibits direct position mutation, broker preferences and execution authority. |
