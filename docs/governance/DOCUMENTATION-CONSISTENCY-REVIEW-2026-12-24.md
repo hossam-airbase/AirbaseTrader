@@ -67,9 +67,9 @@ The original conflict arose because the API, execution, OMS and broker specifica
 **Severity:** P2 — assurance/coverage gap  
 **Evidence:** `docs/governance/TRACEABILITY.md`, `docs/governance/SEVEN-DOMAIN-TRACEABILITY.md`.
 
-The existing matrices provide useful domain/component/contract/UI/verification summaries, but some rows group requirement ranges. The detailed implementation package, architecture diagram, help/manual, operational procedure, exact test IDs and evidence commit/run are not consistently explicit for every atomic requirement.
+The existing matrices provide useful domain/component/contract/UI/verification summaries, but some rows still group requirement ranges. This PR adds atomic mappings for the DOC-001 OMS/EMS, DOC-002 event, DOC-003 schema, DOC-004 interface and SYS-FAIL-001..012 critical test slices. The full requirement population still lacks implementation package, UI/help/runbook, exact test ID and evidence commit/run mappings for every atomic requirement.
 
-**Required resolution:** Preserve the current matrices as indexes, then create requirement-level records with stable IDs and complete mappings. Mark missing implementation/evidence as NOT_IMPLEMENTED or NOT_VERIFIED; never infer from a document reference.
+**Resolution applied:** Preserve the current matrices as indexes and add requirement-level DOC-001..004 and SYS-FAIL mappings with explicit NOT_IMPLEMENTED/NOT_VERIFIED status. **Remaining:** complete the same mapping for every remaining atomic requirement, including implementation packages, user documentation and exact evidence; never infer from a document reference.
 
 ### DOC-006 — Capability maturity and artifact status vocabularies need separation
 **Severity:** P2 — governance ambiguity  
@@ -97,10 +97,10 @@ C4 sequence and interface trust-boundary diagrams have been reconciled with the 
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Disposition:** Initial semantic documentation governance, route/catalogue compatibility and PR impact checks implemented and passed in documentation CI run #106 on commit `b2c847c7592f7361815e2dccf657ee97fcf2ace5`. Airbase CI run #81 for the same commit was still in progress at the time of this review update.  
+**Disposition:** Static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #91 and #116 on commit `c9a81717f02b98134d759602472cfd3ae9941424`. The newest traceability-only head commit has its own CI run pending.  
 **Evidence:** `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
-**Implemented and CI-verified:** 38 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references, canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
+**Implemented and CI-verified:** 39 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references (including broker test and EMS specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
 
 **Explicitly pending:** OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; model-checked state transition consistency; runtime producer/consumer and code-level contract tests. CI reports absent baselines as PENDING rather than claiming these checks passed.
 
