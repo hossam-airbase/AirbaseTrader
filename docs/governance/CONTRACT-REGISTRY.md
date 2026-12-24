@@ -35,7 +35,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Event family | Canonical authority | Declared envelope baseline | Owner | Required controls |
 |---|---|---|---|---|
-| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 1.2.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
+| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 2.0.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
 | Broker execution and reconciliation | `docs/interfaces/EVENT-CONTRACTS.md` plus broker execution specification | Registered AIR-EVT-BRK-001..004; `1.0.0-proposed` | Broker Integration / OMS | Duplicate/out-of-order/partial/ambiguous execution tests |
 | Market data and quality | Event catalogue plus `docs/markets/DATA-CATALOG.md` and data architecture | Registered AIR-EVT-MKT-001..004; `1.0.0-proposed` | Market Data | Provenance, freshness, gaps, precision and replay |
 | Risk authorization and reservation | Event catalogue plus Risk Engine specification | Registered AIR-EVT-RSK-001..003; `1.0.0-proposed` | Risk Authority | Atomicity, policy version binding, denial and stale-state tests |
@@ -48,7 +48,7 @@ Event names are immutable facts, not command names. A breaking payload change re
 
 | Schema family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 1.2.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
+| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 2.0.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
 | Backend storage topology and DB implementation guide | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | `AIRBASE-BE-DATA-001 / 1.1.0-proposed` | Data Platform | Derivative; illustrative DDL only, no independent schema authority |
 | Market data/catalog schema | `docs/markets/DATA-CATALOG.md`, `docs/markets/INSTRUMENT-MODEL.md`, `docs/data/DATA-ARCHITECTURE.md` | See owning documents | Market Data | Proposed; provenance/precision/retention validation pending |
 | Portfolio/accounting ledger | `docs/trading/PORTFOLIO-ACCOUNTING.md` | See owning document | Portfolio Accounting | Proposed; accounting golden fixtures and broker reconciliation pending |
