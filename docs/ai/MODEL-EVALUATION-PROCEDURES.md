@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-AI-EVAL-001  
 **Version:** 1.0.0-proposed  
-**Status:** Model/agent promotion gate
+**Status:** Model/agent promotion gate  
+**Owner:** Model Risk / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## 1. Evaluation stages
 
@@ -51,4 +53,4 @@ Report model/agent/prompt revisions, adapter, dataset manifest, test harness com
 
 ## 9. Acceptance
 
-A promotion cannot proceed without reproducible evaluation artifacts, holdout integrity, red-team pass, owner and independent reviewer, approved data/provider terms, tool-permission review, monitoring and rollback plan. Evaluation never grants trading authority or LIVE activation.
+A promotion cannot proceed without reproducible evaluation artifacts, holdout integrity, red-team pass, owner and independent reviewer, approved data/provider terms, tool-permission review, monitoring and rollback plan. Evaluation never grants trading authority or LIVE activation. Passing model evaluation does not grant broker access, position mutation, risk-policy privileges or the right to bypass Risk Authority.
