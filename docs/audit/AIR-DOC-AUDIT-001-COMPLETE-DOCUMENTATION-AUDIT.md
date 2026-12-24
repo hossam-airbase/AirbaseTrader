@@ -232,6 +232,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.7.0-audit-in-progress | 2026-12-24 | Completed another field-level database reconciliation pass and aligned schema/traceability registry versions. |
 | 0.8.0-audit-in-progress | 2026-12-24 | Re-pinned the NautilusTrader evidence to v2.0.0rc11 and recorded the 28-path source/blob comparison and RC11-specific deviations. |
 | 0.9.0-audit-in-progress | 2026-12-24 | Completed another key-attribute reconciliation across AIR-DB-001, SCHEMA-SPECIFICATION, contract registry and traceability; schema baseline advanced to 2.4.0. |
+| 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -297,4 +298,3 @@ Verified on branch head `fd1751184fb49ca35c3dae0ba2798a54a18329c3`:
 
 The CI job explicitly reports these gates as PENDING: PostgreSQL migration ordering because the migration root is not implemented; API payload-level compatibility because no approved OpenAPI baseline exists; event payload compatibility because machine-readable JSON Schema/AsyncAPI definitions are absent. No application runtime tests, NautilusTrader tests, broker DEMO tests or performance benchmarks were run.
 
-| 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades DOC governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
