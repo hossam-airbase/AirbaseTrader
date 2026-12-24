@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.1.0-source-audit  
+**Version:** 0.3.0-source-traces  
 **Status:** Source inspection recorded; component-by-component verification and owner approval pending  
 **Reference release:** `v2.0.0rc9`  
 **Resolved source commit:** `da6b57aefdd62b44f675e434ffcfefca7f4025dd`  
@@ -134,7 +134,7 @@ The execution reconciliation module describes pure reconciliation functions for 
 
 ### 3.13 Backtesting and execution algorithms
 
-**Sources:** `crates/backtest/src/engine.rs` (blob `f953678756a35088502d1ead81da0765958bba92`), `crates/backtest/src/node.rs`, `crates/trading/src/strategy/`, `crates/trading/src/execution/` (path family; exact algorithm inventory still requires dedicated pass).
+**Sources:** `crates/backtest/src/engine.rs` (blob `f953678756a35088502d1ead81da0765958bba92`), `crates/backtest/src/node.rs`, `crates/trading/src/strategy/`, `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` (exact pinned paths; only TWAP is exported as a built-in implementation in this module).
 
 BacktestEngine composes a kernel with simulated data/execution and performance outputs. The strategy and execution-algorithm APIs are separate extension surfaces; an execution algorithm is not a strategy and neither owns broker credentials.
 
@@ -174,6 +174,7 @@ The following paths exist at the pinned tree revision. Their presence is not evi
 | OrderFactory / model | `crates/common/src/factories/order.rs`, `crates/model/src/instruments/` | model and factory tests require dedicated inventory | S1/OPEN |
 | Reconciliation | `crates/execution/src/reconciliation/`, `crates/live/src/node/reconciliation.rs` | `crates/execution/src/reconciliation/tests.rs`, `crates/live/tests/integration/node/` | S1/S2 |
 | Backtest | `crates/backtest/src/engine.rs`, `node.rs` | `crates/backtest/tests/integration/` | S1/S2 |
+| Execution algorithms | `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` | Embedded Rust tests in `mod.rs` and `twap.rs`; examples in `python/tests/strategies/ema_cross_twap.py` | S1/S2 |
 | Python | `crates/common/src/python/`, `crates/live/src/python/node.rs`, `crates/trading/src/python/strategy.rs` | Python integration/ABI suite inventory pending | S1/OPEN |
 | Event store | `crates/event_store/src/` | `crates/event_store/tests/integration/` | S2/OPEN |
 
@@ -195,9 +196,9 @@ The following paths exist at the pinned tree revision. Their presence is not evi
 - Complete ExecutionEngine order command, execution report, correction and position update traces.
 - Complete RiskEngine validation order, bypass configuration, rate limits and state behavior.
 - Complete reconciliation algorithm edge-case and property-test review.
-- Complete execution algorithm inventory and scheduling/cancellation semantics.
-- Complete event-store crash consistency, replay determinism, hash/verification and retention review.
-- Inspect Rust/Python ownership, GIL behavior, callback re-entry, exception propagation and wheel build matrix.
+- Complete custom execution-algorithm registration/plugin lifecycle review and validate whether Airbase needs TWAP or additional algorithms; built-in TWAP and the generic ExecutionAlgorithm extension surface have now been inspected.
+- Complete filesystem/power-loss durability and backend-specific event-store crash review; the writer/batcher, redb append/seal path, verifier and cache replay path have now been inspected.
+- Complete Rust/Python GIL and callback re-entry tests, full supported wheel/ABI matrix and shutdown stress; the Python ExecutionAlgorithm wrapper and workspace build metadata have now been inspected.
 - Run no third-party tests as part of this documentation-only task unless a separate research environment is explicitly authorized; report actual commands/results if performed.
 
 ## 7. Revision history
@@ -247,10 +248,43 @@ The following test files were fetched and test definitions inspected at the pinn
 | `crates/execution/src/reconciliation/tests.rs` | Position accumulation/partial close/flip and price precision/tolerance tests | Reconciliation arithmetic covers netting transitions, partial close, flips and tolerance. |
 | `crates/live/src/node/reconciliation.rs` | `test_position_report_acceptance_strict_deadline`, `test_position_report_acceptance_rejected_fill_retries_and_filters_replay`, `test_position_report_acceptance_keeps_healthy_snapshot_after_finish_error` | Deadline, retries, replay filtering and error handling are represented in live reconciliation tests. |
 | `crates/backtest/tests/integration/backtest_engine.rs` | `FailingStartStrategy`, `RecurringTimerShutdownActor`, TWAP and netting-flip scenarios | Backtest integration includes partial startup failure, timer shutdown, execution algorithm and position behavior. |
+| `crates/trading/src/algorithm/mod.rs` | `test_algorithm_submit_order_routes_unemulated_spawn_to_risk`, `test_algorithm_routes_modify_and_cancel_commands_through_engine_queues`, `test_spawned_order_denied_restores_primary_quantity` | Child orders route through RiskEngine; parent quantity restoration and command routing have explicit unit tests. |
+| `crates/trading/src/algorithm/twap.rs` | `test_twap_calculates_size_schedule_evenly`, `test_twap_timer_failure_preserves_primary_for_retry`, `test_twap_resume_preserves_spawn_accounting`, `test_twap_refused_modify_preserves_remaining_quantity_schedule` | TWAP sizing, timer recovery, parent/child accounting and modification refusal are covered. |
 | `crates/event_store/tests/integration/replay.rs` | `forensics_replay_loads_entries_from_sealed_redb_run`, catalog replay tests | Sealed run replay and durable sidecar/catalog replay are covered. |
+| `crates/event_store/tests/integration/writer.rs` | `writer_high_watermark_advances_only_after_backend_ack`, `writer_halts_instead_of_dropping_when_backend_blocks_past_channel_capacity`, `writer_does_not_seal_when_dropped_without_close` | Durable acknowledgement, bounded backpressure and unsealed crash predecessor behavior are tested. |
+| `crates/event_store/tests/integration/verifier.rs` | `flipped_entry_byte_reports_hash_mismatch`, `manufactured_seq_swap_surfaces_as_finding`, `zero_tail_truncated_run_file_reports_corrupt`, `manufactured_multi_gap_surfaces_two_findings` | Hash, sequence, truncated-file and gap corruption are surfaced by verifier. |
+| `crates/event_store/tests/integration/lifecycle.rs` | `kernel_start_restores_parent_cache_snapshot_and_replays_tail`, `kernel_start_configured_replay_does_not_start_execution_clients` | Cache restoration/replay and no execution-client startup in replay mode are tested. |
+| `crates/trading/src/python/algorithm.rs` | `test_python_callback_errors`, `test_python_algorithm_callback_exception_preserves_traceback`, `test_default_callback_during_exclusive_borrow`, `test_execute_refusal_during_exclusive_borrow` | Python callback exception propagation/logging and exclusive-borrow behavior have targeted unit coverage. |
 | `crates/backtest/benches/engine.rs` | canonical, run, position history, data route and order-type workloads | Benchmarks exist for named workloads; no performance result is claimed here. |
 
-## 10. Performance and concurrency findings
+## 13. Detailed execution algorithm, Python binding and event-store source verification
+
+### 13.1 Execution algorithms
+
+- `crates/trading/src/algorithm/mod.rs:19-37` documents the execution-algorithm flow and declares the trait as a specialized `DataActor`; `mod.rs:42-71` exports `TwapAlgorithm` and shared core/config.
+- `ExecutionAlgorithm::execute` at `mod.rs:103-180` ignores commands unless the component is Running, subscribes to the parent Strategy event stream and dispatches submit/modify/cancel commands to algorithm handlers.
+- `submit_order` at `mod.rs:1039-1120` adds the child order to Cache, publishes initialization for a new order, and routes `TradingCommand::SubmitOrder` to `risk_engine_queue_execute`; this is the key evidence that child dispatch remains behind RiskEngine in NautilusTrader.
+- `handle_cancel_order` at `mod.rs:250-330` can cancel an algorithm-managed local order by updating Cache and publishing a local order event. It must not be mistaken for broker cancellation confirmation. Non-local broker cancellation follows a separate path.
+- `ExecutionAlgorithmCore` at `core.rs:100-125, 190-285, 360-422` owns algorithm identity, parent/child ID sequence, strategy subscriptions, pending spawn reductions/fill debts and submit parameters. Native core borrows use `Rc<RefCell<...>>` and are explicitly excluded from Python/plugin-facing interfaces.
+- TWAP at `twap.rs:260-355, 364-465` computes instrument-precision child quantities, validates exact total quantity, schedules time events, submits first slice immediately and retains a pending child if submission fails. Stop/resume/reset semantics are explicit.
+
+### 13.2 Rust/Python boundary evidence
+
+- Workspace pins PyO3 `0.30.1` (`Cargo.toml:220-227`); the Python package pins maturin `1.15.0` and declares Python `>=3.13,<3.16` (`python/pyproject.toml:25,43-55`). This is the pinned release's packaging contract, not a recommendation to Airbase without its own supported-runtime decision.
+- `PyExecutionAlgorithm` is declared `#[pyclass(..., unsendable, subclass, weakref)]` and wraps `Rc<UnsafeCell<PyExecutionAlgorithmInner>>` (`crates/trading/src/python/algorithm.rs:65-135`). The source safety comment explicitly relies on single-threaded access; this must not be generalized to arbitrary cross-thread Python object use.
+- Python callbacks use `Python::attach` for method dispatch (`algorithm.rs:213-319`); the Python object is weakly referenced, not strongly retained. Order callbacks map Python exceptions into Rust errors; order/position event callbacks log callback errors (`algorithm.rs:396-635`). These differences require explicit Airbase callback error policy and worker isolation.
+- Embedded tests include weak-reference ownership, callback exception traceback, callback errors and exclusive-borrow refusal (`algorithm.rs:1673-2817`). The exact GIL/no-GIL scheduling, callback re-entry and shutdown behavior still require dedicated supported-runtime testing; no claim is made that Python callbacks are parallel or safe to invoke from arbitrary engine threads.
+
+### 13.3 Event-store writer, redb backend, verifier and replay
+
+- `EventStoreWriter::spawn` creates a bounded `sync_channel` and dedicated writer thread (`writer/mod.rs:202-238, 262-290`). `submit` applies backpressure; a stall beyond threshold fires a terminal halt callback. The public high watermark advances only after durable backend acknowledgement.
+- The batcher assigns contiguous sequence numbers, flushes by batch size or latency, drains pending entries on graceful close, writes the RunEnded entry and seals only after successful flush (`writer/batcher.rs:110-225, 285-350`). Dropping without explicit close leaves the run unsealed; this is an intentional crash signal, not a graceful close (`writer/mod.rs:405-455`).
+- Redb `append_batch` validates contiguous sequence, encodes entries, writes entries and client/venue indices in one immediate write transaction, commits, then advances the in-memory durable high watermark (`backend/redb.rs:535-615`). `seal` writes a terminal manifest state and matching high watermark (`:771-810`).
+- Verifier scans every sequence through the durable high watermark, cross-checks indices, snapshot anchor and manifest; sequence gaps/mismatches and hash failures become typed findings (`verifier/mod.rs:120-220, 290-370`).
+- Cache replay restores snapshot then applies the tail directly to Cache and does not publish to the live message bus or invoke adapters (`replay.rs:750-830`). Replay is state restoration, not proof of broker reconciliation or permission to resume dispatch.
+- The source establishes application-level batch transaction/ack semantics for the inspected redb backend. It does not by itself establish hardware power-loss guarantees, filesystem flush policy, storage-device behavior, or Airbase PostgreSQL ledger durability. Those remain separate engineering verification obligations.
+
+## 14. Performance and concurrency findings
 
 - Key kernel components use `Rc<RefCell<...>>` and the MessageBus uses thread-local routing semantics; mutable engine state is designed around a single owner/dispatch context, not arbitrary shared-thread mutation.
 - Component registry uses `Rc<UnsafeCell<dyn Component>>` with borrow guards; this is an implementation-specific internal design and must not be copied without independent Rust safety review.
@@ -259,7 +293,7 @@ The following test files were fetched and test definitions inspected at the pinn
 - EventStoreWriter has explicit queue backpressure and high-watermark behavior; event-store durability/acknowledgement semantics require further deep inspection.
 - Benchmarks exist for cache and backtest workloads, but this audit did not run them or establish comparable Airbase performance.
 
-## 11. Explicit adaptation warnings
+## 15. Explicit adaptation warnings
 
 1. NautilusTrader's configurable risk bypass must never become an Airbase production bypass or agent capability.
 2. NautilusTrader may infer fills for clients that do not require authoritative fills. Airbase's canonical confirmed execution quantity must only advance from verified broker facts; any inferred estimate must remain separately typed and non-authoritative.
@@ -268,8 +302,9 @@ The following test files were fetched and test definitions inspected at the pinn
 5. NautilusTrader's integrated execution engine does not supersede Airbase's separate OMS/EMS ownership boundary.
 6. A successful local event-store replay does not prove broker reconciliation is complete. Airbase must reconcile broker state before authorizing new exposure after restart.
 
-## 12. Revision history
+## 16. Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0-source-traces | 2026-12-24 | Added pinned line-level call paths, explicit state semantics, test-name evidence, performance/concurrency findings and Airbase adaptation warnings. |
+| 0.3.0-source-traces | 2026-12-24 | Completed the built-in TWAP source trace, corrected execution-algorithm paths, inspected PyO3/maturin boundary and event-store writer/redb/verifier/replay semantics with concrete test names. |
