@@ -1,9 +1,10 @@
 # Airbase Command Center and Customizable Trading Workstation Specification
 
 **Document ID:** AIRBASE-UX-002  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed interaction and implementation specification  
 **Owner:** Domain I — Command & Control, with Domain VI — Base Operations and Domain VII — Mission Analysis  
+**Last reviewed:** 2026-12-24  
 **Authority:** SRS, UI Architecture, Design System, API/Event Contracts, Risk Authority, OMS/EMS, AI Governance and Release Governance.
 
 ## 1. Product objective
@@ -16,8 +17,8 @@ Core requirements:
 - user-configurable layouts, workspaces, watchlists, charts, alerts and shortcuts;
 - accurate broker-vs-internal state, freshness and evidence provenance;
 - explicit DEMO/LIVE environment and selected-account identity;
-- no optimistic order/position state;
-- all mutations routed through authorized command APIs and Risk Authority;
+- no optimistic order/position state; position states, NETTING/HEDGING/UNKNOWN mode and close/protection semantics come from AIR-TRD-POSITION-STATE-001;
+- all mutations routed through authorized command APIs and Risk Authority; position close/protection requests bind position ID/version/watermark and wait for broker confirmation;
 - no UI control can bypass backend policy, permissions or release gates.
 
 ## 2. Architecture and data flow
@@ -296,3 +297,8 @@ A module is complete only when its screen, API/read model, command authorization
 - [Release and real-capital gates](../operations/RELEASE-AND-REAL-CAPITAL-GATES.md)
 - [API contracts](../interfaces/API-CONTRACTS.md)
 - [Event contracts](../interfaces/EVENT-CONTRACTS.md)
+
+
+## Canonical position authority
+
+Position panels and one-click actions consume AIR-TRD-POSITION-STATE-001 and AIR-EVT-POS-001..008. One-click means a prevalidated proposal/confirmation workflow, not a direct broker command or Risk Authority bypass. Capital.com partial close is not documented and must not be represented as available.
