@@ -192,3 +192,8 @@ Acceptance requires test artifacts, dataset manifests, code/config digests, envi
 - [ ] Position is declared closed only after broker confirmation.
 - [ ] Position management remains active when strategy worker is quarantined.
 - [ ] All decisions and overrides are immutable and attributable.
+
+
+## Canonical position lifecycle and account modes
+
+Position aggregate identity, netting/hedging semantics, partial/full close, protection lifecycle and reconciliation transitions are owned by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). This ITME document owns management evaluation/proposal behavior and must not redefine broker position identity or position state transitions. Broker-specific position mode and close-by-ID semantics remain VERIFY_AGAINST_BROKER_SPEC until verified independently for Capital.com DEMO and LIVE.
