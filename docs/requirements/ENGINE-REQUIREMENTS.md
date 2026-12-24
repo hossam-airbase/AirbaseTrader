@@ -1,7 +1,7 @@
 # Engine, Research and Release Requirements Supplement
 
 **Document ID:** AIR-SRS-ENG-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Parent:** docs/requirements/SRS.md  
 **Status:** Proposed requirements; owners and tests to be assigned during implementation.
 
