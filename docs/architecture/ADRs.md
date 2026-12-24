@@ -107,3 +107,14 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Consequences:** Entity/table names, ownership, key/constraint semantics and schema versioning are maintained once. Domain docs reference canonical entities. Migrations are immutable, ordered, checksummed, expand-contract compatible, tested from clean install and supported prior versions, and include restore/forward-recovery evidence. The absence of migration code remains explicit.  
 **Alternatives rejected:** Multiple DDL copies in domain/backend docs (drift); treating a partial example as production schema (unsafe); creating migrations before canonical contract review (premature implementation).  
 **Safety:** Financial evidence and account references are non-cascading; broker account existence/configuration remains outside Airbase lifecycle authority.
+
+
+## ADR-019 — Explicit public, internal, worker and adapter interface boundaries
+
+**Status:** Proposed; API Platform, Security, Broker Integration, Fleet and domain owners approval pending.  
+**Date:** 2026-12-24  
+**Context:** Public API contracts and backend protocol specifications contained overlapping route inventories and ambiguous boundaries between public HTTP operations, internal service commands, broker-private methods and event/stream surfaces. A POST route listed in an internal design could be mistaken for a public endpoint.  
+**Decision:** `docs/interfaces/API-CONTRACTS.md` owns the public client REST surface. `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` owns protocol selection and internal application operations, not a second public route inventory. `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` owns adapter-private BrokerPort. Event and WebSocket contracts own their respective surfaces. `docs/governance/INTERFACE-BOUNDARY-REGISTRY.md` classifies all caller/provider/trust boundaries and maps internal commands.  
+**Consequences:** Public routes require explicit permissions; risk reservation, OMS order creation, EMS dispatch and BrokerPort mutation remain internal. Strategy workers submit TradeIntent only; AI uses scoped non-execution tools; only EMS invokes broker mutation methods. Negative network/IAM tests must prove forbidden callers and routes cannot bypass boundaries.  
+**Alternatives rejected:** Treating all backend paths as public endpoints; allowing clients/workers to call BrokerPort; using WebSocket as a command channel; exposing internal reservation/dispatch operations directly.  
+**Safety:** No broker account lifecycle operations or direct LIVE activation endpoint are introduced. Capital.com DEMO/LIVE account existence/configuration remains outside Airbase lifecycle authority.
