@@ -38,3 +38,7 @@ Preferred engine spike: Rust workspace for typed models, event sequencing, clock
 Measure Rust/Python boundary overhead for event batches, serialization and strategy callbacks; verify memory ownership, panic/exception containment, cancellation and leak behavior. Avoid per-tick FFI crossings if profiling shows they dominate. Keep Python strategy workers isolated when code is untrusted or resource control is required.
 
 This is a proposed direction recorded in ADR-010, not a locked technology decision.
+
+## Production technology qualification gate
+
+The technology matrix above is a candidate shortlist, not an approved bill of materials. All selection and introduction decisions must comply with [Production Software Engineering Standards](../engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md): document workload, compare alternatives (including retaining the current design), prototype and benchmark on representative workloads, assess security/license/dependencies and operational burden, and record an approved ADR with migration and exit strategy. The [Production Engineering Reference Research](../research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md) governs component-level evaluation of NautilusTrader, LEAN, Freqtrade and Hummingbot. No candidate is adopted merely because it is popular or used by a reference project.

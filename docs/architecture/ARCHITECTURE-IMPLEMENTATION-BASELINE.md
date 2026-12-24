@@ -290,7 +290,7 @@ Targets below are initial engineering budgets, not measured production claims. B
 | NFR-ARCH-006 | Determinism | Identical versioned replay input produces identical deterministic domain outputs | Golden replay fixture and event digest comparison |
 | NFR-ARCH-007 | Availability | Control-plane monthly availability target 99.9%, excluding external broker/network | SLI from successful authenticated requests; publish dependency outages separately |
 | NFR-ARCH-008 | Recovery | RPO/RTO set only after hosting and data-tier selection; broker reconciliation gates new exposure | Restore drill and post-reconnect convergence measurement |
-| NFR-ARCH-009 | Latency | Local UI feedback p95 <=200 ms; internal risk-decision p99 <=50 ms under a declared baseline workload | Load test; target does not imply broker round-trip or fill latency |
+| NFR-ARCH-009 | Latency | Local UI feedback p95 <=200 ms; internal risk-decision p99 <=20 ms under a declared baseline workload | Stage-specific benchmark; broker round-trip and execution confirmation excluded; see PERF-001–023 |
 | NFR-ARCH-010 | Throughput | Sustain 3x measured expected peak event rate without losing critical events | Replay benchmark; bounded queues and backpressure |
 | NFR-ARCH-011 | Security | MFA/step-up for account selection, policy mutation and LIVE release; least-privilege service identities | Authorization matrix, penetration test and audit evidence |
 | NFR-ARCH-012 | Observability | 100% of material order/risk transitions correlated across intent, reservation, order, broker and position | Trace/log correlation tests; secrets and full account identifiers redacted |
@@ -302,6 +302,8 @@ Targets below are initial engineering budgets, not measured production claims. B
 | NFR-ARCH-018 | Maintainability | Every critical component has owner, runbook, health contract and recovery test | Release readiness checklist |
 
 ### 9.1 SLO measurement rules
+
+Detailed stage boundaries, provisional budgets, benchmark profiles, broker-aware latency separation, overload behavior and recovery acceptance are specified in [Performance, Latency, Throughput and Reliability](../quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md).
 
 - SLO clocks use monotonic time for durations and UTC for event correlation.
 - Define numerator, denominator, exclusions, aggregation window and alert threshold before claiming compliance.
