@@ -27,3 +27,10 @@ Invalid/expired credentials; DEMO/LIVE isolation; unsupported instrument; closed
 
 ## Live readiness
 Requires current spec review, operator-confirmed account selection, broker permission verification, successful demo soak, reconciliation proof, risk sign-off, legal/regulatory assessment, secret rotation, incident runbooks and explicit operator activation. Do not claim permits or permissions without evidence.
+
+
+## Detailed integration specification
+
+The implementation-ready broker abstraction, Capital.com REST/WebSocket mapping, session security, account/instrument discovery, market data, order/protection lifecycle, rate limits, recovery, reconciliation, security controls, test gates and reference-engine evaluation are defined in [Broker Abstraction and Capital.com Integration Engineering Specification](BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md).
+
+This document remains the concise adapter baseline. The detailed specification is subordinate to the global authority boundaries and account-preservation invariants. All broker facts remain `VERIFY_AGAINST_BROKER_SPEC` until current documentation and controlled DEMO evidence are attached.
