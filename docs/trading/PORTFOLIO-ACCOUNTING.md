@@ -50,3 +50,8 @@ Never rewrite historical fill, fee, balance or position events. Append correctio
 ## 8. Golden fixtures
 
 Test long/short linear positions, partial/multiple fills, fees, financing, FX conversion, currency rounding, stale FX, broker adjustments, duplicate events, corrected fills, partial close, overnight holding, market gaps, incomplete history and reconciliation mismatch. Expected values require independent review and verified contract metadata.
+
+
+## Unified database and engine compatibility
+
+This document owns ledger posting, valuation provenance and accounting invariants. The integrated entity model, immutable fact storage, transaction boundaries and recovery rules are defined in [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md); canonical field-level logical schema remains in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). NautilusTrader Portfolio is treated as a derived runtime projection, not Airbase's financial ledger authority; see [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
