@@ -194,13 +194,18 @@ Every requirement must map to an implementation PR, exact test, CI run, broker s
 Requirements map to the frontend package under docs/frontend. Screen completion requires exact implementation PR, API/event schema version, accessibility and security evidence, E2E run and source commit.
 
 
-## Notification engineering traceability addendum
+## Security, quality and operations traceability addendum
 
 | Requirement group | Domains | Components | Contracts/evidence | Minimum verification |
 |---|---|---|---|---|
-| REQ-NOT-001–008 | I, III–VII | Event adapters, classification, notification store, fanout, audio renderer, inbox, escalation | NotificationEvent, Notification, DeliveryAttempt, NotificationPolicyDecision | semantic mapping, source authority, durable persistence, dedupe, P0 route, channel failure, accessibility |
-| REQ-NOT-009–012 | I, VI, VII | Deep-link resolver, preference service, replay controller, policy engine, observability | DeepLinkResolution, NotificationPreference, ReplayMarker, DeliveryStatus | authorization-at-navigation, preference safety, replay silence, failure isolation |
-| REQ-NOT-013–020 | I, III–VII | Outbox consumers, provenance validator, taxonomy registry, recipient resolver, grouping, acknowledgement and incident projection | CanonicalNotificationEvent, NotificationGroup, Acknowledgement, ResolutionEvent | schema/provenance, stage-state, idempotency, scope-negative tests, fill preservation, ack-vs-resolution |
-| REQ-NOT-021–026 | I, VI, VII | Preference API, audio catalogue, visual inbox, notification API/stream, retry/DLQ, replay policy | PreferenceDocument, SoundCatalogEntry, OpenAPI/JSON Schema, StreamCursor, DeliveryAttempt | optimistic concurrency, critical override, asset license, WCAG, cursor resume, backpressure, replay isolation |
+| SEC-001–003 | I, VI, VII | IAM, Policy Decision Point, Approval Service | SubjectGrant, AuthorizationDecision, ApprovalDigest | MFA, RBAC/ABAC matrix, IDOR, expiry/revocation and separation-of-duties |
+| SEC-004–006 | I, IV, VI | Secret Provider, Broker Adapter, Network Policy, Environment Boundary | SecretRef, WorkloadIdentity, EnvironmentBinding | broker-egress denial, vault ACL, DEMO/LIVE negative tests |
+| SEC-007–010 | I, IV, V, VI, VII | API Gateway, EMS, Risk, Audit/Ledger, Reconciler | CommandEnvelope, RiskAuthorization, Reservation, AuditCheckpoint | idempotency, digest binding, unknown outcome, tamper and restore |
+| SEC-011–014 | I, III, VI, VII | AI Tool Gateway, Context Builder, API/Stream, Queue/Telemetry | ToolGrant, ContextDigest, StreamScope, QueueMetric | prompt injection, ACL-before-retrieval, overload and event classification |
+| SEC-015–018 | I, VI, VII | CI/CD, Release Controller, Data Governance, Emergency Controller | SBOM, Provenance, RetentionPolicy, SuspensionRecord | signature/SBOM, retention/deletion, account preservation and emergency drill |
+| OPSQA-001–005 | I, IV, V, VI, VII | Service Runtime, Incident Command, DR Controller, Reconciler | ServiceHealth, IncidentRecord, RecoveryManifest | runbook drill, evidence custody, RTO/RPO measurement, restore/reconcile |
+| OPSQA-006–007 | I, VI, VII | Deployment Controller, Migration Manager, Rollback Controller | ReleaseManifest, MigrationPlan, RollbackRecord | immutable promotion, compatibility, rollback and account-lifecycle absence |
+| OPSQA-008–014 | I–VII | CI, Test Harness, Benchmark Runner, Fault Injector | TestDossier, BenchmarkManifest, FaultScenario | invariant/property, p99, overload, soak, recovery and defect-gate evidence |
+| OPSQA-015–016 | I, VI, VII | Broker Governance, Compliance Register, Legal Review | BrokerTermsSnapshot, ComplianceAssessment | source-date verification, regional/account permission, counsel approval |
 
-Every requirement maps to an owning component, API/event schema, automated test and retained evidence artifact. Notification records are not proof that the underlying trade event occurred; source-domain and broker/accounting evidence remains authoritative.
+Every row maps to implementation PR, exact test, CI run and retained evidence. A requirement document or source review does not prove control implementation.
