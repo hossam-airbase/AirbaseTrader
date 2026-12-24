@@ -2,7 +2,10 @@
 
 **Document ID:** AIR-API-001  
 **Version:** 1.2.0-proposed  
-**Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.
+**Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.  
+**Owner:** API Platform  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
 
 ## 1. Contract policy
 Client APIs are versioned under /api/v1. Internal synchronous calls use typed application interfaces or gRPC where justified. Asynchronous events are defined in EVENT-CONTRACTS.md. Schemas are broker-neutral. Broker-specific fields stay inside adapters.
