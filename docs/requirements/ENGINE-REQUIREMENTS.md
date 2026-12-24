@@ -34,6 +34,9 @@
 - **REQ-DAT-002:** Raw source evidence and normalized records shall remain traceable.
 - **REQ-DAT-003:** Data quality pipeline shall detect stale, duplicate, out-of-order, missing, malformed and unit-inconsistent observations.
 - **REQ-DAT-004:** Volume semantics and price basis shall be explicit; CFD tick volume shall not be labeled consolidated exchange volume.
+- **REQ-DAT-005:** `docs/data/SCHEMA-SPECIFICATION.md` SHALL be the single canonical logical schema authority; physical PostgreSQL DDL SHALL be maintained in one ordered migration root.
+- **REQ-DAT-006:** Persistence SHALL store OMS orders, order transitions, EMS execution attempts, attempt transitions and broker execution facts as distinct owned entities with explicit keys, constraints and append-only evidence semantics.
+- **REQ-DAT-007:** Database migrations SHALL be immutable, ordered, checksummed, compatibility-tested and recoverable through tested rollback or forward compensation; applied migrations SHALL never be edited.
 
 ## Assurance
 - **REQ-SEC-010:** Builds shall pin toolchains, dependencies, actions and base image digests.
