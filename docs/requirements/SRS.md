@@ -1,6 +1,6 @@
 # System Requirements Specification
 
-**Version:** 1.0.0-foundation | **Status:** proposed baseline
+**Version:** 1.1.0-foundation-correction | **Status:** proposed baseline
 
 ## Purpose and scope
 Airbase Trader Pro coordinates market data, strategy agents, centralized risk, broker execution, active position management and auditable operations. This is a requirements baseline, not proof of implementation.
@@ -23,6 +23,7 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 - **REQ-GOV-008 Human authority:** Operator can suspend new platform-originated exposure but cannot bypass hard risk limits.
 
 ## Functional requirements
+
 ### Command and identity
 - **REQ-CMD-001** Present environment, selected account, connectivity, positions, orders, risk, fleet and incidents.
 - **REQ-CMD-002** Model human, service and agent identities with least-privilege scopes.
@@ -87,8 +88,19 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 
 Mode changes never deactivate broker-account existence.
 
-## Provisional quality targets
-Targets are hypotheses, not measured guarantees: risk authorization p99 ≤20 ms; internal order processing p99 ≤50 ms; market ingest-to-feature p99 ≤100 ms; UI interaction p95 ≤200 ms; core control-plane availability target 99.9% monthly; no acknowledged critical audit event lost; all broker-known orders/positions eventually reconciled. Define measurement boundaries and benchmark before adopting as SLOs.
+## Non-functional requirements and provisional targets
+
+All numeric targets below are **hypotheses**, not measured guarantees or accepted SLOs. Validate them with a documented workload, hardware, sample size, warm/cold conditions and p50/p95/p99/max before adoption.
+
+- **NFR-LAT-001 — Risk decision latency:** p99 ≤20 ms from validated risk request receipt through committed deterministic decision and reservation, measured within the Airbase service boundary; exclude broker/network latency.
+- **NFR-LAT-002 — Internal order processing latency:** p99 ≤50 ms from durable authorized OMS command availability to EMS adapter dispatch, excluding external broker round-trip and fill time.
+- **NFR-LAT-003 — Market feature latency:** p99 ≤100 ms from validated event receipt at the ingestion boundary to feature snapshot availability, for a specified baseline workload.
+- **NFR-UX-001 — UI feedback latency:** p95 ≤200 ms from local user input to visible local interaction feedback; asynchronous market/broker data refresh is measured separately.
+- **NFR-AVAIL-001 — Control-plane availability:** target 99.9% monthly for Airbase-operated control-plane endpoints, with external broker and public network outages reported separately.
+- **NFR-DUR-001 — Audit durability:** no acknowledged critical audit event may be lost; crash/recovery tests must prove durable commit and restore behavior.
+- **NFR-REC-001 — Reconciliation recovery:** after reconnect or stream gap, broker-known orders and positions must converge to an evidence-backed internal projection within a recovery objective established from verified broker API limits and DEMO fault testing. New exposure remains blocked until the affected account/instrument scope is reconciled.
+
+These targets do not establish low-latency trading, HFT capability, broker execution speed or production availability. Measurement boundaries must be fixed before an SLO is accepted.
 
 ## Acceptance
 Each requirement maps to implementation owner, contract/schema, automated test, operational evidence and reviewer. Live autonomy additionally requires demo soak, fault injection, security review, risk sign-off, broker capability verification, legal/regulatory assessment, tested rollback and explicit operator activation.
