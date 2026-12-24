@@ -1,7 +1,10 @@
 # Capital.com API Endpoint Mapping and Wire Schema Specification
 
-**Document ID:** AIRBASE-BRK-API-001 | **Version:** 1.0.0-proposed  
-**Status:** Documentation-derived map; fixture verification required
+**Document ID:** AIRBASE-BRK-API-001  
+**Version:** 1.1.0-proposed  
+**Status:** Official-documentation-derived route map; account/instrument DEMO fixtures and generated schema verification pending  
+**Owner:** Broker Integration / API Contracts  
+**Last reviewed:** 2026-12-24
 
 ## 1. Contract layering
 
@@ -24,7 +27,7 @@ The following paths are the currently documented `/api/v1` family. Verify exact 
 | Session encryption key | GET `/session/encryptionKey` | Encrypted auth flow | No |
 | Session logout | DELETE `/session` | Local API-session termination | Session mutation; never account lifecycle |
 | Accounts | GET `/accounts` | Account discovery | No |
-| Account preferences | GET `/accounts/preferences` | Read-only observation; do not modify | No |
+| Account preferences | GET `/accounts/preferences` | Read `hedgingMode` and leverage metadata only; never call PUT to change preferences | No |
 | Market search | GET `/markets` | Instrument/epic discovery | No |
 | Market navigation | GET `/marketnavigation` and documented node lookup | Instrument catalog | No |
 | Market details | GET `/markets/{epic}` | Instrument constraints/status | No |
@@ -34,13 +37,16 @@ The following paths are the currently documented `/api/v1` family. Verify exact 
 | Amend working order | PUT `/workingorders/{dealId}` | OMS/EMS only; semantics require test | Yes |
 | Delete working order | DELETE `/workingorders/{dealId}` | OMS/EMS only; cancel semantics require test | Yes |
 | Open positions | GET `/positions` | Position snapshot | No |
+| Single position | GET `/positions/{dealId}` | Position-specific read; dealId is permanent reference for confirmed trade | No |
 | Create position | POST `/positions` | OMS/EMS only after gates | Yes |
 | Amend position | PUT `/positions/{dealId}` | Protection/position mutation; exact semantics verify | Yes |
-| Close position | DELETE `/positions/{dealId}` | Risk-authorized OMS/EMS only | Yes |
+| Close position | DELETE `/positions/{dealId}` | Risk-authorized OMS/EMS only; exact close/partial-close behavior requires DEMO evidence | Yes |
 | Deal confirmation | GET `/confirms/{dealReference}` | Resolve asynchronous deal result | No |
 | Transactions | GET `/history/transactions` | Reconciliation/accounting evidence | No |
 | Activity history | GET `/history/activity` | Reconciliation evidence | No |
 | Prices/market details | Official documented market routes | Market data | No |
+
+A successful `POST /positions` returns a `dealReference`, not a confirmed position ID. `GET /confirms/{dealReference}` returns status and `affectedDeals`; one submission may affect multiple deals, so the adapter MUST persist every returned deal identity and its parent intent lineage. `GET /accounts/preferences` exposes `hedgingMode`; `PUT /accounts/preferences` can change it and is prohibited to Airbase because broker account configuration must remain unchanged.
 
 The table is not permission to call an endpoint. A route may be excluded from a deployment's allowlist even if the broker supports it.
 
@@ -128,3 +134,10 @@ No response should claim FILLED or CLOSED based solely on successful HTTP status
 ## 7. Acceptance tests
 
 Golden fixtures for each endpoint; malformed JSON; missing/null fields; unknown enum; decimal precision; timezone conversion; pagination; 401/403/429/5xx; request timeout before/after write; duplicate responses; schema drift; redaction; and round-trip canonical normalization. All broker-specific facts remain `VERIFY_AGAINST_BROKER_SPEC`.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds official position identity/close endpoints, hedgingMode read-only discovery and affectedDeals fan-out semantics. |
