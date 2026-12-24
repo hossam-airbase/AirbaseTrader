@@ -1,9 +1,9 @@
 # System Requirements Specification
 
-**Version:** 1.3.0-proposed | **Status:** proposed baseline
+**Version:** 1.4.0-proposed | **Status:** proposed baseline
 
 ## Purpose and scope
-Airbase Trader Pro coordinates market data, strategy agents, centralized risk, broker execution, active position management and auditable operations. This is a requirements baseline, not proof of implementation.
+Airbase Trader Pro coordinates market data, strategy agents, centralized risk, broker execution, active position management and auditable operations. This is a requirements baseline, not proof of implementation. Detailed engine, quantitative and position lifecycle requirements are maintained in [ENGINE-REQUIREMENTS.md](ENGINE-REQUIREMENTS.md); atomic traceability is maintained in [TRACEABILITY.md](../governance/TRACEABILITY.md).
 
 In scope: manual/assisted/autonomous modes; Capital.com adapter; instrument and market data discovery; strategy registry/runtime; trade intents; risk authorization; OMS/EMS; reconciliation; ITME; Black Box; analytics; charting; notifications; governed AI; backtesting, simulation and demo validation.
 
@@ -418,3 +418,5 @@ Detailed definitions, provisional budgets, benchmark methods, degradation behavi
 - **PERF-012–014** Risk invariants remain enforced under load; internal order latency ends at adapter dispatch; broker objectives derive from verified capabilities and unverified facts carry VERIFY_AGAINST_BROKER_SPEC.
 - **PERF-015–018** Reconciliation exposes age/mismatch/convergence; availability separates service and safe-trading availability; acknowledged critical events are durable/replayable; affected exposure remains blocked until evidence-backed recovery completes.
 - **PERF-019–023** UI feedback and remote freshness are separate; degradation is fail-safe; performance changes include reproducible before/after evidence; no HFT/guaranteed ultra-low-latency claims without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved through all optimization, test, failover and rollback paths.
+
+| 1.4.0-proposed | 2026-12-24 | Links the detailed engine/position requirement supplement and atomic traceability authority. |
