@@ -20,7 +20,7 @@ All screens implement states: loading, populated, empty, stale, partial, permiss
 | ITME Console | thesis, position health, evidence, proposal, risk effect, protection truth | approve/reject eligible proposal | recommendation is not authorization |
 | Portfolio | broker-confirmed balance/equity/margin, currency, exposure, P&L, reconciliation time | drill down/export authorized report | broker/internal discrepancy |
 | Risk & Defense | limits, utilization, reservations, drawdown, concentration, circuit state | request suspension, inspect decision | hard limit, stale risk inputs |
-| Orders | canonical/broker IDs, attempts, states, fills, confirmation, evidence | cancel/amend request | ack vs fill; cancel race; unknown |
+| Orders | canonical order state, linked attempt diagnostics, broker IDs, confirmed fills, reconciliation evidence and freshness | cancel/amend request only when OMS policy permits; retry never exposed for unresolved attempts | submission unknown; acknowledgement pending confirmation; cancel requested vs cancelled; partial-fill race; reconciliation/manual review |
 | Positions | broker identity, quantity, price, protection, internal desired state, discrepancy | reduce/close/protect request | close requested vs flat confirmed |
 | Charts | bars/quotes, indicators, drawings, sessions, execution overlays | configure chart, create alert | replay/live mode, gaps, indicator warmup |
 | Black Box | event timeline, source authority, correlation, evidence and replay | inspect/export | missing/late/contradictory evidence |
@@ -57,3 +57,8 @@ The client must not calculate an authoritative risk result. Preview values are e
 - Every mutation action has pending/result states and duplicate-submit protection.
 - Critical environment/account/risk indicators persist at all breakpoints.
 - Route access is tested with allowed, denied and cross-account identities.
+
+
+## 5. Canonical order-state presentation
+
+The Orders screen and all order widgets MUST use the OMS/EMS state mapping in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). The OMS order is the user-facing lifecycle. EMS attempt state is a separately authorized diagnostic timeline. Do not use broker acknowledgement as a working/fill assertion or a local cancel request as cancellation. An unresolved attempt has no retry action.
