@@ -4,6 +4,8 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed canonical interface classification; implementation route inventory and IAM enforcement pending  
 **Owner:** API Platform / System Architecture / Security  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Authority:** Classification and trust-boundary registry for public client APIs, internal application interfaces, worker protocols, event transport, WebSocket streams and broker-private adapter ports.
 
 ## 1. Governing rule
