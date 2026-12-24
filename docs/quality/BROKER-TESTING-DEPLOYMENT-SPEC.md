@@ -4,6 +4,7 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed; exact broker contracts and operational targets require verification  
 **Last reviewed:** 2026-12-24  
+**Last reviewed:** 2026-12-24  
 **Owners:** Domain IV — Execution & Engagement; Domain V — Defense & Risk; Domain VI — Base Operations  
 **Authority:** SRS, Validation Strategy, Deployment and Environments, Broker Abstraction and Capital.com Integration, OMS/EMS, Risk Authority and Release Governance.
 
@@ -11,7 +12,7 @@
 
 Define the executable verification, test environments, deployment process, operational evidence and release controls required to take the Capital.com adapter from a protected DEMO discovery integration with an Airbase-enforced read-only method/path allowlist to separately approved DEMO execution and, eventually, LIVE operation.
 
-Capital.com does not document a separate read-only API-key privilege class; the discovery profile is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. Capital.com does not document a separate read-only API-key privilege class; discovery is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
+Capital.com does not document a separate read-only API-key privilege class; the discovery profile is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. Capital.com does not document a separate read-only API-key privilege class; discovery is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. Capital.com does not document a separate read-only API-key privilege class; discovery is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
 
 ## 2. Mandatory invariants
 
