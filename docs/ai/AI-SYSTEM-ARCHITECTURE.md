@@ -1,6 +1,8 @@
 # AI System Architecture
 
 **Document ID:** AIRBASE-AI-ARCH-001  
+
+**Document ID:** AIRBASE-AI-ARCH-001  
 **Version:** 1.1.0-proposed  
 **Status:** Normative design specification; implementation evidence pending  
 **Owner:** AI Platform Architecture / Security Engineering  
