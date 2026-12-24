@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.12.0-audit-in-progress  
+**Version:** 0.13.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -234,7 +234,8 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.9.0-audit-in-progress | 2026-12-24 | Completed another key-attribute reconciliation across AIR-DB-001, SCHEMA-SPECIFICATION, contract registry and traceability; schema baseline advanced to 2.4.0. |
 | 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
 | 0.11.0-audit-in-progress | 2026-12-24 | Adds AIR-AUD-009 for repository-wide document metadata/identity gaps; resolves duplicate seven-domain traceability ID and adds metadata to key canonical documents. |
-| 0.12.0-audit-in-progress | 2026-12-24 | Updates per-document inventory dispositions and records final successful documentation/contract CI runs for the current PR head. |
+| 0.12.0-audit-in-progress | 2026-12-24 | Updates per-document inventory dispositions and records successful documentation/contract CI runs. |
+| 0.13.0-audit-in-progress | 2026-12-24 | Updates DOC/AIR-AUD-008 with official Capital.com hedgingMode/dealId/confirmation evidence and records undocumented partial close as unsupported by current API documentation. |
 
 
 ## 9. Audit workstream change set after baseline
