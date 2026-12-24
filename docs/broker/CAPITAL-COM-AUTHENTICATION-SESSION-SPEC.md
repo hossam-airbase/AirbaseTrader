@@ -1,7 +1,10 @@
 # Capital.com Authentication and Session Specification
 
-**Document ID:** AIRBASE-BRK-AUTH-001 | **Version:** 1.0.0-proposed  
-**Status:** Proposed; broker contract tests required
+**Document ID:** AIRBASE-BRK-AUTH-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed; official authentication flow documented; account/session DEMO contract tests required  
+**Owner:** Broker Integration / Security Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Security boundary
 
@@ -76,7 +79,7 @@ Airbase must not programmatically pause, launch, generate or delete broker API k
 
 ## 6. Read-only phase
 
-Capital.com currently documents only API keys with trading privileges and no read-only key class. The initial discovery profile therefore uses:
+Capital.com currently documents only API keys with trading privileges and no read-only key class. The initial discovery profile therefore uses a client-side Airbase read-only allowlist, not a broker read-only credential. `GET /accounts/preferences` may be used to observe `hedgingMode`; the `PUT /accounts/preferences` route can change hedging mode/leverage and is prohibited to Airbase. Account mode is recorded from the selected account's current broker response; never change it to fit Airbase assumptions. The initial discovery profile therefore uses:
 - adapter build with mutation routes disabled;
 - no mutation methods registered in the runtime command bus;
 - egress allowlist limited to documented read endpoints where network controls can express path restrictions (otherwise use an adapter proxy enforcing method/path allowlist);
@@ -101,3 +104,10 @@ A broker credential's privileges must never be confused with Airbase's effective
 - No account lifecycle API exists in the adapter interface.
 
 All wire details remain `VERIFY_AGAINST_BROKER_SPEC`.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies no broker read-only API key class and prohibits preference mutation while allowing hedgingMode observation. |
