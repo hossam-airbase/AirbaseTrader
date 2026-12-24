@@ -1,7 +1,7 @@
 # AI System Architecture
 
 **Document ID:** AIRBASE-AI-ARCH-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Normative design specification; implementation evidence pending  
 **Owner:** AI Platform Architecture / Security Engineering  
 **Last reviewed:** 2026-12-24
@@ -103,3 +103,10 @@ Measure queue delay, context-build latency, provider latency, end-to-end latency
 - Invalid output and prompt injection cannot widen permissions.
 - Context ACLs and environment labels are tested at retrieval and tool layers.
 - AI subsystem restore and audit verification pass before production approval.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position projection and proposal-only boundary to AI system architecture. |
