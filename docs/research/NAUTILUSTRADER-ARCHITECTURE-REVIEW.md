@@ -1,3 +1,5 @@
+> **Supersession notice (2026-12-24):** This document remains a historical high-level architecture review and is not source-level evidence. Its original scope limitation remains valid for the review it records. The pinned source-level examination is now tracked in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md), and normative Airbase mappings and conformance requirements are owned by [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Do not use this historical document alone to declare compatibility or adoption.
+
 # NautilusTrader Architecture Reverse-Engineering Review
 
 **Document ID:** AIR-RE-NT-001  
