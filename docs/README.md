@@ -1,6 +1,6 @@
 # Engineering Documentation Index
 
-**Baseline:** 1.1.0-detailed-design | **Status:** proposed for architecture review.
+**Baseline:** 1.2.0-proposed | **Status:** engineering expansion; design review pending.
 
 | Area | Document | Authority |
 |---|---|---|
@@ -30,7 +30,7 @@
 | Risk | [Risk and ITME](trading/RISK-ITME.md) | Risk authority and position management |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) | Screen inventory and interaction |
 | Frontend | [Design system](frontend/DESIGN-SYSTEM.md) | Workstation shell, components, charts and notifications |
-| Research | [Reference engine analysis](research/REFERENCE-ENGINE-ANALYSIS.md) | Reverse-engineering register and quantitative evaluation |
+| Research | [Reverse-engineering implementation plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) | Component mapping, license/security gates, work packages and acceptance criteria |\n| Governance | [Claims and provenance policy](governance/CLAIMS-AND-PROVENANCE.md) | Evidence rules for company, team, capability and performance claims |\n| Research | [Reference engine analysis](research/REFERENCE-ENGINE-ANALYSIS.md) | Reverse-engineering register and quantitative evaluation |
 | Research | [NautilusTrader architecture review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Evidence-based engine decomposition and Airbase adaptation decisions |
 | Quality | [Validation strategy](quality/VALIDATION-STRATEGY.md) | Test layers, financial safety tests and release gates |
 | Quality | [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | Seeded concurrency, network fault and replay testing |
