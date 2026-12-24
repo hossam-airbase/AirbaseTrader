@@ -109,4 +109,9 @@ EMS dispatches the authorized OMS close/modify command and records an immutable 
 
 EMS owns dispatch attempts, broker mutation transport and normalized broker response ingestion; it does not own canonical intent/risk authorization or business order lifecycle. Canonical transitions are in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). NautilusTrader's integrated ExecutionEngine is mapped to the separate Airbase OMS/EMS boundary in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Dispatch persistence and unknown-submit behavior follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Defines position-scoped dispatch identity and broker-confirmed position projection updates. |
