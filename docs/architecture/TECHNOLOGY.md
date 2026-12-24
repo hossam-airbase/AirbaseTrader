@@ -1,0 +1,32 @@
+# Technology Evaluation
+
+**Status:** Candidate stack, not locked.
+
+## Selection criteria
+Measure tail latency, throughput, recovery, security, ecosystem maturity, license, maintainability, developer productivity and operating cost. Avoid distributed infrastructure without workload justification.
+
+| Workload | Candidate | Rationale | Required evaluation |
+|---|---|---|---|
+| Web workstation | TypeScript + React | Mature interactive UI ecosystem | Rendering, bundle size, accessibility |
+| Core API | Go or Rust; Python modular prototype acceptable | Typed concurrency and operational tooling | Risk/OMS p99, fault behavior, productivity |
+| Quant research | Python | Numerical and ML ecosystem | Determinism, lineage and reproducibility |
+| Strategy SDK | Python in sandbox initially | Quant authoring ergonomics | CPU/memory/network isolation |
+| Transactional store | PostgreSQL | Transactions and constraints | Contention, HA, backup/restore |
+| Cache | Redis or bounded in-process cache | Hot state and fanout | Staleness and invalidation |
+| Messaging | DB outbox initially; evaluate NATS/Kafka-compatible | Durable decoupling | Replay, ordering, throughput, operations |
+| Analytics | ClickHouse or PostgreSQL replica | Event/time-series queries | Query and retention profile |
+| Contracts | OpenAPI; Protobuf where useful | Typed API evolution | Compatibility and generation |
+| Observability | OpenTelemetry-compatible | Vendor-neutral telemetry | Cardinality and retention |
+
+## Reverse-engineering research targets
+- NautilusTrader: https://github.com/nautechsystems/nautilus_trader — inspect event model, clock, order state, portfolio, backtest/live parity and adapter boundaries.
+- QuantConnect LEAN: https://github.com/QuantConnect/Lean — inspect algorithm runtime, transaction handling, brokerage models and data normalization.
+- Freqtrade: https://github.com/freqtrade/freqtrade — inspect strategy lifecycle, protections, backtest and dry-run.
+- Hummingbot: https://github.com/hummingbot/hummingbot — inspect connector/executor separation, order tracking and async recovery.
+
+These are research references, not dependencies or certifications. Before reuse, review license, security advisories, dependency tree, test quality, maintenance and commit history. Prefer patterns over wholesale copying.
+
+## Benchmark plan
+Replay representative market data at expected peak and 3× burst; measure ingest-to-feature p50/p95/p99 and loss; run concurrent risk reservations at portfolio limit; inject delayed broker responses and duplicate fills; measure OMS contention and restart recovery; benchmark strategy sandbox limits; profile multi-panel chart rendering. Store dataset, environment, commit, config and raw results.
+
+No HFT, exchange co-location or guaranteed execution performance is claimed.
