@@ -1,5 +1,11 @@
 # Architecture Decision Records
 
+**Document ID:** AIRBASE-ARCH-ADR-REG-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed decision register; individual ADRs require owner approval before acceptance  
+**Owner:** System Architecture / Architecture Review Board  
+**Last reviewed:** 2026-12-24
+
 All decisions below are **Proposed** until reviewed and accepted by maintainers.
 
 ## ADR-001 — Modular domain architecture
