@@ -2,7 +2,10 @@
 
 **Document ID:** AIR-DATA-SCHEMA-001  
 **Version:** 1.2.0-proposed  
-**Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.
+**Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
+**Owner:** Data Platform / Domain Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
 
 ## 1. Persistence strategy
 - PostgreSQL: transactional authority for Airbase-owned risk reservations, order intents, state transitions, configuration and reconciliation. It does not replace the broker as authority for broker-side balances, positions, orders or fills.
