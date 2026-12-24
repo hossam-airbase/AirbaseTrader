@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.21.0-audit-in-progress  
+**Version:** 0.22.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -244,6 +244,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.19.0-audit-in-progress | 2026-12-24 | Reviews model integration, broker deployment/test gates, deterministic simulation, validation, performance SLOs, reference-engine research and supply-chain release controls. |
 | 0.20.0-audit-in-progress | 2026-12-24 | Reviews AI/notification indexes and notification contracts, aligns position alerts with AIR-EVT-POS-001..008, and records remaining research-reference status. |
 | 0.21.0-audit-in-progress | 2026-12-24 | Completes the initial P2 review of master/product/audit, frontend UX, market-data/instrument and roadmap/visual design documents. |
+| 0.22.0-audit-in-progress | 2026-12-24 | Records first-pass dispositions for all 136 baseline documents (70 P0, 38 P1, 22 P2) and distinguishes initial review coverage from full semantic approval. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -320,3 +321,12 @@ The recursive Markdown scan covered all 142 files on the current branch. It conf
 The duplicate ID was corrected by changing `SEVEN-DOMAIN-TRACEABILITY.md` to `AIRBASE-GOV-TRACE-7DOM-001`; `TRACEABILITY.md` retains `AIRBASE-GOV-TRACE-001`. Metadata was added to key canonical architecture, deployment, technology, data, broker, requirements, trading, operations, security, roadmap and current audit/compatibility artifacts. This is a partial remediation, not a claim that all 142 documents now satisfy metadata policy.
 
 **Next audit action:** complete the per-file metadata/authority/dependency/related-spec/problems/corrections/missing-information/tests/priority record, then expand automated metadata/ID validation to every controlled Markdown file while excluding explicitly classified contributor templates and generated/historical artifacts.
+
+
+## 17. Repository-wide first-pass coverage and remaining depth
+
+The initial inventory baseline contains 136 Markdown documents: 70 P0, 38 P1 and 22 P2. Each of the 136 baseline inventory rows now has a first-pass disposition; no row remains marked `NOT YET VERIFIED`. The current branch contains 142 Markdown files after the six independent engineering specifications were added and separately registered.
+
+**Interpretation:** a first-pass disposition is not the same as full line-by-line technical approval. Several rows explicitly record partial review, metadata-only correction, official-document verification without DEMO evidence, or owner approval still pending. The audit remains IN PROGRESS until each file's detailed authority/dependency/related-spec/findings/corrections/missing-information/test/priority record is complete, all cross-document definitions are reconciled, and required owners approve the canonical contracts.
+
+The current governance CI validates 42 required artifacts. AIR-AUD-009 remains PARTIALLY RESOLVED because metadata/ID validation has not yet been expanded to every controlled Markdown artifact. Full semantic link/diagram/model-checking, machine-readable API/event payload validation, PostgreSQL migration ordering and broker DEMO evidence remain open.
