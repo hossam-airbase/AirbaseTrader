@@ -374,3 +374,10 @@ See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md
 - **REQ-NOT-026** Replayed events shall be explicitly labelled, isolated from live alert routing and shall not trigger live audio or external escalation by default.
 
 Detailed specifications: [Notification architecture and event taxonomy](../operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md), [Priority, escalation and delivery](../operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md), [Audio alert catalog and mapping](../operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md), [Visual notification and accessibility](../operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md), and [Notification API and preference contracts](../operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md).
+
+
+## Interactive tool guidance and contextual help requirements
+
+- **HELP-001–020** define help identity coverage, accessible tooltip surfaces, contextual consequence explanations, onboarding/tutorial safety, independent server-side authorization, digest-bound confirmation, version/permission-aware search, shortcut safety, canonical links, content governance, inert content, AI source citation/no command authority, privacy-minimized telemetry, failure isolation, critical-warning availability, lifecycle controls and WCAG 2.2 AA.
+
+Detailed specification: [Interactive Tool Guidance and Contextual Help](../frontend/INTERACTIVE-TOOL-GUIDANCE-AND-CONTEXTUAL-HELP-SPEC.md).
