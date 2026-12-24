@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.5.0-audit-in-progress  
+**Version:** 0.6.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -228,6 +228,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.3.0-audit-in-progress | 2026-12-24 | Recorded risk-bypass/inferred-fill compatibility deviations and CI evidence for the expanded compatibility matrix. |
 | 0.4.0-audit-in-progress | 2026-12-24 | Added AIR-AUD-008 and registered the netting/hedging position lifecycle specification and D0 roadmap gate. |
 | 0.5.0-audit-in-progress | 2026-12-24 | Reconciled historical tree counts, corrected finding-ID namespace collision, and recorded concrete database/event/state traceability gaps. |
+| 0.6.0-audit-in-progress | 2026-12-24 | Updated DOC-002..008 dispositions after source-level TWAP/Python/event-store inspection, logical schema entity reconciliation and position event registration. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -252,13 +253,13 @@ Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown fi
 | ID | Updated status | Evidence / remaining work |
 |---|---|---|
 | AIR-AUD-001 | RESOLVED | Snapshot counts reconciled: historical review baseline `1100c8344f07bac5ce4cee179d200a242d692e7b` = 162 tree entries / 135 blobs / 130 Markdown; audit baseline `db7b5db9ba97fa6c8de99aeda71164d5af858e88` = 170 / 143 / 136; current branch = 176 / 149 / 142. Counts differ because baselines differ, not because the tree report is inconsistent. Finding-ID collision with the pre-existing DOC-001..010 series is resolved by the AIR-AUD namespace. |
-| AIR-AUD-002 | PARTIALLY RESOLVED | Pinned source report covers kernel, runtime, data, risk, execution, reconciliation, lifecycle and event-store call paths. Exact execution-algorithm inventory, detailed Python ABI/GIL/callback ownership, full test-source inspection and event-store crash-consistency review remain open. No third-party tests were run. |
-| AIR-AUD-003 | PARTIALLY RESOLVED | ADR-020 and component compatibility matrix define the proposed Rust/Python boundary. Actual build/FFI benchmark, thread ownership, async callback, GIL and crash-isolation evidence remain unverified; no final stack lock. |
-| AIR-AUD-004 | PARTIALLY RESOLVED — BLOCKED ON FIELD RECONCILIATION | AIR-DB-001 owns relational/ledger semantics; SCHEMA-SPECIFICATION owns canonical field-level logical schema and planned physical migration policy. Naming/shape mismatches remain: `broker_account` vs `broker_account_ref`, `oms_order` vs `orders`, `ems_order_attempt` vs `execution_attempt`, `position` vs `position_projection`; reconcile via explicit canonical mapping, not parallel table creation. Full FK, unique-key, currency and ledger posting review pending. |
-| AIR-AUD-005 | PARTIALLY RESOLVED | OMS/EMS state ownership is documented, and Risk/Portfolio boundaries are described. Full transition-to-event-to-schema-to-API-to-test traceability is not yet complete. `AIR-TRD-POSITION-STATE-001` proposes `position.opening/opened/partially_closed/closed` event names, while EVENT-CONTRACTS currently registers only `position.reconciled`; these must be registered or explicitly mapped before approval. |
+| AIR-AUD-002 | PARTIALLY RESOLVED | Source report now includes the built-in TWAP algorithm, parent/child dispatch through the reference RiskEngine, Python `unsendable` wrapper/callback paths, pinned PyO3/maturin/Python packaging metadata, bounded event-store writer, redb batch transaction, verifier and state-only replay. Remaining: custom algorithm plugin lifecycle, complete GIL/no-GIL and wheel matrix, power-loss/filesystem durability, and full backend/retention review. Test source names were inspected; no third-party tests were run. |
+| AIR-AUD-003 | PARTIALLY RESOLVED | ADR-020 and compatibility matrix define the proposed Rust/Python boundary. Pinned reference facts now include PyO3 0.30.1, maturin 1.15.0 and Python >=3.13,<3.16, plus single-thread/unsendable callback behavior. Airbase build/FFI benchmarks, supported ABI targets, callback isolation and crash tests remain unverified; no final stack lock. |
+| AIR-AUD-004 | PARTIALLY RESOLVED — FIELD MAPPING IMPROVED | AIR-DB-001 table names now align to `broker_account_ref`, `orders`, `execution_attempt`, `position_projection`, `reconciliation_discrepancy`, `audit_event` and `config_version`. SCHEMA-SPECIFICATION now includes environment profile, capability snapshot, position allocation/protection, portfolio snapshot, ledger account/transaction/entry, financing/commission facts and agent decision entities. Remaining: full FK/cardinality/index/retention mapping, source_fact_id polymorphism decision, per-currency double-entry fixtures, and physical migration/owner approval. |
+| AIR-AUD-005 | PARTIALLY RESOLVED | OMS/EMS/Risk/Portfolio ownership remains separated. Position lifecycle facts now map to registered `AIR-EVT-POS-001..008` event IDs, position-mode schema fields and POS-001..018 acceptance scenarios. Remaining: machine-readable event payloads, API/UI projections, all producer/consumer ownership, and complete transition-to-requirement-to-schema-to-test traceability. |
 | AIR-AUD-006 | OPEN | Repository CI verifies structural metadata, links and selected identifier/catalogue compatibility. It does not yet validate full OpenAPI payloads, event JSON Schemas/AsyncAPI, database migrations, generated diagrams or model-checked state machines. Current documentation CI pass is not evidence for those checks. |
 | AIR-AUD-007 | PARTIALLY RESOLVED | Exact release and commit pinned (`v2.0.0rc9`, `da6b57aefdd62b44f675e434ffcfefca7f4025dd`); tag reports unsigned/unverified. Final stable 2.0.x re-review, independent provenance verification and complete transitive license/SBOM review remain open. |
-| AIR-AUD-008 | PARTIALLY RESOLVED | Position lifecycle document adds netting/hedging/protection diagrams and 18 tests. Schema/event mappings, account-mode verification and Capital.com DEMO evidence remain open. No broker capability is inferred.
+| AIR-AUD-008 | PARTIALLY RESOLVED | Position lifecycle document adds netting/hedging/protection diagrams and 18 tests; it now maps to `position_projection` and `AIR-EVT-POS-001..008`. Account-mode verification, broker position-reference semantics, close-by-ID/reduce-only/protection capability and Capital.com DEMO evidence remain open. No broker capability is inferred.
 
 
 ## 13. Current branch and verification status
