@@ -35,7 +35,8 @@
 | risk_reservation | id, decision_id, account_ref, currency, amount, status, expiry, version | active reservation constraints and transactional locking | Risk |
 | orders | id, intent_id, env, account_ref, instrument, side, type, quantity, state, version, idempotency_key | unique env/account/key | OMS |
 | order_transition | id, order_id, from/to, reason, source, event_ref, occurred_at | append-only; order/time index | OMS |
-| execution_attempt | id, order_id, attempt_no, request_hash, state, broker_ref, submitted/resolved_at, adapter_version, capability_revision | unique order/attempt; immutable attempt identity | EMS |\n| execution_attempt_transition | id, execution_attempt_id, aggregate_version, from/to, reason, source, event_ref, occurred_at | append-only; unique attempt/version | EMS |
+| execution_attempt | id, order_id, attempt_no, request_hash, state, broker_ref, submitted/resolved_at, adapter_version, capability_revision | unique order/attempt; immutable attempt identity | EMS |
+| execution_attempt_transition | id, execution_attempt_id, aggregate_version, from/to, reason, source, event_ref, occurred_at | append-only; unique attempt/version | EMS |
 | broker_execution_fact | id, order_id nullable for external activity, account_ref, environment, broker_execution_ref, instrument, quantity, price, currency, fees/costs, broker_time, received_at, evidence_ref | unique broker/env/account/execution ref when stable; immutable; dedupe fingerprint fallback documented | EMS / Broker Reconciliation |
 | position_projection | id, account_ref, instrument, direction, quantity, average_price, stop/limit, broker_ref, state, as_of | unique broker position ref | Position |
 | reconciliation_run | id, env, account_ref, start/end, status, snapshot_ref | account/time index | Reconciliation |
