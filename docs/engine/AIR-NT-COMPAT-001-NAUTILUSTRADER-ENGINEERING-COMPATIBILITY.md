@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.1.0-compatibility-baseline  
+**Version:** 0.3.0-compatibility-source-verified  
 **Status:** Proposed normative compatibility target; owner approval and executable conformance evidence pending  
 **Reference:** NautilusTrader `v2.0.0rc9`, commit `da6b57aefdd62b44f675e434ffcfefca7f4025dd`  
 **Related evidence:** [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md)  
@@ -53,11 +53,11 @@ No major Airbase engine subsystem is declared COMPATIBLE in this baseline. All s
 | Actor | `crates/common/src/actor/` | EngineActor / Worker | typed subscriptions and bounded message handlers | ADAPTABLE | Explicit actor capability grants, mailbox bounds, timeout and isolation | NT-COMP-020 |
 | Component lifecycle | `crates/common/src/component.rs` | ComponentLifecycle | state transition contract | ADAPTABLE | Define restart/quarantine vs trading permission and durable state | NT-COMP-021 |
 | BacktestingEngine | `crates/backtest/src/engine.rs` | BacktestingEngine | deterministic input/replay/execution ports | ADAPTABLE | Shared canonical transitions; explicit model assumptions and experiment manifest | NT-COMP-022 |
-| Execution algorithms | `crates/trading/src/execution/` (full inventory pending) | ExecutionAlgorithmRuntime | constrained execution plan / child-order commands | INVESTIGATE | All child order dispatch remains behind Risk/OMS/EMS policy; prove parent-child accounting | NT-COMP-023 |
+| Execution algorithms | `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` | ExecutionAlgorithmRuntime | constrained execution plan / child-order commands | ADAPTABLE | Parent Strategy owns positions; child order submit routes through NT RiskEngine; Airbase requires per-child Risk Authority/OMS/EMS authorization and broker-confirmed cancel semantics | NT-COMP-023, 037, 038 |
 | Instrument model | `crates/model/src/instruments/` | InstrumentDefinition | decimal/tick/step/multiplier/currency/capabilities | ADAPTABLE | Preserve broker instrument identity and metadata version; never infer unsupported capability | NT-COMP-024 |
 | Reconciliation | `crates/execution/src/reconciliation/`, `crates/live/src/node/reconciliation.rs` | ReconciliationEngine | BrokerSnapshot, ExecutionFact, Discrepancy | ADAPTABLE | Broker evidence immutable; missing report UNKNOWN; stale snapshot cannot overwrite newer fills | NT-COMP-025–027 |
-| Persistence / event store | `crates/event_store/src/`, `crates/persistence/src/` | Event Ledger + Projection Store | Append-only envelope, snapshot and replay contract | INVESTIGATE | Verify atomicity, ordering, recovery, hash and retention; Airbase ledger remains authority | NT-COMP-028 |
-| Rust/Python bindings | `crates/*/src/python/`, PyO3 crate features | Airbase Python API / PyO3 boundary | versioned typed FFI | ADAPTABLE | ABI pinning, ownership, exception containment, batch boundary, GIL and process isolation | NT-COMP-029–031 |
+| Persistence / event store | `crates/event_store/src/{writer,backend/redb,verifier,replay}.rs`, `crates/persistence/src/` | Event Ledger + Projection Store | Append-only envelope, snapshot and replay contract | ADAPTABLE WITH OPEN DURABILITY QUALIFICATION | Bounded writer, durable watermark after batch commit, contiguous sequence, hash/index verification and state-only replay inspected; filesystem/power-loss and Airbase ledger durability remain unverified | NT-COMP-028, 040 |
+| Rust/Python bindings | `crates/trading/src/python/algorithm.rs`, `crates/common/src/python/`, `python/pyproject.toml`, workspace Cargo.toml | Airbase Python API / PyO3 boundary | versioned typed FFI | ADAPTABLE | Pinned NT PyO3 0.30.1/maturin 1.15.0/Python 3.13–3.15; unsendable wrapper and callback exception semantics are reference-specific; Airbase must independently define GIL, worker isolation, ABI and shutdown policy | NT-COMP-029–031, 039 |
 | Streaming / transport | common live/backing and adapter modules | Internal Transport | versioned event stream | INVESTIGATE | Distinguish delivery from durability; define ordering, replay, backpressure and reconnect | NT-COMP-032 |
 | Runtime monitoring | live runner, logging/tracing modules | Runtime Observability | health, lag, state and readiness | ADAPTABLE | Instrument per-component state, reconciliation lag, queue depth and exposure uncertainty | NT-COMP-033 |
 
@@ -160,6 +160,10 @@ All tests below are required specifications; none is claimed executed.
 | NT-COMP-031 | ABI/build matrix | Supported Python/Rust target matrix | Reproducible wheel/build metadata; unsupported targets fail explicitly |
 | NT-COMP-032 | Streaming resilience | Disconnect, duplicate, gap, reorder and backpressure | Gap is detected; replay/resync works; no silent financial event loss |
 | NT-COMP-033 | Observability | Inject component and queue faults | Readiness, health, lag, freshness and exposure uncertainty are visible and alertable |
+| NT-COMP-037 | Execution algorithm authority boundary | Parent order plus spawned child orders; attempt direct dispatch and local cancel edge cases | Every child is independently risk-authorized and enters OMS/EMS; local cancel cannot be presented as broker cancellation |
+| NT-COMP-038 | TWAP schedule and recovery | Fixed horizon/interval, precision, remainder, timer stop/resume and submit failure fixtures | Exact parent quantity conservation; deterministic child schedule; no child loss or duplicate after failure |
+| NT-COMP-039 | Python execution-algorithm callback boundary | Callback exceptions, weakref lifetime, exclusive borrow, thread-affinity and shutdown fixtures | No unsafe cross-thread access; exception policy explicit; engine financial state remains consistent |
+| NT-COMP-040 | Event-store durable acknowledgement and corruption | Writer backpressure, batch commit, abrupt drop, seal, gap/hash/index corruption and snapshot-tail replay | Acknowledged high watermark only after commit; failed writer halts; corruption is detected; replay performs no external side effect |
 
 ### Differential comparison algorithm
 
@@ -190,7 +194,7 @@ Any new difference discovered in testing must be added here; unexplained diverge
 
 - [ ] Exact NautilusTrader release and commit pinned in test manifests.
 - [ ] Airbase interface versions and supported subset approved.
-- [ ] All 36 differential tests implemented in a separate conformance harness.
+- [ ] All 40 differential tests implemented in a separate conformance harness.
 - [ ] No test result claimed without artifact, command, environment and commit.
 - [ ] Every deviation classified intentional, accepted adaptation, defect or open.
 - [ ] Risk, OMS, EMS, Portfolio and reconciliation owners approve mappings.
@@ -231,3 +235,4 @@ Additional required tests:
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0-compatibility-safety | 2026-12-24 | Added explicit no-risk-bypass, inferred-fill authority and snapshot correction constraints with three additional differential tests. |
+| 0.3.0-compatibility-source-verified | 2026-12-24 | Added source-verified execution-algorithm, Python callback and event-store conformance requirements; corrected pinned source paths and expanded the differential suite to 40 tests. |
