@@ -1,7 +1,7 @@
 # Model Integration Specification
 
 **Document ID:** AIRBASE-AI-MODEL-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Provider-neutral integration contract  
 **Owner:** AI Platform / Model Runtime  
 **Last reviewed:** 2026-12-24
@@ -47,3 +47,10 @@ Capture model/provider revision, adapter, prompt digest, tool schemas, sampling 
 ## 8. Acceptance
 
 Provider contract tests; timeout/cancel; malformed structured output; model revision drift; region/classification routing; secret-redaction tests; provider outage; rate/cost limits; fallback equivalence; retention-policy review; and rollback verification.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds owner/review metadata and explicitly states model outputs cannot be broker truth, position state or authorization. |
