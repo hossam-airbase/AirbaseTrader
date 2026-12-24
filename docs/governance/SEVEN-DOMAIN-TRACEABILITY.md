@@ -194,6 +194,18 @@ Every requirement must map to an implementation PR, exact test, CI run, broker s
 Requirements map to the frontend package under docs/frontend. Screen completion requires exact implementation PR, API/event schema version, accessibility and security evidence, E2E run and source commit.
 
 
+## Notification engineering traceability addendum
+
+| Requirement group | Domains | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-NOT-001–008 | I, III–VII | Event adapters, classification, notification store, fanout, audio renderer, inbox, escalation | NotificationEvent, Notification, DeliveryAttempt, NotificationPolicyDecision | semantic mapping, source authority, durable persistence, dedupe, P0 route, channel failure, accessibility |
+| REQ-NOT-009–012 | I, VI, VII | Deep-link resolver, preference service, replay controller, policy engine, observability | DeepLinkResolution, NotificationPreference, ReplayMarker, DeliveryStatus | authorization-at-navigation, preference safety, replay silence, failure isolation |
+| REQ-NOT-013–020 | I, III–VII | Outbox consumers, provenance validator, taxonomy registry, recipient resolver, grouping, acknowledgement and incident projection | CanonicalNotificationEvent, NotificationGroup, Acknowledgement, ResolutionEvent | schema/provenance, stage-state, idempotency, scope-negative tests, fill preservation, ack-vs-resolution |
+| REQ-NOT-021–026 | I, VI, VII | Preference API, audio catalogue, visual inbox, notification API/stream, retry/DLQ, replay policy | PreferenceDocument, SoundCatalogEntry, OpenAPI/JSON Schema, StreamCursor, DeliveryAttempt | optimistic concurrency, critical override, asset license, WCAG, cursor resume, backpressure, replay isolation |
+
+Every requirement maps to an owning component, API/event schema, automated test and retained evidence artifact. Notification records are not proof that the underlying trade event occurred; source-domain and broker/accounting evidence remains authoritative.
+
+
 ## Security, quality and operations traceability addendum
 
 | Requirement group | Domains | Components | Contracts/evidence | Minimum verification |
