@@ -42,3 +42,21 @@ This is a proposed direction recorded in ADR-010, not a locked technology decisi
 ## Production technology qualification gate
 
 The technology matrix above is a candidate shortlist, not an approved bill of materials. All selection and introduction decisions must comply with [Production Software Engineering Standards](../engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md): document workload, compare alternatives (including retaining the current design), prototype and benchmark on representative workloads, assess security/license/dependencies and operational burden, and record an approved ADR with migration and exit strategy. The [Production Engineering Reference Research](../research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md) governs component-level evaluation of NautilusTrader, LEAN, Freqtrade and Hummingbot. No candidate is adopted merely because it is popular or used by a reference project.
+
+
+## NautilusTrader v2 source-review impact
+
+A pinned source-level review is recorded in [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md): `v2.0.0rc9`, commit `da6b57aefdd62b44f675e434ffcfefca7f4025dd`. Normative Airbase compatibility requirements are in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
+
+The review supports the architectural plausibility of a Rust-native kernel with Python bindings for selected quant/strategy surfaces. It does **not** prove that Airbase's proposed architecture is implementation-compatible, that all desired Python APIs are available, or that the release candidate is production-qualified. NautilusTrader v2.0.0rc9 is a release candidate; re-review final stable 2.0.x before locking technology.
+
+Required qualification before selecting Rust/PyO3/maturin:
+- Benchmark single-owner event processing, queue handoff, cache access, serialization and FFI batch sizes using representative Airbase workloads.
+- Prove Python/Rust ownership, callback re-entry, exception/panic containment, cancellation, shutdown and ABI compatibility.
+- Verify the actual concurrency model; do not share `Rc<RefCell<...>>`-style objects across threads.
+- Keep untrusted strategy workers process-isolated and deny broker credentials/mutation ports.
+- Evaluate event-store durability separately from MessageBus and cache semantics.
+- Preserve Risk Authority's cross-worker atomic reservations and OMS/EMS separation as Airbase-specific requirements.
+- Complete dependency SBOM, transitive license and security review before any runtime dependency adoption.
+
+**Current decision:** ADAPT the relevant architecture patterns; do not adopt NautilusTrader as a dependency or copy source code under this decision. Technology status remains candidate/proposed pending approved benchmark ADR and legal/security review.
