@@ -1,7 +1,7 @@
 # Documentation Governance and Cross-Artifact Consistency Standard
 
 **Document ID:** AIRBASE-GOV-DOC-001  
-**Version:** 1.1.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed governance standard; adoption and enforcement evidence pending  
 **Owner:** Engineering Governance / System Architecture  
 **Last reviewed:** 2026-12-24  
@@ -20,7 +20,7 @@ This standard supplements, and does not override, the system safety invariants, 
 
 The terms MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are normative.
 
-Every controlled artifact MUST declare: title, stable document ID, semantic version, status, owner, last-reviewed date, canonical authority (if derivative), applicable product/release baseline, and change history or Git history reference.
+Every controlled artifact MUST declare: title, stable document ID, semantic version, artifact status, owner, last-reviewed date, canonical authority (if derivative), applicable product/release baseline, and change history or Git history reference. A capability specification or document making implementation/operational claims MUST also declare capability maturity and link evidence; this is separate from artifact status.
 
 Allowed statuses:
 - **Draft:** incomplete and not approved for implementation.
@@ -32,6 +32,18 @@ Allowed statuses:
 - **Retired:** no longer valid; retained for historical traceability.
 
 Status is not inferred from a green CI run. A specification can be Approved without being Implemented; implementation can exist without being Verified.
+
+### 2.1 Capability maturity (independent of artifact status)
+
+Capability maturity describes the state of the product capability, not the review lifecycle of the document:
+- **Specified:** requirements, interfaces, state transitions and acceptance criteria are documented; no implementation claim is implied.
+- **Implemented:** code/configuration exists at a named commit; no test-success claim is implied.
+- **Tested:** identified automated tests executed and passed against the named commit/build; test run and environment are linked.
+- **Integrated:** required services/adapters/contracts are connected and integration/contract tests passed; evidence is linked.
+- **Operational:** deployed in a named supported environment with health, monitoring, recovery and runbook evidence.
+- **Production-approved:** all applicable release gates passed with independent Engineering, Risk, Security and Operations approval and explicit operator LIVE activation where applicable.
+
+Maturity MUST NOT be promoted by document approval, a green documentation-only CI run, a planned test, a test name found in third-party source, or an unverified broker statement. The highest claimed maturity is limited by the weakest mandatory dependency and evidence gate.
 
 ## 3. Source-of-truth hierarchy
 
@@ -248,3 +260,4 @@ The following remain explicitly **pending**, not passed: OpenAPI request/respons
 **Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
 
 | 1.1.0-proposed | 2026-12-24 | Establishes finding-ID namespace isolation and cross-register traceability requirements. |
+| 1.2.0-proposed | 2026-12-24 | Separates artifact lifecycle status from evidence-backed capability maturity and defines promotion criteria. |
