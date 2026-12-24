@@ -3,8 +3,8 @@
 **Document ID:** AIRBASE-QUANT-SDK-001  
 **Version:** 1.0.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
-**Owner:** Trading & Quantitative Engineering  
-**Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
+**Owner:** Strategy Runtime / Quantitative Engineering  
+**Last reviewed:** 2026-12-24  **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
 
 ## 1. Purpose and authority boundary
 
@@ -14,7 +14,7 @@ Define a broker-neutral, deterministic authoring/runtime contract for strategies
 
 ## 2. Domain model and lifecycle
 
-on_start(context), on_market_event(event, context), on_bar(bar, context), on_timer(timer, context), on_position_event(event, context), on_stop(reason, context). Hooks are deterministic for identical ordered inputs, config, state and SDK version. No ambient clock, network, filesystem, environment secrets, arbitrary thread creation or nondeterministic randomness; inject Clock, seeded RNG and approved data ports.
+on_start(context), on_market_event(event, context), on_bar(bar, context), on_timer(timer, context), on_position_event(event, context) — read-only canonical position facts from AIR-EVT-POS-001..008; no position mutation API, on_stop(reason, context). Hooks are deterministic for identical ordered inputs, config, state and SDK version. No ambient clock, network, filesystem, environment secrets, arbitrary thread creation or nondeterministic randomness; inject Clock, seeded RNG and approved data ports.
 
 Lifecycle transitions SHALL be explicit, versioned, validated and audited. Each aggregate has a stable identifier, optimistic concurrency version, created/updated timestamps, producer/actor identity, environment/account scope where relevant, correlation and causation IDs, and immutable transition history. Rejected transitions return a stable machine-readable reason and do not partially mutate state.
 
