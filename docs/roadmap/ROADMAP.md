@@ -1,5 +1,11 @@
 # Dependency-Driven Implementation Roadmap
 
+**Document ID:** AIRBASE-ROADMAP-001  
+**Version:** 1.0.0-proposed  
+**Status:** In progress; schedule and exit gates depend on verified engineering evidence  
+**Owner:** Engineering Program / System Architecture  
+**Last reviewed:** 2026-12-24
+
 Advance by evidence gates, not calendar optimism.
 
 ## M0 — Repository and architecture foundation
