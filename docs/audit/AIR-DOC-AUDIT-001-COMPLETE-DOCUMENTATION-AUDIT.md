@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.9.0-audit-in-progress  
+**Version:** 0.10.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -260,7 +260,7 @@ Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown fi
 | AIR-AUD-003 | PARTIALLY RESOLVED | ADR-020 and compatibility matrix define the proposed Rust/Python boundary. Pinned reference facts now include PyO3 0.30.1, maturin 1.16.0 and Python >=3.13,<3.16, plus single-thread/unsendable callback behavior. Airbase build/FFI benchmarks, supported ABI targets, callback isolation and crash tests remain unverified; no final stack lock. |
 | AIR-AUD-004 | PARTIALLY RESOLVED — FIELD MAPPING IMPROVED | AIR-DB-001 and SCHEMA-SPECIFICATION now share canonical table names and aligned key fields for broker account, orders, execution attempts, broker facts, position projections, ledger, and reconciliation. The schema includes environment profile, capability snapshot, allocation/protection, portfolio snapshot, ledger account/transaction/entry, financing/commission facts and agent decisions. Remaining: complete FK/cardinality/index/retention review, explicit typed source-fact reference design, per-currency golden fixtures, and physical migration/owner approval. |
 | AIR-AUD-005 | PARTIALLY RESOLVED | OMS/EMS/Risk/Portfolio ownership remains separated. Position lifecycle facts now map to registered `AIR-EVT-POS-001..008` event IDs, position-mode schema fields and POS-001..018 acceptance scenarios. Remaining: machine-readable event payloads, API/UI projections, all producer/consumer ownership, and complete transition-to-requirement-to-schema-to-test traceability. |
-| AIR-AUD-006 | OPEN | Repository CI verifies structural metadata, links and selected identifier/catalogue compatibility. It does not yet validate full OpenAPI payloads, event JSON Schemas/AsyncAPI, database migrations, generated diagrams or model-checked state machines. Current documentation CI pass is not evidence for those checks. |
+| AIR-AUD-006 | PARTIALLY RESOLVED | Current branch documentation integrity and Airbase CI pass. `check_docs.py` validates 42 required artifacts, 212 requirement definitions, 44 canonical event types, 24 service names and 19 public routes; `check_contract_compatibility.py` reports 0 removed/renamed, 7 added event types and 11 added logical schema entities; `check_doc_impact.py` passes 31 changed files. Pending: full OpenAPI payload compatibility, machine-readable event JSON Schema/AsyncAPI, physical migration ordering/checksums, generated diagram conformance and model-checked state machines. |
 | AIR-AUD-007 | PARTIALLY RESOLVED | Latest published prerelease pinned (`v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772`); annotated tag object reports unsigned/unverified. Final stable 2.0.x re-review, independent provenance verification and complete transitive license/SBOM review remain open. |
 | AIR-AUD-008 | PARTIALLY RESOLVED | Position lifecycle document adds netting/hedging/protection diagrams and 18 tests; it now maps to `position_projection` and `AIR-EVT-POS-001..008`. Account-mode verification, broker position-reference semantics, close-by-ID/reduce-only/protection capability and Capital.com DEMO evidence remain open. No broker capability is inferred. |
 
@@ -284,3 +284,17 @@ Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown fi
 | AIR-AUD-008 | High | Existing OMS/EMS and ITME documents did not define complete independent netting and hedging position lifecycle state machines. | Initial review found order/attempt diagrams but no netting/hedging aggregation state machines. | Canonical position lifecycle spec created; netting/hedging/protection/partial/full close/correction/reconciliation diagrams added; event IDs and schema mapping registered; broker mode verification remains open. | PARTIALLY RESOLVED |
 
 Created `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md` with four state diagrams and 18 acceptance tests. The document is proposed; broker capability, event registry and database constraints remain unverified. The position specification is now registered in `docs/README.md` and linked from the ITME position-management specification.
+
+
+## 15. Latest CI evidence and remaining automated governance gaps
+
+Verified on branch head `fd1751184fb49ca35c3dae0ba2798a54a18329c3`:
+
+| Workflow | Run ID | Result | Evidence |
+|---|---:|---|---|
+| Documentation integrity | 51653519331 | PASS | `scripts/check_docs.py`; 42 required artifacts, 212 requirement definitions, 44 canonical event types, 24 services, 19 public routes |
+| Airbase CI | 51653519346 | PASS | Repository policy PASS; documentation integrity PASS; API route compatibility 0 removed/0 added; event catalogue 0 removed/renamed and 7 added; logical schema 0 removed/renamed and 11 added; PR impact validation PASS for 31 files |
+
+The CI job explicitly reports these gates as PENDING: PostgreSQL migration ordering because the migration root is not implemented; API payload-level compatibility because no approved OpenAPI baseline exists; event payload compatibility because machine-readable JSON Schema/AsyncAPI definitions are absent. No application runtime tests, NautilusTrader tests, broker DEMO tests or performance benchmarks were run.
+
+| 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades DOC governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
