@@ -8,9 +8,9 @@
 
 ## 1. Purpose
 
-Define the executable verification, test environments, deployment process, operational evidence and release controls required to take the Capital.com adapter from a protected read-only DEMO integration to separately approved DEMO execution and, eventually, LIVE operation.
+Define the executable verification, test environments, deployment process, operational evidence and release controls required to take the Capital.com adapter from a protected DEMO discovery integration with an Airbase-enforced read-only method/path allowlist to separately approved DEMO execution and, eventually, LIVE operation.
 
-This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
+Capital.com does not document a separate read-only API-key privilege class; the discovery profile is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
 
 ## 2. Mandatory invariants
 
