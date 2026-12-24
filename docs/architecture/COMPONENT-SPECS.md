@@ -1,7 +1,7 @@
 # Component Specifications and Responsibility Matrix
 
 **Document ID:** AIR-ARCH-COMP-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed for architecture review
 
 ## Design rules
