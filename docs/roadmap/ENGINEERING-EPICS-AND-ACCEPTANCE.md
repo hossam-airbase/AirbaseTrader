@@ -1,0 +1,156 @@
+# Engineering Epics, Dependencies and Acceptance Gates
+
+**Document ID:** AIRBASE-DELIVERY-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed delivery baseline  
+**Purpose:** Turn the seven-domain architecture into an ordered, verifiable implementation backlog.
+
+## 1. Delivery principles
+
+- Build a modular core before extracting independently deployable services.
+- Implement contracts and invariants before UI breadth or strategy count.
+- Keep broker discovery read-only until identity, environment isolation, secrets and audit controls pass.
+- DEMO execution is a gated capability, not a default.
+- LIVE execution is unavailable until independent release approval and exact-evidence gates pass.
+- Every epic produces code, tests, documentation, telemetry and a rollback/runbook artifact.
+- A green CI run is necessary but not sufficient for financial correctness.
+
+## 2. Dependency graph
+
+```mermaid
+flowchart TD
+  E0[E0 Repository governance and reproducible workspace] --> E1[E1 Domain model and event kernel]
+  E1 --> E2[E2 Persistence, audit and replay]
+  E2 --> E3[E3 Identity, policy and secrets]
+  E3 --> E4[E4 Risk authority and atomic reservation]
+  E4 --> E5[E5 Read-only broker adapter and account discovery]
+  E5 --> E6[E6 OMS/EMS and reconciliation]
+  E6 --> E7[E7 Position projection and ITME]
+  E4 --> E8[E8 Strategy SDK and isolated fleet]
+  E8 --> E9[E9 Mission control and allocation]
+  E7 --> E10[E10 Backtest/simulation/analytics]
+  E9 --> E11[E11 Operator workstation and AI governance]
+  E10 --> E12[E12 DEMO soak, security and recovery]
+  E11 --> E12
+  E12 --> E13[E13 Independent LIVE release gate]
+```
+
+## 3. Epics
+
+### E0 — Repository governance and reproducible workspace
+**Domains:** VI, VII  
+**Deliverables:** pinned toolchains; deterministic builds; lint/type/test gates; dependency policy; CODEOWNERS/review policy; SBOM and provenance workflow; branch protection/ruleset evidence.  
+**Acceptance:** clean checkout builds with documented commands; CI checks exact PR head; dependency changes produce license/security review; release artifacts map to source commit.  
+**Blocked by:** none.
+
+### E1 — Domain model and event kernel
+**Domains:** I–VII  
+**Deliverables:** canonical IDs/decimals/instruments; aggregate versioning; injected clock; event envelope; command validation; state machines; in-process modular message bus.  
+**Acceptance:** deterministic replay fixture; invalid transitions rejected; schema compatibility tests; no floating-point money/quantity arithmetic in authoritative domain calculations.  
+**Depends on:** E0.
+
+### E2 — Persistence, audit and replay
+**Domains:** VI, IV, V, VII  
+**Deliverables:** transactional persistence; outbox/inbox; append-only audit; evidence references; correction/compensation records; backup/restore; replay CLI.  
+**Acceptance:** crash between transaction and publish cannot lose committed event; duplicate delivery is idempotent; restore/replay yields explainable state; corrections preserve original facts.  
+**Depends on:** E1.
+
+### E3 — Identity, policy and secrets
+**Domains:** I, V, VI  
+**Deliverables:** human/service identities; RBAC/ABAC; environment scoping; deny-by-default tool gateway; secret vault; credential rotation; break-glass audit.  
+**Acceptance:** strategy and AI identities cannot access secrets or broker network; DEMO/LIVE identities are isolated; policy grants expire and revoke.  
+**Depends on:** E2.
+
+### E4 — Risk authority and atomic reservation
+**Domains:** V, I  
+**Deliverables:** pre-trade risk API; sizing; portfolio exposure; drawdown; margin and concentration; risk reservation ledger; kill/circuit controls.  
+**Acceptance:** concurrent stress tests never exceed configured budget; stale/missing inputs fail closed; risk denial cannot be bypassed; reservation expiry reconciles broker state.  
+**Depends on:** E3.
+
+### E5 — Read-only broker adapter and account discovery
+**Domains:** IV, VI  
+**Deliverables:** Capital.com read-only adapter; instrument/account capability records; session lifecycle; rate-limit handling; normalized errors; audit.  
+**Acceptance:** operator explicitly selects account; environment/account visible in every screen/log; no account lifecycle operations exposed; DEMO account and LIVE account remain untouched; capabilities marked verified only after contract evidence.  
+**Depends on:** E3; risk authority available for subsequent execution.
+
+### E6 — OMS/EMS and reconciliation
+**Domains:** IV, V  
+**Deliverables:** canonical orders; authorization binding; idempotency; broker adapter write path; order state machine; fills; position reconciliation; external activity handling.  
+**Acceptance:** ambiguous submit cannot duplicate; partial fills and cancel races pass; broker truth reconciles after reconnect; unsupported capability fails closed.  
+**Depends on:** E4, E5.
+
+### E7 — Position projection and ITME
+**Domains:** V, IV, II, VII  
+**Deliverables:** thesis contract; position context; management proposal; protection planner; partial/full exit; position journal; residual risk calculation.  
+**Acceptance:** ITME cannot execute; all proposals expire and carry evidence; hard gates dominate scores; broker-confirmed flatness required; tests cover stop reject, gap and partial close.  
+**Depends on:** E6.
+
+### E8 — Strategy SDK and isolated fleet
+**Domains:** III, II, V  
+**Deliverables:** strategy contract; worker supervisor; signed artifact; sandbox/resource limits; TradeIntent Gateway; strategy lifecycle.  
+**Acceptance:** worker has no broker credentials; intent schema/scope validation; crash and runaway rate quarantine; central position management unaffected.  
+**Depends on:** E1, E4.
+
+### E9 — Mission control and allocation
+**Domains:** I, III, V  
+**Deliverables:** mission state machine; fleet registry/orchestration; capital hierarchy; operator approval; mission termination procedure.  
+**Acceptance:** no mission exceeds parent allocation; approval checks artifact/account/environment/policy; termination does not abandon positions or disable broker account.  
+**Depends on:** E4, E8.
+
+### E10 — Backtest, simulation and mission analysis
+**Domains:** VII, II, IV, V  
+**Deliverables:** deterministic historical replay; execution/cost models; walk-forward evaluation; attribution; data manifests; model/strategy evaluation.  
+**Acceptance:** no lookahead; fees/spread/slippage/financing included; experiment reproducible by digest; backtest cannot access LIVE endpoints.  
+**Depends on:** E1, E2, E7.
+
+### E11 — Workstation and AI governance
+**Domains:** I, VI, VII  
+**Deliverables:** Command Center, Mission Control, Fleet, Position, Risk, Execution and Incident views; AI registry/context/tool gateway/evaluation.  
+**Acceptance:** account/environment/risk/protection status visible; UI distinguishes broker fact from estimate; AI cannot change risk, permissions or LIVE state; operator overrides audited.  
+**Depends on:** E3, E7, E9, E10.
+
+### E12 — DEMO soak, security and recovery
+**Domains:** all  
+**Deliverables:** controlled DEMO deployment; fault injection; incident runbooks; DR drill; penetration/dependency review; execution quality report.  
+**Acceptance:** agreed soak duration and workload passed; zero unresolved critical/high findings; reconciliation and restore drills passed; all discrepancies resolved; operator approval recorded.  
+**Depends on:** E6–E11.
+
+### E13 — Independent LIVE release gate
+**Domains:** all  
+**Deliverables:** release dossier; independent review; account/environment confirmation; explicit human authorization; rollback and emergency procedures.  
+**Acceptance:** all LIVE gates in RELEASE-AND-REAL-CAPITAL-GATES.md passed against exact commit, configuration, infrastructure and broker capability evidence. No AI or CI workflow may self-authorize LIVE.  
+**Depends on:** E12.
+
+## 4. Work item definition of done
+
+Each implementation issue/PR must include:
+- domain owner and epic ID;
+- requirement IDs and traceability links;
+- architecture/API/event/schema impact;
+- threat and permission impact;
+- deterministic unit/property/state-machine tests;
+- integration/contract tests where boundaries change;
+- fault-injection evidence for financial workflows;
+- logs/metrics/traces and alert changes;
+- migration, rollback and recovery procedure;
+- exact commit and CI run evidence;
+- docs and ADR updates.
+
+## 5. Release status vocabulary
+
+`Specified` means written requirements exist. `Implemented` means code exists. `Tested` means relevant tests passed. `Integrated` means components operate together. `Operational` means deployed with runbooks/monitoring and observed evidence. `Production-approved` requires independent approval and all release gates. Never collapse these statuses.
+
+## 6. Initial execution order
+
+1. Verify repository policy and CI on the exact PR head.
+2. Complete E0 governance and workspace.
+3. Build E1/E2 core, persistence and immutable replay.
+4. Complete E3 identity, policy and secrets.
+5. Complete E4 deterministic risk authority.
+6. Deploy E5 read-only DEMO discovery and verify operator-selected account.
+7. Complete E6 OMS/EMS and reconciliation.
+8. Complete E7 ITME and position protection.
+9. Complete E8/E9 strategy fleet and mission control.
+10. Complete E10/E11 research, workstation and AI.
+11. Complete E12 DEMO soak/security/recovery.
+12. Only then assess E13 LIVE approval.
