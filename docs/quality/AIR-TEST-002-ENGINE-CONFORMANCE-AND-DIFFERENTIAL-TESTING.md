@@ -1,7 +1,7 @@
 # AIR-TEST-002 — Engine Conformance and Differential Testing Specification
 
 **Document ID:** AIR-TEST-002  
-**Version:** 0.1.0-conformance-baseline  
+**Version:** 0.2.0-rc11-conformance  
 **Status:** Proposed test specification; implementation and execution evidence pending  
 **Authority:** Defines engine conformance, safety, recovery and NautilusTrader differential verification. Test execution is recorded separately with exact commit, command, environment and artifacts.  
 **Related:** `docs/quality/VALIDATION-STRATEGY.md`, `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`.
@@ -124,8 +124,8 @@ status: NOT_RUN
 airbase_commit: <sha>
 reference_engine:
   repository: https://github.com/nautechsystems/nautilus_trader
-  release: v2.0.0rc9
-  commit: da6b57aefdd62b44f675e434ffcfefca7f4025dd
+  release: v2.0.0rc11
+  commit: 94490f6e9c61db83253c19a082f45c4ab1079772
 environment: <OS/arch/runtime>
 command: <exact-command>
 started_at: <UTC>
@@ -157,3 +157,5 @@ The current compatibility baseline is NautilusTrader v2.0.0rc11 commit `94490f6e
 | NT-COMP-041 | Reconciliation snapshot and netting replay | Replayed fills already covered by snapshots are not applied twice; synthetic reconciliation adjustments never become broker-confirmed execution facts. |
 
 **Evidence limitation:** These are specification-level cases. NautilusTrader and Airbase test suites were not executed in this audit.
+
+| 0.2.0-rc11-conformance | 2026-12-24 | Re-pins the differential test baseline to NautilusTrader v2.0.0rc11 and adds NT-COMP-037..041 source-verified cases. |
