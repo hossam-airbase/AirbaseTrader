@@ -1,7 +1,7 @@
 # Quantitative Reference-Engine Component Mapping
 
 **Document ID:** AIRBASE-RESEARCH-QUANT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Preliminary component mapping; NautilusTrader RC11 source review completed; LEAN/Freqtrade/Hummingbot pinned-source/test audits pending  
 **Owner:** Quantitative Architecture / Research Engineering  
 **Last reviewed:** 2026-12-24  
@@ -94,3 +94,10 @@ Strategies and AI agents cannot reach broker credentials or mutation endpoints. 
 | Representative benchmarks | OPEN |
 | Airbase interface spikes | OPEN |
 | Adoption | None |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Updates NautilusTrader source status to RC11 inspected; LEAN/Freqtrade/Hummingbot audits remain pending. |
