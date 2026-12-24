@@ -1,7 +1,7 @@
 # AIR-DB-001 — Unified Trading Database and Financial Ledger Specification
 
 **Document ID:** AIR-DB-001  
-**Version:** 0.2.0-unified-model  
+**Version:** 0.3.0-unified-model  
 **Status:** Proposed canonical integrated database/ledger design; schema-owner and accounting-owner approval pending  
 **Authority:** Defines entity relationships, ledger semantics, integrity invariants and transaction boundaries. Canonical table names and field-level logical schema remain governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
 **Related:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/quant/RISK-ENGINE-SPECIFICATION.md`.
@@ -49,7 +49,7 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 | Entity / table | Key attributes | Relationships and constraints |
 |---|---|---|
 | `broker_account_ref` | id, broker_code, environment, external_account_ref_encrypted/hash, label, capability_version, verification_state | Unique (broker_code, environment, external_ref_hash); environment immutable; no lifecycle mutation API |
-| `environment_profile` | id, environment, endpoint_profile, credential_ref, enabled_permission | Unique environment/profile; secret reference only; permission is independent of broker account existence |
+| `environment_profile` | id, environment, endpoint_profile, credential_secret_ref, connection_policy_ref | Unique environment/profile; secret reference only; profile does not grant trading permission or alter broker account lifecycle |
 | `instrument` | id, canonical_symbol, asset_class, quote/base/settlement_currency, price_scale, quantity_scale | Unique canonical identity; validated precision |
 | `broker_instrument` | id, broker_account_id, instrument_id, external_epic, capability_snapshot_id | Unique (broker_account_id, external_epic); instrument mapping versioned |
 | `instrument_capability_snapshot` | id, instrument_id, broker_account_id, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size | Immutable evidence; no capability inferred from another broker/account |
@@ -65,8 +65,9 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 | `position_allocation` | id, position_id, strategy_version_id, intent_id, allocated_quantity, allocation_version | Sum allocations cannot exceed reconciled position quantity absent explicitly modeled external/unallocated quantity |
 | `protection_order` | id, position_id, oms_order_id, protection_type, trigger_price, quantity, state, broker_ref | Position/order FK; broker capability evidence required; protection is not presumed active until broker confirmation |
 | `portfolio_snapshot` | id, account_id, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | Immutable snapshot; source and as-of mandatory |
+| `ledger_account` | id, account_id, environment, account_code, currency, account_class | Unique scoped account_code/currency; chart-of-accounts versioned |
 | `ledger_transaction` | id, account_id, environment, transaction_type, source_fact_id, effective_at, recorded_at, currency, status, correction_of | Immutable posting batch; source fact or authorized internal adjustment required |
-| `ledger_entry` | id, transaction_id, account_id, ledger_account, debit, credit, currency, instrument_id, position_id | Debit/credit balance per currency and transaction; posted entries immutable |
+| `ledger_entry` | id, transaction_id, account_id, ledger_account, debit, credit, currency, instrument_id, position_id | Exactly one positive debit or credit per entry; transaction balances per currency; posted entries immutable |
 | `financing_fact` | id, account_id, position_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | Immutable; dedupe broker reference |
 | `commission_fact` | id, execution_fact_id, amount, currency, broker_reference, raw_evidence_ref | Immutable; execution FK; multiple fee components allowed |
 | `reconciliation_run` | id, account_id, environment, scope, started_at, completed_at, broker_as_of, status, adapter_version | Immutable run metadata; unique idempotent run key |
@@ -76,6 +77,10 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 | `config_version` | id, scope, version, config_digest, schema_version, approved_by, activated_at | Unique (scope, version); immutable after activation |
 
 ## 5. Core relational and accounting invariants
+
+- Ledger posting is double-entry: for each posted transaction and currency, total debits equal total credits; each entry has exactly one positive side and zero on the other. A transaction cannot be marked POSTED unless this invariant holds.
+- Ledger account identity, account currency and account/environment scope are immutable after first posting; corrections use linked compensating transactions.
+- `account_id` in this conceptual model refers to the canonical `broker_account_ref.id` / scoped account reference, not a broker-supplied raw account identifier.
 
 1. Every `trade_intent` references one immutable `strategy_version`, account, environment and instrument capability snapshot.
 2. A risk-approved intent has a committed `risk_reservation` in the same transaction as the approval result; no EMS dispatch may occur without both.
