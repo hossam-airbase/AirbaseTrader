@@ -1,7 +1,7 @@
 # Database and Persistence Specification
 
 **Document ID:** AIR-DATA-SCHEMA-001  
-**Version:** 2.1.0-proposed  
+**Version:** 2.2.0-proposed  
 **Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
 **Owner:** Data Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -41,7 +41,7 @@
 | execution_attempt | id, order_id, attempt_no, request_hash, state, broker_ref, submitted/resolved_at, adapter_version, capability_revision | unique order/attempt; immutable attempt identity | EMS |
 | execution_attempt_transition | id, execution_attempt_id, aggregate_version, from/to, reason, source, event_ref, occurred_at | append-only; unique attempt/version | EMS |
 | broker_execution_fact | id, order_id nullable for external activity, account_ref, environment, broker_execution_ref, instrument, quantity, price, currency, fees/costs, broker_time, received_at, evidence_ref | unique broker/env/account/execution ref when stable; immutable; dedupe fingerprint fallback documented | EMS / Broker Reconciliation |
-| position_projection | id, account_ref, instrument, direction, quantity, average_price, stop/limit, broker_ref, state, as_of | unique broker position ref | Position |
+| position_projection | id, account_ref, environment, instrument_id, position_mode, direction, quantity, average_price, stop/limit, broker_position_ref, state, aggregate_version, source_watermark, as_of | unique stable broker position ref within broker/account/environment; mode is NETTING, HEDGING or UNKNOWN until verified | Position / Reconciliation |
 | reconciliation_run | id, env, account_ref, start/end, status, snapshot_ref | account/time index | Reconciliation |
 | reconciliation_discrepancy | id, run_id, entity, internal/broker refs, classification, state, evidence_ref | unresolved index | Reconciliation |
 | audit_event | id, aggregate/type/version, event type/schema, timestamps, actor, correlation, payload_ref, previous_hash, hash | unique aggregate/version; append-only | Black Box |
@@ -54,6 +54,7 @@
 | protection_order | id, position_projection_id, order_id, protection_type, trigger_price, quantity, state, broker_ref | broker-confirmed status only; position and OMS order FKs; account/environment scope enforced | Position / OMS |
 | portfolio_snapshot | id, account_ref, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | immutable source snapshot; account/environment/as-of index | Portfolio |
 | ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned | Portfolio Accounting |
+| ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned; immutable after first posting | Portfolio Accounting |
 | ledger_transaction | id, account_ref, environment, transaction_type, source_fact_id, effective_at, recorded_at, currency, status, correction_of | immutable posting batch; source fact or approved internal adjustment required; unique source posting idempotency | Portfolio Accounting |
 | ledger_entry | id, transaction_id, ledger_account_id, debit, credit, currency, instrument_id, position_projection_id | exactly one of debit/credit positive; transaction balances per currency; posted entries immutable | Portfolio Accounting |
 | financing_fact | id, account_ref, position_projection_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | immutable broker fact; dedupe by broker/account/environment identity | Broker Adapter / Accounting |
@@ -74,6 +75,10 @@ For a linear contract only:
 This is not universal. Inverse, quanto, options-like or broker-specific CFD payoffs require instrument-specific payoff adapters. Reject unknown contract economics rather than silently approximate.
 
 ## 5. Transactional invariants
+
+8. Every posted ledger transaction balances debits and credits per currency; each ledger entry has exactly one positive debit or credit side. Posting is rejected atomically if the invariant fails.
+9. Ledger account currency and scope are immutable after first posting; financial corrections use linked compensating transactions, never updates to posted entries.
+10. Position projection mode and broker position identity are scoped by broker/account/environment; UNKNOWN mode is never coerced to netting or hedging.
 1. Risk decision and reservation commit atomically.
 2. OMS cannot dispatch without unexpired authorization and reservation.
 3. Order intent, idempotency record and outbox event commit in one transaction.
@@ -144,6 +149,7 @@ Migration requirements:
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish canonical logical schema, separate OMS/EMS/broker fact persistence and proposed PostgreSQL migration root/policy; replaces the prior fills entity with broker_execution_fact. |
 | 2.1.0-proposed | 2026-12-24 | Adds canonical logical entities for environment profiles, capability snapshots, allocations, protection, portfolio snapshots, double-entry ledger, financing/commission facts and agent decisions; maps AIR-DB-001 concepts to one schema authority. |
+| 2.2.0-proposed | 2026-12-24 | Adds ledger-account and position-mode/source-watermark fields, plus double-entry and unknown-position-mode invariants. |
 
 
 ## Integrated trading database authority
