@@ -4,6 +4,8 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed terminology baseline  
 **Owner:** Engineering Governance / Domain Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Authority:** Canonical terminology for engineering, UI, API, event, data and operational documentation.
 
 ## 1. Rules
