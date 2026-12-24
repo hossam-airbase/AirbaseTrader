@@ -99,3 +99,8 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Engine compatibility boundary
+
+NautilusTrader's per-runtime RiskEngine is a design reference for deterministic validation, not a replacement for Airbase's application-level Risk Authority. Airbase requires atomic portfolio-wide reservations across concurrent strategies, bound to immutable policy and input versions, before EMS dispatch. See [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md) and [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
