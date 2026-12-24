@@ -8,6 +8,8 @@
 
 ## 1. Purpose
 
+**Companion specification:** [ITME Pre-Trade Intelligence, Exit Decisions and Opportunity Reallocation](ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md) defines the end-to-end pre-trade assessment, multi-factor exit decision model, opportunity reallocation pipeline, APIs/events and quantitative acceptance evidence. This document remains the authoritative baseline for position aggregate, thesis, protection, management proposal and position-state semantics; the companion extends rather than duplicates those contracts.
+
 The Intelligent Trade Management Engine (ITME) continuously evaluates whether an existing position should be held, protected, reduced, partially closed or fully closed. It is a decision service, not an order router and not a replacement for deterministic risk authority.
 
 The original thesis is persisted at entry and remains the reference against which subsequent evidence is evaluated. ITME must distinguish a deteriorating thesis from temporary adverse price movement, and must account for transaction costs, financing, spread, liquidity, market gaps and portfolio-level exposure.
