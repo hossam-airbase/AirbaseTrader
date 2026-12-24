@@ -29,7 +29,7 @@
 | instrument | id, canonical_symbol, asset_class, currencies, metadata_version | unique canonical identity | Catalog |
 | broker_instrument | broker, env, instrument_id, broker_epic, precision, min_size, increment, capabilities, evidence_ref | unique broker/env/epic | Catalog |
 | strategy / strategy_version | id, name; version, artifact_digest, config_digest, approval | immutable version; unique strategy/version | Registry |
-| trade_intent | id, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status | account/env/status/time indexes | Intent Gateway |
+| trade_intent | id, mission_id nullable, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status, request_digest | account/env/status/time indexes; immutable request terms | Intent Gateway |
 | risk_policy_version | id, version, digest, effective_at, approved_by | immutable | Risk |
 | risk_decision | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref | unique intent/evaluation sequence | Risk |
 | risk_reservation | id, decision_id, account_ref, currency, amount, status, expiry, version | active reservation constraints and transactional locking | Risk |
