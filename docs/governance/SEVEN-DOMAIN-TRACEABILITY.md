@@ -96,3 +96,13 @@ Where an AIR ID covers multiple REQ IDs, implementation traceability must identi
 | REQ-CHT-001–012 | II, IV, V, VI, VII | Market Data, Bar/Aggregation, Indicator Engine, Chart Query/Fanout, Overlay Projector, Replay, Analytics | Bar/Feature snapshots, TradeOverlay, AnalyticsSnapshot, DataGap/Resync events | golden vectors, no-lookahead, deterministic replay, reconciliation, sandbox/security, load and accessibility evidence |
 
 Each REQ must map to the exact component, contract, test and evidence artifact; the specification document alone is not implementation proof.
+
+
+## Black Box and notification traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-BBX-001–014 | I–VII | Event adapters, outbox, evidence store, integrity service, trade/mission projector, replay, reporting | Canonical event envelope, EvidenceManifest, TradeCase, MissionCase | schema/contract, ordering/idempotency, tamper verification, fault injection, reconciliation, replay determinism, backup restore |
+| REQ-NOT-001–012 | I, III–VII | Domain event adapters, notification policy, inbox, fanout, audio renderer, preferences, deep-link resolver | NotificationEvent, DeliveryAttempt, NotificationPreference | semantic mapping, dedupe, P0 routing, channel failure, access-control, accessibility, load/recovery |
+
+Every requirement must map to implementation component, API/event contract, automated test and retained evidence. A specification or notification delivery is not proof that an underlying trade event occurred.
