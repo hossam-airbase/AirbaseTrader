@@ -39,6 +39,8 @@
 - **REQ-DAT-007:** Database migrations SHALL be immutable, ordered, checksummed, compatibility-tested and recoverable through tested rollback or forward compensation; applied migrations SHALL never be edited.
 
 ## Assurance
+- **REQ-ENG-021:** All internal domain events SHALL use registered canonical event types and the canonical event envelope defined in `docs/interfaces/EVENT-CONTRACTS.md`; commands, UI labels and broker raw event names SHALL NOT be published as interchangeable domain events.
+- **REQ-ENG-022:** Each event contract SHALL have a stable ID, independent string SemVer schema version, accountable producer/consumer owners and compatibility policy; breaking changes SHALL pass producer/consumer compatibility and replay tests before rollout.
 - **REQ-SEC-010:** Builds shall pin toolchains, dependencies, actions and base image digests.
 - **REQ-SEC-011:** Release pipeline shall produce SBOM and provenance evidence and verify artifact signatures where configured.
 - **REQ-SEC-012:** Any certification claim shall identify an immutable release and evidence bundle.
