@@ -47,15 +47,15 @@ CREATE TABLE broker_account_ref (
  id uuid PRIMARY KEY, broker text NOT NULL,
  environment broker_environment NOT NULL,
  external_ref_hash bytea NOT NULL, display_label text NOT NULL,
- verified_at timestamptz, verification_state text NOT NULL,
+ status text NOT NULL, verified_at timestamptz, verification_state text NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE (broker, environment, external_ref_hash),
  UNIQUE (id, environment)
 );
 CREATE TABLE trade_intent (
  id uuid PRIMARY KEY, environment broker_environment NOT NULL,
- account_ref uuid NOT NULL, instrument_id uuid NOT NULL, mission_id uuid NOT NULL,
- request_digest bytea NOT NULL, request jsonb NOT NULL, state text NOT NULL,
+ account_ref uuid NOT NULL, instrument_id uuid NOT NULL, mission_id uuid,
+ strategy_version_id uuid, request_digest bytea NOT NULL, request jsonb NOT NULL, state text NOT NULL,
  aggregate_version bigint NOT NULL DEFAULT 1,
  created_at timestamptz NOT NULL DEFAULT now(),
  FOREIGN KEY (account_ref, environment) REFERENCES broker_account_ref(id, environment)
@@ -80,7 +80,9 @@ CREATE INDEX outbox_unpublished_idx ON outbox_event(created_at) WHERE published_
 CREATE TABLE orders (
  id uuid PRIMARY KEY, intent_id uuid NOT NULL REFERENCES trade_intent(id),
  environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),
- instrument_id uuid NOT NULL, state text NOT NULL, aggregate_version bigint NOT NULL,
+ instrument_id uuid NOT NULL, side text NOT NULL, order_type text NOT NULL,
+ quantity numeric(28,10) NOT NULL CHECK (quantity > 0),
+ state text NOT NULL, aggregate_version bigint NOT NULL,
  request_digest bytea NOT NULL, idempotency_key text NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(environment, account_ref, idempotency_key)
