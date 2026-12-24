@@ -36,7 +36,7 @@ Internal operations are not public URLs. Do not expose risk reservation, order c
 ## 4. Canonical intent example
 ~~~json
 {
- "schema_version": 1, "environment": "DEMO",
+ "schema_version": "1.0.0", "environment": "DEMO",
  "account_ref": "018f0000-0000-7000-8000-000000000002",
  "instrument_id": "018f0000-0000-7000-8000-000000000003",
  "side": "BUY", "order_type": "MARKET", "quantity": "0.10",
