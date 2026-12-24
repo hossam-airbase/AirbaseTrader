@@ -10,7 +10,7 @@ Endpoint: wss://host/api/v1/stream. Authenticate with OIDC session or short-live
 ## 3. Frame envelope
 ~~~json
 {
- "type":"event","schema_version":1,"event_id":"uuid","stream":"orders",
+ "type":"event","schema_version":"1.0.0","event_id":"uuid","stream":"orders",
  "sequence":4812,"occurred_at":"2026-12-24T10:00:00Z",
  "published_at":"2026-12-24T10:00:00.120Z","correlation_id":"uuid",
  "environment":"DEMO","resource_id":"uuid",
