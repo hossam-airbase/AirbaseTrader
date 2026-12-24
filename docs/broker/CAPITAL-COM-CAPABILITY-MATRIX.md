@@ -63,5 +63,12 @@ No execution approval until required capabilities are evidenced for the actual s
 
 **Source:** [Capital.com Public API](https://open-api.capital.com/), current documentation/changelog observed 2026-12-24. This verifies documentation facts, not behavior of the operator's actual accounts or instruments.
 
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-detailed-design | 2026-12-24 | Expanded broker capability matrix and verification requirements. |
 | 1.2.0-detailed-design | 2026-12-24 | Adds official-doc verified session/account-mode/position identity/confirmation/quota facts while preserving DEMO test gates. |
 | 1.3.0-detailed-design | 2026-12-24 | Distinguishes full close from protection amendment and records that partial close is not documented by the current API route set. |
