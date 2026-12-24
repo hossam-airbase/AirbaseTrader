@@ -226,3 +226,159 @@ This is a targeted source-level examination, not yet a complete reverse-engineer
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-proposed | 2026-12-25 | Pinned v1.231.0 source commit and recorded targeted source-path analysis; broader inspection remains open. |
+
+
+## 8. Second-pass source verification — runtime semantics and test inspection
+
+**Review status:** Expanded source inspection completed for the paths listed below. This remains a source review, not a build or execution of NautilusTrader tests. All findings are pinned to commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
+
+### 8.1 Kernel composition, lifecycle and replay mode
+
+**Sources:** `crates/system/src/kernel.rs`, `crates/system/src/event_store.rs`, `crates/event_store/src/lib.rs`.
+
+The Rust `NautilusKernel` directly composes shared handles for Cache, Clock, Portfolio, DataEngine, RiskEngine, ExecutionEngine, OrderEmulator, Trader and MessageBus. The handles in the inspected kernel include `Rc<RefCell<...>>`; this is single-threaded shared ownership/interior mutability, not evidence that these objects are generally safe for concurrent cross-thread access.
+
+The kernel supports injected dependencies, optional cache database backing, optional event-store factory, state load/save configuration, start/stop/reset/dispose and run identity. The event-store abstraction exposes open, snapshot anchoring, seal, replay configuration and halted-state queries.
+
+**Critical replay distinction:** the kernel's configured event-store replay path restores cache state, opens a child run and explicitly skips engine startup, clients, trader startup and live reconciliation. That mode is an inspection/reconstruction path, not proof that a live runtime has safely resumed broker execution. Airbase startup must separately reconcile current broker orders, executions, positions, account and protection before allowing new exposure.
+
+The `nautilus-event-store` crate describes an embedded append-only event store with cache snapshots and tail replay. It is useful evidence architecture, but it is not interchangeable with Airbase's transactional PostgreSQL authority, financial double-entry ledger, broker raw-evidence store or external backup/retention policy. The kernel documentation states that retention enforcement is performed by a separate supervisor, outside the kernel boot path.
+
+**Disposition: ADAPT.** Separate run capture/replay from broker recovery; persist Airbase risk reservations, OMS/EMS aggregates and financial postings in Airbase-owned durable stores. Require a post-restore broker reconciliation barrier before live dispatch.
+
+### 8.2 MessageBus routing and delivery semantics
+
+**Source:** `crates/common/src/msgbus/core.rs`.
+
+The Rust bus has separate typed routing and Any-based routing structures. Typed routing uses type-specific routers/handlers; Any-based routing uses dynamic handlers and downcasting. The source explicitly warns that publishers and subscribers must use matching APIs: mixing the two routing paths can silently lose messages. The bus supports in-process routing, endpoint correlation and configurable external egress; these features do not establish transactional durability or exactly-once delivery.
+
+The source file includes a benchmark table comparing typed and Any dispatch. These are upstream-reported benchmark results in source comments; this audit did not execute those benchmarks and does not treat them as independently reproduced performance evidence.
+
+**Disposition: ADAPT.** Airbase's event contract must make the routing family explicit, test publisher/subscriber symmetry, and prohibit silent fallback. Cross-process publication must use durable outbox/inbox semantics and idempotent consumers. Add a negative contract test that intentionally mismatches routing APIs and proves the mismatch is detected at registration or compile time.
+
+### 8.3 Live queueing, backpressure and exception behavior
+
+**Sources:** `nautilus_trader/live/enqueue.py`, `nautilus_trader/live/data_engine.py`, `nautilus_trader/live/execution_engine.py`, `nautilus_trader/live/risk_engine.py`.
+
+The live Python engines create bounded `asyncio.Queue` instances from configured queue size. `ThrottledEnqueuer.enqueue` uses `put_nowait` when capacity is available; when full it schedules an asynchronous `queue.put` task and emits throttled warnings. Pending put tasks are tracked and can be cancelled during shutdown. Thus the queue is bounded, but producers can accumulate pending asynchronous enqueue tasks outside the queue's own capacity. The queue capacity alone is not a complete bound on total buffered work or memory.
+
+The RiskEngine and ExecutionEngine queue-processing exception handlers log and either initiate system shutdown or call `os._exit(1)`, according to configuration. Upstream unit tests cover queue saturation, task shutdown and the graceful-shutdown/immediate-exit branches. This is a deliberate fail-stop policy; it must not be copied without Airbase-specific supervisory and recovery design.
+
+A source-level documentation inconsistency was observed: some live-engine method docstrings describe blocking behavior at capacity, while the shared enqueuer implementation schedules asynchronous `put` tasks and returns. The actual helper implementation and tests, not the method prose alone, define the behavior at this revision.
+
+**Disposition: ADAPT.** Airbase must specify a bound for queued messages plus pending producers, per-message durability class, overload behavior, deadline/expiry, cancellation semantics, shutdown drain policy, queue-age alarms and loss accounting. Risk, execution, broker facts and audit evidence cannot be dropped. Market data may be coalesced only under an explicit data-quality contract.
+
+### 8.4 RiskEngine scope and authority
+
+**Sources:** `crates/risk/src/engine/mod.rs`, `nautilus_trader/live/risk_engine.py`, `tests/unit_tests/live/test_risk_engine.py`.
+
+The Rust RiskEngine is a centralized command gate for trading commands and includes order validation, portfolio/balance checks, trading state and configured constraints such as per-instrument maximum notional. The live Python implementation adds bounded command/event queues and exception-driven fail-stop behavior. Its cache parameter is exposed as a read-only facade in the live implementation.
+
+The inspected interface and implementation do not establish Airbase's required durable, account/portfolio-wide atomic reservation protocol across concurrent independent producers, immutable policy grants bound to the exact normalized request, or a durable audit/ledger authority. Those are Airbase requirements and must remain in Risk Authority.
+
+The upstream unit tests include queue saturation, position-opening handling, trailing-stop risk validation and configured exception behavior. Test files were inspected; none were executed in this assignment.
+
+**Disposition: ADAPT.** Reuse validation concepts and event filtering only after modeling their exact semantics. Do not designate Nautilus RiskEngine as a drop-in replacement for Airbase Risk Authority.
+
+### 8.5 ExecutionEngine, order/position ownership and reconciliation
+
+**Sources:** `crates/execution/src/engine/mod.rs`, `nautilus_trader/live/execution_engine.py`, `crates/execution/src/reconciliation/mod.rs`.
+
+NautilusTrader ExecutionEngine is a broad execution coordinator. The inspected Rust engine handles trading commands, order events, execution reports, order reconciliation, position creation/updates, timers and external-order handling. It therefore spans some responsibilities Airbase intentionally distributes between OMS, EMS, Position Management and Reconciliation.
+
+The live Python execution engine maintains command/event queues, startup and continuous reconciliation tasks, report endpoints, recent-fill deduplication state and special handling for netting/hedging position discrepancies. Reconciliation is a substantive runtime subsystem, not simply a one-time startup query.
+
+The reconciliation module exports functions for order reports, fill reports, external order status, position reports, mass-status windows and position checks. The implementation can construct inferred fill/order events to repair local state. Inferred events are useful reconstruction artifacts, but they must not be mislabeled as raw broker-confirmed facts.
+
+**Disposition: ADAPT.** Preserve the Airbase OMS Order / EMS ExecutionAttempt boundary. Model broker-confirmed facts, inferred reconstruction, internal projections and corrections as distinct provenance classes. Airbase reconciliation must retain raw report payloads and evidence references and must not turn a local inferred event into an external broker fact.
+
+### 8.6 Cache and Portfolio
+
+**Sources:** `crates/common/src/cache/mod.rs`, `crates/portfolio/src/portfolio.rs`, `crates/trading/src/strategy/api.rs`, `crates/portfolio/tests/portfolio.rs`.
+
+Cache is an in-memory market/execution data store with optional persistent backing. The source includes read-only cache facades and cache APIs, and the kernel shares cache handles with engines and components. Portfolio maintains in-memory account, balance, margin, net-position, PnL and snapshot state, including price/FX staleness tracking and snapshot processing metadata.
+
+The strategy API exposes a portfolio facade with methods for balances, initial/maintenance margins, realized/unrealized PnL, net exposure, equity and snapshots. These are read/query capabilities, not an Airbase financial ledger.
+
+**Disposition: ADAPT.** Airbase can use similar fast projections and query facades, but its durable accounting entries, broker facts, risk reservations and audit history must remain separately authoritative and replayable.
+
+### 8.7 Clock, Component and Actor lifecycle
+
+**Sources:** `crates/common/src/clock.rs`, `crates/common/src/component.rs`, `crates/common/src/actor/data_actor.rs`, `crates/common/src/actor/tests.rs`.
+
+The Clock trait exposes timestamp access, named time alerts, repeating timers, callback cancellation, timer introspection and reset. Re-registering an existing timer name cancels/replaces the existing timer; past-alert behavior is explicitly controlled by an allow-past flag. Airbase must separately define wall-clock, monotonic clock and replay logical time.
+
+The Component trait uses explicit states and triggers and provides lifecycle operations including initialize, start, stop, resume, degrade, fault, reset and dispose. Lifecycle hooks return errors; the transition is not automatically completed when a hook fails. Actor interfaces provide data/time/order/position callbacks, registration with Trader, and save/load hooks. The actor tests cover facade access, registration, clock/cache APIs and lifecycle behavior.
+
+**Disposition: ADAPT.** Adopt explicit lifecycle contracts and testable transitions, but define Airbase component-specific state machines, startup compensation, supervision, time domains and failure policy. Do not assume Nautilus actor lifecycle is equivalent to Airbase strategy-worker lifecycle or deployment lifecycle.
+
+### 8.8 OrderFactory, Price/Quantity and CFD model
+
+**Sources:** `crates/common/src/factories/order.rs`, `crates/model/src/types/price.rs`, `crates/model/src/types/quantity.rs`, `crates/model/src/instruments/cfd.rs`.
+
+OrderFactory generates client order/list identifiers and constructs multiple order types, including market, limit, stop, trailing and conditional variants. It validates order construction but does not provide Airbase's broker capability evidence, Risk Authority reservation or adapter authorization.
+
+Price and Quantity are precision-bearing types with raw scaled representations, checked constructors, decimal conversion and explicit rounding behavior. The inspected decimal constructors document banker's rounding (round half to even). Some constructors accept `f64`; therefore, Airbase must not treat every conversion path as safe for financial inputs. Broker wire decimals must be parsed and validated without lossy binary floating-point round trips, with instrument increments and rounding policy explicit.
+
+The CFD model carries quote currency, price/size precision, initial and maintenance margin, fees and minimum/maximum quantity/notional constraints. It is a typed instrument model, not a complete Capital.com product contract or proof of every CFD payoff/financing convention.
+
+**Disposition: ADAPT.** Use precision-bearing types and checked constructors as references; define Airbase decimal parsing, tick/step validation, currency and payoff metadata independently and bind them to versioned broker capability evidence.
+
+### 8.9 Strategy and execution algorithms
+
+**Sources:** `crates/trading/src/strategy/api.rs`, `crates/trading/src/algorithm/core.rs`, `nautilus_trader/execution/algorithm.pyx`, `crates/system/src/trader.rs`.
+
+The strategy API provides an OrderApi capable of constructing market, limit, stop, trailing and bracket orders, and a PortfolioApi with read/query methods. Trader registers and manages strategies, actors and execution algorithms. ExecutionAlgorithmCore tracks child/spawned client order IDs, per-parent spawn sequences, pending spawn reductions and subscribed strategies; the algorithm receives a read-only portfolio facade.
+
+**Compatibility implication:** NautilusTrader strategy order APIs are more execution-adjacent than Airbase's required intent-only Strategy SDK. Airbase must not expose a direct broker/order-dispatch capability to strategy or AI workers. An Airbase adapter may translate approved intents into Nautilus-style order objects only behind Risk Authority and OMS/EMS.
+
+Execution algorithms are subordinate execution coordinators; they do not become a new risk authority. Parent/child quantity aggregation and cancellation/restart behavior require explicit tests.
+
+**Disposition: ADAPT.** Reuse lifecycle and child-order coordination concepts with strict parent authorization, cumulative quantity caps and child order provenance.
+
+### 8.10 Backtesting and simulation
+
+**Source:** `crates/backtest/src/engine.rs`; tests: `crates/backtest/tests/backtest_engine.rs`.
+
+BacktestEngine constructs a kernel and simulated venues, accepts instruments and market data, registers actors/strategies/execution algorithms, runs with virtual time and simulated execution/fill models, and drains deferred data/trading command queues as part of the run loop. Tests exercise actor/strategy registration and selected lifecycle and snapshot scenarios.
+
+This provides strong reference material for deterministic orchestration and strategy runtime reuse, but it does not establish CFD-specific parity for Capital.com spreads, financing, guaranteed stops, margin close-out, broker rejections, market gaps or account hedging rules.
+
+**Disposition: ADAPT.** Airbase's backtest acceptance must include the Capital.com CFD contract model and declared execution-cost assumptions; no generic engine parity claim is sufficient.
+
+### 8.11 Differential test evidence inventory (inspected, not executed)
+
+| Test source | What the test file covers at this revision | Execution status |
+|---|---|---|
+| `tests/unit_tests/live/test_execution_engine.py` | Queue capacity, execution reports, order status, pending cancel/update, queue exception handling | Inspected only |
+| `tests/unit_tests/live/test_risk_engine.py` | Queue capacity, risk validation, trailing-stop checks, fail-stop exception handling | Inspected only |
+| `tests/unit_tests/live/test_data_engine.py` | Bounded data/command/request/response queues, task lifecycle, exception handling | Inspected only |
+| `tests/integration_tests/live/test_live_reconciliation.py` | Missed fills, external orders, state discrepancy, multiple fills, in-flight timeout, concurrent order reconciliation | Inspected only |
+| `crates/execution/src/reconciliation/tests.rs` | Fill aggregation, partial close, close/flip, position match and reconciliation price calculations | Inspected only |
+| `crates/backtest/tests/backtest_engine.rs` | Backtest actor/strategy registration, event-driven strategy scenarios and snapshots | Inspected only |
+| `crates/portfolio/tests/portfolio.rs` | Portfolio balances, positions, PnL, margin and account calculations | Inspected only |
+| `crates/common/src/actor/tests.rs` | Actor registration, lifecycle and cache/clock facade behavior | Inspected only |
+| `crates/trading/src/strategy/api.rs` embedded tests | OrderApi order construction and PortfolioApi query behavior | Inspected only |
+| `crates/trading/src/algorithm/core.rs` embedded tests | Execution algorithm child-order ID sequencing and tracking | Inspected only |
+
+### 8.12 Source-level decision summary
+
+| Area | Disposition | Reason |
+|---|---|---|
+| Kernel composition and lifecycle | ADAPT | Useful dependency composition; different durable authority and live-recovery requirements |
+| MessageBus | ADAPT | Typed routing and endpoint patterns useful; separate routing paths and no durable commit guarantee |
+| Cache/Portfolio | ADAPT | Useful in-memory projections; not Airbase ledger or broker truth |
+| Clock/Component/Actor | ADAPT | Explicit lifecycle/time primitives; Airbase requires own supervised state machines |
+| Data/Execution engines | ADAPT | Event processing and reconciliation patterns useful; Airbase ownership boundaries differ |
+| RiskEngine | ADAPT, not drop-in | No evidence of Airbase-grade durable atomic reservation semantics |
+| Strategy OrderApi | REJECT as an Airbase worker-facing capability | Airbase workers must emit intents, not own order dispatch |
+| Execution algorithms | ADAPT | Parent/child execution coordination under unchanged authorization envelope |
+| BacktestingEngine | ADAPT | Strong runtime pattern; CFD and broker execution model differences remain |
+| Price/Quantity/CFD models | ADAPT | Precision-aware types useful; broker metadata and decimal wire policy remain Airbase-owned |
+| Embedded event store | ADAPT | Replay/evidence reference, not Airbase financial ledger or broker recovery authority |
+
+## 9. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0-proposed | 2026-12-25 | Added second-pass source inspection for runtime queues, replay semantics, reconciliation, actor lifecycle, financial types and test-source coverage; no upstream tests executed. |
