@@ -118,3 +118,17 @@ Every requirement must map to implementation component, API/event contract, auto
 | NFR-ARCH-016–018 | I, VI | Workstation, accessibility layer, service ownership registry, telemetry and runbooks | UI accessibility evidence, ServiceHealth, RunbookIndex | manual/automated accessibility, alert routing, runbook drill and component recovery test |
 
 Each NFR must link to a named implementation owner, exact test(s), CI run, artifact/commit and operational evidence. Provisional targets do not become accepted SLOs until workload definitions and measurements are approved.
+
+
+## Backend/infrastructure requirement traceability
+
+| Requirement | Domains | Components | Contract/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-BE-001–002 | I, VI | service registry, bounded contexts, module architecture tests | service manifest, module dependency graph | ownership review, no cycles/cross-schema writes |
+| REQ-BE-003–007 | IV, V, VI | PostgreSQL, Risk Authority, OMS, outbox/inbox, accounting | schema/migrations, idempotency record, event envelope | decimal precision, concurrent reservation, crash/outbox, dedupe and key-conflict tests |
+| REQ-BE-008–010 | I, VI, VII | API gateway, BFF, gRPC, WebSocket gateway | OpenAPI, protobuf, stream envelope | auth matrix, compatibility, sequence/replay, overflow and no-side-effect disconnect |
+| REQ-BE-011–013 | IV, VI | EMS, broker adapter, capability registry, reconciler | BrokerPort, AuthorizationEnvelope, CapabilitySnapshot | adapter contract tests, environment mismatch, unknown-submit, no blind retry |
+| REQ-BE-014–016 | I, III, VI | IAM, secret manager, config registry, release policy | OIDC claims, Grant, SecretReference, ConfigDigest | MFA, ABAC, secret scans, config tamper and environment isolation |
+| REQ-BE-017–019 | I, IV, VI | telemetry, Black Box, backup platform, recovery controller | trace context, audit checkpoint, restore manifest | redaction, correlation, restore drill, event replay dedupe, broker reconciliation |
+
+Every requirement maps to named owner, implementation PR, exact tests, CI run and operational evidence. No proposed contract is evidence of deployment.
