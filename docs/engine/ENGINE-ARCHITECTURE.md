@@ -1,8 +1,8 @@
 # Trading Engine Architecture — Rust Core, Python Edge
 
 **Document ID:** AIR-ENG-CORE-001  
-**Version:** 1.1.0-detailed-design  
-**Status:** Proposed target; benchmark and implementation spike required.
+**Version:** 1.2.0-proposed  
+**Status:** Proposed target; benchmark, NT conformance and implementation spike required.
 
 ## Objective
 Build one broker-neutral event-driven engine whose domain semantics are shared by research, deterministic simulation, DEMO and LIVE. Rust is the preferred implementation language for correctness-critical core state, typed models, event dispatch, clocks, cache, risk primitives and execution state machines. Python is the quantitative/control interface for strategy authoring, experiments, configuration and orchestration. Pure Rust strategies remain possible.
@@ -59,3 +59,29 @@ A component crash cannot silently discard acknowledged financial state. Recover 
 
 ## Acceptance
 Engine spike demonstrates deterministic event order under fixed inputs, backtest/live interface parity, bounded resource use, FFI safety, restart recovery, benchmark reproducibility and no direct strategy-to-broker path. Nanosecond timestamp storage is tested separately from actual timing precision.
+
+## NautilusTrader v2 compatibility boundary
+
+The reference mapping is defined normatively by [AIR-NT-COMPAT-001](AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), based on source revision `v2.0.0rc9` / `da6b57aefdd62b44f675e434ffcfefca7f4025dd`. Source-level evidence is recorded in [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md). This reference is a release candidate and does not establish adoption or production qualification.
+
+Airbase runtime composition shall distinguish:
+- **EngineKernel:** in-process component graph, typed dispatch, clock, cache, market and execution engines.
+- **Runtime Orchestrator:** process lifecycle, configuration, environment selection and readiness barrier.
+- **Application authorities:** identity, permissions, Risk Authority, transactional reservations, durable OMS/EMS command state and ledger.
+- **External authority:** broker-confirmed account, order, execution and position facts, subject to verified broker report semantics.
+
+The in-process event bus is not the durable event ledger. Cross-thread or cross-process producers submit immutable, bounded messages to the state-owning runtime; each aggregate uses explicit sequence/version. Network, persistence and inference work may run asynchronously, but financial state transitions are applied by the designated authoritative owner.
+
+The engine RiskGate may perform low-latency deterministic checks, but the application Risk Authority remains final for portfolio-wide capacity and atomic reservations. PortfolioEngine is a projection; Portfolio Accounting is the durable posting authority. OMS and EMS remain separate Airbase bounded contexts even where the reference engine integrates execution responsibilities.
+
+NautilusTrader v2 source uses single-owner/thread-local and `Rc<RefCell<...>>` patterns in key runtime components. Airbase must explicitly document ownership and channel boundaries rather than sharing mutable engine objects across threads. The Python boundary is versioned and typed; untrusted strategy code remains process-isolated and cannot access broker credentials or mutation interfaces.
+
+## Compatibility status
+
+No Airbase subsystem is certified compatible yet. Status and test IDs are maintained in AIR-NT-COMPAT-001. Compatibility acceptance requires deterministic input normalization, ordered event comparison, per-transition state comparison and an explicit deviation report. The reference release must be re-evaluated against final stable NautilusTrader 2.0.x before any technology lock.
+
+## Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-24 | Reconciled runtime boundaries with pinned NautilusTrader v2 source review; clarified authority, concurrency and compatibility gates. |
