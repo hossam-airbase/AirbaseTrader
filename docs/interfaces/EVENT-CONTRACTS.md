@@ -87,7 +87,7 @@ The versions below are **proposed initial schema baselines**, not released contr
 | AIR-EVT-RSK-002 | `risk.authorization.denied` | `1.0.0-proposed` | Risk Authority | OMS, UI, Audit | Risk Authority |
 | AIR-EVT-RSK-003 | `risk.reservation.released` | `1.0.0-proposed` | Risk Authority | OMS, Portfolio, Audit | Risk Authority |
 | AIR-EVT-OMS-001 | `order.state.changed` | `1.0.0-proposed` | OMS | UI, EMS, Reconciler, Audit | OMS Order aggregate |
-| AIR-EVT-EMS-001 | `execution_attempt.state.changed` | `1.0.0-proposed` | EMS | OMS, Reconciler, Audit | EMS ExecutionAttempt aggregate |
+| AIR-EVT-EMS-001 | `execution.attempt.state.changed` | `1.0.0-proposed` | EMS | OMS, Reconciler, Audit | EMS ExecutionAttempt aggregate |
 | AIR-EVT-BRK-001 | `broker.order.acknowledged` | `1.0.0-proposed` | Broker Adapter | EMS, OMS, Audit | Broker response evidence |
 | AIR-EVT-BRK-002 | `broker.order.rejected` | `1.0.0-proposed` | Broker Adapter | EMS, OMS, Risk, Audit | Broker response evidence |
 | AIR-EVT-BRK-003 | `broker.execution.confirmed` | `1.0.0-proposed` | Broker Adapter / Reconciler | EMS, OMS, Position, Accounting, Audit | Broker execution evidence |
@@ -108,7 +108,7 @@ The versions below are **proposed initial schema baselines**, not released contr
 
 ## 4. State-transition event payload rules
 
-For `order.state.changed` and `execution_attempt.state.changed`, payload MUST include:
+For `order.state.changed` and `execution.attempt.state.changed`, payload MUST include:
 - aggregate ID and version in envelope;
 - `from_state`, `to_state`, `transition_id`, `reason_code`;
 - actor/source authority and triggering command/event reference;
@@ -140,7 +140,7 @@ Component specifications may use domain-level display labels for readability, bu
 | `RiskAuthorized` / `RiskDenied` | `risk.authorization.approved` / `risk.authorization.denied` |
 | `ReservationReleased` | `risk.reservation.released` |
 | `OrderStateChanged` | `order.state.changed` |
-| `BrokerCommandSubmitted` | `execution_attempt.state.changed` (transition to `SENDING`); not a broker fact |
+| `BrokerCommandSubmitted` | `execution.attempt.state.changed` (transition to `SENDING`); not a broker fact |
 | `ExecutionReportReceived` | `broker.execution.confirmed` only when execution is broker-confirmed; otherwise retain adapter diagnostic evidence |
 | `ReconciliationCompleted` | `broker.reconciliation.completed` |
 | `PositionChanged` | `position.reconciled` when backed by broker reconciliation |
