@@ -3,6 +3,8 @@
 **Document ID:** AIRBASE-ARCH-BASE-002  
 **Version:** 1.0.0-proposed  
 **Status:** Proposed engineering baseline; architecture-owner and security review required  
+**Owner:** System Architecture / Security Engineering  
+**Last reviewed:** 2026-12-24  
 **Authority:** Master Engineering Mandate, SRS, SAD, C4, Component Specs, Deployment and Environments, Threat Model, Event Contracts, Data Architecture and ADRs  
 **Scope:** Consolidated implementation guidance for the architecture documentation package.
 
@@ -37,7 +39,7 @@ The environment is a deployment/security boundary, not a user-selectable request
 
 ## 3. C4 view registry
 
-The canonical diagrams in C4.md must be maintained as code-reviewed Mermaid sources. The following views are mandatory and must remain consistent:
+The canonical diagrams in C4.md must be maintained as code-reviewed Mermaid sources and registered by stable AIR-DIAG IDs. Eight C4 views and four position lifecycle diagrams are registered in AIRBASE-ARCH-C4-001. The position aggregate states and netting/hedging semantics are owned by AIR-TRD-POSITION-STATE-001; this baseline must not duplicate or redefine them. The following views are mandatory and must remain consistent:
 
 | View | Purpose | Required review trigger |
 |---|---|---|
