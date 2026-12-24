@@ -70,3 +70,8 @@ The [Notification Reference-Engine Component Review](research/NOTIFICATION-REFER
 ## Complete visual design and architecture
 
 The [Complete Visual Design and Architecture Package](visual/COMPLETE-VISUAL-DESIGN-AND-ARCHITECTURE.md) translates the platform architecture into system, domain, service, deployment, data-flow, event, broker, trading lifecycle, risk, AI and screen diagrams; workstation wireframes; all 20 screen contracts; component semantics; Light/Dark token grammar; notification/audio mapping; Black Box interface requirements; user journeys; and visual acceptance gates. Figma high-fidelity authoring remains pending access approval and is not claimed as complete.
+
+
+## Interactive tool guidance and contextual help
+
+The [Interactive Tool Guidance and Contextual Help Specification](frontend/INTERACTIVE-TOOL-GUIDANCE-AND-CONTEXTUAL-HELP-SPEC.md) defines stable help identities, tooltips, contextual descriptions, onboarding, tutorials, searchable versioned content, shortcuts, permission-aware documentation links, digest-bound action review, content governance, accessibility, security and acceptance criteria. Help is not authorization and cannot bypass command gates.
