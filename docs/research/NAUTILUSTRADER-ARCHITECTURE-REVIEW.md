@@ -5,7 +5,9 @@
 **Document ID:** AIR-RE-NT-001  
 **Version:** 1.1.0-detailed-design  
 **Review date:** 2026-12-24  
-**Status:** Public-documentation analysis; no code copied or dependency adopted.
+**Status:** Historical public-documentation analysis; superseded for source-level claims by AIR-NT-RE-002; no code copied or dependency adopted.  
+**Owner:** Engineering Research / System Architecture  
+**Last reviewed:** 2026-12-24
 
 ## Scope and method
 This review examines the current official NautilusTrader documentation and public repository descriptions to extract architectural patterns relevant to Airbase. It is not a source-code audit, security assessment, license opinion or performance benchmark. Exact source revision should be pinned before any implementation-level code study. Airbase's implementation must remain original and preserve its own contracts and safety boundaries.
