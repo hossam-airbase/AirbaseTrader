@@ -57,3 +57,13 @@ Do not renumber IDs after they are cited by code/tests/ADRs. Deprecated requirem
 ## 6. Review cadence
 
 Review this matrix at every architecture-changing PR, epic boundary, broker capability change and release gate. Missing mappings block acceptance for financial-authority, execution, risk, identity and reconciliation changes.
+
+
+## Workstation and broker deployment traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-UX-001–009 | I, VI, VII | UI shell, workspace service, charting, notifications, BFF | Workspace schema, query/command APIs, audit events | permission-negative tests, layout restore/import tests, accessibility and E2E evidence |
+| REQ-DEP-001–010 | IV, V, VI | Broker adapter, OMS/EMS, Risk Authority, release controller | Broker wire/canonical schemas, state machines, activation record | contract, paper, DEMO, reconciliation, fault-injection, environment-isolation and release dossier evidence |
+
+These requirement IDs are defined in the SRS addendum and must be retained when implementation issues and tests are created.
