@@ -4,6 +4,7 @@
 **Version:** 0.4.0-rc11-source-verified  
 **Status:** Proposed normative compatibility target; owner approval and executable conformance evidence pending  
 **Owner:** Engine Architecture / System Architecture  
+**Last reviewed:** 2026-12-24  
 **Reference:** NautilusTrader `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772` (unsigned prerelease tag)  
 **Related evidence:** [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md)  
 **Authority:** This document defines Airbase compatibility requirements. It does not adopt NautilusTrader as an implementation dependency.
