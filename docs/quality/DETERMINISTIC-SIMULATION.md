@@ -20,7 +20,7 @@ Candidate Rust tools include proptest for property testing, Criterion for benchm
 ## Seed corpus
 Persist every failing seed with minimized input, engine commit, dependency/toolchain lock, scheduler config, event trace and expected/actual digest. Regression corpus runs on every relevant PR. Random tests use recorded seeds; CI can add new seeds while retaining prior failures.
 
-## Financial scenarios
+## Financial scenarios\n\nThe canonical OMS/EMS transition and acceptance suite is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). Each failing schedule is persisted with the canonical event types and aggregate versions; a replay must not issue external broker side effects.
 - Broker receives order but client times out.
 - Ack arrives after reconnect; fill precedes ack.
 - Partial fill followed by cancel race.
