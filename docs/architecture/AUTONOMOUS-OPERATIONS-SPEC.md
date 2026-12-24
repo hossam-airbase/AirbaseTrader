@@ -96,7 +96,7 @@ Each strategy worker is isolated by process/container boundary, resource limits,
 
 Strategy deployment identity includes source commit, build digest, dependency lock digest, configuration digest, SDK/API version, strategy owner, evaluation record and permission manifest. Runtime health includes heartbeat, lag, event sequence, CPU/memory, exception count, intent rate, rejected intent rate and last successful data timestamp.
 
-Lifecycle: `REGISTERED → BUILT → EVALUATED → APPROVED → DEPLOYED → RUNNING → PAUSED | QUARANTINED → RETIRED`. Quarantine prevents new intents; the mission controller and risk authority separately determine treatment of already-open positions.
+Lifecycle: `REGISTERED → BUILT → EVALUATED → APPROVED → DEPLOYED → RUNNING ↔ PAUSED`; `RUNNING → QUARANTINED → PAUSED | RETIRED`; `PAUSED → RUNNING` requires an audited resume command, fresh health/data checks, current mission approval and valid risk scope. `RETIRED` is terminal. Quarantine prevents new intents until an explicit recovery decision; it does not terminate central position management. Quarantine prevents new intents; the mission controller and risk authority separately determine treatment of already-open positions.
 
 ## 6. Trade Intent Gateway
 
