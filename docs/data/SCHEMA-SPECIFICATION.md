@@ -130,3 +130,8 @@ Migration requirements:
 | Version | Date | Change |
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish canonical logical schema, separate OMS/EMS/broker fact persistence and proposed PostgreSQL migration root/policy; replaces the prior fills entity with broker_execution_fact. |
+
+
+## Integrated trading database authority
+
+[ AIR-DB-001 ](AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md) defines the integrated entity responsibilities, broker-fact authority, ledger semantics, transaction boundaries, recovery invariants and cross-domain relationships. This document remains the canonical field-level logical relational schema and migration naming/compatibility authority. AIR-DB-001 must not be used to create a second physical DDL or conflicting column definition; all field-level changes are reconciled here.
