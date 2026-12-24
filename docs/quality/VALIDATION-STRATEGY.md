@@ -26,8 +26,8 @@
 - No OMS dispatch without valid authorization and atomic reservation.
 - Concurrent reservations never exceed capacity.
 - Idempotency same payload returns same operation; different payload is rejected.
-- Timeout after broker receives order becomes SUBMISSION_UNKNOWN; no blind duplicate.
-- Duplicate/out-of-order broker events do not duplicate fills or position quantity.
+- Timeout after broker receives order becomes EMS `SUBMISSION_UNKNOWN` and OMS `EXECUTION_UNCERTAIN`; no blind duplicate. See [canonical OMS/EMS state machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
+- Duplicate/out-of-order broker events do not duplicate immutable `broker_execution_fact` records or position quantity.
 - Partial fill/cancel race converges to broker-confirmed state.
 - Stale market/account state blocks exposure increase.
 - Broker disconnect does not erase positions or account references.
@@ -40,7 +40,7 @@
 ## 3. Quantitative validation
 Backtests include point-in-time data, survivorship controls, bid/ask spread, fees, financing, slippage, latency, rejection, instrument contract multipliers/currencies, sessions, gaps, partial fills, stop gaps, liquidity constraints, train/validation/test separation, walk-forward, parameter sensitivity and multiple-testing controls. Never use tuning data as final performance evidence. A backtest is not proof of live performance.
 
-## 4. Release gates
+## 4. Release gates\n\nOrder/attempt state-machine acceptance MUST use the canonical transition tables and test IDs in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); broker-specific mappings are verified against the official broker contract and DEMO evidence.
 - G0 Architecture: owners, contracts, ADRs and traceability reviewed.
 - G1 Foundation: reproducible build, identity, config, audit/outbox, migrations and security baseline.
 - G2 Demo discovery: verified selected account, read-only market/account access, capability registry and stream health.
