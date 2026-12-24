@@ -33,7 +33,7 @@ REQUIRED = [
     "docs/ai/AI-GOVERNANCE.md", "docs/security/THREAT-MODEL.md",
     "docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md",
     "docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md",
-    "docs/roadmap/ROADMAP.md", "scripts/check_contract_compatibility.py",
+    "docs/roadmap/ROADMAP.md", "scripts/check_contract_compatibility.py", "scripts/check_doc_impact.py",
 ]
 CONTROLLED_METADATA = [
     "docs/engineering/DOCUMENTATION-GOVERNANCE.md",
@@ -242,7 +242,7 @@ if errors:
 
 print(
     "Documentation governance passed: "
-    f"{len(set(REQUIRED))} required documents, {len(requirement_definitions)} requirement definitions, "
+    f"{len(set(REQUIRED))} required artifacts, {len(requirement_definitions)} requirement definitions, "
     f"{len(event_types)} canonical event types, {len(service_names)} service names, {len(routes)} public routes."
 )
 for notice in notices:
