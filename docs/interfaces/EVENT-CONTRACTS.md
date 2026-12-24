@@ -187,3 +187,4 @@ Required tests: duplicate/out-of-order delivery; missing aggregate sequence; inc
 | Version | Date | Change |
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish a breaking canonical transport taxonomy, stable event contract IDs, per-event schema version baselines and legacy label mapping. |
+| 2.1.0-proposed | 2026-12-24 | Registers position lifecycle fact event IDs AIR-EVT-POS-002..008 and adds scoped payload requirements for position event family AIR-EVT-POS-001..008. |
