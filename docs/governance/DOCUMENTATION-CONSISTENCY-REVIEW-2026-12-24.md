@@ -97,10 +97,10 @@ C4 sequence and interface trust-boundary diagrams have been reconciled with the 
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Disposition:** Initial static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #95 and #120 on commit `4d13570a0af01e9d41e0522d1caadf9db6bb29a0`.  
+**Disposition:** Initial static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #98 and #123 on commit `f4bb277a20a39e1f10aae3ac488cd2fbb32c0528`. The subsequent controlled-service-metadata commit is awaiting its own latest-head CI.  
 **Evidence:** `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
-**Implemented and CI-verified:** 41 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references (including quant EMS and broker-testing specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
+**Implemented and CI-verified:** 42 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 24 unique lowercase kebab-case service IDs, 19 unique public API routes, OMS/EMS state-machine cross-references (including quant EMS and broker-testing specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
 
 **Explicitly pending:** OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; model-checked state transition consistency; runtime producer/consumer and code-level contract tests. CI reports absent baselines as PENDING rather than claiming these checks passed.
 
