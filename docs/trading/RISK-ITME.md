@@ -1,5 +1,11 @@
 # Financial Risk Authority and Intelligent Trade Management
 
+**Document ID:** AIRBASE-TRD-RISK-ITME-001  
+**Version:** 1.0.0-proposed  
+**Status:** Supporting risk/ITME overview; canonical Risk Engine and ITME specifications govern  
+**Owner:** Risk Engineering / Quantitative Engineering  
+**Last reviewed:** 2026-12-24
+
 ## Authority
 Risk service is deterministic and independent of strategies, AI and ITME. It owns policies, reservations and approval/denial. AI may explain or recommend; it cannot alter limits, reserve capacity or route orders.
 
