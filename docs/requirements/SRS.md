@@ -374,3 +374,29 @@ See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md
 - **REQ-NOT-026** Replayed events shall be explicitly labelled, isolated from live alert routing and shall not trigger live audio or external escalation by default.
 
 Detailed specifications: [Notification architecture and event taxonomy](../operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md), [Priority, escalation and delivery](../operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md), [Audio alert catalog and mapping](../operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md), [Visual notification and accessibility](../operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md), and [Notification API and preference contracts](../operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md).
+
+
+## Addendum — production software engineering requirements
+
+The following requirements are governed by [Production Software Engineering Standards](../engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md) and [Production Engineering Reference Research](../research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md).
+
+- **ENG-001** All production code SHALL have a named domain/component owner and explicit module/API boundaries.
+- **ENG-002** Critical domain logic SHALL be independent of transport, UI and vendor-specific SDKs.
+- **ENG-003** Financial values SHALL use exact decimal/fixed-point representations and explicit currency/unit semantics.
+- **ENG-004** Critical state machines SHALL model pending, rejected, confirmed and unknown states explicitly and reject illegal transitions.
+- **ENG-005** Every external and inter-service contract SHALL be versioned, validated and governed by a compatibility policy.
+- **ENG-006** Asynchronous boundaries SHALL define bounded queues, deadlines, cancellation, backpressure, ordering and shutdown behavior.
+- **ENG-007** Retries SHALL be bounded and require idempotency or a stable idempotency key/payload digest; ambiguous broker outcomes SHALL reconcile before retry.
+- **ENG-008** Every command, query, stream and object access SHALL enforce server-side least-privilege and account/environment scope.
+- **ENG-009** Broker credentials and broker network egress SHALL be restricted to the broker adapter; secrets SHALL never enter source, logs or client bundles.
+- **ENG-010** Production dependencies SHALL be pinned and covered by SBOM, license, vulnerability and provenance review.
+- **ENG-011** CI SHALL run risk-appropriate format, lint, type, build, test, security and contract checks against the exact candidate commit.
+- **ENG-012** Critical financial workflows SHALL have unit, property/state-machine, contract, integration, fault-injection and replay evidence as applicable.
+- **ENG-013** Performance claims SHALL cite reproducible workload, environment, dataset, configuration and percentile/resource measurements.
+- **ENG-014** Services SHALL expose actionable health/readiness, structured redacted logs, metrics, traces and correlation identifiers.
+- **ENG-015** Critical components SHALL have documented failure modes, recovery procedures, runbooks and tested backup/restore or replay paths.
+- **ENG-016** Every implementation PR SHALL include requirements traceability, architecture/security impact, tests, telemetry, docs and rollback/recovery notes.
+- **ENG-017** Technology adoption SHALL require a comparative decision dossier and approved ADR; popularity alone SHALL NOT justify adoption.
+- **ENG-018** Reference-engine components SHALL undergo pinned-source, license, security, test-evidence, workload and architecture-fit review before adoption.
+- **ENG-019** AI-generated or third-party-derived code SHALL receive the same provenance, legal, security, testing and human review as other code.
+- **ENG-020** No implementation, test, migration, rollback or emergency workflow SHALL disable, delete, deactivate, close or alter the existence/configuration of Capital.com DEMO or LIVE accounts.
