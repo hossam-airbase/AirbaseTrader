@@ -235,13 +235,10 @@ stateDiagram-v2
 
 ## 6. Canonical event mapping
 
-Canonical transport event types are defined in `docs/interfaces/EVENT-CONTRACTS.md`. Lifecycle mapping:
-- OMS facts: `order.created`, `order.validation.passed`, `order.risk.authorized`, `order.dispatch.eligible`, `order.execution.pending`, `order.execution.uncertain`, `order.working`, `order.partially_filled`, `order.filled`, `order.cancel.requested`, `order.cancelled`, `order.reconciliation.required`, `order.reauthorization.required`, `order.manual_review.required`.
-- EMS facts: `execution_attempt.created`, `execution_attempt.sending`, `execution_attempt.submission_unknown`, `execution_attempt.acknowledged_pending_confirmation`, `execution_attempt.reconciling`, `execution_attempt.reconciled_absent`, `execution_attempt.broker_rejected`, `execution_attempt.working`, `execution_attempt.partial_fill`, `execution_attempt.filled`, `execution_attempt.cancel_pending`, `execution_attempt.cancelled`.
-- Broker-originated facts retain source attribution and broker reference. The adapter may normalize them but must not invent confirmation.
+Canonical transport event types and payload schema versions are owned by [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). OMS transitions emit `order.state.changed`; EMS attempt transitions emit `execution_attempt.state.changed`. Broker facts remain separate source-attributed events such as `broker.order.acknowledged`, `broker.order.rejected`, `broker.execution.confirmed` and `broker.order.cancelled`. The generic state-change payload carries `from_state`, `to_state`, `transition_id`, `reason_code`, aggregate version and evidence references.
 
-The event catalogue owner must assign immutable event IDs, payload schema IDs and independent semantic versions before implementation. These names are proposed canonical identifiers pending that contract freeze; do not publish as production wire contracts until reviewed.
-
+The canonical event catalogue defines proposed schema versions and compatibility rules. Do not publish production wire events until each event's machine-readable schema and producer/consumer contract are frozen. An EMS state change to `SENDING` is not a broker confirmation; a broker acknowledgement does not imply OMS `WORKING`; only broker-confirmed execution facts update fills.
+ 
 ## 7. API, data and UI projections
 
 - Public/client order APIs expose the OMS state and immutable transition history. They do not expose EMS transport internals as if they were order lifecycle states.
