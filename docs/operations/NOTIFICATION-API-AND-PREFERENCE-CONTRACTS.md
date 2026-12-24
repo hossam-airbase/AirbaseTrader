@@ -1,6 +1,10 @@
 # Notification API, Event and Preference Contracts
 
-**Document ID:** AIRBASE-OPS-NOTIFY-006 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-006  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed notification API contract; OpenAPI/event schemas and auth tests pending  
+**Owner:** API Platform / Notifications Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Contract rules
 
@@ -23,7 +27,7 @@ Publish versioned OpenAPI 3.1 and event schemas in the repository contract regis
 | GET | /api/v1/notifications/stream | Authenticated stream/WebSocket | Cursor resume |
 | GET | /api/v1/notifications/{notificationId}/deep-link | Resolve authorized target | Reauthorize every call |
 
-No endpoint may issue broker commands or mutate account existence/configuration, trading permission, risk policy or LIVE activation.
+No endpoint may issue broker commands, mutate positions, change broker account preferences, or mutate account existence/configuration, trading permission, risk policy or LIVE activation. Notification source_event_id/type/schema_version must reference the canonical event registry; position source events use AIR-EVT-POS-001..008. A notification acknowledgement or snooze never changes source-domain state.
 
 ## 3. List/detail response example
 
@@ -132,3 +136,10 @@ Events: NotificationCreated, NotificationGrouped, NotificationDeliveryUpdated, N
 Publish OpenAPI and JSON Schema artifacts; generate clients only from reviewed contracts. CI gates: schema validation/backward-compatibility diff; consumer-driven contracts; authorization matrix and cross-scope negative tests; idempotency/concurrency; cursor gap/replay/backpressure; preference precedence/timezone/critical override; fuzzing IDs/URLs/markup/payload; rate-limit/provider failure.
 
 Breaking API changes require versioned route/schema and deprecation plan. Event evolution is additive-first; breaking change requires new major schema and migration plan. Record contract version and generated artifact digest in release evidence.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Binds notification APIs to canonical source event IDs and prohibits position/broker preference mutation. |
