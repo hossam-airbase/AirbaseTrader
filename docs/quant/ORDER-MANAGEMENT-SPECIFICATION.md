@@ -107,4 +107,9 @@ OMS owns position-management request normalization into a canonical order/close 
 
 The canonical state definitions are owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); this document owns OMS responsibilities and implementation requirements, not a competing state vocabulary. NautilusTrader execution mapping is specified in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Durable order/attempt/fill relationships follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Links OMS management commands to canonical position state, registered position events and broker-confirmed close semantics. |
