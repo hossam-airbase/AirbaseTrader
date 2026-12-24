@@ -4,6 +4,8 @@
 **Version:** 1.1.0-detailed-design  
 **Status:** Proposed quality capability.  
 **Owner:** Quality Engineering / Engine Runtime  
+**Last reviewed:** 2026-12-24  
+**Owner:** Quality Engineering / Engine Runtime  
 **Last reviewed:** 2026-12-24
 
 ## Objectives
