@@ -1,7 +1,7 @@
 # AI Decision Audit Specification
 
 **Document ID:** AIRBASE-AI-AUDIT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Mandatory evidence contract  
 **Owner:** Audit Platform / AI Governance  
 **Last reviewed:** 2026-12-24
@@ -51,3 +51,10 @@ Retention is purpose- and jurisdiction-specific. Restrict raw payloads more tigh
 ## 8. Acceptance
 
 Crash/outbox consistency; duplicate event handling; hash verification; key rotation; access/export audit; redaction; retention/deletion propagation; cross-tenant isolation; timeline reconstruction; missing-evidence handling; and proof that model outputs cannot mutate audit history or accounting ledger.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds position ID/version/source watermark to proposal audit evidence and reinforces separation from broker/accounting facts. |
