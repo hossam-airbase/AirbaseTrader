@@ -75,7 +75,43 @@ CREATE TABLE outbox_event (
  occurred_at timestamptz NOT NULL, payload jsonb NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now(), published_at timestamptz
 );
-CREATE INDEX outbox_unpublished_idx ON outbox_event(created_at) WHERE published_at IS NULL;\n\nCREATE TABLE orders (\n id uuid PRIMARY KEY, intent_id uuid NOT NULL REFERENCES trade_intent(id),\n environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),\n instrument_id uuid NOT NULL, state text NOT NULL, aggregate_version bigint NOT NULL,\n request_digest bytea NOT NULL, idempotency_key text NOT NULL,\n created_at timestamptz NOT NULL DEFAULT now(),\n UNIQUE(environment, account_ref, idempotency_key)\n);\nCREATE TABLE order_transition (\n id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),\n aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,\n reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,\n UNIQUE(order_id, aggregate_version)\n);\nCREATE TABLE execution_attempt (\n id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),\n attempt_no integer NOT NULL CHECK (attempt_no > 0), state text NOT NULL,\n request_digest bytea NOT NULL, broker_order_ref text, adapter_version text NOT NULL,\n created_at timestamptz NOT NULL DEFAULT now(), submitted_at timestamptz, resolved_at timestamptz,\n UNIQUE(order_id, attempt_no)\n);\nCREATE TABLE execution_attempt_transition (\n id uuid PRIMARY KEY, execution_attempt_id uuid NOT NULL REFERENCES execution_attempt(id),\n aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,\n reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,\n UNIQUE(execution_attempt_id, aggregate_version)\n);\nCREATE TABLE broker_execution_fact (\n id uuid PRIMARY KEY, order_id uuid REFERENCES orders(id),\n broker text NOT NULL, environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),\n broker_execution_ref text, instrument_id uuid NOT NULL, quantity numeric(28,10) NOT NULL,\n price numeric(28,10) NOT NULL, currency char(3) NOT NULL, costs jsonb NOT NULL DEFAULT '{}'::jsonb,\n broker_time timestamptz, received_at timestamptz NOT NULL, evidence_ref text NOT NULL,\n UNIQUE(broker, environment, account_ref, broker_execution_ref)\n);
+CREATE INDEX outbox_unpublished_idx ON outbox_event(created_at) WHERE published_at IS NULL;
+
+CREATE TABLE orders (
+ id uuid PRIMARY KEY, intent_id uuid NOT NULL REFERENCES trade_intent(id),
+ environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),
+ instrument_id uuid NOT NULL, state text NOT NULL, aggregate_version bigint NOT NULL,
+ request_digest bytea NOT NULL, idempotency_key text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(),
+ UNIQUE(environment, account_ref, idempotency_key)
+);
+CREATE TABLE order_transition (
+ id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),
+ aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,
+ reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,
+ UNIQUE(order_id, aggregate_version)
+);
+CREATE TABLE execution_attempt (
+ id uuid PRIMARY KEY, order_id uuid NOT NULL REFERENCES orders(id),
+ attempt_no integer NOT NULL CHECK (attempt_no > 0), state text NOT NULL,
+ request_digest bytea NOT NULL, broker_order_ref text, adapter_version text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now(), submitted_at timestamptz, resolved_at timestamptz,
+ UNIQUE(order_id, attempt_no)
+);
+CREATE TABLE execution_attempt_transition (
+ id uuid PRIMARY KEY, execution_attempt_id uuid NOT NULL REFERENCES execution_attempt(id),
+ aggregate_version bigint NOT NULL, from_state text, to_state text NOT NULL,
+ reason_code text NOT NULL, source_authority text NOT NULL, event_id uuid, occurred_at timestamptz NOT NULL,
+ UNIQUE(execution_attempt_id, aggregate_version)
+);
+CREATE TABLE broker_execution_fact (
+ id uuid PRIMARY KEY, order_id uuid REFERENCES orders(id),
+ broker text NOT NULL, environment broker_environment NOT NULL, account_ref uuid NOT NULL REFERENCES broker_account_ref(id),
+ broker_execution_ref text, instrument_id uuid NOT NULL, quantity numeric(28,10) NOT NULL,
+ price numeric(28,10) NOT NULL, currency char(3) NOT NULL, costs jsonb NOT NULL DEFAULT '{}'::jsonb,
+ broker_time timestamptz, received_at timestamptz NOT NULL, evidence_ref text NOT NULL,
+ UNIQUE(broker, environment, account_ref, broker_execution_ref)
+);
 CREATE TABLE inbox_receipt (
  consumer_name text NOT NULL, event_id uuid NOT NULL,
  processed_at timestamptz NOT NULL DEFAULT now(), result_digest bytea,
