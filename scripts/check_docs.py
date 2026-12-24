@@ -230,7 +230,7 @@ else:
 
 # Compatibility comparisons require an approved machine-readable baseline.
 if not (ROOT / "contracts/openapi/openapi.yaml").is_file():
-    notices.append("API compatibility check pending: approved OpenAPI baseline is not present")
+    notices.append("API payload-level compatibility pending: approved OpenAPI baseline is not present; route-level compatibility is checked by check_contract_compatibility.py")
 if not (ROOT / "contracts/events").is_dir():
     notices.append("Event payload compatibility check pending: machine-readable event schemas are not present")
 
