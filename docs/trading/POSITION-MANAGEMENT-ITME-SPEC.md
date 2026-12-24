@@ -1,7 +1,7 @@
 # Active Position Management and ITME Specification
 
 **Document ID:** AIRBASE-TRD-ITME-001  
-**Version:** 1.1.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed; quantitative validation and architecture review required  
 **Owner:** Domain V — Defense & Risk Management  
 **Collaborators:** Domains II, III, IV and VII
@@ -208,3 +208,4 @@ All position states, netting/hedging modes, protection states and broker-confirm
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Delegates position state authority to AIR-TRD-POSITION-STATE-001 and clarifies ITME proposal-only responsibility. |
+| 1.2.0-proposed | 2026-12-24 | Explicitly labels ITME EXIT_PENDING/OPEN_PROTECTED states as proposal workflow states, not broker position aggregate states. |
