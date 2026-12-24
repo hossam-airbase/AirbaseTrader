@@ -453,3 +453,17 @@ For each inspected component, record pinned commit, source/test paths, exact lic
 - [Release and real-capital gates](../operations/RELEASE-AND-REAL-CAPITAL-GATES.md)
 - [Risk and ITME](../trading/RISK-ITME.md)
 - [Execution](../trading/EXECUTION.md)
+
+
+## Paper-trading evidence manifest
+
+A paper-trading run is accepted only when its evidence bundle records:
+- exact source commit, signed build/artifact digest, dependency lock and configuration digest;
+- strategy artifact, strategy parameters, risk policy and event/API/schema contract versions;
+- market-data source, immutable dataset manifest/digest, instrument mapping/capability revision and data-quality report;
+- deterministic seed, virtual/real clock mode, scheduler policy, spread/slippage/fee/financing model and execution simulator version;
+- broker environment explicitly identified as DEMO or simulator; opaque account reference and instrument scope;
+- every TradeIntent, RiskDecision/Reservation, OMS Order, EMS ExecutionAttempt, broker response, unique fill fact and reconciliation result;
+- start/end timestamps, CI/test run IDs, metrics, incidents, failure injections, operator actions and reviewer sign-off.
+
+A run without these artifacts is exploratory, not acceptance evidence. Paper trading cannot authorize LIVE. The current repository has no executable simulator, broker adapter or paper-trading harness; this section defines a future gate and does not claim any paper-trading run has occurred.
