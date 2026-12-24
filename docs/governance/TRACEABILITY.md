@@ -114,3 +114,14 @@ See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Can
 | REQ-ENG-022 | Every event has independent SemVer schema, producer/consumer ownership and compatibility policy | Event Platform / producer and consumer owners | Per-event `schema_version`; JSON Schema/AsyncAPI pending | Event/version detail in Black Box and System Health | Backward/forward compatibility, replay, duplicate/out-of-order and breaking-change tests |
 
 **Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. Canonical names and proposed versions are documented; machine-readable schemas and runtime validation are pending.
+
+
+## DOC-004 — Interface boundary traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-ENG-023 | Every operation is classified by surface, caller/provider, owner, permission and side-effect boundary; no hidden/direct execution dependency | API Platform / Security / Broker Integration / Fleet | `AIRBASE-GOV-IFACE-001`; public `AIR-API-001`; internal protocol and BrokerPort contracts | API route docs, Broker Connections, Strategy Fleet, AI & Agents, Orders | Forbidden caller/route negative tests, network egress and workload identity tests |
+| REQ-BRK-009 | Only EMS calls broker mutation methods with exact scoped authorization | EMS / Broker Adapter / Risk | BrokerPort and authorization envelope | Orders / privileged attempt diagnostics | Broker mutation caller allowlist and unauthorized operation denial |
+| REQ-FLT-002 | Strategy workers have no broker credentials or direct execution endpoints | Strategy Fleet / Security | TradeIntent-only worker protocol | Strategy Fleet | Sandbox network-deny, secret access denial and direct OMS/EMS call tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The registry documents intended boundaries; runtime IAM, network policies and executable negative tests remain pending.
