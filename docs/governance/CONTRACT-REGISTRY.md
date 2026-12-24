@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.3.0-proposed  
+**Version:** 1.4.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners  
 **Last reviewed:** 2026-12-24  
@@ -98,3 +98,4 @@ These are governance review findings, not assertions that runtime defects exist:
 | 1.0.0-proposed | 2026-12-24 | Initial canonical registry and reconciliation backlog. |
 | 1.2.0-proposed | 2026-12-24 | Updates event/schema versions and registers canonical position lifecycle state and entity mapping. |
 | 1.3.0-proposed | 2026-12-24 | Updates the logical schema registry to AIR-DATA-SCHEMA-001 version 2.3.0 after cross-document field reconciliation. |
+| 1.4.0-proposed | 2026-12-24 | Registry links to AIR-NT-RE-002/AIR-NT-COMPAT-001 now reference the RC11 pinned source revision and 41-test compatibility plan. |
