@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-AI-TOOLS-001  
 **Version:** 1.0.0-proposed  
-**Status:** Security-critical authorization specification
+**Status:** Security-critical authorization specification  
+**Owner:** Security Engineering / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## 1. Enforcement principle
 
@@ -30,7 +32,7 @@ The Tool Gateway is the only route from an agent to tools. Every call is checked
 | Enable LIVE trading | Deny | Deny | Deny | Deny | Deny | Deny |
 | Rewrite/delete audit evidence | Deny | Deny | Deny | Deny | Deny | Deny |
 
-Scoped means an independently approved explicit resource/action grant, not inferred permission.
+Scoped means an independently approved explicit resource/action grant, not inferred permission. ManagementProposal is proposal-only and binds position ID, aggregate version and source watermark; deterministic Risk Authority must approve before OMS/EMS can create any execution command.
 
 ## 3. Grant schema
 
