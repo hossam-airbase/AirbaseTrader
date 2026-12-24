@@ -1,5 +1,7 @@
 # Agent Communication Contracts
 
+**Document ID:** AIRBASE-AI-COMM-001  
+
 **Document ID:** AIRBASE-AI-MSG-001  
 **Version:** 1.1.0-proposed  
 **Version:** 1.1.0-proposed  
