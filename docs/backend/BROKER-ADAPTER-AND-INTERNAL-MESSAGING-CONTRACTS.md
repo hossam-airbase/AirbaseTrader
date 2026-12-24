@@ -1,5 +1,5 @@
 # Broker Adapter Contracts and Internal Messaging
-**Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.0.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.
+**Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.1.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.
 
 ## 1. Adapter boundary
 
