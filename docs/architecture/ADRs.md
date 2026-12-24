@@ -85,3 +85,14 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Alternatives rejected:** (1) One combined state machine — rejected because transport-attempt lifecycle and logical order lifecycle have different owners/cardinality. (2) Treat broker acknowledgement as working/final — rejected because asynchronous confirmation may be required. (3) Retry on timeout — rejected because broker side effect may already have occurred.  
 **Impact:** API, OMS, EMS, broker adapter, event catalogue, database schema, C4 sequence views, UI state labels, traceability, reconciliation and failure-injection suites.  
 **Safety:** No account lifecycle operation is introduced. Airbase trading authorization and exposure controls remain independent of broker account existence/configuration.  
+
+
+## ADR-017 — Canonical versioned transport event taxonomy
+
+**Status:** Proposed; Event Platform and all domain producer/consumer owners approval pending.  
+**Date:** 2026-12-24  
+**Context:** Component responsibility matrices used PascalCase labels, event catalogue used lowercase dotted names, broker messaging used mixed lifecycle state lists, and WebSocket topics/UI labels were sometimes presented adjacent to event semantics. The envelope also mixed integer and string schema-version examples.  
+**Decision:** `docs/interfaces/EVENT-CONTRACTS.md` is the canonical registry for lowercase dot-separated transport event types, stable event contract IDs and per-event semantic schema versions. `schema_version` is a string SemVer for the complete event schema. OMS and EMS publish distinct state-change facts; broker-originated facts remain source-attributed and separate. Component names and UI labels map to canonical event types and are not alternate wire types.  
+**Consequences:** All producers/consumers, streaming, notification, audit, broker adapter and traceability documents must use the canonical event registry. Machine-readable schemas and compatibility checks are required before contracts are frozen for implementation. Legacy labels require bounded translation/deprecation, not indefinite dual publishing.  
+**Alternatives rejected:** Global integer schema version (does not support independent event evolution); PascalCase as transport names (inconsistent with naming standard); generic UI labels as event types (presentation semantics are not source facts).  
+**Safety:** Event delivery failure cannot authorize or mutate trading. Broker acknowledgement, execution, cancellation and position facts remain distinct. No broker account lifecycle capability is introduced.
