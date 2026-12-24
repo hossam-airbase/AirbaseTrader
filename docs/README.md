@@ -30,3 +30,6 @@ SRS defines requirements; SAD/C4/ADRs define architecture; component specs defin
 Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operational, Production-approved. Every implementation claim must reference exact commit and evidence.
 
 | Trading modes | [Trading Mode Orchestration](trading/TRADING-MODE-ORCHESTRATION-SPEC.md) | Manual/Assisted/Autonomous policy, authorization, single-action approval and human intervention |
+
+| Audit and reconstruction | [Black Box Trade Recorder](audit/BLACK-BOX-TRADE-RECORDER-SPEC.md) | Tamper-evident trade lifecycle evidence, mission reconstruction, replay and reporting |
+| Notifications and audio | [Intelligent Notifications and Audio](operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md) | Event semantics, audio profiles, critical routing, persistent inbox and escalation |
