@@ -16,7 +16,7 @@ Airbase is original software. Mature repositories are evidence sources for archi
 | Freqtrade — https://github.com/freqtrade/freqtrade | strategy callbacks, protections, dry-run, backtesting | strategy interface, protections, persistence, adapters, tests | learn strategy lifecycle and dry-run operations; crypto/exchange assumptions and callback limits |
 | Hummingbot — https://github.com/hummingbot/hummingbot | connectors, executors, strategy controllers, market data | connector lifecycle, order tracking, rate limits, executor boundaries | learn connector isolation and recovery; market-making/exchange semantics are not a risk engine |
 
-## 3. Architectural conclusions to validate
+## 2.1 Current repository-level license evidence (re-check at pinned revision)\n\n- NautilusTrader repository states LGPL-3.0; optional bundled features may include additional licenses.\n- LEAN repository states Apache-2.0.\n- Freqtrade project metadata states GPL-3.0-only.\n- Hummingbot repository states Apache-2.0.\n\nThese are not legal opinions. Review exact source tree, dependency manifests, optional features, notices, CLA and distribution model before any reuse. See [reverse-engineering implementation plan](REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md).\n\n## 3. Architectural conclusions to validate
 - Airbase owns broker-neutral order and position contracts; adapters are anti-corruption layers.
 - Backtest, replay, demo and live share strategy-facing contracts but have isolated execution adapters and permission domains.
 - Strategies emit intents; centralized risk and OMS/EMS own financial authority.
