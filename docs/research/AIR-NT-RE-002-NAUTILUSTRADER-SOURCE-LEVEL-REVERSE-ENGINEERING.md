@@ -205,3 +205,71 @@ The following paths exist at the pinned tree revision. Their presence is not evi
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-source-audit | 2026-12-24 | Pinned v2.0.0rc9 commit; inspected primary Rust subsystem sources; recorded source/test paths, licensing and adaptation findings. |
+
+
+## 8. Detailed source call paths and state semantics
+
+The following line ranges are from the pinned commit and are useful review anchors. They are not line references to a moving branch.
+
+| Flow | Pinned source evidence | Observed behavior and Airbase implication |
+|---|---|---|
+| Kernel construction | `crates/system/src/kernel.rs:303-517` | `new`, `new_with`, `new_with_dependencies` build the common runtime with injected dependencies; composition is centralized. |
+| Kernel startup | `kernel.rs:755-817` | Opens/restores event-store run when configured, starts engines, initializes Trader; event-store replay takes a distinct branch and skips live clients/Trader startup. |
+| Trader startup | `kernel.rs:861-905` | `start_trader` explicitly expects clients connected and instruments cached; loads state, starts emulator and components; partial start failure stops components and attempts state save. Airbase must put broker reconciliation readiness before StrategyFleet activation. |
+| Graceful shutdown | `kernel.rs:906-1000` | Trader stop may emit residual order events; caller continues processing during grace period; `finalize_stop` saves state, finalizes portfolio, stops engines, cancels timers, seals event store and flushes writer. |
+| MessageBus lifecycle | `crates/common/src/msgbus/core.rs:321-561`, `:759-849` | Bus registers typed routers/endpoints, external egress/ingress and subscriptions; disposal/close and request-response handler registration are explicit. Do not confuse bus transport with durable persistence. |
+| Data subscription | `crates/data/src/engine/mod.rs:923-1255` | Subscription intent is retained and grouped; subscribe/unsubscribe dispatch is routed through clients; subscription ownership/refcount semantics matter for shared consumers. |
+| Data request pipeline | `data/engine/mod.rs:1613-1758`, `:1883-2341` | Requests are validated, responses and failures are correlated, multi-leg pipeline/join handling exists. Airbase should specify request IDs, timeout, cancellation and partial fan-in semantics. |
+| Risk submit path | `crates/risk/src/engine/mod.rs:584-663` | Optional `bypass` routes directly to execution; otherwise resolves cached order/instrument, validates reduce-only position, price/quantity and account risk, then enters execution gateway with local reservations. Airbase must not expose bypass as an operational permission and must add durable cross-worker reservation authority. |
+| Risk reservations | `risk/engine/mod.rs:1227-1292`, `:1348-1461` | Groups orders by account, calculates account-level checks and holds/replaces/releases in-memory reservations as broker/cache state reflects them. This is valuable local protection but not Airbase's required cross-process transactional reservation ledger. |
+| Execution report dispatch | `crates/execution/src/engine/mod.rs:1058-1130` | ExecutionReport variants route to order, fill, order-with-fills, position or mass-status reconciliation. Raw report is published before local status reconciliation. |
+| Missing authoritative fills | `execution/engine/mod.rs:1128-1195` | If report cumulative filled quantity exceeds locally known fills and client requires authoritative fills, fill-dependent state transition is deferred; external orders may be materialized. Airbase must preserve unknown/unconfirmed fill quantity separately. |
+| Reconciliation correction | `crates/execution/src/reconciliation/orders.rs:59-130`, `:596-773` | Normal reports and authoritative snapshots have distinct logic; material fill decreases are ignored absent explicit void/snapshot evidence; snapshot path can generate fill-void corrections. Airbase corrections must be append-only and linked to broker evidence. |
+| Live reconciliation scheduling | `crates/live/src/node/reconciliation.rs:134-320`, `:544-637` | Open-order and position report tasks use deadlines; targeted queries retain IDs for cancellation; timeouts are explicit; result handling feeds execution manager. |
+| Order construction | `crates/common/src/factories/order.rs:43-123`, `:144-1141` | Factory owns client order ID and order-list ID generation and constructors for market, limit, stop, trailing and bracket order types. Airbase factory maps semantics but retains broker-specific capability checks. |
+| Strategy API | `crates/trading/src/strategy/core.rs:55-154`, `:282-371` | StrategyCore composes actor core, configuration, identity and order API; order factory is a strategy-facing abstraction. Airbase SDK must expose only TradeIntent and constrained order proposals, not direct BrokerPort. |
+| Clock contract | `crates/common/src/clock/mod.rs:59-314` | Clock separates UTC and high-resolution timestamp methods and owns timer registration, schedules, cancellation and reset. Airbase adds explicit monotonic-duration source and wall-clock audit source. |
+| Component lifecycle | `crates/common/src/component.rs:79-372`, `:378-534` | Component contract exposes initialize/start/stop/resume/degrade/fault/reset/dispose and state transitions; registry uses shared interior mutability. Thread ownership must be explicit. |
+| Portfolio valuation | `crates/portfolio/src/portfolio.rs:467-916`, `:1082-1540` | Computes locked balances, margin, realized/unrealized PnL, equity, mark values and net exposure from cached account/position/instrument/market data. Derived valuation must retain data freshness and formula provenance. |
+| Event store writer | `crates/event_store/src/writer/mod.rs:166-405` | Writer accepts entry drafts, exposes high watermark, snapshot anchors and backpressure handling, and closes with run-ended record. Queueing/backpressure policy must be evaluated before adoption. |
+| Event store lifecycle | `crates/event_store/src/kernel.rs:80-200`, `:288-421` | Recovery outcome, recovered run, session, halt signal and close lifecycle are first-class. Airbase must specify durable acknowledgment boundary and what constitutes acknowledged financial evidence. |
+| Event store replay / verification | `crates/event_store/src/replay.rs:105-490`; `verifier/mod.rs:55-402` | Replay plans inputs and reports; verifier scans entries, checks gaps, indices, anchors and manifest. Airbase should use equivalent integrity checks as design references. |
+
+## 9. Source-level test and benchmark inspection
+
+The following test files were fetched and test definitions inspected at the pinned commit. **They were not executed in this assignment.**
+
+| Source/test path | Concrete test evidence | What it demonstrates |
+|---|---|---|
+| `crates/common/src/msgbus/core.rs` | `test_subscription_ordering_laws`, handler and response-handler tests | Subscription ordering and request/response handler lifecycle have explicit unit coverage. |
+| `crates/common/src/cache/tests.rs` | `test_build_index_restores_pending_cancel_order`, `test_check_integrity_detects_missing_or_stale_index_entries`, FX path overflow and alternate-route tests | Cache indexes, pending states, consistency and FX lookup error paths are covered. |
+| `crates/risk/tests/risk_engine.rs` | `test_deferred_risk_command_is_checked_before_execution`, `test_deferred_risk_approval_preserves_command_order`, reduce-only and precision/notional denial tests | Deferred commands, command ordering, risk denial and bypass behavior have targeted tests. |
+| `crates/execution/src/reconciliation/tests.rs` | Position accumulation/partial close/flip and price precision/tolerance tests | Reconciliation arithmetic covers netting transitions, partial close, flips and tolerance. |
+| `crates/live/src/node/reconciliation.rs` | `test_position_report_acceptance_strict_deadline`, `test_position_report_acceptance_rejected_fill_retries_and_filters_replay`, `test_position_report_acceptance_keeps_healthy_snapshot_after_finish_error` | Deadline, retries, replay filtering and error handling are represented in live reconciliation tests. |
+| `crates/backtest/tests/integration/backtest_engine.rs` | `FailingStartStrategy`, `RecurringTimerShutdownActor`, TWAP and netting-flip scenarios | Backtest integration includes partial startup failure, timer shutdown, execution algorithm and position behavior. |
+| `crates/event_store/tests/integration/replay.rs` | `forensics_replay_loads_entries_from_sealed_redb_run`, catalog replay tests | Sealed run replay and durable sidecar/catalog replay are covered. |
+| `crates/backtest/benches/engine.rs` | canonical, run, position history, data route and order-type workloads | Benchmarks exist for named workloads; no performance result is claimed here. |
+
+## 10. Performance and concurrency findings
+
+- Key kernel components use `Rc<RefCell<...>>` and the MessageBus uses thread-local routing semantics; mutable engine state is designed around a single owner/dispatch context, not arbitrary shared-thread mutation.
+- Component registry uses `Rc<UnsafeCell<dyn Component>>` with borrow guards; this is an implementation-specific internal design and must not be copied without independent Rust safety review.
+- Tokio/async tasks are used for live client/report collection and background I/O; results are delivered back to the core state owner.
+- DataEngine maintains request/subscription bookkeeping, including grouped subscriptions and multi-leg request pipelines.
+- EventStoreWriter has explicit queue backpressure and high-watermark behavior; event-store durability/acknowledgement semantics require further deep inspection.
+- Benchmarks exist for cache and backtest workloads, but this audit did not run them or establish comparable Airbase performance.
+
+## 11. Explicit adaptation warnings
+
+1. NautilusTrader's configurable risk bypass must never become an Airbase production bypass or agent capability.
+2. NautilusTrader may infer fills for clients that do not require authoritative fills. Airbase's canonical confirmed execution quantity must only advance from verified broker facts; any inferred estimate must remain separately typed and non-authoritative.
+3. NautilusTrader's local reservations are runtime-level behavior; Airbase's reservations must be durable and linearizable across all strategy workers.
+4. A snapshot-driven fill decrease can represent void/correction only with explicit freshness/evidence semantics. Airbase must append corrections rather than rewrite history.
+5. NautilusTrader's integrated execution engine does not supersede Airbase's separate OMS/EMS ownership boundary.
+6. A successful local event-store replay does not prove broker reconciliation is complete. Airbase must reconcile broker state before authorizing new exposure after restart.
+
+## 12. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0-source-traces | 2026-12-24 | Added pinned line-level call paths, explicit state semantics, test-name evidence, performance/concurrency findings and Airbase adaptation warnings. |
