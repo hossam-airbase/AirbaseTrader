@@ -74,6 +74,11 @@ The [Notification Reference-Engine Component Review](research/NOTIFICATION-REFER
 The [Complete Visual Design and Architecture Package](visual/COMPLETE-VISUAL-DESIGN-AND-ARCHITECTURE.md) translates the platform architecture into system, domain, service, deployment, data-flow, event, broker, trading lifecycle, risk, AI and screen diagrams; workstation wireframes; all 20 screen contracts; component semantics; Light/Dark token grammar; notification/audio mapping; Black Box interface requirements; user journeys; and visual acceptance gates. Figma high-fidelity authoring remains pending access approval and is not claimed as complete.
 
 
+## Interactive tool guidance and contextual help
+
+The [Interactive Tool Guidance and Contextual Help Specification](frontend/INTERACTIVE-TOOL-GUIDANCE-AND-CONTEXTUAL-HELP-SPEC.md) defines stable help identities, tooltips, contextual descriptions, onboarding, tutorials, searchable versioned content, shortcuts, permission-aware documentation links, digest-bound action review, content governance, accessibility, security and acceptance criteria. Help is not authorization and cannot bypass command gates.
+
+
 ## Production software engineering standards
 
 The [Production Software Engineering Standards](engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md) define mandatory codebase qualities, architecture and typing rules, secure SDLC, testing evidence, observability, reliability, PR/release controls, technology decision dossiers and AI-generated code review. The [Production Engineering Reference Research](research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md) defines the continuing component-level review protocol for NautilusTrader, LEAN, Freqtrade and Hummingbot. Technology candidates remain unapproved until workload benchmarks, security/license review and an ADR justify selection. These specifications do not imply implementation or authorize broker account lifecycle changes, DEMO mutations or LIVE activation.
