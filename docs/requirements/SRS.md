@@ -167,3 +167,40 @@ Detailed contracts, state machines, race semantics, failure behavior and accepta
 - **REQ-CHT-012** Validate chart/analytics correctness with golden vectors, property tests, replay parity, reconciliation, security, load and accessibility tests.
 
 Detailed architecture, data contracts, formulas, service boundaries and acceptance evidence are in [Advanced Charting, Market Analysis and Performance Analytics](../markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md).
+
+
+## Addendum — Black Box trade recording
+
+- **REQ-BBX-001** Record a complete correlated lifecycle from opportunity detection through final broker reconciliation, including market context, feature snapshots, strategy/model identity and configuration, original thesis, signals, decisions, risk authorization, orders, acknowledgements, fills, position/protection changes, interventions, exits, costs, P&L references, latency, warnings and errors.
+- **REQ-BBX-002** Distinguish observed facts, derived features, strategy decisions, AI recommendations, human approvals, risk decisions, OMS commands, broker acknowledgements, broker-confirmed fills and accounting postings.
+- **REQ-BBX-003** Use stable trade-case and mission identifiers to correlate multiple orders, partial fills, reductions, replacements and close events without assuming one order equals one position.
+- **REQ-BBX-004** Preserve append-only, versioned, attributable evidence; corrections are linked compensating events and never destructive edits.
+- **REQ-BBX-005** Capture source identity, event/ingest timestamps, sequence, correlation/causation IDs, schema version, quality and integrity metadata; represent missing, late, contradictory and unknown states explicitly.
+- **REQ-BBX-006** Durably capture mandatory authorization/order/fill evidence using outbox/event-log semantics; fail closed for new exposure if mandatory audit durability is unavailable.
+- **REQ-BBX-007** Provide tamper-evident hashes/manifests, independent integrity anchoring, key management, privilege separation, encryption, audit of privileged access and verified backup/restore.
+- **REQ-BBX-008** Reconstruct a chronological trade/mission timeline and explain entry, hold, modify, reduce and exit decisions using contemporaneous inputs and immutable rationale.
+- **REQ-BBX-009** Compare intended, acknowledged, filled and reconciled execution quantities/prices/costs; distinguish requested protection from broker-confirmed protection.
+- **REQ-BBX-010** Support deterministic isolated replay with pinned event sets, algorithms, configuration and clock; replay must not access live broker execution.
+- **REQ-BBX-011** Generate reports with provenance, integrity verification, completeness watermark, data coverage and export audit.
+- **REQ-BBX-012** Keep accounting ledger and broker reconciliation authoritative for P&L and positions; Black Box references evidence and must not create competing financial truth.
+- **REQ-BBX-013** Apply privacy, secret redaction, market-data licensing, retention, legal hold, residency and export controls.
+- **REQ-BBX-014** Validate capture/reconstruction with schema, idempotency, ordering, fault injection, tamper, security, replay, reconciliation and recovery tests.
+
+Detailed design: [Black Box Trade Recorder and Mission Reconstruction](../audit/BLACK-BOX-TRADE-RECORDER-SPEC.md).
+
+## Addendum — Intelligent notifications and audio
+
+- **REQ-NOT-001** Deliver event-driven in-platform and desktop notifications from canonical domain events using durable inbox/history and idempotent consumers.
+- **REQ-NOT-002** Maintain distinct semantic stages and visual/audio patterns for signal, intent/approval, order command, broker acknowledgement, fill execution and reconciled position state.
+- **REQ-NOT-003** Provide configurable event-specific sound profiles, master/channel volume, mute, preview and accessible non-audio alternatives.
+- **REQ-NOT-004** Support P0–P3 priority, severity, filtering, per-strategy/instrument/account rules, quiet hours and focus modes with critical exceptions.
+- **REQ-NOT-005** Critical events cannot be silently suppressed by ordinary preferences; route through explicit critical policy and expose delivery state.
+- **REQ-NOT-006** Support grouping, deduplication, expiry, acknowledgement, snooze and controlled escalation without hiding distinct fills or incidents.
+- **REQ-NOT-007** Persist notification history and delivery attempts; distinguish event time from delivery time and expose failed channels.
+- **REQ-NOT-008** Provide concise floating notifications and persistent critical alerts with instrument, strategy, severity, timestamp, context and authorized deep links.
+- **REQ-NOT-009** Deep links must resolve authorization server-side for positions, charts, missions, trade reconstruction and system health.
+- **REQ-NOT-010** Quiet hours, replay, browser permissions, OS mute and connectivity must have explicit safe behavior; replay does not emit live alerts by default.
+- **REQ-NOT-011** Notification failure or acknowledgement must never change execution, risk authorization or underlying incident state.
+- **REQ-NOT-012** Validate semantics, deduplication, critical routing, delivery fallback, access control, resilience, accessibility and rate-limited escalation.
+
+Detailed design: [Intelligent Event-Driven Notification and Audio Alerts](../operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md).
