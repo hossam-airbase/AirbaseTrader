@@ -65,3 +65,10 @@ The [Notification Architecture and Event Taxonomy](operations/NOTIFICATION-ARCHI
 
 
 The [Notification Reference-Engine Component Review](research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md) records pinned source revisions, component-level architecture findings, inspected test paths, license screening, operational trade-offs and non-adoption decisions for NautilusTrader, LEAN, Freqtrade and Hummingbot.
+
+
+## Security, quality and operations engineering
+
+The detailed package includes [Security Requirements and Verification](security/SECURITY-REQUIREMENTS-AND-VERIFICATION.md), [Permission Matrix and Privileged Access](security/PERMISSION-MATRIX-AND-PRIVILEGED-ACCESS.md), [Secrets Management and Data Protection](security/SECRETS-AND-DATA-PROTECTION.md), and [Extended Threat Model](security/THREAT-MODEL-EXTENDED.md). Operations are specified in the [Runbook Catalog](operations/OPERATIONS-RUNBOOK-CATALOG.md), [Incident Response and Disaster Recovery](operations/INCIDENT-RESPONSE-AND-DISASTER-RECOVERY.md), and [Deployment and Rollback Procedures](operations/DEPLOYMENT-AND-ROLLBACK-PROCEDURES.md). Quality gates are detailed in [Testing, QA, Performance and Reliability](quality/TESTING-QA-PERFORMANCE-RELIABILITY-SPEC.md). Broker and jurisdiction constraints are assessed in [Broker Restrictions and Compliance Assessment](compliance/BROKER-RESTRICTIONS-AND-COMPLIANCE-ASSESSMENT.md). The [Security, Quality and Operations Reference-Engine Review](research/SECURITY-QUALITY-OPERATIONS-REFERENCE-ENGINE-REVIEW.md) records pinned component findings and non-adoption decisions.
+
+These are proposed specifications. RTO/RPO, performance SLOs, jurisdiction approvals and deployment-specific commands remain open until measured or independently approved. Existing threat-model, supply-chain, runbook, release-gate and broker-testing documents remain authoritative baselines and must be reconciled by ADR where a conflict exists.
