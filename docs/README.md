@@ -62,3 +62,6 @@ The [Frontend and UX Engineering Package](frontend/FRONTEND-UX-ENGINEERING-PACKA
 ## Notification engineering
 
 The [Notification Architecture and Event Taxonomy](operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md) defines bounded-context ownership, canonical event envelope, source authority, semantic stages, persistence and failure isolation. Supporting specifications define [Priority, Escalation and Delivery](operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md), [Audio Alert Catalog and Sound Mapping](operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md), [Visual Notification and Accessibility](operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md), and [Notification API, Event and Preference Contracts](operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md). The existing [Intelligent Notifications and Audio baseline](operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md) remains the parent overview. All documents are proposed specifications, not evidence of implementation or production operation.
+
+
+The [Notification Reference-Engine Component Review](research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md) records pinned source revisions, component-level architecture findings, inspected test paths, license screening, operational trade-offs and non-adoption decisions for NautilusTrader, LEAN, Freqtrade and Hummingbot.
