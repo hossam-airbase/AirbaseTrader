@@ -12,7 +12,7 @@
 | Deployment | [Deployment and environments](architecture/DEPLOYMENT-AND-ENVIRONMENTS.md) | Runtime topology, trust domains, promotion and recovery |
 | Technology | [Technology evaluation](architecture/TECHNOLOGY.md) · [Repository structure](architecture/REPOSITORY-STRUCTURE.md) | Candidate stack, package layout and dependencies |
 | Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) · [Clock/replay](engine/CLOCK-EVENT-REPLAY.md) · [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Engine, time and strategy runtime |
-| Markets/data | [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
+| Markets/data | [Advanced charting and analytics](markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md) ·  [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
 | Interfaces | [API contracts](interfaces/API-CONTRACTS.md) · [Event contracts](interfaces/EVENT-CONTRACTS.md) | Commands, queries, events and compatibility |
 | Broker/execution | [Broker abstraction and Capital.com integration](broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md) · [Capital.com adapter baseline](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [OMS/EMS](trading/EXECUTION.md) | Broker-neutral port, Capital.com REST/WebSocket integration, capability verification and order lifecycle |
 | Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [ITME pre-trade, exits and reallocation](trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, pre-trade intelligence, thesis-aware position management, multi-factor exits, opportunity reallocation, protection and financial records |
@@ -28,3 +28,6 @@
 SRS defines requirements; SAD/C4/ADRs define architecture; component specs define ownership; API/event/schema docs define contracts; code/tests implement and verify; deployment/runbooks describe actual deployed behavior. A proposed document does not imply implementation. Conflicts require impact analysis and an ADR.
 
 Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operational, Production-approved. Every implementation claim must reference exact commit and evidence.
+
+| Trading modes | [Trading Mode Orchestration](trading/TRADING-MODE-ORCHESTRATION-SPEC.md) | Manual/Assisted/Autonomous policy, authorization, single-action approval and human intervention |
+| Markets and analytics | [Advanced Charting and Analytics](markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md) | Real-time charting, indicators, overlays, replay, market analysis and performance analytics |
