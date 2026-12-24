@@ -2,13 +2,15 @@
 
 **Document ID:** AIRBASE-AI-ARCH-001  
 **Version:** 1.0.0-proposed  
-**Status:** Normative design specification; implementation evidence pending
+**Status:** Normative design specification; implementation evidence pending  
+**Owner:** AI Platform Architecture / Security Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and boundary
 
 Define the AI plane for research, market interpretation, strategy assistance, position assessment, operator support and engineering automation. AI is an advisory/proposal subsystem. It is not an alternate control plane for capital, risk, broker accounts, orders, accounting or emergency controls.
 
-**Authority rule:** deterministic domain services own identity, permissions, risk, reservation, order state, broker mutation, reconciliation and ledger facts. Models produce untrusted candidate outputs. Prompts and model refusals are not security controls.
+**Authority rule:** deterministic domain services own identity, permissions, risk, reservation, order state, broker mutation, reconciliation and ledger facts. Models produce untrusted candidate outputs. Position state and broker position identity are owned by AIR-TRD-POSITION-STATE-001; AI may read a scoped projection or emit a ManagementProposal only. Prompts and model refusals are not security controls.
 
 ## 2. Logical architecture
 
