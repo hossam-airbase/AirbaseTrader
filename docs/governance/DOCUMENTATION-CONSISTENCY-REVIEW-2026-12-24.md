@@ -97,10 +97,10 @@ C4 sequence and interface trust-boundary diagrams have been reconciled with the 
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Disposition:** Static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #91 and #116 on commit `c9a81717f02b98134d759602472cfd3ae9941424`. The newest traceability-only head commit has its own CI run pending.  
+**Disposition:** Initial static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #95 and #120 on commit `4d13570a0af01e9d41e0522d1caadf9db6bb29a0`.  
 **Evidence:** `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
-**Implemented and CI-verified:** 39 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references (including broker test and EMS specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
+**Implemented and CI-verified:** 41 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references (including quant EMS and broker-testing specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
 
 **Explicitly pending:** OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; model-checked state transition consistency; runtime producer/consumer and code-level contract tests. CI reports absent baselines as PENDING rather than claiming these checks passed.
 
