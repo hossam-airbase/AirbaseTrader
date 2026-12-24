@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-QA-DST-001  
 **Version:** 1.1.0-detailed-design  
-**Status:** Proposed quality capability.
+**Status:** Proposed quality capability.  
+**Owner:** Quality Engineering / Engine Runtime  
+**Last reviewed:** 2026-12-24
 
 ## Objectives
 Prove engine behavior under adverse schedules, network failures, retries, timer races and broker ambiguity. A deterministic test is reproducible from pinned code, seed, inputs, clock, scheduler policy and environment manifest.
@@ -20,7 +22,7 @@ Candidate Rust tools include proptest for property testing, Criterion for benchm
 ## Seed corpus
 Persist every failing seed with minimized input, engine commit, dependency/toolchain lock, scheduler config, event trace and expected/actual digest. Regression corpus runs on every relevant PR. Random tests use recorded seeds; CI can add new seeds while retaining prior failures.
 
-## Financial scenarios\n\nThe canonical OMS/EMS transition and acceptance suite is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); canonical position state and account-mode tests are in [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Each failing schedule is persisted with the canonical event types and aggregate versions; a replay must not issue external broker side effects. Position state tests MUST use AIR-TRD-POSITION-STATE-001 and cover NETTING/HEDGING/UNKNOWN, cross-zero, partial/full close, correction, stale snapshots, protection and reconciliation. Capital.com partial-close requests must be rejected without a full-close fallback.
+## Financial scenarios\n\nThe canonical OMS/EMS transition and acceptance suite is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); canonical position state and account-mode tests are in [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Each failing schedule is persisted with canonical event types and aggregate versions; replay must not issue external broker side effects. Position tests MUST cover NETTING/HEDGING/UNKNOWN, cross-zero, partial/full close, correction, stale snapshots, protection and reconciliation. Capital.com partial-close requests must be rejected without full-close fallback. Position state tests MUST use AIR-TRD-POSITION-STATE-001 and cover NETTING/HEDGING/UNKNOWN, cross-zero, partial/full close, correction, stale snapshots, protection and reconciliation. Capital.com partial-close requests must be rejected without a full-close fallback.
 - Broker receives order but client times out.
 - Ack arrives after reconnect; fill precedes ack.
 - Partial fill followed by cancel race.
