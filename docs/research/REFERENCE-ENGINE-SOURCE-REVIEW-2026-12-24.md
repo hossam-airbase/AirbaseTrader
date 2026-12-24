@@ -1,7 +1,7 @@
 # Reference Engine Source Review — 2026-12-24
 
 **Document ID:** AIRBASE-RESEARCH-ENG-002  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Superseded for NautilusTrader by AIR-NT-RE-002 RC11 source audit; other engine pinned-commit/test-suite audit pending  
 **Owner:** Engineering Research / System Architecture  
 **Last reviewed:** 2026-12-24  
@@ -155,3 +155,10 @@ For each project, create an immutable review manifest containing repository URL,
 | Representative benchmarks | Pending |
 | Airbase implementation spikes | Pending |
 | Adoption decision | None; references only |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Marks the preliminary review superseded for NautilusTrader by the RC11 source-level report. |
