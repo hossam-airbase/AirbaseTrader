@@ -161,3 +161,17 @@ The 15 documents under docs/quant are normative design specifications, not proof
 | REQ-AI-023 | VI, VII | AI Audit Recorder, Black Box integration | AIAuditEvent, ContextDigest, ToolDecision | outbox durability, integrity, reconstruction, redaction, access/export and no ledger mutation |
 
 The AI package under docs/ai is normative. Model/agent approval does not grant trading authority or LIVE activation.
+
+
+## Capital.com broker integration traceability
+
+| Requirement | Domains | Components | Contract/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-BRK-001–004 | I, IV, VI | IAM, secret provider, environment-bound adapter, read-only command policy | SessionConfig, CredentialRef, AccountIdentityEvidence | cross-env negative tests, token redaction, refresh single-flight, zero-write read-only tests |
+| REQ-BRK-005–006 | II, IV, VI | Wire Schema Registry, Instrument Catalog, Capability Registry | BrokerWireFixture, InstrumentMappingRevision, CapabilitySnapshot | schema compatibility, epic mapping, precision/size/contract tests, provenance checks |
+| REQ-BRK-007–008 | II, IV, VI | Market Data Adapter, WS Session, REST Backfill | QuoteEvent, BarEvent, StreamGap, SubscriptionManifest | freshness, duplicate/order, reconnect, 40-instrument boundary, slow consumer and gap recovery |
+| REQ-BRK-009–010 | IV, V, VI | Risk Authority, reservation store, OMS, EMS, adapter, reconciler | AuthorizationEnvelope, DispatchAttempt, DealConfirmation, ReconciliationResult | digest binding, expiry/revocation race, ambiguous submit, no blind retry, partial-fill/cancel race |
+| REQ-BRK-011–013 | IV, V, VI | Position Projector, Protection Manager, Reconciler, Throttler, Recovery Controller | BrokerPositionSnapshot, ProtectionEvidence, Discrepancy, RecoveryManifest | external/manual activity, close-not-flat, stop reject/gap, 429 handling and restart recovery |
+| REQ-BRK-014–016 | I, IV, V, VI, VII | CI, security, release controller, operator authorization | TestDossier, SBOM, LiveActivationRecord, AccountPreservationEvidence | full test pyramid, independent approvals, no account-lifecycle API, emergency drill preserving account and positions |
+
+Every requirement must map to an implementation PR, exact test, CI run, broker spec revision and evidence artifact. A documentation-derived endpoint table is not proof of runtime compatibility.

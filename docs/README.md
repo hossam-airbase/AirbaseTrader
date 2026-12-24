@@ -47,3 +47,8 @@ Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operatio
 ## Trading and quantitative engineering
 
 The implementation specifications are indexed in [Trading & Quantitative Engineering](quant/README.md). The package defines the strategy SDK and lifecycle, signal pipeline, canonical trade intents, OMS/EMS, position management, deterministic risk and capital allocation, intelligent trade management, backtesting, simulation, validation, performance attribution and execution analytics. Strategies emit proposals; Risk Authority authorizes and reserves; OMS/EMS route; broker reconciliation establishes execution truth; accounting owns financial postings.
+
+
+## Broker integration engineering
+
+The Capital.com broker integration package is indexed in [Broker Integration Engineering](broker/README.md). Component-level reverse engineering is documented in [Broker Adapter Reference Component Review](research/BROKER-ADAPTER-REFERENCE-COMPONENT-REVIEW.md). It defines the adapter architecture, authentication/session lifecycle, endpoint and wire-schema mapping, instrument/market-data ingestion, execution and position synchronization, error/rate-limit/recovery policy, integration testing and independent LIVE activation gates. All unverified broker semantics remain `VERIFY_AGAINST_BROKER_SPEC`.
