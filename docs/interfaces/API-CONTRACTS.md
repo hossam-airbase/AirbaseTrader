@@ -33,7 +33,7 @@ Every mutation carries authenticated principal, effective permissions, Idempoten
 | GET | /api/v1/audit/aggregates/{type}/{id} | reconstruct evidence timeline | Black Box |
 | GET | /api/v1/analytics/portfolio | read-only analytics | Analytics |
 
-This inventory does not authorize enabling every endpoint in the first release. Account discovery is protected and read-only. Broker mutation APIs remain private to EMS/adapter.
+This is the sole public client REST inventory. Each route is classified, permissioned and mapped to internal operations in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md). It does not authorize enabling every endpoint in the first release. Account discovery is protected and read-only. Risk reservation, OMS order creation, EMS dispatch and broker mutation are internal operations, never direct public endpoints. Broker mutation APIs remain private to EMS/adapter.
 
 ## 3. Canonical TradeIntent example
     {
@@ -86,3 +86,12 @@ Clients must not automatically repeat risk denials or ambiguous mutations. Rate-
 
 ## 7. Security and contract tests
 All endpoints authenticate; mutations authorize scope, environment and resource ownership. Live-mode and policy changes require step-up auth and attributable approval. No tokens in URLs. Enforce size/schema/rate limits and redaction. Test forbidden direct execution paths, environment mismatch, idempotency, expiry, stale data, invalid transitions, decimal parsing, permission revocation and schema compatibility.
+
+
+## 8. Interface surface classification
+
+Public routes in this document are the only browser/mobile REST surface. Internal synchronous operations, constrained worker/AI protocols, durable domain events, operator WebSocket subscriptions, adapter-private BrokerPort and broker-external endpoints are separately governed by [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md).
+
+Public mutations require explicit permission and object/environment/account scope. `POST /api/v1/risk/evaluate` is a preview/evaluation endpoint and does not dispatch or grant client-controlled reservation. `POST /api/v1/orders/{id}/cancel` creates a cancellation request through OMS; broker cancellation remains unconfirmed until broker evidence is reconciled. `POST /api/v1/positions/{id}/management-proposals` creates a proposal only.
+
+No public route exposes broker account lifecycle, direct broker mutation, EMS attempt creation, direct risk policy mutation or LIVE activation. Any future addition requires interface classification, contract version, security review and ADR/impact analysis.
