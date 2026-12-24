@@ -1,7 +1,7 @@
 # Verification, Validation and Release Strategy
 
 **Document ID:** AIR-QA-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed
 **Status:** Proposed quality baseline.  
 **Owner:** Quality Engineering / Risk Validation  
 **Last reviewed:** 2026-12-24
@@ -102,3 +102,10 @@ Phase C may begin only when:
 7. Independent engineering, risk, security and operations reviewers approve the applicable gates.
 
 No paper-trading or DEMO success may be represented as LIVE proof. No real-capital autonomous deployment is authorized by documentation or CI success.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-24 | Adds canonical position lifecycle acceptance and broker-specific partial-close rejection criteria. |
