@@ -1,7 +1,7 @@
 # Canonical API Contracts
 
 **Document ID:** AIR-API-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.  
 **Owner:** API Platform  
 **Last reviewed:** 2026-12-24  
@@ -82,6 +82,16 @@ EMS execution-attempt states (privileged diagnostics; not substitutes for OMS or
 
 An acknowledgement is not a fill; a cancel request is not a cancellation. Ambiguous submission blocks retries until authoritative reconciliation proves absence. A retry is a new execution attempt with fresh risk authorization/reservation. Only broker-confirmed unique fill facts change executed quantity.
 
+## 5.1 Canonical position projection and management proposal
+
+`GET /api/v1/positions` returns the broker-reconciled position projection only. Each item MUST include position ID, broker/account/environment scope, instrument ID, position mode (`NETTING`, `HEDGING`, `UNKNOWN`), direction, confirmed quantity, average price, canonical position state, broker position reference where available, source watermark, broker as-of time, Airbase recorded time, freshness and discrepancy state. The response is a projection, not an execution authority.
+
+`POST /api/v1/positions/{id}/management-proposals` creates a proposal only. It MUST NOT directly call BrokerPort, create an EMS attempt, or claim a position has changed. The proposal is normalized and submitted to Risk Authority; an approved exact action is converted into an OMS order/command and then dispatched by EMS under a valid reservation and verified capability. There is no public direct `close_position` endpoint.
+
+Position state labels and transitions are owned by [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). `CLOSED` requires broker-confirmed zero remaining quantity and current reconciliation. `UNKNOWN` and `RECONCILIATION_REQUIRED` remain visible and cannot be represented as flat. Protection states distinguish requested values from `ACTIVE_CONFIRMED`; local stop/take-profit input is not proof of broker protection.
+
+Position fact events use `AIR-EVT-POS-001..008` from [EVENT-CONTRACTS.md](EVENT-CONTRACTS.md). The UI and API MUST preserve event source, sequence, correction lineage and freshness. For hedging mode, position-specific operations retain broker position identity; no instrument-only close fallback is permitted unless explicitly verified for that broker capability.
+
 ## 6. Stable error taxonomy
 AUTH_REQUIRED, FORBIDDEN, ENVIRONMENT_MISMATCH, ACCOUNT_UNVERIFIED, INSTRUMENT_UNSUPPORTED, STALE_MARKET_DATA, STALE_ACCOUNT_STATE, RISK_DENIED, RISK_UNAVAILABLE, IDEMPOTENCY_CONFLICT, BROKER_RATE_LIMITED, BROKER_REJECTED, SUBMISSION_UNKNOWN, CONFLICT_VERSION.
 
@@ -98,3 +108,5 @@ Public routes in this document are the only browser/mobile REST surface. Interna
 Public mutations require explicit permission and object/environment/account scope. `POST /api/v1/risk/evaluate` is a preview/evaluation endpoint and does not dispatch or grant client-controlled reservation. `POST /api/v1/orders/{id}/cancel` creates a cancellation request through OMS; broker cancellation remains unconfirmed until broker evidence is reconciled. `POST /api/v1/positions/{id}/management-proposals` creates a proposal only.
 
 No public route exposes broker account lifecycle, direct broker mutation, EMS attempt creation, direct risk policy mutation or LIVE activation. Any future addition requires interface classification, contract version, security review and ADR/impact analysis.
+
+| 1.3.0-proposed | 2026-12-24 | Adds canonical position projection fields, state/freshness semantics and proposal-only position management API behavior. |
