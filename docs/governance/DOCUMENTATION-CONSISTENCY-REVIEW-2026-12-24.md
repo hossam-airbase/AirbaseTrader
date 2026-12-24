@@ -24,13 +24,14 @@ This is a repository-wide structural inventory with targeted deep cross-document
 
 ### DOC-001 — Competing order lifecycle definitions
 **Severity:** P1 — safety-critical contract inconsistency  
-**Evidence:** `docs/interfaces/API-CONTRACTS.md`, `docs/trading/EXECUTION.md`, `docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md`, `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md`.
+**Disposition:** Documentation reconciliation completed in PR #19 as a proposed canonical design; owner approval, implementation and verification remain pending.  
+**Evidence:** `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/interfaces/API-CONTRACTS.md`, `docs/trading/EXECUTION.md`, `docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md`, `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md`, `docs/architecture/C4.md`, frontend state/screen specifications and operations runbook.
 
-The API contract presents states including `VALIDATING`, `RISK_AUTHORIZED`, `READY_TO_DISPATCH`, `SUBMISSION_PENDING`, `RECONCILIATION_REQUIRED`, `FAILED_PRE_DISPATCH`. The execution state diagram uses `AUTHORIZED`, `DISPATCH_PENDING`, `RECONCILED_ABSENT`, `MANUAL_REVIEW`; the quantitative OMS summary uses `READY_TO_ROUTE`. The broker execution specification adds `CREATED` and `ACKNOWLEDGED_PENDING_CONFIRMATION`.
+The original conflict arose because the API, execution, OMS and broker specifications mixed logical order lifecycle states with per-dispatch transport/confirmation states.
 
-These may represent different layers (order aggregate, dispatch attempt, broker confirmation), but the documents do not yet define a single mapping and ownership boundary sufficient to prove that. Do not collapse distinct concepts merely to force identical names.
+**Resolution applied:** A canonical OMS Order state machine and a separate EMS ExecutionAttempt state machine now have explicit ownership, state definitions, transition tables, Mermaid diagrams, ambiguity/retry/cancel/fill semantics and verification cases. API, OMS, execution and broker specifications now reference the canonical lifecycle; C4 sequence view distinguishes the two aggregates; frontend state/screen contracts define user-facing labels and disable unsafe retry; the incident runbook references the canonical procedure; ADR-016 records the proposed architecture decision; REQ-EXE-001..007 have requirement-level mappings.
 
-**Required resolution:** OMS and EMS owners produce one canonical aggregate state machine plus a separately owned execution-attempt/confirmation state machine. Define legal transitions, state mapping, persistence, events, idempotency, timeout/retry, cancellation race, late fills and reconciliation outcomes. Update API, event, schema, UI, runbook and test contracts together. Add transition/property/contract tests.
+**Remaining acceptance:** OMS, EMS, Risk, Data and Frontend owners must approve the semantics. Event payloads, physical schema/migrations and executable tests are still pending DOC-002/DOC-003 and implementation work. No runtime behavior is claimed as implemented or verified.
 
 ### DOC-002 — Event naming and catalogue drift
 **Severity:** P1 — integration/contract inconsistency  
