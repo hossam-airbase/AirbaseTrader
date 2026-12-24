@@ -1,7 +1,7 @@
 # Deterministic Simulation and Concurrency Verification
 
 **Document ID:** AIR-QA-DST-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-detailed-design
 **Status:** Proposed quality capability.  
 **Owner:** Quality Engineering / Engine Runtime  
 **Last reviewed:** 2026-12-24  
@@ -48,3 +48,9 @@ PR: unit, property, contract, lint, schema, selected seeded scenarios. Nightly: 
 
 ## Acceptance
 A failure is reproducible from artifact alone; replay reproduces divergence; no lost acknowledged event; no duplicate exposure under retries; no race over-reserves risk; no silent position loss after restart; bounded resource growth under soak.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-detailed-design | 2026-12-24 | Adds canonical netting/hedging/position state scenarios and no partial-close fallback for Capital.com. |
