@@ -308,3 +308,25 @@ See [docs/quant](../quant/README.md). Each requirement maps to owner, API/event/
 - **REQ-AI-025 Provider privacy:** Provider routing SHALL enforce data minimization, residency, retention/training policy and approved classification; secrets and unnecessary personal/account data SHALL never be transmitted.
 
 See [AI engineering specifications](../ai/README.md). Each requirement must map to an owner, policy/API/schema, negative tests, evaluation artifact and operational evidence.
+
+
+## Addendum — Capital.com broker integration requirements
+
+- **REQ-BRK-001 Environment isolation:** Capital.com DEMO and LIVE adapters SHALL use explicit immutable environment binding, separate credential references, session stores, endpoint allowlists and authorization scopes; no fallback or automatic account switch is permitted.
+- **REQ-BRK-002 Credential isolation:** Only the broker adapter workload SHALL resolve broker API keys/passwords/session tokens; secrets SHALL never appear in source, UI, logs, traces, events or ordinary database fields.
+- **REQ-BRK-003 Session lifecycle:** Authentication SHALL use the documented broker flow, bounded single-flight refresh, expiry/revocation handling and account-identity revalidation; cryptographic details require pinned official schema and test vectors.
+- **REQ-BRK-004 Read-only discovery:** Initial broker discovery SHALL enforce a platform-side deny-all-mutations policy, regardless of broker API-key privilege class, with negative tests proving no mutation request is transmitted.
+- **REQ-BRK-005 Endpoint contracts:** Broker wire schemas and endpoint mappings SHALL be versioned, source-linked, sanitized, digest-pinned and tested independently from canonical Airbase contracts.
+- **REQ-BRK-006 Instrument mapping:** Every broker epic SHALL map to a versioned canonical instrument with verified precision, quantity limits, contract semantics, currency, sessions, margin/protection capability and provenance; missing risk-relevant metadata SHALL prohibit new exposure.
+- **REQ-BRK-007 Market data:** Quote/history/stream data SHALL retain broker event time, receive time, quality, delay, source and mapping revision; stale/gapped data SHALL be explicit and fail closed for new exposure.
+- **REQ-BRK-008 Stream recovery:** WebSocket reconnect SHALL restore subscriptions, backfill gaps through REST and preserve explicit data-gap state; bounded backpressure SHALL never silently drop execution/position evidence.
+- **REQ-BRK-009 Authorized execution:** Only EMS SHALL call broker mutation methods, and only with a current authorization bound to exact command digest, account, environment, instrument, risk decision, reservation, policy and expiry.
+- **REQ-BRK-010 Unknown outcomes:** Any ambiguous broker mutation SHALL enter SUBMISSION_UNKNOWN and reconcile through confirmations, orders, positions and transaction evidence before retry; no exactly-once claim is permitted.
+- **REQ-BRK-011 Position truth:** Position/order/protection projections SHALL be reconciled to broker evidence; close requested SHALL not imply flat, and broker-confirmed protection SHALL be distinguished from desired/internal protection.
+- **REQ-BRK-012 Error and quota handling:** Errors SHALL be normalized and endpoint-scoped throttling SHALL respect current broker limits, reserve capacity for reconciliation and avoid blind mutation retries.
+- **REQ-BRK-013 Recovery:** After session/stream/network/database recovery, account identity, in-flight commands, orders, positions, transactions and market-data gaps SHALL be reconciled before new exposure is enabled.
+- **REQ-BRK-014 Integration evidence:** Broker integration SHALL pass unit/property, contract, integration, DEMO, security, fault-injection, recovery and soak tests with commit/config/spec/test provenance.
+- **REQ-BRK-015 LIVE release gate:** LIVE mutation SHALL require a signed expiring release authorization bound to exact artifacts/configuration/account/instruments/risk policy and independent engineering, risk, legal/regulatory and operator approvals; AI/CI cannot self-authorize.
+- **REQ-BRK-016 Account preservation:** Airbase SHALL NOT disable, delete, deactivate, close or modify the existence/configuration of Capital.com DEMO or LIVE accounts. Broker account lifecycle and account-preference endpoints SHALL be absent from the Airbase adapter command surface.
+
+See [Broker Integration Engineering](../broker/README.md). Broker-specific facts remain `VERIFY_AGAINST_BROKER_SPEC` until pinned and verified against current official documentation and the operator-selected account.
