@@ -31,7 +31,7 @@ Machine-readable OpenAPI, JSON Schema, AsyncAPI and migration artifacts SHOULD b
 
 | Event family | Canonical authority | Declared envelope baseline | Owner | Required controls |
 |---|---|---|---|---|
-| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `schema_version: 1` in example; event-specific versions must be recorded independently | Event Platform | Schema validation, idempotency, aggregate ordering, replay and compatibility |
+| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 1.2.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
 | Broker execution and reconciliation | `docs/interfaces/EVENT-CONTRACTS.md` plus broker execution specification | Event-specific version not yet frozen | Broker Integration / OMS | Duplicate/out-of-order/partial/ambiguous execution tests |
 | Market data and quality | Event catalogue plus `docs/markets/DATA-CATALOG.md` and data architecture | Event-specific version not yet frozen | Market Data | Provenance, freshness, gaps, precision and replay |
 | Risk authorization and reservation | Event catalogue plus Risk Engine specification | Event-specific version not yet frozen | Risk Authority | Atomicity, policy version binding, denial and stale-state tests |
@@ -77,7 +77,7 @@ The canonical service/module catalogue is `docs/backend/SERVICE-AND-MODULE-SPECI
 These are governance review findings, not assertions that runtime defects exist:
 1. Reconcile `docs/data/SCHEMA-SPECIFICATION.md` with `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`; nominate one physical migration authority and ensure logical entities/owners match.
 2. Reconcile API inventory in `docs/interfaces/API-CONTRACTS.md` with backend protocol and broker internal messaging documents; mark public, internal and adapter-private surfaces distinctly.
-3. Assign explicit versions to each event payload; the example envelope's `schema_version: 1` is not a global event catalogue version.
+3. DOC-002 establishes canonical transport names and per-event schema version baselines in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). Machine-readable schemas, frozen producer/consumer contracts and compatibility tests remain pending.
 4. DOC-001 is addressed by the canonical [OMS/EMS state-machine specification](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); domain/API/broker documents now reference it. UI/operator state labels and implementation tests remain to be mapped and verified.
 5. Record official Capital.com specification revision, account/region/instrument scope and DEMO evidence for every capability; use VERIFY_AGAINST_BROKER_SPEC where unverified.
 6. Introduce machine-readable contract files and compatibility checks only when the owning contract has been reviewed and frozen; do not generate code from ambiguous proposed definitions.
