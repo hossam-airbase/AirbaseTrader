@@ -28,7 +28,7 @@
 | Intent Gateway | normalized and validated trade intents | `trade.intent.accepted`, `trade.intent.rejected` | capital reservation |
 | Risk Authority | deterministic decisions, limits and atomic reservations | `risk.authorization.approved`, `risk.authorization.denied`, `risk.reservation.released` | AI-dependent safety |
 | OMS | order intent, idempotency and order state machine | `order.state.changed` | infer fill from acknowledgement |
-| EMS | dispatch attempts and normalized execution reports | `execution_attempt.state.changed`; consumes broker facts | blind retry of unknown submit |
+| EMS | dispatch attempts and normalized execution reports | `execution.attempt.state.changed`; consumes broker facts | blind retry of unknown submit |
 | Broker Adapter | protocol, auth, throttling, broker mappings and raw evidence | `broker.order.acknowledged`, `broker.order.rejected`, `broker.execution.confirmed`, `broker.order.cancelled` | strategy/risk decisions |
 | Reconciliation | broker/internal comparison and discrepancy workflow | `broker.reconciliation.completed`, `broker.reconciliation.exception` | silent history rewrite |
 | Position Management | broker-confirmed position projection | `position.reconciled` | infer broker facts from UI |
