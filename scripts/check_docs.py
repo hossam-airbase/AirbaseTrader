@@ -188,6 +188,7 @@ for rel in (
     "docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md",
     "docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md",
     "docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md",
+    "docs/quant/EXECUTION-MANAGEMENT-SPECIFICATION.md",
 ):
     path = ROOT / rel
     if path.is_file() and "ORDER-LIFECYCLE-STATE-MACHINES.md" not in path.read_text(encoding="utf-8"):
