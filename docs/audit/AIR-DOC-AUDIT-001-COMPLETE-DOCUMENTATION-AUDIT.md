@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.1.0-audit-baseline  
+**Version:** 0.2.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -222,6 +222,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-audit-baseline | 2026-12-24 | Captured complete recursive baseline inventory, provisional canonical map and verified initial discrepancies. |
+| 0.2.0-audit-in-progress | 2026-12-24 | Recorded new audit deliverables, source-level review expansion and updated discrepancy disposition. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -245,9 +246,19 @@ The post-change Markdown count is expected to be 141 if no concurrent repository
 | ID | Updated status | Evidence / remaining work |
 |---|---|---|
 | DOC-001 | OPEN | Baseline count mismatch recorded. Complete metadata extraction for every baseline file and update historical review references. |
-| DOC-002 | PARTIALLY RESOLVED | Pinned source report created; full call-sequence, concurrency, execution-algorithm and event-store test review remains open. |
+| DOC-002 | PARTIALLY RESOLVED | Pinned source report now includes line-level kernel, data, risk, execution, reconciliation, lifecycle and event-store call paths plus inspected test names; full execution-algorithm and Python ABI call-path review remains open. No third-party tests were run. |
 | DOC-003 | PARTIALLY RESOLVED | Compatibility target and ADR-020 added; benchmark/FFI implementation evidence and owner approval remain pending. |
 | DOC-004 | PARTIALLY RESOLVED | AIR-DB-001 created while retaining SCHEMA-SPECIFICATION as physical/logical schema owner; full field/FK reconciliation remains pending. |
 | DOC-005 | OPEN | Canonical state machine, event, API and portfolio contract reconciliation remains outstanding. |
 | DOC-006 | OPEN | Existing CI gap inventory retained; contract payload and diagram/state-machine conformance checks not executed in this documentation pass. |
 | DOC-007 | PARTIALLY RESOLVED | Exact reference commit pinned; license review is preliminary and no source reuse/dependency adoption is approved. |
+
+
+## 13. Current branch and verification status
+
+- Audit baseline: `db7b5db9ba97fa6c8de99aeda71164d5af858e88`.
+- Documentation branch: `docs/air-nt-compatibility-audit-2026-12-24`.
+- Latest source-review expansion commit at this revision: `f1f688a55197e4f96f7a04205b768995f4292e33`.
+- Pull request: [#20](https://github.com/hossam-airbase/AirbaseTrader/pull/20), draft, not merged.
+- Earlier head `a394ca86525db1f503d91299b6a4e56c26b5366d`: Documentation integrity workflow and Airbase CI both passed. Latest head has new workflows queued/in progress and must be rechecked before PR readiness is reported.
+- The audit remains incomplete: all baseline files are inventoried, but full per-document metadata extraction and line-level content review for all 136 baseline Markdown documents are not yet complete.
