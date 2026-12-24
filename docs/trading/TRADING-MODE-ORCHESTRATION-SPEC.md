@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-TRD-MODE-001  
 **Version:** 1.0.0-proposed  
-**Status:** Proposed engineering baseline
+**Status:** Proposed engineering baseline  
+**Owner:** Trading Platform / Authorization Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and authority
 
