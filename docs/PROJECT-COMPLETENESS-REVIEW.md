@@ -1,5 +1,11 @@
 # Repository-Wide Engineering Completeness Review
 
+**Document ID:** AIRBASE-GOV-COMPLETE-001  
+**Version:** 1.1.0-proposed  
+**Status:** Assessment in progress; not an implementation or production-readiness certificate  
+**Owner:** Engineering Governance / System Architecture  
+**Last reviewed:** 2026-12-24
+
 **Baseline:** 4e4a14ea9b727a4e851e19b53986141bac243ac6  
 **Date:** 2026-12-24  
 **Disposition:** Broad, coherent specification baseline; not an implemented or production-approved trading system.
@@ -14,7 +20,7 @@ The review found that the documentation was strong in domain architecture and tr
 
 Reviewed repository-level governance and automation (README, CONTRIBUTING, SECURITY, agent instructions, Copilot instructions, issue/PR templates, documentation workflow and integrity script), plus the documentation families for product, requirements, architecture, engine, research, markets, data, APIs/events, broker, execution/risk, frontend, quality, security, provenance, traceability and roadmap.
 
-The repository currently contains specifications and governance artifacts. It does not contain a deployable trading application, executable engine, broker integration, production database migrations, working workstation, strategy fleet or live execution implementation. The docs workflow checks required files and local Markdown links; it is not an application test suite.
+The repository's initial audit baseline contains 136 Markdown files; the current documentation branch contains 142 Markdown files after six new engineering specifications. AIR-DOC-AUDIT-001 records the inventory and per-document review state. The P0/P1 first-pass reviews have been dispositioned; full line-by-line review of all P0/P1/P2 content, approvals and evidence remains open. The repository currently contains specifications and governance artifacts. It does not contain a deployable trading application, executable engine, broker integration, production database migrations, working workstation, strategy fleet or live execution implementation. The docs workflow checks required files and local Markdown links; it is not an application test suite.
 
 ## Lifecycle coverage matrix
 
@@ -42,7 +48,7 @@ The repository currently contains specifications and governance artifacts. It do
 2. Main is currently unprotected. CI workflows run but are not enforced as merge prerequisites.
 3. The documentation workflow is intentionally narrow: required-document presence and local links only.
 4. Numeric NFR targets are hypotheses, not measured SLOs.
-5. Capital.com capabilities, regional eligibility, product availability, API quotas, order semantics and stop behavior remain VERIFY_AGAINST_BROKER_SPEC.
+5. Capital.com official documentation now verifies selected route/session/quota facts, including hedgingMode observation, dealId position GET/full DELETE, protection-only PUT and dealReference/affectedDeals confirmation. Selected account values, instrument eligibility, protection behavior, hedge isolation and DEMO execution/reconciliation remain VERIFY_AGAINST_BROKER_SPEC; partial close is not documented and must not be assumed.
 6. Reference-engine analysis does not imply code reuse, dependency adoption or legal clearance.
 7. The UI documents describe intended behavior, not an implemented terminal.
 8. The public repository has no selected license; public visibility does not grant unrestricted reuse.
@@ -75,3 +81,10 @@ A work package is complete only when implementation, interfaces, tests, security
 ## Conclusion
 
 The project now has a more complete A-to-Z design baseline and a concrete implementation dependency chain. The next priority is executable engineering and enforcement—not more generic vision documents. Each milestone must close with evidence before downstream execution authority is enabled.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Updates inventory scope to 142 current Markdown files and records official-doc verified Capital.com facts versus DEMO-only evidence. |
