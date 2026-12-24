@@ -3,6 +3,7 @@
 **Document ID:** AIR-TRD-POSITION-STATE-001  
 **Version:** 0.4.0-proposed  
 **Status:** Proposed canonical position lifecycle; Broker, OMS/EMS, Risk and Portfolio owner approval pending  
+**Owner:** Trading Engineering / Broker Integration  
 **Authority:** Canonical Airbase position aggregate semantics. Broker account-mode and position-ID behavior remain broker-specific and must be verified before adapter activation.  
 **Related:** [OMS/EMS order lifecycle](ORDER-LIFECYCLE-STATE-MACHINES.md), [Position Management and ITME](POSITION-MANAGEMENT-ITME-SPEC.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md), [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
 
