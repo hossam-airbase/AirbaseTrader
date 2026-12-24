@@ -1,7 +1,7 @@
 # Risk Engine Specification
 
 **Document ID:** AIRBASE-QUANT-RISK-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
 **Owner:** Trading & Quantitative Engineering  
 **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
@@ -101,6 +101,12 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
 
 
+## Position-aware risk authorization
+
+Every position-management proposal MUST be evaluated against the current broker-reconciled position projection, account mode, broker position identity, residual quantity, pending close attempts, active protection state, margin/exposure, correlated portfolio risk and freshness/source watermark. A reduction-only action may use a narrowly defined risk-reducing policy, but it MUST NOT increase gross/net portfolio risk or cross zero without explicit reauthorization and new reservation. Unknown mode, stale position, unresolved discrepancy or missing protection capability fails closed for exposure increase. Risk decisions and reservations are immutable and are bound to the exact position/command digest. Position lifecycle authority is [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md).
+
 ## Engine compatibility boundary
 
 NautilusTrader's per-runtime RiskEngine is a design reference for deterministic validation, not a replacement for Airbase's application-level Risk Authority. Airbase requires atomic portfolio-wide reservations across concurrent strategies, bound to immutable policy and input versions, before EMS dispatch. See [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md) and [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
+
+| 1.1.0-proposed | 2026-12-24 | Adds position-aware risk validation for account mode, residual quantity, protection, reconciliation freshness and zero-crossing. |
