@@ -3,6 +3,9 @@
 **Document ID:** AIRBASE-GOV-AUDIT-001  
 **Version:** 1.0.0-proposed  
 **Status:** Review findings; remediation in progress  
+**Owner:** Engineering Governance / System Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Review baseline:** `main` at `1100c8344f07bac5ce4cee179d200a242d692e7b`  
 **Review scope:** Repository inventory and cross-domain engineering review of normative requirements, architecture, API/event contracts, schemas, OMS/risk/position lifecycle, broker integration, UI, AI, quality, operations and CI.
 
