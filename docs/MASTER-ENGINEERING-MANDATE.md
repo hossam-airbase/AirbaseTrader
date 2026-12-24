@@ -1,8 +1,10 @@
 # Master Engineering Mandate and Actionable System Specification
 
 **Document ID:** AIRBASE-MASTER-ENG-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Status:** Proposed; requires architecture-owner review  
+**Owner:** Principal Architecture / Trading Systems Engineering  
+**Last reviewed:** 2026-12-24  
 **Authority:** Product mission and approved seven-domain architecture  
 **Applies to:** Requirements, architecture, implementation, tests, operations, AI-assisted engineering and user documentation
 
@@ -73,7 +75,7 @@ Every transition records prior state, new state, cause, actor, event ID, aggrega
 - External/manual broker activity is ingested and reconciled; it must not be silently attributed to an Airbase strategy.
 
 ### 4.3 Position state
-Maintain separate fields for broker-confirmed quantity, pending order quantity, internal desired quantity, average entry, realized P&L, unrealized P&L estimate, costs, protection orders, last broker snapshot and freshness. Never collapse broker facts and local projections into one unqualified value.
+Maintain separate fields for broker-confirmed quantity, pending order quantity, internal desired quantity, average entry, realized P&L, unrealized P&L estimate, costs, protection orders, last broker snapshot and freshness. Never collapse broker facts and local projections into one unqualified value. Canonical position identity, NETTING/HEDGING/UNKNOWN account modes, lifecycle/protection states and transition rules are owned by [AIR-TRD-POSITION-STATE-001](trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md); this master mandate must not define alternate position state names. Capital.com partial-close behavior is not documented and cannot be assumed.
 
 ## 5. Intelligent Trade Management Engine (ITME)
 
@@ -286,3 +288,10 @@ Required document families: SRS; SAD/C4/ADRs; domain/component responsibility ma
 ## 18. Definition of implementation-ready
 
 A feature is implementation-ready only when it has: stable requirement IDs; domain/component owner; state machine and failure behavior; typed API/event contract; data ownership/schema/migration; authorization and threat analysis; measurable NFRs where relevant; deterministic test plan and acceptance criteria; observability; recovery/runbook requirements; and traceability links. A prose feature description alone does not meet this bar.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-24 | Links canonical position state authority and adds Capital.com partial-close capability caveat. |
