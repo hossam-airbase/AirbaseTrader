@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners
 
