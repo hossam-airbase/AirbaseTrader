@@ -82,3 +82,18 @@ The summary matrix above remains the index view. For each individual requirement
 8. Changes update the record and every impacted artifact in the same change set or linked blocking changes.
 
 See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Canonical Glossary](GLOSSARY.md) and [Contract Registry](CONTRACT-REGISTRY.md) for ownership and compatibility rules.
+
+
+## DOC-001 — Atomic OMS/EMS lifecycle traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract and data | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-EXE-001 | OMS owns logical order identity, terms, authorization linkage and monotonic lifecycle | SAD execution boundary; OMS | `AIRBASE-TRD-STATE-001`; API `GET /api/v1/orders`, `GET /api/v1/orders/{id}`; canonical order schema pending migration authority | Orders / Order Details; order lifecycle help | OMS-STATE-001, optimistic version and illegal transition tests |
+| REQ-EXE-002 | EMS owns each immutable dispatch attempt and broker mutation access | SAD broker trust boundary; EMS/Broker Adapter | `execution_attempt_id`, attempt sequence, broker refs and evidence; adapter-private contract | Privileged execution diagnostics only | EMS-ATT-001..004; broker adapter contract tests |
+| REQ-EXE-003 | No dispatch without exact-digest risk authorization and atomic reservation | Risk Authority → OMS → EMS | RiskDecision/RiskReservation; digest binds all material order terms | Risk & Defense; authorization reason display | OMS-STATE-002/003; concurrent reservation and bypass tests |
+| REQ-EXE-004 | Ambiguous submission blocks resend until authoritative reconciliation | EMS/Reconciler; broker boundary | `SUBMISSION_UNKNOWN`, `RECONCILING`, `RECONCILED_ABSENT`; event payload versions pending freeze | Orders shows “Submission outcome unknown”; retry action disabled | EMS-ATT-002/003; OMS-REC-001..003; restart/failure injection |
+| REQ-EXE-005 | Only unique broker-confirmed fill facts update executed quantity | EMS → OMS → Position/Accounting | Broker execution facts; immutable fill identity; event version pending DOC-002 | Filled/partially filled labels with confirmed quantity | OMS-FILL-001/002; duplicate/out-of-order/partial-fill tests |
+| REQ-EXE-006 | Cancel request remains distinct from broker-confirmed cancellation | OMS/EMS/Reconciler | Cancel command and broker cancellation fact; schema mapping pending | “Cancel requested” until confirmed; show fill race | OMS-CANCEL-001/002 |
+| REQ-EXE-007 | State recovery/reconciliation preserves facts and blocks unsafe exposure | Reconciler, Risk, Audit | ReconciliationRun, BrokerSnapshot, append-only transitions | Reconciliation status, manual review and operator runbook | OMS-REC-002/003; recovery, audit and fail-closed tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED by this documentation change. Exact implementation paths, machine-readable schemas, test IDs in code, UI route IDs and evidence commits must be populated when the corresponding work packages are implemented. The rows above extend the existing REQ-EXE range and do not claim tests have passed.
