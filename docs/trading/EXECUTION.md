@@ -1,5 +1,11 @@
 # Order Management and Execution Specification
 
+**Document ID:** AIRBASE-TRD-EXEC-001  
+**Version:** 1.0.0-proposed  
+**Status:** Historical execution overview; canonical OMS/EMS specifications and state machines govern  
+**Owner:** OMS / EMS Engineering  
+**Last reviewed:** 2026-12-24
+
 ## Responsibility split
 - OMS: canonical order intent, lifecycle, idempotency and reservation linkage.
 - EMS: dispatch, broker request mapping, response normalization and execution tracking.
