@@ -109,4 +109,9 @@ Every position-management proposal MUST be evaluated against the current broker-
 
 NautilusTrader's per-runtime RiskEngine is a design reference for deterministic validation, not a replacement for Airbase's application-level Risk Authority. Airbase requires atomic portfolio-wide reservations across concurrent strategies, bound to immutable policy and input versions, before EMS dispatch. See [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md) and [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Adds position-aware risk validation for account mode, residual quantity, protection, reconciliation freshness and zero-crossing. |
