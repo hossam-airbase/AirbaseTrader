@@ -104,3 +104,13 @@ See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Can
 | REQ-DAT-007 | Migrations are immutable, ordered, checksummed and recoverable | Data Platform / Release Engineering | Proposed migration ledger and migration root | Release Status / migration runbook | Clean install, supported upgrade, checksum tamper, failure mid-migration, rollback/forward fix and restore tests |
 
 **Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The migration root and production DDL are not present in the repository baseline; these mappings are proposed documentation contracts only.
+
+
+## DOC-002 — Canonical event taxonomy traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract and schema | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-ENG-021 | All internal events use canonical registered transport types and envelope; commands/UI labels/broker raw names remain distinct | Event Platform / all domain producers | `AIR-IF-EVENT-001`; canonical `event_type` and envelope | Black Box, Notifications, System Health; presentation labels remain distinct | Event registry uniqueness, producer schema validation, unknown-type quarantine and source-authority tests |
+| REQ-ENG-022 | Every event has independent SemVer schema, producer/consumer ownership and compatibility policy | Event Platform / producer and consumer owners | Per-event `schema_version`; JSON Schema/AsyncAPI pending | Event/version detail in Black Box and System Health | Backward/forward compatibility, replay, duplicate/out-of-order and breaking-change tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. Canonical names and proposed versions are documented; machine-readable schemas and runtime validation are pending.
