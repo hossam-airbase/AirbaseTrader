@@ -1,17 +1,17 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.3.0-source-traces  
+**Version:** 0.4.0-source-rc11  
 **Status:** Source inspection recorded; component-by-component verification and owner approval pending  
-**Reference release:** `v2.0.0rc9`  
-**Resolved source commit:** `da6b57aefdd62b44f675e434ffcfefca7f4025dd`  
+**Primary reference release:** `v2.0.0rc11`  
+**Resolved source commit:** `94490f6e9c61db83253c19a082f45c4ab1079772`  
 **Repository:** https://github.com/nautechsystems/nautilus_trader  
 **Audit date:** 2026-12-24  
 **Authority:** Non-normative third-party reverse-engineering evidence. Airbase normative requirements remain in Airbase contracts and accepted ADRs.
 
 ## 1. Scope, pinning and evidence rules
 
-The annotated Git tag `v2.0.0rc9` resolves to commit `da6b57aefdd62b44f675e434ffcfefca7f4025dd`. The source tree at that revision contains 6,638 entries. Source files were fetched using that exact commit reference. GitHub code-search results from the moving default branch were excluded from pinned evidence.
+The latest published 2.0 prerelease at the audit date is `v2.0.0rc11` (published 2026-12-14). Its annotated tag object `b08b0dfd2c65425fa321dbcc562b812864cddfcc` resolves to commit `94490f6e9c61db83253c19a082f45c4ab1079772`; the pinned source tree contains 6,873 entries. The initial investigation used `v2.0.0rc9` / `da6b57aefdd62b44f675e434ffcfefca7f4025dd`; component blob comparisons were then performed between rc9 and rc11. Every source claim in the RC11 revalidation appendix is pinned to the RC11 commit and its listed blob SHA. GitHub code-search results from the moving default branch were excluded from pinned evidence.
 
 The tag object reports GitHub signature verification as `verified: false` / `unsigned`; the commit pin is immutable by SHA, but tag authenticity is not cryptographically established by that response. Release notes identify this as a release candidate, not a final 2.0.0 GA. Airbase must record this maturity limitation in the technology decision.
 
@@ -27,18 +27,18 @@ No NautilusTrader test, benchmark, build or runtime was executed in this audit. 
 
 | Item | Finding | Disposition |
 |---|---|---|
-| Release | v2.0.0rc9, 2026-11-10 | Use as a pinned study target only; also compare final GA when available. |
-| Commit | da6b57aefdd62b44f675e434ffcfefca7f4025dd | Pin all source claims to this SHA. |
-| Tag signature | Tag object reports unsigned / unverified | Record provenance risk; independently verify release provenance before any adoption. |
+| Release | v2.0.0rc11, 2026-12-14 | Latest published 2.0 prerelease observed on 2026-12-24; use as pinned study target only. No stable 2.0.0 GA was listed in the releases response. |
+| Commit | 94490f6e9c61db83253c19a082f45c4ab1079772 | Pin current source claims to this SHA; rc9 is retained as a comparison baseline. |
+| Tag signature | RC11 tag object reports `verified: false`, reason `unsigned` | Record provenance risk; independently verify release provenance before any adoption. |
 | License | Repository LICENSE is GNU LGPL v3; inspected Rust source files carry LGPL-3.0 headers | Architecture reference does not require code copying. Any linking, modification, redistribution or source reuse requires a separate legal/license review. |
-| Dependencies | Workspace and crate manifests define substantial native/Rust dependency graph | Full SBOM and transitive license/security review not completed. |
+| Dependencies | Workspace pins PyO3 `0.30.1`; `python/pyproject.toml` pins maturin `1.16.0` and Python `>=3.13,<3.16` | These are NT packaging facts, not Airbase stack decisions. Full SBOM and transitive license/security review not completed. |
 | Adoption | No dependency or source reuse approved | ADAPT concepts only after Airbase contract and benchmark review. |
 
 ## 3. Component reverse engineering
 
 ### 3.1 Kernel and runtime composition
 
-**Source:** `crates/system/src/kernel.rs` (blob `176f49ac25f91ebbc0c1ad7d45b515d6431975b6`); `crates/system/src/builder.rs`; `crates/system/src/config.rs`; `crates/system/src/lib.rs`.
+**Source:** `crates/system/src/kernel.rs` (blob `1f166ffaa872b0bf609fe8b67588886e433dbdaa`); `crates/system/src/builder.rs`; `crates/system/src/config.rs`; `crates/system/src/lib.rs`.
 
 The kernel source describes ownership/orchestration of the shared clock, cache, portfolio, trader, order emulator and data/risk/execution components. This is the composition root and common runtime boundary, not the application control plane or durable financial ledger.
 
@@ -46,7 +46,7 @@ The kernel source describes ownership/orchestration of the shared clock, cache, 
 
 ### 3.2 TradingNode / LiveNode / Trader
 
-**Sources:** `crates/system/src/trader.rs` (blob `acaf9ec47820d8a269981d164e049917552d696f`); `crates/live/src/python/node.rs`; `crates/live/src/node/reconciliation.rs`; `crates/backtest/src/node.rs`.
+**Sources:** `crates/system/src/trader.rs` (blob `fd25445e096e0b5308119fb2dcf6db35b4b3012c`); `crates/live/src/python/node.rs`; `crates/live/src/node/reconciliation.rs`; `crates/backtest/src/node.rs`.
 
 The Rust `Trader` is a registry/orchestrator for actors, strategies and execution algorithms. Live-node construction and Python-facing TradingNode are environment orchestration surfaces. Do not conflate Trader registration/lifecycle with the kernel, strategy business logic, or broker execution.
 
@@ -54,7 +54,7 @@ The Rust `Trader` is a registry/orchestrator for actors, strategies and executio
 
 ### 3.3 MessageBus
 
-**Source:** `crates/common/src/msgbus/core.rs` (blob `8a39ba71663525d8a6f62fa9270759e2b2e35387`), plus `crates/common/src/msgbus/typed_handler.rs`, config and Python bindings.
+**Source:** `crates/common/src/msgbus/core.rs` (blob `ae6ec873d131cb8d35ac754dbe3a4136029eb448`), plus `crates/common/src/msgbus/typed_handler.rs`, config and Python bindings.
 
 The core provides typed and dynamic message routing. Official architecture describes point-to-point, publish/subscribe and request/response. The source's thread-local/single-thread design must not be mistaken for a distributed durable event log. External backing/streaming is a separate transport capability.
 
@@ -62,7 +62,7 @@ The core provides typed and dynamic message routing. Official architecture descr
 
 ### 3.4 Cache
 
-**Source:** `crates/common/src/cache/mod.rs` (blob `21efa48273d534deeb1430d699311660094338da`), cache API/index/database modules.
+**Source:** `crates/common/src/cache/mod.rs` (blob `b561e5d6fe76c692e9ae01e56fbed6843c47d332`), cache API/index/database modules.
 
 Cache is in-memory indexed state for market and execution objects, with optional backing. Cache is a low-latency projection and convenience access layer; optional persistence does not automatically make it Airbase's immutable financial ledger or transactional risk reservation authority.
 
@@ -70,7 +70,7 @@ Cache is in-memory indexed state for market and execution objects, with optional
 
 ### 3.5 Clock and scheduler
 
-**Source:** `crates/common/src/clock/mod.rs` (blob `a4e1129dc99f86752ecabf7c66e2efa20d019db9`), `clock/api.rs`, `clock/virtual.rs`, `system/clock_factory.rs`.
+**Source:** `crates/common/src/clock/mod.rs` (blob `4f186143a376a0b8cf8b2fc1d2325c76affaec71`), `clock/api.rs`, `clock/virtual.rs`, `system/clock_factory.rs`.
 
 The clock module exposes real-time and virtual time abstractions, enabling controlled time advancement. Clock semantics are central to timers, strategy callbacks, replay and backtest determinism.
 
@@ -78,7 +78,7 @@ The clock module exposes real-time and virtual time abstractions, enabling contr
 
 ### 3.6 Component and Actor lifecycle
 
-**Sources:** `crates/common/src/component.rs` (blob `a461b5362df8fc047b2dbca59160e90bd198aaf7`); `crates/common/src/actor/{mod.rs,dispatch.rs,registry.rs,invocation.rs}`; `crates/trading/src/strategy/core.rs` (blob `1314423ba6dc65258a592c81c6dd1eace3be8ee3`).
+**Sources:** `crates/common/src/component.rs` (blob `73122bdcb7542c3db70c2ae1f0d66c126f999464`); `crates/common/src/actor/{mod.rs,dispatch.rs,registry.rs,invocation.rs}`; `crates/trading/src/strategy/core.rs` (blob `2ee507c0fdfd51fb07b24b4a75b25499d22aeddc`).
 
 The source separates stateful component lifecycle from actor/strategy event-dispatch responsibilities. StrategyCore composes actor behavior and trading-specific strategy API. The actor model is not permission to let every actor mutate broker state.
 
@@ -86,7 +86,7 @@ The source separates stateful component lifecycle from actor/strategy event-disp
 
 ### 3.7 DataEngine
 
-**Source:** `crates/data/src/engine/mod.rs` (blob `966990a73f52b72407dc7e8f1139f2d277262f28`), `crates/data/src/engine/config.rs`, data client and aggregation modules.
+**Source:** `crates/data/src/engine/mod.rs` (blob `1ed5ba3759707bd113bdbc01dfa9b2859221240e`), `crates/data/src/engine/config.rs`, data client and aggregation modules.
 
 DataEngine orchestrates market-data clients, subscriptions, requests, aggregation and routing to consumers. The broader architecture separates data clients and engine responsibilities from execution clients.
 
@@ -94,7 +94,7 @@ DataEngine orchestrates market-data clients, subscriptions, requests, aggregatio
 
 ### 3.8 ExecutionEngine
 
-**Source:** `crates/execution/src/engine/mod.rs` (blob `903bb5646a51de1a0c916164c8dbe800cd5cd434`), engine config, report processing and position/fill modules.
+**Source:** `crates/execution/src/engine/mod.rs` (blob `48481ea1162781148d9dab14f8df21c30c69b50d`), engine config, report processing and position/fill modules.
 
 ExecutionEngine coordinates execution clients, routes execution commands and applies execution reports/events to local order/position state. Execution clients are the venue-specific boundary. A local accepted/initialized order is not equivalent to broker acceptance or fill.
 
@@ -102,7 +102,7 @@ ExecutionEngine coordinates execution clients, routes execution commands and app
 
 ### 3.9 RiskEngine
 
-**Source:** `crates/risk/src/engine/mod.rs` (blob `69eba8324005b00d57eb88634d7cc933432f7525`), `crates/risk/tests/risk_engine.rs`.
+**Source:** `crates/risk/src/engine/mod.rs` (blob `93c9d10ce632fc54e736e179c7774af61da71222`), `crates/risk/tests/risk_engine.rs`.
 
 RiskEngine is a gateway between strategy-originated orders and execution. It performs deterministic order validation and applies trading-state/risk checks. The source's local cache/portfolio context is not equivalent to Airbase's required transactional, cross-worker portfolio-wide reservation authority.
 
@@ -110,7 +110,7 @@ RiskEngine is a gateway between strategy-originated orders and execution. It per
 
 ### 3.10 Portfolio
 
-**Source:** `crates/portfolio/src/portfolio.rs` (blob `8bc277e0dc94d298c353ba63c16bc17de707e689`), `portfolio/src/manager.rs`, `portfolio/tests/portfolio.rs`.
+**Source:** `crates/portfolio/src/portfolio.rs` (blob `39cd681a3c6b6df05f8f8a53424e0d5d4387047a`), `portfolio/src/manager.rs`, `portfolio/tests/portfolio.rs`.
 
 Portfolio maintains derived account/position and valuation state from trading events and market inputs. It is an analytical/runtime projection, not proof that all external broker financial facts have been durably posted to Airbase's ledger.
 
@@ -118,7 +118,7 @@ Portfolio maintains derived account/position and valuation state from trading ev
 
 ### 3.11 OrderFactory and instrument model
 
-**Sources:** `crates/common/src/factories/order.rs` (blob `e8103e8c41f52995e3b6cec678d388558a907da2`); `crates/model/src/instruments/mod.rs` (blob `ecebd7a6e93dbb246cffbd034d475fa4c959bc0e`); model order, identifier, price and quantity modules.
+**Sources:** `crates/common/src/factories/order.rs` (blob `da73ece57908359a783d1bf3e79951a5aaf740a7`); `crates/model/src/instruments/mod.rs` (blob `ecebd7a6e93dbb246cffbd034d475fa4c959bc0e`); model order, identifier, price and quantity modules.
 
 OrderFactory centralizes construction of typed order objects using identity/time/configuration context. Instrument types are specialized and carry instrument-specific trading/valuation semantics. Airbase must map these to its broker-neutral InstrumentDefinition with explicit decimal scale, tick/step, contract multiplier, currency and capability version.
 
@@ -126,7 +126,7 @@ OrderFactory centralizes construction of typed order objects using identity/time
 
 ### 3.12 Reconciliation
 
-**Sources:** `crates/execution/src/reconciliation/mod.rs` (blob `e0a5409795d0b00560b476070924c5ed5aafc092`), `reconciliation/orders.rs`, `reconciliation/positions.rs`, `crates/live/src/node/reconciliation.rs`, `crates/live/src/execution/reconciliation.rs`.
+**Sources:** `crates/execution/src/reconciliation/mod.rs` (blob `89f51c6724f67aa8f08e79e89d61ea0a7c7e0ba0`), `reconciliation/orders.rs`, `reconciliation/positions.rs`, `crates/live/src/node/reconciliation.rs`, `crates/live/src/execution/reconciliation.rs`.
 
 The execution reconciliation module describes pure reconciliation functions for bringing local order/fill/position state into line with venue reports. Live orchestration schedules reconciliation and manages report flow. This is a separate layer from the pure comparison logic.
 
@@ -134,7 +134,7 @@ The execution reconciliation module describes pure reconciliation functions for 
 
 ### 3.13 Backtesting and execution algorithms
 
-**Sources:** `crates/backtest/src/engine.rs` (blob `f953678756a35088502d1ead81da0765958bba92`), `crates/backtest/src/node.rs`, `crates/trading/src/strategy/`, `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` (exact pinned paths; only TWAP is exported as a built-in implementation in this module).
+**Sources:** `crates/backtest/src/engine.rs` (blob `e7ee3391d01905332f80c38d15f32d9e2a335c00`), `crates/backtest/src/node.rs`, `crates/trading/src/strategy/`, `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` (exact pinned paths; only TWAP is exported as a built-in implementation in this module).
 
 BacktestEngine composes a kernel with simulated data/execution and performance outputs. The strategy and execution-algorithm APIs are separate extension surfaces; an execution algorithm is not a strategy and neither owns broker credentials.
 
@@ -185,7 +185,7 @@ The following paths exist at the pinned tree revision. Their presence is not evi
 3. **Do not collapse OMS and EMS.** NautilusTrader's integrated execution subsystem is a useful implementation reference; Airbase retains explicit business order ownership and dispatch ownership.
 4. **Do not copy per-node RiskEngine authority semantics.** Airbase requires atomic portfolio-wide reservations across concurrent workers.
 5. **Do not assume backtest/live outcome identity.** Share interfaces and state transitions; explicitly model broker latency, rejection, partial fill, financing, spread and reconciliation.
-6. **Treat v2.0.0rc9 as a release candidate.** Re-run the compatibility review against the final stable release before a production technology lock.
+6. **Treat v2.0.0rc11 as a release candidate.** Re-run the compatibility review against the final stable release before a production technology lock.
 7. **Keep third-party source reuse separate from design learning.** LGPL-3.0 obligations and full dependency-license review require legal/security review before any code adoption.
 
 ## 6. Open source-review work
@@ -208,7 +208,9 @@ The following paths exist at the pinned tree revision. Their presence is not evi
 | 0.1.0-source-audit | 2026-12-24 | Pinned v2.0.0rc9 commit; inspected primary Rust subsystem sources; recorded source/test paths, licensing and adaptation findings. |
 
 
-## 8. Detailed source call paths and state semantics
+## 8. Historical RC9 detailed source call paths and state semantics
+
+**Evidence note:** This section records the first-pass RC9 call traces. Blob SHA references in component sections have been updated to corresponding RC11 blobs where the path was re-fetched, but old line ranges in this section are historical RC9 anchors. Use RC11 line anchors in Section 17 for current source review.
 
 The following line ranges are from the pinned commit and are useful review anchors. They are not line references to a moving branch.
 
@@ -257,7 +259,9 @@ The following test files were fetched and test definitions inspected at the pinn
 | `crates/trading/src/python/algorithm.rs` | `test_python_callback_errors`, `test_python_algorithm_callback_exception_preserves_traceback`, `test_default_callback_during_exclusive_borrow`, `test_execute_refusal_during_exclusive_borrow` | Python callback exception propagation/logging and exclusive-borrow behavior have targeted unit coverage. |
 | `crates/backtest/benches/engine.rs` | canonical, run, position history, data route and order-type workloads | Benchmarks exist for named workloads; no performance result is claimed here. |
 
-## 13. Detailed execution algorithm, Python binding and event-store source verification
+## 13. Historical RC9 execution algorithm, Python binding and event-store source verification
+
+**Evidence note:** The following line anchors were first established against RC9. RC11 changes to these files are documented in Section 17; use RC11 line anchors there for current verification.
 
 ### 13.1 Execution algorithms
 
@@ -308,3 +312,70 @@ The following test files were fetched and test definitions inspected at the pinn
 |---|---|---|
 | 0.2.0-source-traces | 2026-12-24 | Added pinned line-level call paths, explicit state semantics, test-name evidence, performance/concurrency findings and Airbase adaptation warnings. |
 | 0.3.0-source-traces | 2026-12-24 | Completed the built-in TWAP source trace, corrected execution-algorithm paths, inspected PyO3/maturin boundary and event-store writer/redb/verifier/replay semantics with concrete test names. |
+| 0.4.0-source-rc11 | 2026-12-24 | Re-pinned the latest v2.0.0rc11 release, compared rc9/rc11 component blobs, revalidated changed kernel/runtime/risk/execution/portfolio/backtest/reconciliation/Python/replay sources, and recorded current blob hashes and RC11 line anchors. |
+
+
+## 17. RC11 source revalidation and primary evidence
+
+### 17.1 Revision and source delta
+
+Primary reference: `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772`. Tag object: `b08b0dfd2c65425fa321dbcc562b812864cddfcc` (unsigned/unverified). Tree: 6,873 entries, complete recursive response. The previous rc9 tree contained 6,638 entries. All 28 major source paths below were compared by blob SHA. The event-store writer, batcher and redb backend blobs are unchanged between rc9 and rc11; verifier/replay and the other core engine paths listed below changed and were re-fetched.
+
+| Subsystem | RC11 source path | RC11 blob SHA | Current source anchors / inspected surface |
+|---|---|---|---|
+| Kernel | `crates/system/src/kernel.rs` | `1f166ffaa872b0bf609fe8b67588886e433dbdaa` | `NautilusKernel::new_with_dependencies:359`; `start:754`; `start_trader:860`; `stop_trader:905` |
+| Trader | `crates/system/src/trader.rs` | `fd25445e096e0b5308119fb2dcf6db35b4b3012c` | `add_strategy:697`; `add_exec_algorithm:758`; `start_components:1009`; `start_with_component_callbacks:1050`; `stop_components:1225`; startup failure rollback:1276 |
+| MessageBus | `crates/common/src/msgbus/core.rs` | `ae6ec873d131cb8d35ac754dbe3a4136029eb448` | `MessageBus::new:325`; external egress configuration:439–484; typed topic routers and endpoint maps |
+| Cache | `crates/common/src/cache/mod.rs` | `b561e5d6fe76c692e9ae01e56fbed6843c47d332` | `check_integrity:1529`; `add_order:2785`; `add_position:3445`; `update_order:3848`; `update_position:4079` |
+| Clock | `crates/common/src/clock/mod.rs` | `4f186143a376a0b8cf8b2fc1d2325c76affaec71` | Clock trait:59; time alerts:125; timers:195, 252, 280; cancel timers:306 |
+| DataEngine | `crates/data/src/engine/mod.rs` | `1ed5ba3759707bd113bdbc01dfa9b2859221240e` | lifecycle/connect/disconnect:486, 520, 666, 711; commands:836; subscriptions:919; requests:1615; processing:1760–1976 |
+| ExecutionEngine | `crates/execution/src/engine/mod.rs` | `48481ea1162781148d9dab14f8df21c30c69b50d` | message bus handlers:212; mass status:477; command execute:2166; event process:2183; command routing:2310; position event publication:4488 |
+| RiskEngine | `crates/risk/src/engine/mod.rs` | `93c9d10ce632fc54e736e179c7774af61da71222` | execute/process/trading state:390–418; configurable bypass branches:585, 775, 875, 890; order validation:1148, 2217 |
+| Portfolio | `crates/portfolio/src/portfolio.rs` | `39cd681a3c6b6df05f8f8a53424e0d5d4387047a` | unrealized/realized PnL:772, 818; equity:911; snapshot:982 |
+| OrderFactory | `crates/common/src/factories/order.rs` | `da73ece57908359a783d1bf3e79951a5aaf740a7` | try_market:180; bracket:1163; order type factories through trailing/conditional orders |
+| Strategy | `crates/trading/src/strategy/core.rs` | `2ee507c0fdfd51fb07b24b4a75b25499d22aeddc` | checked config:154; register:280; OrderApi:326 |
+| Component lifecycle | `crates/common/src/component.rs` | `73122bdcb7542c3db70c2ae1f0d66c126f999464` | transition:485; registry:552; start/stop/dispose:662, 728, 788 |
+| BacktestingEngine | `crates/backtest/src/engine.rs` | `e7ee3391d01905332f80c38d15f32d9e2a335c00` | run:777; end:1350; reset:1533; queued callback delivery and panic handling |
+| Execution algorithm | `crates/trading/src/algorithm/mod.rs` | `9c4b4326569649f44cb76e8a6f550fe6f865365d` | trait:103; child submit:1027; submit-to-risk route |
+| Execution algorithm core | `crates/trading/src/algorithm/core.rs` | `d8243197b5b7421bac5b9e0238ab2f5d29c6dbd1` | native core trait:111; identity, spawn IDs, pending reductions and fill debt |
+| TWAP | `crates/trading/src/algorithm/twap.rs` | `05afc07b52bb3060484b1e88ad93f4becdbcc58b` | algorithm struct:66; time events:259; slice submit:328; expanded precision tests |
+| Python execution algorithm | `crates/trading/src/python/algorithm.rs` | `44cbdb5f62c4dd739e7fbaea758c478d3cd12f2a` | callback/weakref/override:90–155; unsendable wrapper:161; borrow guards:188–215; registry wiring:360–460 |
+| Reconciliation order logic | `crates/execution/src/reconciliation/orders.rs` | `5fee941580e25ef00bb1ff9818e79f85db9de96d` | order report:342; fill dedup/identity/overfill:844; inferred fill:1258 |
+| Reconciliation position logic | `crates/execution/src/reconciliation/positions.rs` | `4663a53270252277af060886ba889ec5279bb07d` | mass status:62; no-synthetic variant:77; position check:521; price tolerance:1050; reconciliation price:1099 |
+| Reconciliation tests | `crates/execution/src/reconciliation/tests.rs` | `d0affd050265d2fcf8566993941a756403bac874` | netting accumulate/partial-close/flip, inverse average, quantity and price tolerance fixtures |
+| Reconciliation property tests | `crates/execution/src/reconciliation/proptests.rs` | `9412e0937e6bd2035dfc966b5df51f1f697d6299` | property-test module inspected; suite not executed |
+| Event writer | `crates/event_store/src/writer/mod.rs` | `190f384de10a2c67200f7a5500f5b25d3172275b` | unchanged from rc9; bounded channel, writer thread, durable watermark and graceful close |
+| Event batcher | `crates/event_store/src/writer/batcher.rs` | `501a4bca24afa5de5154f3aa2db9ff8bde13fa52` | unchanged from rc9; sequence assignment, size/latency batching, commit and halt behavior |
+| Redb backend | `crates/event_store/src/backend/redb.rs` | `3e13429f222c33c15d20c86762c336a6918b7102` | unchanged from rc9; append batch transaction and manifest seal |
+| Event verifier | `crates/event_store/src/verifier/mod.rs` | `3f9ecd7ab018887ed8d2f1277186ec3815decea5` | verify:130; sequence scan, hash/index/anchor/manifest findings |
+| Event replay | `crates/event_store/src/replay.rs` | `ef6aa44619f7cdb79e7b33822151228c47786af9` | snapshot-tail restore:968; forensics planning:1044; replay anchor and deferred flip context |
+| Workspace Cargo | `Cargo.toml` | `46909622f88752183f5b1fb54f2d1a4911f62321` | PyO3 0.30.1 |
+| Python packaging | `python/pyproject.toml` | `b3ac7ada7fa387a112227c2c3fe519e8480d076a` | Python >=3.13,<3.16; maturin 1.16.0; LGPL-3.0-only metadata |
+
+### 17.2 RC11 behavior changes that affect Airbase mapping
+
+1. **Kernel replay is intentionally non-live.** `NautilusKernel::start` restores the parent cache and opens the event store, but configured event-store replay explicitly skips engines, clients, trader startup and live reconciliation. Airbase must never interpret internal replay success as broker reconciliation or LIVE readiness; the separate broker startup barrier remains mandatory.
+2. **Trader startup has explicit component ordering and rollback.** `Trader::start_components` starts actors, strategies and execution algorithms in separate passes; `start_with_component_callbacks` releases the trader borrow before callbacks; startup failure has a stop/rollback path. Airbase's orchestrator must enforce reconciliation readiness before any strategy can create exposure.
+3. **Cache order updates are preflighted.** `Cache::update_order` clones the current order, applies the event to the clone, validates reverse venue-order ownership, and only then swaps the canonical cache cell. Invalid state application therefore does not partially mutate the cached order. Airbase should preserve the same transactional projection principle.
+4. **Risk bypass remains present.** RC11 retains `config.bypass` in RiskEngine and forwards submit commands directly to execution when enabled (`risk/src/engine/mod.rs:585). Airbase must keep its no-production-bypass requirement; tests must prove every production path is unreachable without Risk Authority.
+5. **Reconciliation can synthesize fills and position corrections.** `orders.rs` exposes `create_incremental_inferred_fill`; `positions.rs` has a normal mass-status path that may generate synthetic reports and a `process_mass_status_for_reconciliation_without_synthetic_reports` variant. Airbase confirmed broker facts must never be advanced by a synthetic/inferred fill; any estimate or reconciliation adjustment remains separately typed and non-authoritative.
+6. **ExecutionEngine prevents duplicate position application for replayed fills.** It exposes `project_reconciliation_fill` and `project_reconciliation_fill_with_snapshot`; processing recognizes synthetic snapshot coverage so a replayed fill already represented in a position snapshot does not double-count. Airbase must implement equivalent source watermark and snapshot-coverage semantics while retaining immutable broker execution evidence.
+7. **Python wrapper access is more explicitly guarded in RC11.** `PyExecutionAlgorithm` remains `unsendable` and wraps `Rc<UnsafeCell<_>>`, but uses `FacadeRef`/`FacadeMut` access guards and releases receiver/allocation access before invoking lifecycle/primary hooks under queued delivery. This is reference-specific reentrancy/ownership design, not permission for cross-thread Python object access.
+8. **TWAP coverage expanded.** RC11 adds tests for instrument size constraints, quote-quantity schedule rules, decimal rounding and precision boundaries, in addition to retry, timer, resume and parent/child accounting tests.
+9. **Backtest callback delivery is guarded.** `BacktestEngine::run` enters a queued-callback scope, catches unwinds, marks the runtime panicked, fails callback runtime and discards run work before resuming the panic. Airbase simulation must make callback failure and partial-run state explicit rather than continuing silently.
+10. **Event replay carries position-anchor context.** RC11 replay builds a `ReplayAnchor` from the snapshot anchor and permits deferred position flips during snapshot-tail replay. Airbase replay tests must include netting flips, fill-before/after-snapshot permutations and duplicate replay.
+
+### 17.3 RC11 test-source evidence (not executed)
+
+| Path | Test names / cases inspected | Evidence |
+|---|---|---|
+| `crates/trading/src/algorithm/mod.rs` | `test_algorithm_submit_order_routes_unemulated_spawn_to_risk`, `test_spawned_order_denied_restores_primary_quantity` | Risk-routed child dispatch and parent quantity restoration |
+| `crates/trading/src/algorithm/twap.rs` | `test_twap_calculates_size_schedule_evenly`, `test_twap_schedule_respects_instrument_size_constraints`, `test_twap_quote_quantity_schedule_skips_base_size_rules`, `test_twap_rejects_quote_schedule_changed_by_decimal_rounding`, `test_twap_timer_failure_preserves_primary_for_retry`, `test_twap_resume_preserves_spawn_accounting` | Decimal schedule correctness, instrument precision and recovery |
+| `crates/trading/src/python/algorithm.rs` | `test_python_callback_errors`, `test_python_algorithm_callback_exception_preserves_traceback`, `test_default_callback_during_exclusive_borrow`, `test_direct_trait_call_rejects_its_python_hook`, `test_publications_run_with_algorithm_access_released`, `test_facade_lifecycle_releases_its_receiver_before_the_hook_runs` | Callback exception handling, access guards and re-entrant lifecycle safety |
+| `crates/execution/src/reconciliation/tests.rs` | `test_simulate_position_accumulate_long`, `test_simulate_position_close_and_flip`, `test_simulate_position_partial_close`, `test_simulate_position_multiple_partial_closes`, `test_adjust_fills_partial_window_synthetic_opening_with_venue_precision` | Netting and reconciliation arithmetic, including synthetic adjustments |
+| `crates/event_store/tests/integration/writer.rs` | `writer_high_watermark_advances_only_after_backend_ack`, `writer_halts_instead_of_dropping_when_backend_blocks_past_channel_capacity`, `writer_does_not_seal_when_dropped_without_close` | Durable ack, backpressure and crash predecessor semantics |
+| `crates/event_store/tests/integration/verifier.rs` | `flipped_entry_byte_reports_hash_mismatch`, `manufactured_seq_swap_surfaces_as_finding`, `zero_tail_truncated_run_file_reports_corrupt`, `manufactured_multi_gap_surfaces_two_findings` | Integrity verifier corruption detection |
+| `crates/event_store/tests/integration/replay.rs` | `forensics_replay_loads_entries_from_sealed_redb_run` and catalog replay cases | Sealed-run replay and durable sidecar |
+| `crates/backtest/tests/integration/backtest_engine.rs` | `test_startup_panic_discards_callbacks_until_reset`, `test_panic_discards_callbacks_during_replay_or_end`, buffered callback ordering/failure cases | Backtest callback failure isolation |
+
+**RC11 execution status:** source paths, blob SHAs, interfaces and test names were inspected. No NautilusTrader tests, builds, benchmarks or runtime scenarios were executed. RC11 remains a prerelease and its tag is unsigned. The next review gate is the final stable 2.0.x release and independent tag/provenance verification.
