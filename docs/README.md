@@ -1,5 +1,11 @@
 # Engineering Documentation Index
 
+**Document ID:** AIRBASE-DOC-INDEX-001  
+**Version:** 1.5.0-proposed  
+**Status:** Canonical documentation index; review and link validation continuous  
+**Owner:** Engineering Governance / Documentation Maintainers  
+**Last reviewed:** 2026-12-24
+
 **Baseline:** 1.4.0-proposed | **Status:** comprehensive engineering specification baseline; implementation and independent architecture acceptance remain pending.
 
 | Area | Document | Authority |
@@ -7,7 +13,7 @@
 | AI/governance | [Agent operating contract](../agent.md) | Repository-wide AI/human engineering rules and definition of done |
 | Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Mission, domain ownership, invariants and lifecycle |
 | Governance | [Completeness review](PROJECT-COMPLETENESS-REVIEW.md) | Whole-project coverage, gaps and implementation work packages |
-| Documentation audit | [Complete Documentation Audit](audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md) | Recursive 136-Markdown-file baseline inventory, canonical authority map and discrepancy register; per-document deep review remains in progress |
+| Documentation audit | [Complete Documentation Audit](audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md) | Recursive 136-Markdown-file baseline (142 current Markdown files), canonical authority map and discrepancy register; full per-document content review remains in progress |
 | NautilusTrader compatibility | [Source-Level Reverse Engineering](research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md) · [Engineering Compatibility Specification](engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md) · [Historical architecture review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Pinned source revision, component mappings, licensing boundary, adaptations and differential conformance requirements |
 | Documentation governance | [Governance standard](engineering/DOCUMENTATION-GOVERNANCE.md) · [Canonical glossary](governance/GLOSSARY.md) · [Contract registry](governance/CONTRACT-REGISTRY.md) · [Interface boundary registry](governance/INTERFACE-BOUNDARY-REGISTRY.md) · [Consistency review 2026-12-24](governance/DOCUMENTATION-CONSISTENCY-REVIEW-2026-12-24.md) | Authority, naming, independent versioning, compatibility, impact analysis, diagrams and prioritized cross-document findings |
 | Product/requirements | [Product charter](product/PRODUCT-CHARTER.md) · [SRS](requirements/SRS.md) · [Engine requirements](requirements/ENGINE-REQUIREMENTS.md) | Scope, functional and non-functional requirements |
@@ -89,3 +95,10 @@ The [Production Software Engineering Standards](engineering/PRODUCTION-SOFTWARE-
 
 
 The [Performance and Reliability Reference-Engine Research Plan](research/PERFORMANCE-REFERENCE-ENGINE-RESEARCH.md) extends component-level reverse engineering across NautilusTrader, LEAN, Freqtrade and Hummingbot. It requires comparable workloads, pinned source, executed test evidence and license/security review; it does not authorize dependency adoption.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.5.0-proposed | 2026-12-24 | Updates current Markdown count, canonical position/event/database links and audit status. |
