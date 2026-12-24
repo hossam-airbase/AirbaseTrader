@@ -2,12 +2,14 @@
 
 **Document ID:** AIRBASE-RESEARCH-AI-001  
 **Version:** 1.0.0-proposed  
-**Status:** Architectural mapping; immutable upstream source/test audit remains open  
+**Status:** Architectural mapping; NautilusTrader source-level review completed at v2.0.0rc11; LEAN/Freqtrade/Hummingbot source/test audits remain open  
+**Owner:** AI Architecture / Research Engineering  
+**Last reviewed:** 2026-12-24  
 **Decision:** Use as pattern references only. No engine dependency or source adoption approved.
 
 ## 1. Scope and interpretation
 
-NautilusTrader, LEAN, Freqtrade and Hummingbot are trading-system references, not complete enterprise multi-agent/LLM governance platforms. This review evaluates the seams where governed AI can integrate safely: strategy interfaces, event/context production, execution boundary, simulation parity, plugin isolation and testability. It does not claim that these projects natively implement Airbase's agent registry, model governance, tool permission gateway, context privacy controls or AI decision audit.
+The detailed NautilusTrader component source audit is recorded in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md); this AI-specific mapping remains a pattern review, not a full audit of LEAN/Freqtrade/Hummingbot. NautilusTrader, LEAN, Freqtrade and Hummingbot are trading-system references, not complete enterprise multi-agent/LLM governance platforms. This review evaluates the seams where governed AI can integrate safely: strategy interfaces, event/context production, execution boundary, simulation parity, plugin isolation and testability. It does not claim that these projects natively implement Airbase's agent registry, model governance, tool permission gateway, context privacy controls or AI decision audit.
 
 ## 2. Component-level mapping
 
