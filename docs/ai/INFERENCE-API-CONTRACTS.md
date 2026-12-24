@@ -1,6 +1,8 @@
 # Inference API Contracts
 
 **Document ID:** AIRBASE-AI-API-001  
+
+**Document ID:** AIRBASE-AI-API-001  
 **Version:** 1.1.0-proposed  
 **Status:** Internal and external API contract  
 **Owner:** AI Platform / API Engineering  
