@@ -34,13 +34,15 @@ Additional invariants:
 
 ## 4. Interfaces and event contracts
 
+Risk decisions and reservations emit only the canonical event types in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). Risk Authority does not dispatch broker commands; the order/attempt lifecycle remains owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
+
 The implementation SHALL expose versioned commands/queries/events through the API and messaging standards in `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`.
 
 Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},
