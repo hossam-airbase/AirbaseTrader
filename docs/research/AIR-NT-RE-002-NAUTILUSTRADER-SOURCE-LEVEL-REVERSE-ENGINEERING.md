@@ -8,6 +8,7 @@
 **Resolved source commit:** `94490f6e9c61db83253c19a082f45c4ab1079772`  
 **Repository:** https://github.com/nautechsystems/nautilus_trader  
 **Audit date:** 2026-12-24  
+**Last reviewed:** 2026-12-24  
 **Authority:** Non-normative third-party reverse-engineering evidence. Airbase normative requirements remain in Airbase contracts and accepted ADRs.
 
 ## 1. Scope, pinning and evidence rules
