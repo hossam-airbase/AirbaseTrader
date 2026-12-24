@@ -40,7 +40,7 @@ Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},
