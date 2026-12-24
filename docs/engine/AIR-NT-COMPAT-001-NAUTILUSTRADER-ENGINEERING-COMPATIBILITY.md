@@ -1,9 +1,9 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.3.0-compatibility-source-verified  
+**Version:** 0.4.0-rc11-source-verified  
 **Status:** Proposed normative compatibility target; owner approval and executable conformance evidence pending  
-**Reference:** NautilusTrader `v2.0.0rc9`, commit `da6b57aefdd62b44f675e434ffcfefca7f4025dd`  
+**Reference:** NautilusTrader `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772` (unsigned prerelease tag)  
 **Related evidence:** [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md)  
 **Authority:** This document defines Airbase compatibility requirements. It does not adopt NautilusTrader as an implementation dependency.
 
@@ -55,9 +55,9 @@ No major Airbase engine subsystem is declared COMPATIBLE in this baseline. All s
 | BacktestingEngine | `crates/backtest/src/engine.rs` | BacktestingEngine | deterministic input/replay/execution ports | ADAPTABLE | Shared canonical transitions; explicit model assumptions and experiment manifest | NT-COMP-022 |
 | Execution algorithms | `crates/trading/src/algorithm/{mod.rs,core.rs,twap.rs,config.rs}` | ExecutionAlgorithmRuntime | constrained execution plan / child-order commands | ADAPTABLE | Parent Strategy owns positions; child order submit routes through NT RiskEngine; Airbase requires per-child Risk Authority/OMS/EMS authorization and broker-confirmed cancel semantics | NT-COMP-023, 037, 038 |
 | Instrument model | `crates/model/src/instruments/` | InstrumentDefinition | decimal/tick/step/multiplier/currency/capabilities | ADAPTABLE | Preserve broker instrument identity and metadata version; never infer unsupported capability | NT-COMP-024 |
-| Reconciliation | `crates/execution/src/reconciliation/`, `crates/live/src/node/reconciliation.rs` | ReconciliationEngine | BrokerSnapshot, ExecutionFact, Discrepancy | ADAPTABLE | Broker evidence immutable; missing report UNKNOWN; stale snapshot cannot overwrite newer fills | NT-COMP-025–027 |
+| Reconciliation | `crates/execution/src/reconciliation/{orders,positions}.rs`, `crates/live/src/node/reconciliation.rs` | ReconciliationEngine | BrokerSnapshot, ExecutionFact, Discrepancy | ADAPTABLE | Broker evidence immutable; missing report UNKNOWN; stale snapshot cannot overwrite newer fills; NT's inferred/synthetic reconciliation fills are not broker facts and must remain a separate Airbase evidence class | NT-COMP-025–027, 041 |
 | Persistence / event store | `crates/event_store/src/{writer,backend/redb,verifier,replay}.rs`, `crates/persistence/src/` | Event Ledger + Projection Store | Append-only envelope, snapshot and replay contract | ADAPTABLE WITH OPEN DURABILITY QUALIFICATION | Bounded writer, durable watermark after batch commit, contiguous sequence, hash/index verification and state-only replay inspected; filesystem/power-loss and Airbase ledger durability remain unverified | NT-COMP-028, 040 |
-| Rust/Python bindings | `crates/trading/src/python/algorithm.rs`, `crates/common/src/python/`, `python/pyproject.toml`, workspace Cargo.toml | Airbase Python API / PyO3 boundary | versioned typed FFI | ADAPTABLE | Pinned NT PyO3 0.30.1/maturin 1.15.0/Python 3.13–3.15; unsendable wrapper and callback exception semantics are reference-specific; Airbase must independently define GIL, worker isolation, ABI and shutdown policy | NT-COMP-029–031, 039 |
+| Rust/Python bindings | `crates/trading/src/python/algorithm.rs`, `crates/common/src/python/`, `python/pyproject.toml`, workspace Cargo.toml | Airbase Python API / PyO3 boundary | versioned typed FFI | ADAPTABLE | Pinned NT PyO3 0.30.1/maturin 1.16.0/Python 3.13–3.15; unsendable wrapper and callback exception semantics are reference-specific; Airbase must independently define GIL, worker isolation, ABI and shutdown policy | NT-COMP-029–031, 039 |
 | Streaming / transport | common live/backing and adapter modules | Internal Transport | versioned event stream | INVESTIGATE | Distinguish delivery from durability; define ordering, replay, backpressure and reconnect | NT-COMP-032 |
 | Runtime monitoring | live runner, logging/tracing modules | Runtime Observability | health, lag, state and readiness | ADAPTABLE | Instrument per-component state, reconciliation lag, queue depth and exposure uncertainty | NT-COMP-033 |
 
@@ -164,6 +164,7 @@ All tests below are required specifications; none is claimed executed.
 | NT-COMP-038 | TWAP schedule and recovery | Fixed horizon/interval, precision, remainder, timer stop/resume and submit failure fixtures | Exact parent quantity conservation; deterministic child schedule; no child loss or duplicate after failure |
 | NT-COMP-039 | Python execution-algorithm callback boundary | Callback exceptions, weakref lifetime, exclusive borrow, thread-affinity and shutdown fixtures | No unsafe cross-thread access; exception policy explicit; engine financial state remains consistent |
 | NT-COMP-040 | Event-store durable acknowledgement and corruption | Writer backpressure, batch commit, abrupt drop, seal, gap/hash/index corruption and snapshot-tail replay | Acknowledged high watermark only after commit; failed writer halts; corruption is detected; replay performs no external side effect |
+| NT-COMP-041 | Snapshot reconciliation and replay correction | Replayed fills around position snapshots, netting zero-crossings, inferred fills and synthetic adjustment fixtures | No duplicate position application; broker facts remain immutable; synthetic correction cannot be mistaken for broker execution evidence; reconciliation must complete before LIVE dispatch |
 
 ### Differential comparison algorithm
 
@@ -186,7 +187,7 @@ For each scenario:
 | NT-DEV-002 | Airbase keeps OMS and EMS as separately owned bounded contexts | Intentional domain boundary | Map NautilusTrader integrated execution engine behind separate Airbase contracts |
 | NT-DEV-003 | Airbase broker facts and financial ledger are immutable evidence; cache is rebuildable | Intentional authority distinction | Validate append-only correction/replay and reconciliation |
 | NT-DEV-004 | Airbase requires operator LIVE activation and immutable DEMO/LIVE separation | Product safety requirement | Verify all mode and adapter paths; no broker account lifecycle operations |
-| NT-DEV-005 | NautilusTrader v2.0.0rc9 is a release candidate | Reference maturity risk | Revalidate against final stable 2.0.0 and record changes |
+| NT-DEV-005 | NautilusTrader v2.0.0rc11 is an unsigned release candidate | Reference maturity risk | Revalidate against final stable 2.0.0 and record changes |
 
 Any new difference discovered in testing must be added here; unexplained divergence blocks compatibility acceptance.
 
@@ -194,7 +195,7 @@ Any new difference discovered in testing must be added here; unexplained diverge
 
 - [ ] Exact NautilusTrader release and commit pinned in test manifests.
 - [ ] Airbase interface versions and supported subset approved.
-- [ ] All 40 differential tests implemented in a separate conformance harness.
+- [ ] All 41 differential tests implemented in a separate conformance harness.
 - [ ] No test result claimed without artifact, command, environment and commit.
 - [ ] Every deviation classified intentional, accepted adaptation, defect or open.
 - [ ] Risk, OMS, EMS, Portfolio and reconciliation owners approve mappings.
@@ -236,3 +237,4 @@ Additional required tests:
 |---|---|---|
 | 0.2.0-compatibility-safety | 2026-12-24 | Added explicit no-risk-bypass, inferred-fill authority and snapshot correction constraints with three additional differential tests. |
 | 0.3.0-compatibility-source-verified | 2026-12-24 | Added source-verified execution-algorithm, Python callback and event-store conformance requirements; corrected pinned source paths and expanded the differential suite to 40 tests. |
+| 0.4.0-rc11-source-verified | 2026-12-24 | Re-pins the latest v2.0.0rc11 source, updates PyO3/maturin facts, adds replay/reconciliation correction conformance and expands the differential suite to 41 tests. |
