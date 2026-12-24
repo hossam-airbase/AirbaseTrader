@@ -204,3 +204,22 @@ Requirements map to the frontend package under docs/frontend. Screen completion 
 | REQ-NOT-021–026 | I, VI, VII | Preference API, audio catalogue, visual inbox, notification API/stream, retry/DLQ, replay policy | PreferenceDocument, SoundCatalogEntry, OpenAPI/JSON Schema, StreamCursor, DeliveryAttempt | optimistic concurrency, critical override, asset license, WCAG, cursor resume, backpressure, replay isolation |
 
 Every requirement maps to an owning component, API/event schema, automated test and retained evidence artifact. Notification records are not proof that the underlying trade event occurred; source-domain and broker/accounting evidence remains authoritative.
+
+
+## Production software engineering traceability
+
+| Requirement group | Domains | Components / owners | Contract / evidence | Minimum verification |
+|---|---|---|---|---|
+| ENG-001–002 | I–VII | Domain modules, architecture governance, service owners | Component manifest, dependency graph, ADR | ownership completeness, dependency-direction and architecture-conformance tests |
+| ENG-003–005 | II–V | Financial value types, domain model, API/event/schema owners | DecimalString, Money/Price/Quantity, versioned schemas | precision/rounding properties, invalid-state tests, schema compatibility |
+| ENG-006–007 | I–V | Event gateway, workers, outbox/inbox, OMS/EMS, broker adapter | QueuePolicy, Deadline, IdempotencyKey, DispatchAttempt | saturation/cancellation tests, duplicate delivery, ambiguous submit and reconciliation |
+| ENG-008–009 | I, III–VI | IAM, API gateway, broker adapter, secret manager | AccessDecision, EnvironmentScope, SecretRef, EgressPolicy | object/account/environment negative tests, secret scan, network-policy verification |
+| ENG-010–011 | I, VII | Build/release pipeline, dependency owners, security | SBOM, provenance attestation, CI dossier | license/vulnerability disposition, exact-commit required checks, reproducible artifact verification |
+| ENG-012–013 | II–VII | Domain test owners, benchmark harness, simulation and execution | TestDossier, WorkloadManifest, BenchmarkReport | deterministic/property/fault tests and reproducible p50/p95/p99/max/resource evidence |
+| ENG-014–015 | I, IV–VII | Service owners, observability, SRE/operations | TelemetrySchema, HealthState, Runbook, RecoveryManifest | alert/trace coverage, failure injection, restore/replay and reconciliation drills |
+| ENG-016 | I–VII | PR owner, reviewers, release governance | PR checklist, TraceabilityLink, RollbackPlan | required evidence review and exact commit/CI binding |
+| ENG-017–018 | I–VII | Architecture, technology owners, legal/security reviewers | ADR, SourceReviewRecord, LicenseReport, SBOM, BenchmarkReport | alternative comparison, pinned-source review, executed tests and approval evidence |
+| ENG-019 | I–VII | AI governance, security, code owners | ProvenanceRecord, ReviewApproval, TestDossier | generated-code review, license/security scans and full standard test gates |
+| ENG-020 | I, III–VII | Account boundary, broker adapter, release and operations | AccountPreservationInvariant, SuspensionCommand, RecoveryEvidence | static/API surface scan and fault-injected emergency/rollback tests proving account existence/configuration preserved |
+
+Each ENG requirement must link to its owning implementation PR, exact test identifiers, CI run and retained evidence. A technology evaluation or reference-engine source inspection alone does not satisfy implementation traceability.
