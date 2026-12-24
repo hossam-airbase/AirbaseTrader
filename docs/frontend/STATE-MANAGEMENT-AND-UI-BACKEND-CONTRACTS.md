@@ -1,6 +1,10 @@
 # Frontend State Management and UI-to-Backend Integration Contracts
 
-**Document ID:** AIRBASE-UX-STATE-001 | **Version:** 1.1.0-proposed
+**Document ID:** AIRBASE-UX-STATE-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed frontend contract; UI implementation and E2E evidence pending  
+**Owner:** Frontend / Product Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. State ownership
 
@@ -133,3 +137,10 @@ Every position panel MUST show broker/account/environment scope, NETTING/HEDGING
 Accessibility: state changes MUST be announced using the same semantic label and severity as the visible status; UNKNOWN and RECONCILIATION_REQUIRED require an explicit non-color indicator and screen-reader announcement. UI telemetry records state/event ID and correlation reference, not credentials or raw broker payloads.
 
 **Acceptance:** UI/API contract tests must prove local close request, timeout, stale snapshot, unconfirmed protection and cross-environment cache cannot display CLOSED, ACTIVE_CONFIRMED, flat or fresh state.
+
+
+## Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position/protection UI labels, freshness rules, safe action semantics and accessibility acceptance. |
