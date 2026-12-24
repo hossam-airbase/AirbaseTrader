@@ -230,3 +230,28 @@ These requirements are provisional measurable targets. They must be benchmarked 
 - **NFR-ARCH-018 — Operational maintainability:** every critical component has a named owner, health/readiness contract, dashboard, alert policy, runbook and tested recovery procedure.
 
 Detailed architecture constraints and measurement rules: [Architecture Implementation Baseline](../architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md).
+
+
+## Addendum — Backend and infrastructure requirements
+
+- **REQ-BE-001 — Service ownership:** each backend service/module SHALL declare a bounded context, authoritative data, owner, permitted interfaces, forbidden responsibilities, readiness semantics, SLO, runbook and recovery test.
+- **REQ-BE-002 — Modular boundaries:** cross-context writes and direct access to another module's persistence SHALL be prohibited; contracts and published read models are the integration boundary.
+- **REQ-BE-003 — Financial persistence:** monetary, price and quantity values SHALL use decimal/fixed precision with explicit currency and instrument precision; binary floating point SHALL NOT be used for financial authority.
+- **REQ-BE-004 — Environment binding:** broker-facing aggregates SHALL bind immutably to DEMO or LIVE and an internally referenced, operator-verified broker account. No fallback or runtime environment switch is permitted.
+- **REQ-BE-005 — Referential integrity:** broker account references SHALL not cascade-delete financial evidence. Airbase SHALL expose no operation to disable, delete, deactivate or close Capital.com DEMO or LIVE accounts.
+- **REQ-BE-006 — Transactional outbox:** state changes requiring event publication SHALL commit with their outbox event atomically; consumers SHALL deduplicate using durable inbox receipts.
+- **REQ-BE-007 — Idempotency:** every mutating API/command SHALL bind an idempotency key to a canonical request digest and stored outcome; key reuse with a different digest SHALL fail.
+- **REQ-BE-008 — API contracts:** REST APIs SHALL be versioned, described in OpenAPI 3.1, use object-level authorization, safe problem responses, optimistic concurrency and decimal strings for financial values.
+- **REQ-BE-009 — Internal protocols:** gRPC calls SHALL use workload identity/mTLS, deadlines and explicit retry policies; external broker submission SHALL not be blindly retried.
+- **REQ-BE-010 — Streaming:** WebSocket subscriptions SHALL enforce per-topic account/environment authorization, sequence/gap detection, replay and bounded backpressure; disconnect SHALL have no trading side effect.
+- **REQ-BE-011 — Broker adapter isolation:** only the broker adapter SHALL hold broker credentials and broker network egress. All mutations require an integrity-protected authorization bound to exact request digest, environment and account.
+- **REQ-BE-012 — Broker outcome semantics:** acknowledgement SHALL not imply execution; ambiguous submit SHALL enter SUBMISSION_UNKNOWN and require reconciliation before retry.
+- **REQ-BE-013 — Capability evidence:** broker operations SHALL be gated by versioned account/instrument capability evidence; UNKNOWN capability SHALL block dependent mutations. Broker facts remain VERIFY_AGAINST_BROKER_SPEC until verified.
+- **REQ-BE-014 — IAM:** human access SHALL use OIDC and MFA; service access SHALL use least-privilege workload identities; RBAC/ABAC decisions SHALL bind operation and resource scope.
+- **REQ-BE-015 — Secret hygiene:** application databases, logs, events, traces, prompts and exports SHALL contain secret references only, never plaintext broker credentials/tokens.
+- **REQ-BE-016 — Configuration integrity:** security-sensitive configuration SHALL be schema-validated, immutable when published, digest-addressed, approved and rollback-capable. Feature flags alone SHALL never authorize LIVE execution.
+- **REQ-BE-017 — Observability:** material order/risk transitions SHALL correlate across service boundaries; logs SHALL be structured and redacted; metrics SHALL avoid unbounded cardinality.
+- **REQ-BE-018 — Backup/recovery:** critical stores SHALL have encrypted backups, tested restore procedures, integrity checks and broker reconciliation before new exposure resumes. RPO/RTO remain OPEN until topology and business-impact analysis are approved.
+- **REQ-BE-019 — Recovery safety:** replay/restore SHALL not replay broker side effects; recovered broker state SHALL be treated as stale until reconciled. Emergency recovery SHALL preserve broker account existence/configuration.
+
+Implementation contracts: [Backend service specifications](../backend/SERVICE-AND-MODULE-SPECIFICATIONS.md), [data specification](../backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md), [API/protocol specification](../backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md), [streaming specification](../backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md), [broker contracts](../backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md), [IAM/configuration](../backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md), [operations/recovery](../backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md).
