@@ -125,3 +125,8 @@ This document remains the parent notification architecture overview. Implementat
 5. [Notification API, Event and Preference Contracts](NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md) — REST/stream resources, schemas, idempotency, concurrency, preference precedence and authorization.
 
 The companion documents expand REQ-NOT-001–026. In any conflict, source-domain truth, system invariants and approved ADRs take precedence; resolve documentation conflicts with an ADR rather than silently changing semantics.
+
+
+## 15. Reference-engine evidence
+
+The pinned component review is maintained in [Notification Reference-Engine Component Review](../research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md). It records source revisions, concrete implementation/test paths, license screening, fit, operational risks and explicit non-adoption decisions. No upstream test execution, SBOM or vulnerability scan is claimed by that review.
