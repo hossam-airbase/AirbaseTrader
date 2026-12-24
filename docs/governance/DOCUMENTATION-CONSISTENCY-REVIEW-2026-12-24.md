@@ -1,7 +1,7 @@
 # Documentation Consistency Review — 2026-12-24
 
 **Document ID:** AIRBASE-GOV-AUDIT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Review findings; remediation in progress  
 **Owner:** Engineering Governance / System Architecture  
 **Last reviewed:** 2026-12-24  
