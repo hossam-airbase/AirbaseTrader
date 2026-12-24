@@ -17,29 +17,29 @@
 
 | Context | Authority and data ownership | Publishes / consumes | Forbidden responsibility |
 |---|---|---|---|
-| Identity & Access | principals, service identities, grants, RBAC/ABAC | IdentityChanged; consumes approval events | broker secrets |
-| Account Boundary | account references, environment mapping, verification | AccountDiscovered, AccountHealthChanged; consumes broker snapshots | disable/delete/deactivate broker account |
-| Configuration & Policy | immutable config versions and approvals | ConfigActivated; consumes approvals | silent active-policy mutation |
-| Market Data | raw/normalized quotes, bars, quality and timestamps | QuoteUpdated, BarClosed, DataQualityChanged | position or fill truth |
-| Instrument Catalog | canonical instrument mapping and capability evidence | InstrumentCapabilityChanged | assume all products/features supported |
-| Intelligence | features, regime, volatility, liquidity, correlation, opportunity ranking | FeatureSetComputed, RegimeChanged; consumes market data | authorize orders |
-| Strategy Registry | immutable versions, artifact/config digests, approval | StrategyVersionApproved | broker credentials |
-| Strategy Runtime/Fleet | isolated workers, lifecycle and emitted intents | TradeIntentProposed, StrategyStateChanged | broker order submission |
-| Intent Gateway | normalized and validated trade intents | TradeIntentAccepted/Rejected | capital reservation |
-| Risk Authority | deterministic decisions, limits and atomic reservations | RiskAuthorized/Denied, ReservationReleased | AI-dependent safety |
-| OMS | order intent, idempotency and state machine | OrderStateChanged | infer fill from acknowledgement |
-| EMS | dispatch attempts and normalized execution reports | BrokerCommandSubmitted, ExecutionReportReceived | blind retry of unknown submit |
-| Broker Adapter | protocol, auth, throttling, broker mappings and raw evidence | connectivity and broker reports | strategy/risk decisions |
-| Reconciliation | broker/internal comparison and discrepancy workflow | ReconciliationCompleted/Exception | silent history rewrite |
-| Position Management | broker-confirmed position projection | PositionChanged | infer broker facts from UI |
-| ITME | thesis/position evaluation and bounded proposals | ManagementProposalCreated/Expired | bypass Risk/OMS |
-| Black Box | append-only evidence, hash checkpoints, reconstruction | AuditCheckpointCreated | mutate prior evidence |
-| Analytics | read models, attribution and aggregates | AnalyticsUpdated | financial source of truth |
-| Research/Simulation | experiments, replay, backtests, walk-forward | ExperimentCompleted | live credentials or live OMS |
-| AI Gateway | model registry, scoped context/tools, evaluation | AIRecommendationCreated, ModelDriftDetected | direct broker command/risk override |
-| Notification | dedupe, routing, audio/visual delivery, escalation | NotificationDeliveryChanged | label submission as execution |
+| Identity & Access | principals, service identities, grants, RBAC/ABAC | `identity.principal.changed`; consumes approval events | broker secrets |
+| Account Boundary | account references, environment mapping, verification | `account.reference.discovered`, `account.health.changed`; consumes broker snapshots | disable/delete/deactivate broker account |
+| Configuration & Policy | immutable config versions and approvals | `configuration.version.activated`; consumes approvals | silent active-policy mutation |
+| Market Data | raw/normalized quotes, bars, quality and timestamps | `market.quote.received`, `market.bar.closed`, `market.data.quality.changed` | position or fill truth |
+| Instrument Catalog | canonical instrument mapping and capability evidence | `instrument.capability.changed` | assume all products/features supported |
+| Intelligence | features, regime, volatility, liquidity, correlation, opportunity ranking | `feature.set.computed`, `market.regime.changed`; consumes market data | authorize orders |
+| Strategy Registry | immutable versions, artifact/config digests, approval | `strategy.version.approved` | broker credentials |
+| Strategy Runtime/Fleet | isolated workers, lifecycle and emitted intents | `trade.intent.proposed`, `strategy.lifecycle.changed` | broker order submission |
+| Intent Gateway | normalized and validated trade intents | `trade.intent.accepted`, `trade.intent.rejected` | capital reservation |
+| Risk Authority | deterministic decisions, limits and atomic reservations | `risk.authorization.approved`, `risk.authorization.denied`, `risk.reservation.released` | AI-dependent safety |
+| OMS | order intent, idempotency and order state machine | `order.state.changed` | infer fill from acknowledgement |
+| EMS | dispatch attempts and normalized execution reports | `execution_attempt.state.changed`; consumes broker facts | blind retry of unknown submit |
+| Broker Adapter | protocol, auth, throttling, broker mappings and raw evidence | `broker.order.acknowledged`, `broker.order.rejected`, `broker.execution.confirmed`, `broker.order.cancelled` | strategy/risk decisions |
+| Reconciliation | broker/internal comparison and discrepancy workflow | `broker.reconciliation.completed`, `broker.reconciliation.exception` | silent history rewrite |
+| Position Management | broker-confirmed position projection | `position.reconciled` | infer broker facts from UI |
+| ITME | thesis/position evaluation and bounded proposals | `management.proposal.created`, `management.proposal.expired` | bypass Risk/OMS |
+| Black Box | append-only evidence, hash checkpoints, reconstruction | `audit.checkpoint.created` | mutate prior evidence |
+| Analytics | read models, attribution and aggregates | `analytics.updated` | financial source of truth |
+| Research/Simulation | experiments, replay, backtests, walk-forward | `experiment.completed` | live credentials or live OMS |
+| AI Gateway | model registry, scoped context/tools, evaluation | `ai.recommendation.created`, `model.drift.detected` | direct broker command/risk override |
+| Notification | dedupe, routing, audio/visual delivery, escalation | `notification.delivery.changed` | label submission as execution |
 | API/BFF | client-facing composition and request validation | access telemetry | domain authority |
-| Observability | metrics, traces, redacted logs, SLO and incidents | AlertRaised | secrets in telemetry |
+| Observability | metrics, traces, redacted logs, SLO and incidents | `alert.raised` | secrets in telemetry |
 
 ## Critical dependency graph
 - Strategy Runtime -> Intent Gateway -> Risk Authority -> OMS -> EMS -> Broker Adapter.
