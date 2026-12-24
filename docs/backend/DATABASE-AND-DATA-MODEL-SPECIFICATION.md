@@ -29,8 +29,9 @@ UUID identifiers; UTC timestamptz; preserve occurred/received/recorded/broker ti
 | risk_policy_version | version, digest, effective_at, approver | immutable |
 | risk_decision | intent, request digest, result, reason codes, policy version, valid_until | immutable |
 | risk_reservation | account, intent, capacity dimensions, amount, state, expiry | concurrency invariant; idempotent release |
-| order/order_transition | broker/client refs, state, aggregate version, evidence | scoped idempotency; append transitions |
-| execution | broker execution ref, order, quantity, price, currency, costs, broker time, evidence | unique broker execution ref where stable |
+| orders/order_transition | canonical OMS order and append-only transition history | OMS; canonical schema owns field/constraint definitions |
+| execution_attempt/execution_attempt_transition | immutable EMS attempt and append-only attempt transition history | EMS; canonical schema owns field/constraint definitions |
+| broker_execution_fact | immutable broker-confirmed execution fact; order may be null for external broker activity | Adapter/Reconciliation; unique stable broker reference |
 | position_projection | account, instrument, side key, quantity, avg price, broker_as_of, version, freshness | derived; semantics VERIFY_AGAINST_BROKER_SPEC |
 | reconciliation_run/discrepancy | scope, times, result, classification, evidence, resolution | immutable history |
 | ledger_account/transaction/entry | chart of accounts, effective time, source, debit/credit, amount, currency | balanced; immutable correction |
