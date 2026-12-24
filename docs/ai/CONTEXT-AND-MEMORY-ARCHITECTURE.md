@@ -1,6 +1,8 @@
 # Context and Memory Architecture
 
 **Document ID:** AIRBASE-AI-CONTEXT-001  
+
+**Document ID:** AIRBASE-AI-CONTEXT-001  
 **Version:** 1.1.0-proposed  
 **Status:** Privacy- and security-sensitive data architecture  
 **Owner:** AI Platform / Data Governance / Security  
