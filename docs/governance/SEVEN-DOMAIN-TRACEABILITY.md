@@ -87,3 +87,12 @@ These requirement IDs are defined in the SRS addendum and must be retained when 
 | AIR-OPS-### | REQ-DEP-*, REQ-GOV-*, release-gate requirements |
 
 Where an AIR ID covers multiple REQ IDs, implementation traceability must identify the specific REQ IDs relevant to that code/test. No new AIR identifier may be treated as an independent unlinked requirement.
+
+## Trading modes and charting traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-MOD-001–010 | I, III, IV, V, VI | Mode Policy, IAM, Strategy Runtime, Risk Authority, OMS/EMS, Intervention Controller | ModeAssignment, AutonomyGrant, ExecutionApproval, transition/intervention events | transition/property tests, scope-negative tests, suspension/dispatch race tests, approval-hash tests, replay and DEMO soak |
+| REQ-CHT-001–012 | II, IV, V, VI, VII | Market Data, Bar/Aggregation, Indicator Engine, Chart Query/Fanout, Overlay Projector, Replay, Analytics | Bar/Feature snapshots, TradeOverlay, AnalyticsSnapshot, DataGap/Resync events | golden vectors, no-lookahead, deterministic replay, reconciliation, sandbox/security, load and accessibility evidence |
+
+Each REQ must map to the exact component, contract, test and evidence artifact; the specification document alone is not implementation proof.
