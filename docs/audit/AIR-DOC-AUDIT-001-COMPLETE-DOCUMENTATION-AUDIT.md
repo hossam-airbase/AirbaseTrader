@@ -222,3 +222,32 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-audit-baseline | 2026-12-24 | Captured complete recursive baseline inventory, provisional canonical map and verified initial discrepancies. |
+
+
+## 9. Audit workstream change set after baseline
+
+The baseline inventory above remains immutable evidence for commit `db7b5db9ba97fa6c8de99aeda71164d5af858e88`. The documentation-audit branch has since added the following controlled documents; these are not counted in the 136-file baseline inventory rows:
+
+| New document | Purpose | Review status |
+|---|---|---|
+| `docs/audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md` | This inventory and discrepancy register | Inventory baseline established; content review continues |
+| `docs/research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md` | Pinned NautilusTrader source inspection | Primary source paths inspected; deeper call traces/tests remain open |
+| `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | Normative compatibility mapping and differential test requirements | Proposed; no subsystem yet certified compatible |
+| `docs/data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md` | Integrated relational model and ledger semantics | Proposed; schema/accounting owner reconciliation pending |
+| `docs/quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md` | Engine conformance and test acceptance criteria | Proposed; tests not implemented/executed |
+
+Updated in place: `docs/README.md`, `docs/architecture/ADRs.md`, and `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md`. The historical NautilusTrader review now points to the pinned source report and compatibility specification.
+
+The post-change Markdown count is expected to be 141 if no concurrent repository changes occurred; verify against the final branch tree before reporting the final count.
+
+## 10. Updated discrepancy status
+
+| ID | Updated status | Evidence / remaining work |
+|---|---|---|
+| DOC-001 | OPEN | Baseline count mismatch recorded. Complete metadata extraction for every baseline file and update historical review references. |
+| DOC-002 | PARTIALLY RESOLVED | Pinned source report created; full call-sequence, concurrency, execution-algorithm and event-store test review remains open. |
+| DOC-003 | PARTIALLY RESOLVED | Compatibility target and ADR-020 added; benchmark/FFI implementation evidence and owner approval remain pending. |
+| DOC-004 | PARTIALLY RESOLVED | AIR-DB-001 created while retaining SCHEMA-SPECIFICATION as physical/logical schema owner; full field/FK reconciliation remains pending. |
+| DOC-005 | OPEN | Canonical state machine, event, API and portfolio contract reconciliation remains outstanding. |
+| DOC-006 | OPEN | Existing CI gap inventory retained; contract payload and diagram/state-machine conformance checks not executed in this documentation pass. |
+| DOC-007 | PARTIALLY RESOLVED | Exact reference commit pinned; license review is preliminary and no source reuse/dependency adoption is approved. |
