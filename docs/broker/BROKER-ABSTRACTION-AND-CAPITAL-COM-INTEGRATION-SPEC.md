@@ -313,10 +313,10 @@ Official Capital.com documentation currently describes:
 - selected bulk epic lists capped at 50 items;
 - WebSocket market and OHLC subscriptions capped at 40 epics per type/connection.
 
-All quotas are **VERIFY_AGAINST_BROKER_SPEC**. Maintain versioned endpoint-specific token buckets and an environment/account-aware quota ledger. The broker response remains authoritative.
+All quotas are **VERIFY_AGAINST_BROKER_SPEC**. Maintain versioned endpoint-specific token buckets and a quota ledger keyed by the broker's actual quota principal. The principal may be user-scoped, API-key-scoped, client-IP-scoped, or environment-scoped depending on the endpoint; it is not necessarily the selected trading account. The broker response remains authoritative.
 
 Requirements:
-- centralize throttling per broker/environment/account/endpoint;
+- centralize throttling by broker + documented quota principal + environment (where quota is environment-separated) + endpoint; account identity remains an audit/authorization dimension, not a substitute for the broker quota key;
 - reserve quota for safety-critical reads, confirmation and reconciliation;
 - prevent retry storms and session-login storms;
 - honor `429` and broker error codes; apply bounded exponential backoff with full jitter for eligible reads;
