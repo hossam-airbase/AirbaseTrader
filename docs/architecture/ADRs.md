@@ -73,3 +73,15 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Decision:** Use NautilusTrader, LEAN, Freqtrade and Hummingbot as component-level research references only. Airbase owns its domain model, EngineKernel, risk authority, broker-neutral contracts and implementation. Adopt architectural patterns only after pinned-source analysis, license/security review, benchmark and acceptance tests.  
 **Rationale:** Capture mature operational patterns without inheriting incompatible assumptions, unreviewed dependencies or license obligations.  
 **Trade-offs:** Independent implementation costs more initially and may delay feature breadth; it preserves control over account safety, CFD semantics and financial authority. GPL/LGPL code reuse requires explicit legal review.
+
+
+## ADR-016 — Separate OMS Order and EMS ExecutionAttempt state machines
+
+**Status:** Proposed; OMS, EMS, Risk, Data and Frontend owner approval pending.  
+**Date:** 2026-12-24  
+**Context:** API, execution, quantitative OMS and Capital.com broker specifications used overlapping state names for the logical Airbase order and an individual external broker submission. This obscured ownership, acknowledgement semantics, retry safety and reconciliation behavior.  
+**Decision:** Define two distinct aggregates and state machines. OMS owns the broker-neutral logical Order lifecycle and aggregate fill/cancel status. EMS owns immutable per-dispatch ExecutionAttempt state, transport uncertainty, broker references and reconciliation. The broker is authoritative for external acceptance, execution, cancellation and position facts. Public order APIs expose OMS state; EMS state is privileged operational diagnostic data.  
+**Consequences:** A logical order may have sequential attempts. Ambiguous attempt outcome blocks retry. Proven absence transitions the order to REQUIRES_REAUTHORIZATION; a new attempt requires a new identity and fresh risk authorization/reservation. Acknowledgement is not fill; cancellation request is not cancellation. Separate persistence, event, UI and test mappings are required.  
+**Alternatives rejected:** (1) One combined state machine — rejected because transport-attempt lifecycle and logical order lifecycle have different owners/cardinality. (2) Treat broker acknowledgement as working/final — rejected because asynchronous confirmation may be required. (3) Retry on timeout — rejected because broker side effect may already have occurred.  
+**Impact:** API, OMS, EMS, broker adapter, event catalogue, database schema, C4 sequence views, UI state labels, traceability, reconciliation and failure-injection suites.  
+**Safety:** No account lifecycle operation is introduced. Airbase trading authorization and exposure controls remain independent of broker account existence/configuration.  
