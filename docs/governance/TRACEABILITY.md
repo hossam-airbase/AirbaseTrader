@@ -147,3 +147,21 @@ The test IDs are acceptance specifications defined in [VALIDATION-STRATEGY.md](.
 | SYS-FAIL-012 Infrastructure recovery | REQ-BRK-013, REQ-DAT-007, REQ-EXE-007 | Data Platform / Reconciler / OMS / EMS | Migration ledger, outbox/inbox, reconciliation runs | Recovery status and operator runbook | Restore/checksum/rebuild/reconcile before dispatch resumes |
 
 **Implementation/evidence mapping:** All SYS-FAIL test cases are currently SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The implementation package, executable test source, UI route IDs, operator manual references and evidence artifact links must be populated when Phase C begins.
+
+
+## Position lifecycle and financial ledger traceability
+
+| Test / requirement slice | Canonical state / contract | Schema entities | Owner | Acceptance |
+|---|---|---|---|---|
+| POS-001..005 | NETTING position state transitions | `position_projection`, `broker_execution_fact`, `ledger_transaction`, `ledger_entry` | Position / Reconciliation / Portfolio Accounting | Repeated same-side fills, partial close, exact close and cross-zero reversal reconcile against unique broker facts; ledger balances per currency |
+| POS-006..008 | HEDGING independent position identities | `position_projection`, `position_allocation` | Position / Reconciliation | Opposing same-instrument positions remain separate; closing one cannot mutate the other |
+| POS-009..011 | Protection lifecycle | `protection_order`, `orders`, `execution_attempt` | OMS / EMS / Position | Desired protection is distinct from broker-confirmed state; partial close adjusts protection only after broker confirmation |
+| POS-012..014 | Duplicate, correction and stale-source handling | `broker_execution_fact`, `reconciliation_discrepancy`, `audit_event` | Broker Adapter / Reconciliation / Accounting | Idempotent facts; compensating correction; stale snapshots cannot overwrite newer source watermark |
+| POS-015..018 | Unknown mode, environment isolation and reconciliation | `broker_account_ref`, `position_projection`, `reconciliation_run`, `reconciliation_discrepancy` | Account Boundary / Reconciliation / Risk | UNKNOWN mode is not coerced; DEMO/LIVE scopes cannot mix; unresolved discrepancies block affected exposure increase |
+| REQ-POS-001 | Position identity is scoped by broker/account/environment/instrument and broker reference | `position_projection` | Position / Data | Unique constraints and negative cross-environment tests |
+| REQ-POS-002 | Account mode is NETTING, HEDGING or UNKNOWN and only verified broker evidence can resolve UNKNOWN | `position_projection`, `instrument_capability_snapshot` | Broker Integration / Position | Capability evidence and account-mode fixture required |
+| REQ-POS-003 | Broker execution facts are immutable/idempotent and are the source for position projection changes | `broker_execution_fact`, `position_projection` | EMS / Reconciliation | Duplicate and out-of-order execution replay |
+| REQ-POS-004 | Position closing and protection status require broker-confirmed evidence | `orders`, `execution_attempt`, `protection_order` | OMS / EMS / Position | No local request or timeout can produce CLOSED/ACTIVE_CONFIRMED |
+| REQ-POS-005 | Financial corrections append compensating facts and preserve original history | `ledger_transaction`, `ledger_entry`, `audit_event` | Portfolio Accounting | Correction lineage and per-currency double-entry invariant |
+ 
+**Status:** SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The 18 POS tests in AIR-TRD-POSITION-STATE-001 are acceptance specifications only; no runtime tests were executed. Requirement IDs REQ-POS-001..005 are proposed and require Requirements owner approval before becoming accepted baselines.
