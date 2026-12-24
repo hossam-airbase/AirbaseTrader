@@ -15,6 +15,7 @@ REQUIRED = [
     "docs/README.md", "docs/PROJECT-COMPLETENESS-REVIEW.md",
     "docs/MASTER-ENGINEERING-MANDATE.md", "docs/requirements/SRS.md",
     "docs/requirements/ENGINE-REQUIREMENTS.md",
+    "docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md",
     "docs/architecture/SAD.md", "docs/architecture/C4.md",
     "docs/architecture/DOMAIN-MODEL.md", "docs/architecture/ADRs.md",
     "docs/architecture/TECHNOLOGY.md",
@@ -24,6 +25,7 @@ REQUIRED = [
     "docs/engineering/DOCUMENTATION-GOVERNANCE.md",
     "docs/governance/GLOSSARY.md", "docs/governance/CONTRACT-REGISTRY.md",
     "docs/governance/INTERFACE-BOUNDARY-REGISTRY.md",
+    "docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md",
     "docs/governance/TRACEABILITY.md",
     "docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md",
     "docs/broker/CAPITAL-COM.md", "docs/broker/CAPITAL-COM-CAPABILITY-MATRIX.md",
@@ -138,25 +140,27 @@ for required_event in ("order.state.changed", "execution_attempt.state.changed")
     if required_event not in event_types:
         errors.append(f"Canonical event missing from event registry: {required_event}")
 
-# Service-name and public route uniqueness.
+# Canonical service ID and public route uniqueness.
 service_doc = ROOT / "docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md"
 service_names = {}
 if service_doc.is_file():
     in_catalogue = False
     for line_no, line in enumerate(service_doc.read_text(encoding="utf-8").splitlines(), 1):
-        if line.startswith("## 2. Service catalogue"):
+        if line.startswith("## 2. Canonical service catalogue"):
             in_catalogue = True
             continue
         if in_catalogue and line.startswith("## "):
             break
-        if in_catalogue and line.startswith("|") and not line.startswith("| Service") and not line.startswith("|---"):
-            cols = [c.strip() for c in line.strip("|").split("|")]
-            if cols:
-                name = cols[0]
-                if name and name in service_names:
-                    errors.append(f"Duplicate service name '{name}': {service_names[name]} and SERVICE-AND-MODULE-SPECIFICATIONS.md:{line_no}")
-                elif name:
-                    service_names[name] = f"SERVICE-AND-MODULE-SPECIFICATIONS.md:{line_no}"
+        if in_catalogue and line.startswith("|") and not line.startswith("| Service ID") and not line.startswith("|---"):
+            cols = [part.strip().strip(chr(96)) for part in line.strip("|").split("|")]
+            if len(cols) >= 2:
+                service_id, display_name = cols[0], cols[1]
+                if not re.match(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", service_id):
+                    errors.append(f"SERVICE-AND-MODULE-SPECIFICATIONS.md:{line_no}: service ID must be lowercase kebab-case: {service_id}")
+                if service_id and service_id in service_names:
+                    errors.append(f"Duplicate service ID '{service_id}': {service_names[service_id]} and SERVICE-AND-MODULE-SPECIFICATIONS.md:{line_no}")
+                elif service_id:
+                    service_names[service_id] = f"SERVICE-AND-MODULE-SPECIFICATIONS.md:{line_no}"
 
 api_doc = ROOT / "docs/interfaces/API-CONTRACTS.md"
 routes = {}
