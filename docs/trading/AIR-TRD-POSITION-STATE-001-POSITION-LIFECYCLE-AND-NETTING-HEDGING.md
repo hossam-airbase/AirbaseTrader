@@ -1,7 +1,7 @@
 # AIR-TRD-POSITION-STATE-001 — Position Lifecycle and Netting/Hedging State Machines
 
 **Document ID:** AIR-TRD-POSITION-STATE-001  
-**Version:** 0.3.0-proposed  
+**Version:** 0.4.0-proposed  
 **Status:** Proposed canonical position lifecycle; Broker, OMS/EMS, Risk and Portfolio owner approval pending  
 **Authority:** Canonical Airbase position aggregate semantics. Broker account-mode and position-ID behavior remain broker-specific and must be verified before adapter activation.  
 **Related:** [OMS/EMS order lifecycle](ORDER-LIFECYCLE-STATE-MACHINES.md), [Position Management and ITME](POSITION-MANAGEMENT-ITME-SPEC.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md), [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
@@ -173,7 +173,7 @@ Protection quantity must be reconciled against residual position quantity after 
 
 ## 7. Event and persistence mapping
 
-Canonical position event mapping is registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md): `AIR-EVT-POS-001` position.reconciled; `AIR-EVT-POS-002` position.opened; `AIR-EVT-POS-003` position.modified; `AIR-EVT-POS-004` position.partially_closed; `AIR-EVT-POS-005` position.closed; `AIR-EVT-POS-006` position.reconciliation_required; `AIR-EVT-POS-007` position.correction.applied; `AIR-EVT-POS-008` position.protection.state_changed. `OPENING`, `CLOSING` and other in-flight states remain aggregate states/commands, not published fact events. Payload requirements are owned by EVENT-CONTRACTS.
+Canonical position event mapping is registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md): `AIR-EVT-POS-001` position.reconciled; `AIR-EVT-POS-002` position.opened; `AIR-EVT-POS-003` position.modified; `AIR-EVT-POS-004` position.partiallyclosed; `AIR-EVT-POS-005` position.closed; `AIR-EVT-POS-006` position.reconciliationrequired; `AIR-EVT-POS-007` position.correction.applied; `AIR-EVT-POS-008` position.protectionstatechanged. `OPENING`, `CLOSING` and other in-flight states remain aggregate states/commands, not published fact events. Payload requirements are owned by EVENT-CONTRACTS.
 
 Persist position projections and allocations using AIR-DB-001. Broker execution facts remain immutable. Corrections append reversal/correction facts and rebuild affected position and ledger projections. Every event carries account/environment, instrument, position ID, aggregate version, source watermark, execution references, broker timestamps and correction lineage.
 
@@ -230,3 +230,4 @@ No broker account is disabled, deleted, deactivated or closed by any position st
 | 0.1.0-proposed | 2026-12-24 | Established canonical position lifecycle, separate netting/hedging state machines, protection lifecycle and conformance matrix. |
 | 0.2.0-proposed | 2026-12-24 | Mapped all position facts to registered AIR-EVT-POS event IDs and separated in-flight states from emitted facts. |
 | 0.3.0-proposed | 2026-12-24 | Assigned stable diagram IDs and registered all four position state machines in the C4 diagram registry. |
+| 0.4.0-proposed | 2026-12-24 | Normalizes position event type identifiers to the canonical lowercase alphanumeric dotted-segment grammar enforced by CI. |
