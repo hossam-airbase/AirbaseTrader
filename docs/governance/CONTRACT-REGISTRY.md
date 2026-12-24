@@ -57,7 +57,7 @@ Schema changes require immutable migration IDs, ordering, checksums, lock/availa
 
 | State machine | Canonical owner | Authority documents | Critical invariants |
 |---|---|---|---|
-| Order lifecycle | OMS | `docs/interfaces/API-CONTRACTS.md`, `docs/trading/EXECUTION.md` | ACK is not fill; unknown submit reconciles before retry; transitions are persisted and versioned |
+| OMS order lifecycle | OMS | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; API projection in `docs/interfaces/API-CONTRACTS.md` | Public order state; ACK is not fill; unknown outcome blocks dispatch until reconciliation and fresh authorization |\n| EMS execution-attempt lifecycle | EMS / Broker Adapter | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; broker mapping in `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md` | Immutable attempt; no blind resend; asynchronous ack and ambiguous submit reconcile before new attempt |
 | Execution attempt | EMS / Broker Adapter | Broker execution and adapter specifications | One logical attempt identity; no blind retry; broker response is evidence |
 | Risk decision/reservation | Risk Authority | `docs/quant/RISK-ENGINE-SPECIFICATION.md`, schema specification | Atomic reservation; policy/request digest binding; stale state fails closed |
 | Position/protection | Position Management / ITME | `docs/quant/POSITION-MANAGEMENT-SPECIFICATION.md`, trading ITME specs | Broker-confirmed position truth; desired vs confirmed protection distinguished |
@@ -78,7 +78,7 @@ These are governance review findings, not assertions that runtime defects exist:
 1. Reconcile `docs/data/SCHEMA-SPECIFICATION.md` with `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`; nominate one physical migration authority and ensure logical entities/owners match.
 2. Reconcile API inventory in `docs/interfaces/API-CONTRACTS.md` with backend protocol and broker internal messaging documents; mark public, internal and adapter-private surfaces distinctly.
 3. Assign explicit versions to each event payload; the example envelope's `schema_version: 1` is not a global event catalogue version.
-4. Consolidate full state transition tables in the domain-owned specifications and link UI/operator-visible state semantics.
+4. DOC-001 is addressed by the canonical [OMS/EMS state-machine specification](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); domain/API/broker documents now reference it. UI/operator state labels and implementation tests remain to be mapped and verified.
 5. Record official Capital.com specification revision, account/region/instrument scope and DEMO evidence for every capability; use VERIFY_AGAINST_BROKER_SPEC where unverified.
 6. Introduce machine-readable contract files and compatibility checks only when the owning contract has been reviewed and frozen; do not generate code from ambiguous proposed definitions.
 
