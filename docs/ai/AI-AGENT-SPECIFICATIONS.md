@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-AI-AGENT-001  
 **Version:** 1.0.0-proposed  
-**Status:** Normative agent contract; agent inventory is capability-scoped
+**Status:** Normative agent contract; agent inventory is capability-scoped  
+**Owner:** AI Platform / Agent Runtime  
+**Last reviewed:** 2026-12-24
 
 ## 1. Agent manifest
 
@@ -19,7 +21,7 @@ prompt_bundle: market-analyst-prompts@4
 input_schema: MarketContext/v2
 output_schema: MarketAssessment/v2
 capabilities: [market.read, research.retrieve, assessment.propose]
-environment_scopes: [DEMO, LIVE_READ_ONLY]
+environment_scopes: [DEMO, LIVE_READ_ONLY] # Airbase-side read scope; not a broker read-only API-key privilege
 data_classification_max: CONFIDENTIAL_MINIMIZED
 limits:
   max_steps: 8
@@ -31,7 +33,7 @@ limits:
 approval_profile: analyst-reviewed
 ```
 
-The manifest is illustrative. Digests, providers, limits and scopes require environment-specific configuration and approval.
+The manifest is illustrative. `LIVE_READ_ONLY` means Airbase-enforced read-only method/path grants. Capital.com does not document a separate read-only API-key privilege class, so the adapter must enforce an allowlist and negative network-call tests. Digests, providers, limits and scopes require environment-specific configuration and approval.
 
 ## 2. Standard agent roles
 
