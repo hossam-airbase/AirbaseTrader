@@ -3,6 +3,7 @@
 **Document ID:** AIR-DB-001  
 **Version:** 0.6.0-unified-model  
 **Status:** Proposed canonical integrated database/ledger design; schema-owner and accounting-owner approval pending  
+**Owner:** Data Platform / Portfolio Accounting  
 **Authority:** Defines entity relationships, ledger semantics, integrity invariants and transaction boundaries. Canonical table names and field-level logical schema remain governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
 **Related:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/quant/RISK-ENGINE-SPECIFICATION.md`.
 
