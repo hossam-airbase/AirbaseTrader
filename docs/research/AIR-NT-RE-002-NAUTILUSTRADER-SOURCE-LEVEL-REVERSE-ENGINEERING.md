@@ -1,0 +1,207 @@
+# AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
+
+**Document ID:** AIR-NT-RE-002  
+**Version:** 0.1.0-source-audit  
+**Status:** Source inspection recorded; component-by-component verification and owner approval pending  
+**Reference release:** `v2.0.0rc9`  
+**Resolved source commit:** `da6b57aefdd62b44f675e434ffcfefca7f4025dd`  
+**Repository:** https://github.com/nautechsystems/nautilus_trader  
+**Audit date:** 2026-12-24  
+**Authority:** Non-normative third-party reverse-engineering evidence. Airbase normative requirements remain in Airbase contracts and accepted ADRs.
+
+## 1. Scope, pinning and evidence rules
+
+The annotated Git tag `v2.0.0rc9` resolves to commit `da6b57aefdd62b44f675e434ffcfefca7f4025dd`. The source tree at that revision contains 6,638 entries. Source files were fetched using that exact commit reference. GitHub code-search results from the moving default branch were excluded from pinned evidence.
+
+The tag object reports GitHub signature verification as `verified: false` / `unsigned`; the commit pin is immutable by SHA, but tag authenticity is not cryptographically established by that response. Release notes identify this as a release candidate, not a final 2.0.0 GA. Airbase must record this maturity limitation in the technology decision.
+
+Evidence levels:
+- **S1 — source inspected:** file content retrieved at pinned commit and responsibility/interface assessed.
+- **S2 — test path identified:** relevant test or benchmark exists in the pinned tree; test content/result not necessarily inspected or executed.
+- **S3 — docs corroboration:** official docs support the broad behavior; not a substitute for source evidence.
+- **OPEN:** further inspection required; do not claim verified implementation semantics.
+
+No NautilusTrader test, benchmark, build or runtime was executed in this audit. No third-party code was copied.
+
+## 2. Release and licensing assessment
+
+| Item | Finding | Disposition |
+|---|---|---|
+| Release | v2.0.0rc9, 2026-11-10 | Use as a pinned study target only; also compare final GA when available. |
+| Commit | da6b57aefdd62b44f675e434ffcfefca7f4025dd | Pin all source claims to this SHA. |
+| Tag signature | Tag object reports unsigned / unverified | Record provenance risk; independently verify release provenance before any adoption. |
+| License | Repository LICENSE is GNU LGPL v3; inspected Rust source files carry LGPL-3.0 headers | Architecture reference does not require code copying. Any linking, modification, redistribution or source reuse requires a separate legal/license review. |
+| Dependencies | Workspace and crate manifests define substantial native/Rust dependency graph | Full SBOM and transitive license/security review not completed. |
+| Adoption | No dependency or source reuse approved | ADAPT concepts only after Airbase contract and benchmark review. |
+
+## 3. Component reverse engineering
+
+### 3.1 Kernel and runtime composition
+
+**Source:** `crates/system/src/kernel.rs` (blob `176f49ac25f91ebbc0c1ad7d45b515d6431975b6`); `crates/system/src/builder.rs`; `crates/system/src/config.rs`; `crates/system/src/lib.rs`.
+
+The kernel source describes ownership/orchestration of the shared clock, cache, portfolio, trader, order emulator and data/risk/execution components. This is the composition root and common runtime boundary, not the application control plane or durable financial ledger.
+
+**Airbase mapping:** Rust EngineKernel as in-process composition root; application control plane and transactional Risk Authority remain outside the hot-loop kernel. **Disposition: ADAPT.** Preserve explicit environment injection, lifecycle ordering and dependency ownership; do not place account lifecycle authority inside the kernel.
+
+### 3.2 TradingNode / LiveNode / Trader
+
+**Sources:** `crates/system/src/trader.rs` (blob `acaf9ec47820d8a269981d164e049917552d696f`); `crates/live/src/python/node.rs`; `crates/live/src/node/reconciliation.rs`; `crates/backtest/src/node.rs`.
+
+The Rust `Trader` is a registry/orchestrator for actors, strategies and execution algorithms. Live-node construction and Python-facing TradingNode are environment orchestration surfaces. Do not conflate Trader registration/lifecycle with the kernel, strategy business logic, or broker execution.
+
+**Airbase mapping:** Runtime Orchestrator owns process lifecycle and environment composition; Trader/Component registry concept maps to EngineComponentRegistry; StrategyFleet service owns worker deployment/quarantine. **Disposition: ADAPT.** The Airbase application must explicitly separate account identity, environment permission and worker lifecycle.
+
+### 3.3 MessageBus
+
+**Source:** `crates/common/src/msgbus/core.rs` (blob `8a39ba71663525d8a6f62fa9270759e2b2e35387`), plus `crates/common/src/msgbus/typed_handler.rs`, config and Python bindings.
+
+The core provides typed and dynamic message routing. Official architecture describes point-to-point, publish/subscribe and request/response. The source's thread-local/single-thread design must not be mistaken for a distributed durable event log. External backing/streaming is a separate transport capability.
+
+**Airbase mapping:** typed in-process dispatcher for kernel-local messages; versioned durable event envelope, outbox/inbox, idempotent consumers and persistent event ledger for cross-process/application integration. **Disposition: ADAPT.**
+
+### 3.4 Cache
+
+**Source:** `crates/common/src/cache/mod.rs` (blob `21efa48273d534deeb1430d699311660094338da`), cache API/index/database modules.
+
+Cache is in-memory indexed state for market and execution objects, with optional backing. Cache is a low-latency projection and convenience access layer; optional persistence does not automatically make it Airbase's immutable financial ledger or transactional risk reservation authority.
+
+**Airbase mapping:** rebuildable EngineStateCache with source provenance, freshness and projection version. **Disposition: ADAPT.** Risk reservations, immutable broker facts and accounting postings must remain durable authoritative records.
+
+### 3.5 Clock and scheduler
+
+**Source:** `crates/common/src/clock/mod.rs` (blob `a4e1129dc99f86752ecabf7c66e2efa20d019db9`), `clock/api.rs`, `clock/virtual.rs`, `system/clock_factory.rs`.
+
+The clock module exposes real-time and virtual time abstractions, enabling controlled time advancement. Clock semantics are central to timers, strategy callbacks, replay and backtest determinism.
+
+**Airbase mapping:** injected Clock port with monotonic duration source and UTC audit source kept distinct; deterministic virtual clock for replay/backtest; scheduler tasks must be sequence-stable. **Disposition: ADOPT concept; ADAPT interfaces.**
+
+### 3.6 Component and Actor lifecycle
+
+**Sources:** `crates/common/src/component.rs` (blob `a461b5362df8fc047b2dbca59160e90bd198aaf7`); `crates/common/src/actor/{mod.rs,dispatch.rs,registry.rs,invocation.rs}`; `crates/trading/src/strategy/core.rs` (blob `1314423ba6dc65258a592c81c6dd1eace3be8ee3`).
+
+The source separates stateful component lifecycle from actor/strategy event-dispatch responsibilities. StrategyCore composes actor behavior and trading-specific strategy API. The actor model is not permission to let every actor mutate broker state.
+
+**Airbase mapping:** explicit EngineComponent lifecycle and StrategyWorker adapter; Fleet control plane owns process health/restart/quarantine; strategies emit TradeIntent only. **Disposition: ADOPT lifecycle concepts; ADAPT authorization.**
+
+### 3.7 DataEngine
+
+**Source:** `crates/data/src/engine/mod.rs` (blob `966990a73f52b72407dc7e8f1139f2d277262f28`), `crates/data/src/engine/config.rs`, data client and aggregation modules.
+
+DataEngine orchestrates market-data clients, subscriptions, requests, aggregation and routing to consumers. The broader architecture separates data clients and engine responsibilities from execution clients.
+
+**Airbase mapping:** MarketDataEngine owns source adapters, normalization, sequencing, subscription ownership, freshness, gap detection and fanout. **Disposition: ADAPT.** Add broker/source provenance and explicit stale/gap state to canonical Airbase contracts.
+
+### 3.8 ExecutionEngine
+
+**Source:** `crates/execution/src/engine/mod.rs` (blob `903bb5646a51de1a0c916164c8dbe800cd5cd434`), engine config, report processing and position/fill modules.
+
+ExecutionEngine coordinates execution clients, routes execution commands and applies execution reports/events to local order/position state. Execution clients are the venue-specific boundary. A local accepted/initialized order is not equivalent to broker acceptance or fill.
+
+**Airbase mapping:** Airbase EMS owns broker dispatch and transport attempts; OMS owns canonical business order lifecycle. The adapter normalizes broker facts; reconciliation resolves ambiguity. **Disposition: ADAPT.** Do not merge Airbase OMS and EMS merely because NautilusTrader has an integrated ExecutionEngine.
+
+### 3.9 RiskEngine
+
+**Source:** `crates/risk/src/engine/mod.rs` (blob `69eba8324005b00d57eb88634d7cc933432f7525`), `crates/risk/tests/risk_engine.rs`.
+
+RiskEngine is a gateway between strategy-originated orders and execution. It performs deterministic order validation and applies trading-state/risk checks. The source's local cache/portfolio context is not equivalent to Airbase's required transactional, cross-worker portfolio-wide reservation authority.
+
+**Airbase mapping:** EngineRiskGate can provide fast deterministic local checks, but the application Risk Authority owns policy versioning, atomic capital reservation and cross-strategy serialization. **Disposition: ADAPT; do not delegate Airbase final authority to a per-node engine check.**
+
+### 3.10 Portfolio
+
+**Source:** `crates/portfolio/src/portfolio.rs` (blob `8bc277e0dc94d298c353ba63c16bc17de707e689`), `portfolio/src/manager.rs`, `portfolio/tests/portfolio.rs`.
+
+Portfolio maintains derived account/position and valuation state from trading events and market inputs. It is an analytical/runtime projection, not proof that all external broker financial facts have been durably posted to Airbase's ledger.
+
+**Airbase mapping:** PortfolioEngine provides hot derived view; Portfolio Accounting service owns immutable postings, valuation provenance and broker-vs-internal reconciliation. **Disposition: ADAPT.**
+
+### 3.11 OrderFactory and instrument model
+
+**Sources:** `crates/common/src/factories/order.rs` (blob `e8103e8c41f52995e3b6cec678d388558a907da2`); `crates/model/src/instruments/mod.rs` (blob `ecebd7a6e93dbb246cffbd034d475fa4c959bc0e`); model order, identifier, price and quantity modules.
+
+OrderFactory centralizes construction of typed order objects using identity/time/configuration context. Instrument types are specialized and carry instrument-specific trading/valuation semantics. Airbase must map these to its broker-neutral InstrumentDefinition with explicit decimal scale, tick/step, contract multiplier, currency and capability version.
+
+**Airbase mapping:** typed OrderFactory and Instrument model adapter. **Disposition: ADAPT.** Do not reuse external object identities or silently coerce precision.
+
+### 3.12 Reconciliation
+
+**Sources:** `crates/execution/src/reconciliation/mod.rs` (blob `e0a5409795d0b00560b476070924c5ed5aafc092`), `reconciliation/orders.rs`, `reconciliation/positions.rs`, `crates/live/src/node/reconciliation.rs`, `crates/live/src/execution/reconciliation.rs`.
+
+The execution reconciliation module describes pure reconciliation functions for bringing local order/fill/position state into line with venue reports. Live orchestration schedules reconciliation and manages report flow. This is a separate layer from the pure comparison logic.
+
+**Airbase mapping:** reconciliation domain compares immutable broker facts with local projections; orchestration controls windows, deadlines, retry and startup barrier. Missing or incomplete broker reports are UNKNOWN, never proof of flatness. **Disposition: ADOPT separation; ADAPT discrepancy taxonomy and Airbase ledger integration.**
+
+### 3.13 Backtesting and execution algorithms
+
+**Sources:** `crates/backtest/src/engine.rs` (blob `f953678756a35088502d1ead81da0765958bba92`), `crates/backtest/src/node.rs`, `crates/trading/src/strategy/`, `crates/trading/src/execution/` (path family; exact algorithm inventory still requires dedicated pass).
+
+BacktestEngine composes a kernel with simulated data/execution and performance outputs. The strategy and execution-algorithm APIs are separate extension surfaces; an execution algorithm is not a strategy and neither owns broker credentials.
+
+**Airbase mapping:** common canonical order/risk contracts and injected clock/data/execution ports, with explicit simulator fill/fee/latency assumptions. **Disposition: ADAPT.** Parity means shared domain semantics, not identical simulated and live fills.
+
+### 3.14 Rust/Python bindings
+
+**Sources:** `crates/common/src/python/mod.rs` (blob `3b3b8f6f46d5c10c790d6e5304b88bb3644ee850`), `crates/live/src/python/node.rs`, `crates/trading/src/python/strategy.rs`, `crates/model/src/python/`, crate manifests.
+
+Python bindings expose Rust-native types and components. The v2 layout makes Python an interface/facade/strategy-authoring layer over Rust domain/runtime code for supported surfaces. The exact PyO3, maturin, ABI, ownership, callback and async behavior must be validated per binding and build configuration.
+
+**Airbase mapping:** versioned PyO3 boundary for stable value objects and coarse-grained strategy/quant calls; use isolated worker processes for untrusted or resource-constrained strategies. **Disposition: ADAPT.**
+
+### 3.15 Persistence, event store and runtime monitoring
+
+**Sources:** `crates/event_store/src/{kernel.rs,writer/mod.rs,reader/mod.rs,replay.rs,verifier/mod.rs}`; `crates/persistence/src/`; `crates/live/src/` monitoring/runner paths.
+
+The pinned tree contains a dedicated event-store crate with capture, writer, reader, replay, snapshot, verification and retention modules, plus separate persistence/catalog infrastructure. This is more explicit than treating MessageBus or Cache as durable history. The complete event-store schema, atomicity, crash semantics and supported capture boundaries need a dedicated detailed pass before Airbase adoption.
+
+**Airbase mapping:** evaluate as reference for append-only event evidence and deterministic replay, while retaining Airbase's own ledger, audit and broker-evidence authority. **Disposition: INVESTIGATE.**
+
+## 4. Source and test evidence register
+
+The following paths exist at the pinned tree revision. Their presence is not evidence that tests were run or passed.
+
+| Component | Source paths inspected / identified | Relevant test or benchmark paths | Evidence |
+|---|---|---|---|
+| Kernel / Trader | `crates/system/src/kernel.rs`, `trader.rs`, `builder.rs` | `crates/live/tests/integration/node.rs` | S1/S2 |
+| MessageBus | `crates/common/src/msgbus/core.rs`, `typed_handler.rs` | message-bus module tests (dedicated test inventory pending) | S1/OPEN |
+| Cache | `crates/common/src/cache/mod.rs` | `crates/common/src/cache/tests.rs`; cache benchmarks | S1/S2 |
+| Clock | `crates/common/src/clock/mod.rs` | `crates/common/src/clock/tests.rs` | S1/S2 |
+| Component / Actor | `crates/common/src/component.rs`, `actor/` | `crates/common/src/actor/tests.rs` | S1/S2 |
+| DataEngine | `crates/data/src/engine/mod.rs` | `crates/data/tests/integration/engine/` | S1/S2 |
+| ExecutionEngine | `crates/execution/src/engine/mod.rs` | `crates/execution/tests/integration/` | S1/S2 |
+| RiskEngine | `crates/risk/src/engine/mod.rs` | `crates/risk/tests/risk_engine.rs` | S1/S2 |
+| Portfolio | `crates/portfolio/src/portfolio.rs` | `crates/portfolio/tests/portfolio.rs` | S1/S2 |
+| OrderFactory / model | `crates/common/src/factories/order.rs`, `crates/model/src/instruments/` | model and factory tests require dedicated inventory | S1/OPEN |
+| Reconciliation | `crates/execution/src/reconciliation/`, `crates/live/src/node/reconciliation.rs` | `crates/execution/src/reconciliation/tests.rs`, `crates/live/tests/integration/node/` | S1/S2 |
+| Backtest | `crates/backtest/src/engine.rs`, `node.rs` | `crates/backtest/tests/integration/` | S1/S2 |
+| Python | `crates/common/src/python/`, `crates/live/src/python/node.rs`, `crates/trading/src/python/strategy.rs` | Python integration/ABI suite inventory pending | S1/OPEN |
+| Event store | `crates/event_store/src/` | `crates/event_store/tests/integration/` | S2/OPEN |
+
+## 5. Architecture findings for Airbase
+
+1. **Do not equate MessageBus with durable event storage.** Separate in-process dispatch, durable event ledger, transport and projections.
+2. **Do not equate Cache with financial authority.** Rebuildable state and durable accounting/reservation state have different consistency guarantees.
+3. **Do not collapse OMS and EMS.** NautilusTrader's integrated execution subsystem is a useful implementation reference; Airbase retains explicit business order ownership and dispatch ownership.
+4. **Do not copy per-node RiskEngine authority semantics.** Airbase requires atomic portfolio-wide reservations across concurrent workers.
+5. **Do not assume backtest/live outcome identity.** Share interfaces and state transitions; explicitly model broker latency, rejection, partial fill, financing, spread and reconciliation.
+6. **Treat v2.0.0rc9 as a release candidate.** Re-run the compatibility review against the final stable release before a production technology lock.
+7. **Keep third-party source reuse separate from design learning.** LGPL-3.0 obligations and full dependency-license review require legal/security review before any code adoption.
+
+## 6. Open source-review work
+
+- Complete function-level call traces for all kernel construction and shutdown paths.
+- Complete MessageBus queueing, nested dispatch, backpressure and external backing review.
+- Complete DataEngine subscription ownership and request fan-in/out analysis.
+- Complete ExecutionEngine order command, execution report, correction and position update traces.
+- Complete RiskEngine validation order, bypass configuration, rate limits and state behavior.
+- Complete reconciliation algorithm edge-case and property-test review.
+- Complete execution algorithm inventory and scheduling/cancellation semantics.
+- Complete event-store crash consistency, replay determinism, hash/verification and retention review.
+- Inspect Rust/Python ownership, GIL behavior, callback re-entry, exception propagation and wheel build matrix.
+- Run no third-party tests as part of this documentation-only task unless a separate research environment is explicitly authorized; report actual commands/results if performed.
+
+## 7. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0-source-audit | 2026-12-24 | Pinned v2.0.0rc9 commit; inspected primary Rust subsystem sources; recorded source/test paths, licensing and adaptation findings. |
