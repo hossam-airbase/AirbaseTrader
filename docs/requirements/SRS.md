@@ -1,6 +1,6 @@
 # System Requirements Specification
 
-**Version:** 1.1.0-foundation-correction | **Status:** proposed baseline
+**Version:** 1.2.0-notification-requirements | **Status:** proposed baseline
 
 ## Purpose and scope
 Airbase Trader Pro coordinates market data, strategy agents, centralized risk, broker execution, active position management and auditable operations. This is a requirements baseline, not proof of implementation.
