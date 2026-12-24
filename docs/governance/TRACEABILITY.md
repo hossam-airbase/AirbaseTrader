@@ -23,3 +23,18 @@
 
 ## Change impact procedure
 For every change: identify requirement and owner; list producers/consumers and persisted schemas; identify UI and permissions; update ADR/diagrams; update contract/migration tests; update manuals only when deployed behavior changes; record compatibility and rollback; link PR and CI evidence. A requirement without owner and verification path is not implementation-ready.
+
+## Reverse-engineering work package traceability
+
+| Work package | Owner | Contract / artifact | Verification |
+|---|---|---|---|
+| RE-01 Kernel and event loop | Engine Core | EngineEvent, EngineCommand | Deterministic ordering, illegal transition and backpressure tests |
+| RE-02 Clock and replay | Engine Core / Research | Clock, ReplayManifest | Fixed-input digest parity and restore-mode isolation |
+| RE-03 Cache and outbox | Persistence / Engine Core | OutboxRecord, StateEvent | Crash-window, duplicate delivery and restore tests |
+| RE-04 Portfolio accounting | Portfolio | Fill, Fee, Financing, FXSnapshot | Golden accounting fixtures and reconciliation tests |
+| RE-05 Risk reservations | Risk Authority | RiskDecision, RiskReservation | Concurrent capacity invariant and stale-input fail-closed tests |
+| RE-06 Strategy SDK boundary | Fleet / Engine | TradeIntent, StrategyManifest | FFI parity, sandbox and credential-isolation tests |
+| RE-07 Connector lifecycle | Broker Adapter / OMS | BrokerCapability, ExecutionReport | Reconnect, stream-gap and ambiguous-submit tests |
+| RE-08 Simulation models | Simulation | FillModel, CostModel, RunManifest | Seed reproducibility and cost sensitivity |
+| RE-09 Reference assurance | Security / Legal | SPDX inventory, SBOM, pinned source refs | Written license/security disposition |
+| RE-10 Performance comparison | SRE / Engine | BenchmarkReport | Reproducible p50/p95/p99/max and workload evidence |
