@@ -98,7 +98,7 @@ for rel in CONTROLLED_METADATA:
         errors.append(f"{rel}: Version must be SemVer or SemVer prerelease, got '{version}'")
 
 # Requirement definition IDs must be unique at their source of truth.
-requirement_pattern = re.compile(r"^\s*-\s*\*\*(REQ-[A-Z]+-\d{3})\*\*:?")
+requirement_pattern = re.compile(r"^\s*-\s*\*\*(REQ-[A-Z]+-\d{3})(?:\s+[^*]+)?\*\*:?")
 requirement_definitions = {}
 for rel in ("docs/requirements/SRS.md", "docs/requirements/ENGINE-REQUIREMENTS.md"):
     path = ROOT / rel
