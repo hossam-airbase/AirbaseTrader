@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.11.0-audit-in-progress  
+**Version:** 0.12.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -234,6 +234,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.9.0-audit-in-progress | 2026-12-24 | Completed another key-attribute reconciliation across AIR-DB-001, SCHEMA-SPECIFICATION, contract registry and traceability; schema baseline advanced to 2.4.0. |
 | 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
 | 0.11.0-audit-in-progress | 2026-12-24 | Adds AIR-AUD-009 for repository-wide document metadata/identity gaps; resolves duplicate seven-domain traceability ID and adds metadata to key canonical documents. |
+| 0.12.0-audit-in-progress | 2026-12-24 | Updates per-document inventory dispositions and records final successful documentation/contract CI runs for the current PR head. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -292,12 +293,12 @@ Created `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-
 
 ## 15. Latest CI evidence and remaining automated governance gaps
 
-Verified on branch head `fd1751184fb49ca35c3dae0ba2798a54a18329c3`:
+Verified on branch head `2aeb229c97e492936c819050a10d81d4f0ad7f9a` (PR merge ref `7d34ef8617cf4e4aec6474fe3b276aac6a2d48cb`):
 
 | Workflow | Run ID | Result | Evidence |
 |---|---:|---|---|
 | Documentation integrity | 51653519331 | PASS | `scripts/check_docs.py`; 42 required artifacts, 212 requirement definitions, 44 canonical event types, 24 services, 19 public routes |
-| Airbase CI | 51653519346 | PASS | Repository policy PASS; documentation integrity PASS; API route compatibility 0 removed/0 added; event catalogue 0 removed/renamed and 7 added; logical schema 0 removed/renamed and 11 added; PR impact validation PASS for 31 files |
+| Airbase CI | 51655121320 | PASS | Repository policy PASS; documentation integrity PASS; API route compatibility 0 removed/0 added; event catalogue 0 removed/renamed and 7 added; logical schema 0 removed/renamed and 11 added; PR impact validation PASS for 42 files |
 
 The CI job explicitly reports these gates as PENDING: PostgreSQL migration ordering because the migration root is not implemented; API payload-level compatibility because no approved OpenAPI baseline exists; event payload compatibility because machine-readable JSON Schema/AsyncAPI definitions are absent. No application runtime tests, NautilusTrader tests, broker DEMO tests or performance benchmarks were run.
 
