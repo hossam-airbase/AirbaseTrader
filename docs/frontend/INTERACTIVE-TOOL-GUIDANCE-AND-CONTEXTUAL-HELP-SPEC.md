@@ -3,11 +3,13 @@
 **Document ID:** AIRBASE-HELP-001  
 **Version:** 1.0.0-proposed  
 **Status:** Engineering specification; implementation pending.  
+**Owner:** Product Experience / Frontend Documentation  
+**Last reviewed:** 2026-12-24  
 **Domains:** Frontend UX, documentation, IAM, command safety, observability.
 
 ## 1. Purpose
 
-Define a platform-wide Help and Guidance System that makes every significant tool, panel, button, setting, indicator and operational control understandable at the point of use. Guidance explains purpose, behavior, inputs, state, permissions, operational consequences, limitations and safe next steps.
+Define a platform-wide Help and Guidance System that makes every significant tool, panel, button, setting, indicator and operational control understandable at the point of use. Guidance explains purpose, behavior, inputs, state, permissions, operational consequences, limitations and safe next steps. Position state and broker capability guidance must be sourced from AIR-TRD-POSITION-STATE-001 and CAPITAL-COM-CAPABILITY-MATRIX; help content cannot imply Capital.com partial close, broker read-only keys or account preference mutation.
 
 Help is an information layer. It is never an authorization mechanism, risk decision, confirmation substitute or execution control. Critical operations require server-side authorization, policy evaluation and explicit action confirmation.
 
