@@ -1,7 +1,7 @@
 # AIR-TRD-POSITION-STATE-001 — Position Lifecycle and Netting/Hedging State Machines
 
 **Document ID:** AIR-TRD-POSITION-STATE-001  
-**Version:** 0.2.0-proposed  
+**Version:** 0.3.0-proposed  
 **Status:** Proposed canonical position lifecycle; Broker, OMS/EMS, Risk and Portfolio owner approval pending  
 **Authority:** Canonical Airbase position aggregate semantics. Broker account-mode and position-ID behavior remain broker-specific and must be verified before adapter activation.  
 **Related:** [OMS/EMS order lifecycle](ORDER-LIFECYCLE-STATE-MACHINES.md), [Position Management and ITME](POSITION-MANAGEMENT-ITME-SPEC.md), [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md), [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md), [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).
@@ -48,6 +48,8 @@ States:
 - RECONCILIATION_REQUIRED — broker facts conflict, are incomplete or are stale.
 - UNKNOWN — external outcome or position identity cannot be resolved.
 
+**Diagram ID:** AIR-DIAG-POS-001 · **Type:** UML state machine · **Owner:** Position / OMS
+
 ~~~mermaid
 stateDiagram-v2
   [*] --> ABSENT
@@ -76,6 +78,8 @@ CLOSED is not inferred from a local close request, cancel request, UI action, st
 ## 4. Netting account semantics
 
 For NETTING, the broker-defined aggregate key is normally account + environment + instrument, subject to verified venue semantics. Opposing executions can reduce existing exposure, close it, or cross through zero into the opposite direction.
+
+**Diagram ID:** AIR-DIAG-POS-002 · **Type:** UML state machine · **Owner:** Position / Accounting
 
 ~~~mermaid
 stateDiagram-v2
@@ -108,6 +112,8 @@ Rules:
 ## 5. Hedging account semantics
 
 For HEDGING, each broker position identity remains independent. Multiple same-instrument positions may exist concurrently and may have opposite directions.
+
+**Diagram ID:** AIR-DIAG-POS-003 · **Type:** UML state machine · **Owner:** Position / Reconciliation
 
 ~~~mermaid
 stateDiagram-v2
@@ -142,6 +148,8 @@ Rules:
 Protection orders (stop loss, take profit, trailing protection where supported) are independent OMS/EMS order aggregates linked to a position. A position's protection status is derived from broker-confirmed protection facts, not from a local intended stop value.
 
 Protection states: NOT_REQUESTED, REQUESTED, SUBMISSION_UNKNOWN, ACTIVE_CONFIRMED, AMEND_PENDING, CANCEL_PENDING, REJECTED, TRIGGERED_CONFIRMED, CLOSED, RECONCILIATION_REQUIRED.
+
+**Diagram ID:** AIR-DIAG-POS-004 · **Type:** UML state machine · **Owner:** OMS / EMS / Position
 
 ~~~mermaid
 stateDiagram-v2
@@ -221,3 +229,4 @@ No broker account is disabled, deleted, deactivated or closed by any position st
 |---|---|---|
 | 0.1.0-proposed | 2026-12-24 | Established canonical position lifecycle, separate netting/hedging state machines, protection lifecycle and conformance matrix. |
 | 0.2.0-proposed | 2026-12-24 | Mapped all position facts to registered AIR-EVT-POS event IDs and separated in-flight states from emitted facts. |
+| 0.3.0-proposed | 2026-12-24 | Assigned stable diagram IDs and registered all four position state machines in the C4 diagram registry. |
