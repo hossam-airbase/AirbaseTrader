@@ -65,3 +65,8 @@ The [Notification Architecture and Event Taxonomy](operations/NOTIFICATION-ARCHI
 
 
 The [Notification Reference-Engine Component Review](research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md) records pinned source revisions, component-level architecture findings, inspected test paths, license screening, operational trade-offs and non-adoption decisions for NautilusTrader, LEAN, Freqtrade and Hummingbot.
+
+
+## Complete visual design and architecture
+
+The [Complete Visual Design and Architecture Package](visual/COMPLETE-VISUAL-DESIGN-AND-ARCHITECTURE.md) translates the platform architecture into system, domain, service, deployment, data-flow, event, broker, trading lifecycle, risk, AI and screen diagrams; workstation wireframes; all 20 screen contracts; component semantics; Light/Dark token grammar; notification/audio mapping; Black Box interface requirements; user journeys; and visual acceptance gates. Figma high-fidelity authoring remains pending access approval and is not claimed as complete.
