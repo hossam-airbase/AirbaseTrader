@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-ENG-SDK-001  
 **Version:** 1.1.0-detailed-design  
-**Status:** Proposed SDK contract.
+**Status:** Proposed SDK contract.  
+**Owner:** Strategy Runtime / Quantitative Engineering  
+**Last reviewed:** 2026-12-24
 
 ## Strategy contract
 A strategy is a versioned artifact with deterministic lifecycle handlers:
@@ -14,7 +16,7 @@ A strategy is a versioned artifact with deterministic lifecycle handlers:
 - on_timer(timer_event)
 - on_order_event(order_event)
 - on_execution(execution_event)
-- on_position(position_snapshot)
+- on_position(position_snapshot) — broker-reconciled position projection with position ID, aggregate version, source watermark, account mode and freshness; read-only
 - on_stop(reason)
 
 Exact handlers depend on subscription capabilities. Handler input is immutable, typed and timestamped. Context exposes clock, approved market-data views, strategy-local state, configuration and intent submission port. No direct network, filesystem, database, secrets or broker client access by default.
