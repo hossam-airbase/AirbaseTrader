@@ -74,7 +74,7 @@ Each owning document must contain the complete transition table and tests. The r
 
 ## 7. Service and ownership registry
 
-The canonical service/module catalogue is `docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md`. C4 and deployment views must use the same names. Each service entry must declare its owner, aggregate authority, APIs, emitted/consumed events, data access, secrets, dependencies, failure policy, SLO, runbook and recovery evidence. A module must not be described as an independently deployed microservice unless deployment topology confirms it.
+The canonical service/module catalogue is `docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md`; stable lowercase kebab-case service IDs are used in deployment, workload identity, telemetry and contract ownership, while display names remain explanatory. C4 and deployment views must map to these IDs. Each service entry must declare its owner, aggregate authority, APIs, emitted/consumed events, data access, secrets, dependencies, failure policy, SLO, runbook and recovery evidence. A module must not be described as an independently deployed microservice unless deployment topology confirms it.
 
 ## 8. Known reconciliation items
 
