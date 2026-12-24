@@ -374,3 +374,43 @@ See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md
 - **REQ-NOT-026** Replayed events shall be explicitly labelled, isolated from live alert routing and shall not trigger live audio or external escalation by default.
 
 Detailed specifications: [Notification architecture and event taxonomy](../operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md), [Priority, escalation and delivery](../operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md), [Audio alert catalog and mapping](../operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md), [Visual notification and accessibility](../operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md), and [Notification API and preference contracts](../operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md).
+
+
+## Addendum — Security, Quality and Operations requirements
+
+- **SEC-001** Human and workload identities SHALL be unique; human privileged access SHALL require MFA/step-up.
+- **SEC-002** Authorization SHALL be deny-by-default RBAC+ABAC scoped to tenant, workspace, environment, account, resource and action, enforced server-side.
+- **SEC-003** High-impact approval SHALL bind immutable command/config digest, scope, policy version, expiry and attributable independent approver.
+- **SEC-004** Broker credentials and broker network egress SHALL be restricted to the broker adapter workload.
+- **SEC-005** Secrets SHALL NOT appear in source, images, prompts, logs, traces, dumps, telemetry or fixtures.
+- **SEC-006** DEMO/LIVE credentials, endpoints, stores, queues, caches and authorization scopes SHALL be isolated with no fallback.
+- **SEC-007** Mutations SHALL be authenticated, authorized, schema-validated, idempotent and audited.
+- **SEC-008** EMS SHALL independently verify risk authorization and atomic reservation against command digest immediately before dispatch.
+- **SEC-009** Unknown account/order/position state SHALL block new exposure until broker reconciliation.
+- **SEC-010** Audit evidence SHALL be append-only to application roles, integrity-checked and independently backed up.
+- **SEC-011** AI/retrieved content SHALL NOT grant tools or execution authority.
+- **SEC-012** Object authorization SHALL apply to API, UI, stream, replay and reconnect.
+- **SEC-013** Queues, retries, payloads, concurrency and requests SHALL be bounded with observable overload behavior.
+- **SEC-014** Security events SHALL be classified, retained and access-audited.
+- **SEC-015** Releases SHALL include pinned dependency evidence, SBOM, vulnerability disposition and signed provenance.
+- **SEC-016** Production changes SHALL be attributable, reviewed, staged and rollback-tested.
+- **SEC-017** Personal/financial data SHALL be minimized, encrypted, scoped and governed by approved retention/legal schedule.
+- **SEC-018** Emergency suspension SHALL block new Airbase exposure while preserving broker account existence/configuration, visibility and reconciliation.
+- **OPSQA-001** Every service SHALL publish ownership, health/readiness, dependency state, build/config digest, telemetry and runbook.
+- **OPSQA-002** Tier 0 write paths SHALL fail closed when required risk, persistence, audit or authorization controls are unavailable.
+- **OPSQA-003** Incident response SHALL define severity, command roles, evidence custody, containment, reconciliation, recovery and postmortem.
+- **OPSQA-004** RTO/RPO SHALL be approved by business-impact analysis; until then they are TBD and not production-approved.
+- **OPSQA-005** Disaster recovery SHALL restore trusted artifacts/data, replay idempotently and reconcile broker state before exposure resumes.
+- **OPSQA-006** Deployment SHALL promote immutable artifacts with environment-scoped configuration and tested schema compatibility.
+- **OPSQA-007** Rollback SHALL not issue broker account lifecycle actions or destroy financial/audit evidence.
+- **OPSQA-008** Test evidence SHALL bind exact commit, artifact, configuration, schema, dataset and tool versions.
+- **OPSQA-009** Financial invariants SHALL be tested using unit, property, contract, integration, fault, security and recovery suites.
+- **OPSQA-010** Performance reports SHALL include percentile distributions, throughput, error rate, resource use and queue age.
+- **OPSQA-011** Latency SHALL be decomposed by queue, service, database, policy, adapter and external network; averages alone are insufficient.
+- **OPSQA-012** Reliability testing SHALL inject process, network, broker, database, KMS, queue and clock failures.
+- **OPSQA-013** No latency SLO SHALL be claimed until measured on a defined workload and hardware profile.
+- **OPSQA-014** Critical defects block release; high-risk exceptions require owner, mitigation, expiry and independent approval.
+- **OPSQA-015** Broker API terms, regional eligibility, product restrictions and automation permissions SHALL be verified against current official evidence and counsel as applicable.
+- **OPSQA-016** Compliance status SHALL remain unapproved while jurisdiction, entity, broker or regulatory questions are unresolved.
+
+See [Security Requirements](../security/SECURITY-REQUIREMENTS-AND-VERIFICATION.md), [Permission Matrix](../security/PERMISSION-MATRIX-AND-PRIVILEGED-ACCESS.md), [Secrets and Data Protection](../security/SECRETS-AND-DATA-PROTECTION.md), [Extended Threat Model](../security/THREAT-MODEL-EXTENDED.md), [Runbook Catalog](../operations/OPERATIONS-RUNBOOK-CATALOG.md), [Incident Response and DR](../operations/INCIDENT-RESPONSE-AND-DISASTER-RECOVERY.md), [Deployment and Rollback](../operations/DEPLOYMENT-AND-ROLLBACK-PROCEDURES.md), [Testing/QA/Performance/Reliability](../quality/TESTING-QA-PERFORMANCE-RELIABILITY-SPEC.md), and [Broker Restrictions and Compliance Assessment](../compliance/BROKER-RESTRICTIONS-AND-COMPLIANCE-ASSESSMENT.md).
