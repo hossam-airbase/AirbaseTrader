@@ -400,3 +400,16 @@ The following requirements are governed by [Production Software Engineering Stan
 - **ENG-018** Reference-engine components SHALL undergo pinned-source, license, security, test-evidence, workload and architecture-fit review before adoption.
 - **ENG-019** AI-generated or third-party-derived code SHALL receive the same provenance, legal, security, testing and human review as other code.
 - **ENG-020** No implementation, test, migration, rollback or emergency workflow SHALL disable, delete, deactivate, close or alter the existence/configuration of Capital.com DEMO or LIVE accounts.
+
+
+## Addendum — performance, latency, throughput and reliability requirements
+
+Detailed definitions, provisional budgets, benchmark methods, degradation behavior and verification criteria are governed by [Performance, Latency, Throughput and Reliability Specification](../quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md). All targets remain hypotheses until measured and approved.
+
+- **PERF-001–003** Define precise monotonic-clock latency boundaries for ingress, event dispatch, signal, strategy, risk, OMS/EMS, broker communication, execution confirmation, reconciliation and UI; internal and external durations SHALL remain separate.
+- **PERF-004–006** SLOs SHALL define population, denominator, exclusions, windows, percentiles, workloads and alerts; benchmarks SHALL report distributions, max, sample count, errors and resource/queue metrics.
+- **PERF-007–008** Versioned workload manifests SHALL define baseline, burst and degraded profiles; demonstrate 3× measured peak throughput without critical-event loss or obtain an approved capacity exception.
+- **PERF-009–011** Queues, retries, fan-out and worker resources SHALL be bounded; critical events cannot be silently dropped; optional workloads cannot starve risk, OMS/EMS, reconciliation or position management.
+- **PERF-012–014** Risk invariants remain enforced under load; internal order latency ends at adapter dispatch; broker objectives derive from verified capabilities and unverified facts carry VERIFY_AGAINST_BROKER_SPEC.
+- **PERF-015–018** Reconciliation exposes age/mismatch/convergence; availability separates service and safe-trading availability; acknowledged critical events are durable/replayable; affected exposure remains blocked until evidence-backed recovery completes.
+- **PERF-019–023** UI feedback and remote freshness are separate; degradation is fail-safe; performance changes include reproducible before/after evidence; no HFT/guaranteed ultra-low-latency claims without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved through all optimization, test, failover and rollback paths.
