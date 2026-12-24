@@ -1,7 +1,7 @@
 # Context and Memory Architecture
 
 **Document ID:** AIRBASE-AI-CONTEXT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Privacy- and security-sensitive data architecture  
 **Owner:** AI Platform / Data Governance / Security  
 **Last reviewed:** 2026-12-24
@@ -73,3 +73,10 @@ Define purpose-specific TTL, legal hold, deletion workflow, backup expiry, provi
 ## 9. Acceptance
 
 Cross-tenant/environment retrieval tests; ACL-before-ranking; stale broker state rejection; injection fixtures; deletion propagation; retention expiry; source lineage; conflict display; embedding rebuild; and restore/recovery tests.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies canonical position evidence is fetched from scoped read APIs and never inferred from conversation memory. |
