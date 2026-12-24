@@ -109,4 +109,9 @@ Public mutations require explicit permission and object/environment/account scop
 
 No public route exposes broker account lifecycle, direct broker mutation, EMS attempt creation, direct risk policy mutation or LIVE activation. Any future addition requires interface classification, contract version, security review and ADR/impact analysis.
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.3.0-proposed | 2026-12-24 | Adds canonical position projection fields, state/freshness semantics and proposal-only position management API behavior. |
