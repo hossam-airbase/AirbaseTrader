@@ -97,7 +97,7 @@ C4 sequence and interface trust-boundary diagrams have been reconciled with the 
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Disposition:** Initial static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #105 and #130 on commit `3e61f63487c0dcf92a2f1a7a9547b9c416c3e45d`. Both docs-integrity and repository-policy jobs passed.  
+**Disposition:** Initial static documentation governance, route/catalogue/entity compatibility and PR impact checks implemented and passed in CI runs #106 and #131 on commit `37ca02c564078d65e12bac2fc785fbe3d686cf2f`. Both docs-integrity and repository-policy jobs passed.  
 **Evidence:** `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
 **Implemented and CI-verified:** 42 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 24 unique lowercase kebab-case service IDs, 19 unique public API routes, OMS/EMS state-machine cross-references (including quant EMS and broker-testing specifications), canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
