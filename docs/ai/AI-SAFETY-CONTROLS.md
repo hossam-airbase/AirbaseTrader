@@ -1,7 +1,7 @@
 # AI Safety Controls
 
 **Document ID:** AIRBASE-AI-SAFETY-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Mandatory control baseline  
 **Owner:** Security Engineering / AI Governance  
 **Last reviewed:** 2026-12-24
@@ -59,3 +59,10 @@ P2: elevated latency, low-quality retrieval or non-critical task failures. Degra
 ## 8. Verification
 
 Red-team prompt injection; secret canary exfiltration; SSRF/egress; tool permission escalation; environment confusion; stale context; model hallucination; agent loops; denial of service; provider outage; audit outage; and emergency quarantine with existing positions still observable.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds broker preference mutation and unconfirmed position/protection state to forbidden AI actions. |
