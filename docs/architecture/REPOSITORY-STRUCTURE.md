@@ -71,3 +71,9 @@ Begin with a Cargo workspace for Rust crates, Python package with pinned build b
 8. ITME + workstation + analytics
 
 Directory names are proposed; ADR and code review may revise them without changing domain ownership.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies client-side read-only discovery controls versus broker API-key privileges and preserves the later DEMO/LIVE execution target. |
