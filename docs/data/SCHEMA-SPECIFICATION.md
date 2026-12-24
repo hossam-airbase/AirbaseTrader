@@ -1,7 +1,7 @@
 # Database and Persistence Specification
 
 **Document ID:** AIR-DATA-SCHEMA-001  
-**Version:** 1.2.0-proposed  
+**Version:** 2.0.0-proposed  
 **Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
 **Owner:** Data Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -129,4 +129,4 @@ Migration requirements:
 
 | Version | Date | Change |
 |---|---|---|
-| 1.2.0-proposed | 2026-12-24 | Establish single logical schema authority, OMS/EMS persistence mapping and proposed PostgreSQL migration root/policy. |
+| 2.0.0-proposed | 2026-12-24 | Establish canonical logical schema, separate OMS/EMS/broker fact persistence and proposed PostgreSQL migration root/policy; replaces the prior fills entity with broker_execution_fact. |
