@@ -1,7 +1,7 @@
 # AIR-DB-001 — Unified Trading Database and Financial Ledger Specification
 
 **Document ID:** AIR-DB-001  
-**Version:** 0.4.0-unified-model  
+**Version:** 0.5.0-unified-model  
 **Status:** Proposed canonical integrated database/ledger design; schema-owner and accounting-owner approval pending  
 **Authority:** Defines entity relationships, ledger semantics, integrity invariants and transaction boundaries. Canonical table names and field-level logical schema remain governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
 **Related:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/quant/RISK-ENGINE-SPECIFICATION.md`.
@@ -52,11 +52,11 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 | `environment_profile` | id, environment, endpoint_profile, credential_secret_ref, connection_policy_ref | Unique environment/profile; secret reference only; profile does not grant trading permission or alter broker account lifecycle |
 | `instrument` | id, canonical_symbol, asset_class, quote/base/settlement_currency, price_scale, quantity_scale | Unique canonical identity; validated precision |
 | `broker_instrument` | broker, env, instrument_id, broker_epic, precision, min_size, increment, capabilities, evidence_ref | Unique (broker, env, broker_epic); instrument mapping and capability evidence versioned |
-| `instrument_capability_snapshot` | id, instrument_id, broker_account_id, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size | Immutable evidence; no capability inferred from another broker/account |
+| `instrument_capability_snapshot` | id, broker_instrument_ref, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size | Immutable evidence; no capability inferred from another broker/account |
 | `strategy` | id, name, owner, lifecycle_state | Stable identity; versions separate |
 | `strategy_version` | id, strategy_id, version, artifact_digest, config_digest, runtime_profile, created_at | Unique (strategy_id, version); immutable digest |
 | `trade_intent` | id, mission_id, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status, request_digest | FK to strategy/account/instrument; expiry mandatory; immutable request payload/digest |
-| `risk_decision` | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref, policy_version, evaluation_sequence, evaluated_inputs_digest, decided_at | One or more evaluations per intent; immutable; approved decision references reservation |
+| `risk_decision` | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref, evaluation_sequence, evaluated_inputs_digest, decided_at | One or more evaluations per intent; immutable; approved decision references reservation |
 | `risk_reservation` | id, decision_id, account_ref, currency, amount, exposure_vector, status, expiry, version | Unique active reservation key per decision; atomic capacity invariant; reservation release requires evidence |
 | `orders` | id, intent_id, env, account_ref, instrument, side, type, quantity, client_order_id, price, stop, TIF, state, version, idempotency_key | Unique client_order_id within account/environment; intent FK; state changes event-backed |
 | `execution_attempt` | id, order_id, attempt_no, command_type, request_hash, state, broker_ref, submitted_at, resolved_at, adapter_version, capability_revision | Unique (order_id, attempt_no); every mutation attempt persisted before network write |
