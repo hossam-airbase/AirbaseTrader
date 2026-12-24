@@ -2,6 +2,8 @@
 **Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.0.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.
 
 ## 1. Adapter boundary
+
+This BrokerPort is an **adapter-private** interface. It is callable by EMS for mutation operations and by approved reconciliation/read consumers for read operations only. It is not a public REST API, worker API or AI tool. See [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md) for the complete caller/provider classification.
 Strategies, AI, UI and Risk Authority never import vendor SDKs or access broker credentials. OMS/EMS invoke narrow BrokerPort; adapter owns vendor protocol, auth/session, rate limiting, normalization, raw evidence and reconnect. Separate adapter process is preferred for credential/network isolation; early DEMO read-only in-process adapter requires equivalent controls.
 
 ## 2. Canonical port
