@@ -142,3 +142,18 @@ deviations: []
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-conformance-baseline | 2026-12-24 | Defined test layers, invariants, scenario catalogue, differential methodology and measurable acceptance criteria. |
+
+
+## RC11-specific differential requirements
+
+The current compatibility baseline is NautilusTrader v2.0.0rc11 commit `94490f6e9c61db83253c19a082f45c4ab1079772`. Add these conformance cases to the existing test plan:
+
+| Test ID | Scenario | Required assertion |
+|---|---|---|
+| NT-COMP-037 | Execution algorithm child order dispatch | Every spawned child is independently authorized by Airbase Risk Authority and enters OMS/EMS; local algorithm cancel is not broker confirmation. |
+| NT-COMP-038 | TWAP schedule and restart | Parent quantity is conserved at instrument precision; failed child submit and timer stop/resume cannot lose or duplicate quantity. |
+| NT-COMP-039 | Python execution-algorithm callbacks | Wrapper thread-affinity, exclusive access, callback exception and lifecycle re-entry failures cannot corrupt engine state. |
+| NT-COMP-040 | Event-store durability and corruption | High watermark advances only after backend acknowledgement; backpressure halts safely; hash/sequence corruption is detected; replay has no broker side effects. |
+| NT-COMP-041 | Reconciliation snapshot and netting replay | Replayed fills already covered by snapshots are not applied twice; synthetic reconciliation adjustments never become broker-confirmed execution facts. |
+
+**Evidence limitation:** These are specification-level cases. NautilusTrader and Airbase test suites were not executed in this audit.
