@@ -1,6 +1,6 @@
 # Engineering Documentation Index
 
-**Baseline:** 1.3.0-proposed | **Status:** comprehensive engineering specification baseline; implementation and independent architecture acceptance remain pending.
+**Baseline:** 1.4.0-proposed | **Status:** comprehensive engineering specification baseline; implementation and independent architecture acceptance remain pending.
 
 | Area | Document | Authority |
 |---|---|---|
@@ -8,21 +8,22 @@
 | Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Mission, domain ownership, invariants and lifecycle |
 | Governance | [Completeness review](PROJECT-COMPLETENESS-REVIEW.md) | Whole-project coverage, gaps and implementation work packages |
 | Product/requirements | [Product charter](product/PRODUCT-CHARTER.md) · [SRS](requirements/SRS.md) · [Engine requirements](requirements/ENGINE-REQUIREMENTS.md) | Scope, functional and non-functional requirements |
-| Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [ADRs](architecture/ADRs.md) | Boundaries, responsibilities and decisions |
+| Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [Autonomous operations](architecture/AUTONOMOUS-OPERATIONS-SPEC.md) · [ADRs](architecture/ADRs.md) | Boundaries, authority, responsibilities, mission/fleet lifecycle and decisions |
 | Deployment | [Deployment and environments](architecture/DEPLOYMENT-AND-ENVIRONMENTS.md) | Runtime topology, trust domains, promotion and recovery |
 | Technology | [Technology evaluation](architecture/TECHNOLOGY.md) · [Repository structure](architecture/REPOSITORY-STRUCTURE.md) | Candidate stack, package layout and dependencies |
 | Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) · [Clock/replay](engine/CLOCK-EVENT-REPLAY.md) · [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Engine, time and strategy runtime |
 | Markets/data | [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
 | Interfaces | [API contracts](interfaces/API-CONTRACTS.md) · [Event contracts](interfaces/EVENT-CONTRACTS.md) | Commands, queries, events and compatibility |
 | Broker/execution | [Capital.com adapter](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [OMS/EMS](trading/EXECUTION.md) | Broker boundary, verification and order lifecycle |
-| Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, active management and financial records |
+| Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, thesis-aware position management, protection and financial records |
+| Fleet/governance | [Seven-domain traceability](governance/SEVEN-DOMAIN-TRACEABILITY.md) | Requirement-to-domain/component/contract/test/evidence mapping |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) · [Design system](frontend/DESIGN-SYSTEM.md) | Responsive workstation, charting and interactions |
 | AI | [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model lifecycle and tool authorization |
-| Research | [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Component mapping and independent adaptation |
+| Research | [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [Component evaluation](research/REFERENCE-ENGINE-EVALUATION.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Component mapping, licensing, security, test evidence and independent adaptation |
 | Quality | [Validation](quality/VALIDATION-STRATEGY.md) · [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | Tests, faults, reproducibility and release gates |
 | Security | [Threat model](security/THREAT-MODEL.md) · [Supply-chain assurance](security/SUPPLY-CHAIN-RELEASE.md) | Assets, threats, controls, SBOM and provenance |
 | Operations/release | [Runbooks](operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md) · [Real-capital gates](operations/RELEASE-AND-REAL-CAPITAL-GATES.md) | Monitoring, incidents, recovery and LIVE authorization |
-| Governance/delivery | [Claims and provenance](governance/CLAIMS-AND-PROVENANCE.md) · [Traceability](governance/TRACEABILITY.md) · [Roadmap](roadmap/ROADMAP.md) | Evidence, requirement mapping and sequencing |
+| Governance/delivery | [Claims and provenance](governance/CLAIMS-AND-PROVENANCE.md) · [Traceability](governance/TRACEABILITY.md) · [Roadmap](roadmap/ROADMAP.md) · [Engineering epics](roadmap/ENGINEERING-EPICS-AND-ACCEPTANCE.md) | Evidence, traceability, implementation dependencies and acceptance gates |
 
 SRS defines requirements; SAD/C4/ADRs define architecture; component specs define ownership; API/event/schema docs define contracts; code/tests implement and verify; deployment/runbooks describe actual deployed behavior. A proposed document does not imply implementation. Conflicts require impact analysis and an ADR.
 
