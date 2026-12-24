@@ -1,7 +1,7 @@
 # AIR-DB-001 — Unified Trading Database and Financial Ledger Specification
 
 **Document ID:** AIR-DB-001  
-**Version:** 0.5.0-unified-model  
+**Version:** 0.6.0-unified-model  
 **Status:** Proposed canonical integrated database/ledger design; schema-owner and accounting-owner approval pending  
 **Authority:** Defines entity relationships, ledger semantics, integrity invariants and transaction boundaries. Canonical table names and field-level logical schema remain governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
 **Related:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/quant/RISK-ENGINE-SPECIFICATION.md`.
@@ -48,12 +48,12 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 
 | Entity / table | Key attributes | Relationships and constraints |
 |---|---|---|
-| `broker_account_ref` | id, broker_code, environment, external_account_ref_encrypted/hash, label, capability_version, verification_state | Unique (broker_code, environment, external_ref_hash); environment immutable; no lifecycle mutation API |
-| `environment_profile` | id, environment, endpoint_profile, credential_secret_ref, connection_policy_ref | Unique environment/profile; secret reference only; profile does not grant trading permission or alter broker account lifecycle |
-| `instrument` | id, canonical_symbol, asset_class, quote/base/settlement_currency, price_scale, quantity_scale | Unique canonical identity; validated precision |
+| `broker_account_ref` | id, broker, environment, external_ref_hash, label, status, verified_at, capability_revision | Unique (broker_code, environment, external_ref_hash); environment immutable; no lifecycle mutation API |
+| `environment_profile` | id, environment, endpoint_profile, credential_secret_ref, configuration_version, connection_policy_ref | Unique environment/profile; secret reference only; profile does not grant trading permission or alter broker account lifecycle |
+| `instrument` | id, canonical_symbol, asset_class, currencies, price_scale, quantity_scale, metadata_version | Unique canonical identity; validated precision |
 | `broker_instrument` | broker, env, instrument_id, broker_epic, precision, min_size, increment, capabilities, evidence_ref | Unique (broker, env, broker_epic); instrument mapping and capability evidence versioned |
 | `instrument_capability_snapshot` | id, broker_instrument_ref, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size | Immutable evidence; no capability inferred from another broker/account |
-| `strategy` | id, name, owner, lifecycle_state | Stable identity; versions separate |
+| `strategy` | id, name, owner, lifecycle | Stable identity; versions separate |
 | `strategy_version` | id, strategy_id, version, artifact_digest, config_digest, runtime_profile, created_at | Unique (strategy_id, version); immutable digest |
 | `trade_intent` | id, mission_id, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status, request_digest | FK to strategy/account/instrument; expiry mandatory; immutable request payload/digest |
 | `risk_decision` | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref, evaluation_sequence, evaluated_inputs_digest, decided_at | One or more evaluations per intent; immutable; approved decision references reservation |
@@ -61,20 +61,20 @@ The names in this table MUST resolve to the canonical table names in `SCHEMA-SPE
 | `orders` | id, intent_id, env, account_ref, instrument, side, type, quantity, client_order_id, price, stop, TIF, state, version, idempotency_key | Unique client_order_id within account/environment; intent FK; state changes event-backed |
 | `execution_attempt` | id, order_id, attempt_no, command_type, request_hash, state, broker_ref, submitted_at, resolved_at, adapter_version, capability_revision | Unique (order_id, attempt_no); every mutation attempt persisted before network write |
 | `broker_execution_fact` | id, order_id, account_ref, environment, broker_execution_ref, broker_order_ref, instrument, side, quantity, price, currency, fees_costs, broker_time, received_at, evidence_ref, adapter_version | Unique stable broker execution key where available; immutable; composite fingerprint and collision handling if no stable ID |
-| `position_projection` | id, account_ref, environment, instrument_id, position_mode, direction, quantity, average_price, stop_limit, broker_position_ref, state, projection_version, source_watermark, as_of | Broker reference unique when stable; projection rebuilt from fills/reconciliation |
+| `position_projection` | id, account_ref, environment, instrument_id, position_mode, direction, quantity, average_price, stop/limit, broker_position_ref, state, aggregate_version, source_watermark, as_of | Broker reference unique when stable; projection rebuilt from fills/reconciliation |
 | `position_allocation` | id, position_projection_id, strategy_version_id, trade_intent_id, allocated_quantity, allocation_version | Sum allocations cannot exceed reconciled position quantity absent explicitly modeled external/unallocated quantity |
 | `protection_order` | id, position_projection_id, order_id, protection_type, trigger_price, quantity, state, broker_ref | Position/order FK; broker capability evidence required; protection is not presumed active until broker confirmation |
 | `portfolio_snapshot` | id, account_ref, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | Immutable snapshot; source and as-of mandatory |
 | `ledger_account` | id, account_ref, environment, account_code, currency, account_class | Unique scoped account_code/currency; chart-of-accounts versioned |
 | `ledger_transaction` | id, account_ref, environment, transaction_type, source_fact_type, source_fact_id, source_evidence_ref, effective_at, recorded_at, currency, status, correction_of | Immutable posting batch; source fact or authorized internal adjustment required; source reference resolution must be validated before posting |
 | `ledger_entry` | id, transaction_id, ledger_account_id, debit, credit, currency, instrument_id, position_projection_id | Exactly one positive debit or credit per entry; transaction balances per currency; posted entries immutable |
-| `financing_fact` | id, account_ref, position_projection_id, broker_reference, amount, currency, effective_at, evidence_ref | Immutable; dedupe broker reference |
-| `commission_fact` | id, broker_execution_fact_id, amount, currency, broker_reference, evidence_ref | Immutable; execution FK; multiple fee components allowed |
+| `financing_fact` | id, account_ref, position_projection_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | Immutable; dedupe broker reference |
+| `commission_fact` | id, broker_execution_fact_id, amount, currency, broker_reference, raw_evidence_ref | Immutable; execution FK; multiple fee components allowed |
 | `reconciliation_run` | id, env, account_ref, scope, start, end, status, snapshot_ref, broker_as_of, adapter_version | Immutable run metadata; unique idempotent run key |
 | `reconciliation_discrepancy` | id, run_id, account_ref, environment, entity, internal_ref, broker_ref, classification, outcome, discrepancy_type, severity, delta_digest, evidence_refs, resolution_state, resolved_by, resolution_event_id | One append-only discrepancy/result aggregate; no silent overwrite; open critical discrepancy blocks affected new exposure; resolution audited |
-| `audit_event` | id, actor_id, action, resource_type, resource_id, correlation_id, payload_digest, occurred_at, signature/checkpoint | Append-only; tamper-evident; no secret values |
-| `agent_decision` | id, agent_id, model_version, prompt/template_digest, input_refs, output_digest, tool_scope, decision_type, expiry, status | Immutable provenance; no broker credentials or raw unrestricted execution grants |
-| `config_version` | id, scope, version, config_digest, schema_version, approved_by, activated_at | Unique (scope, version); immutable after activation |
+| `audit_event` | id, aggregate_type, aggregate_id, aggregate_version, event_type, schema_version, occurred_at, recorded_at, actor_id, correlation_id, payload_ref, previous_hash, hash, action, resource_type, resource_id, payload_digest | Append-only; tamper-evident; no secret values |
+| `agent_decision` | id, agent_id, model_version, prompt_digest, input_refs, output_digest, tool_scope, decision_type, expiry, status | Immutable provenance; no broker credentials or raw unrestricted execution grants |
+| `config_version` | id, namespace, version, digest, author, approval, activated_at | Unique (scope, version); immutable after activation |
 
 ## 5. Core relational and accounting invariants
 
