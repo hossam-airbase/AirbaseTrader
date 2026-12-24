@@ -1,6 +1,10 @@
 # Capital.com Instrument Mapping and Market Data Specification
 
-**Document ID:** AIRBASE-BRK-MKT-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-BRK-MKT-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed instrument/market-data mapping; official schema and DEMO fixtures require verification  
+**Owner:** Broker Integration / Market Data Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Instrument identity
 
@@ -72,8 +76,15 @@ For each stream:
 
 ## 6. Freshness policy
 
-Freshness thresholds are strategy/timeframe/risk-policy parameters, not hard-coded broker assumptions. Risk Authority receives a typed freshness assessment. If quote age exceeds threshold, timestamps are inconsistent, data is delayed or the stream is recovering, new exposure is denied. Existing position monitoring continues with stale-state warnings and conservative management rules.
+Freshness thresholds are strategy/timeframe/risk-policy parameters, not hard-coded broker assumptions. Market data must retain broker source time, receive time, sequence and quality flags; missing or delayed values remain explicit gaps and MUST NOT be synthetically backfilled as broker-confirmed observations. Risk Authority receives a typed freshness assessment. If quote age exceeds threshold, timestamps are inconsistent, data is delayed or the stream is recovering, new exposure is denied. Existing position monitoring continues with stale-state warnings and conservative management rules.
 
 ## 7. Test vectors
 
 Test epic collision, mapping revision change, price precision, quantity step, bid/offer inversion, crossed market, delayed quote, duplicate/out-of-order tick, missing timestamp, daylight-saving transition, market closure, historical gap, WebSocket reconnect, 40-instrument limit, slow consumer, subscription restore and REST/stream divergence. Keep source fixture digests and test-run IDs.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds review metadata and strengthens source-time/freshness and no-synthetic-market-fact requirements. |
