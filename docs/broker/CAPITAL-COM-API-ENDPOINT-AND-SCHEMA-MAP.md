@@ -134,7 +134,7 @@ No response should claim FILLED or CLOSED based solely on successful HTTP status
 
 ## 7. Acceptance tests
 
-Golden fixtures for each endpoint; malformed JSON; missing/null fields; unknown enum; decimal precision; timezone conversion; pagination; 401/403/429/5xx; request timeout before/after write; duplicate responses; schema drift; redaction; and round-trip canonical normalization. All broker-specific facts remain `VERIFY_AGAINST_BROKER_SPEC`.
+Golden fixtures for each endpoint; malformed JSON; missing/null fields; unknown enum; decimal precision; timezone conversion; pagination; 401/403/429/5xx; request timeout before/after write; duplicate responses; schema drift; redaction; and round-trip canonical normalization. Only behavior not established by official API documentation remains `VERIFY_AGAINST_BROKER_SPEC`; all official route facts still require controlled DEMO conformance.
 
 
 ## Change history
