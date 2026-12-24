@@ -66,3 +66,10 @@ VALIDATION_ERROR, AUTHENTICATION_REQUIRED, AUTHORIZATION_DENIED, POLICY_DENIED, 
 
 ## 7. Verification and extraction
 Architecture tests prohibit cross-module persistence imports and dependency cycles. Property tests prove reservation capacity under concurrency. State-machine tests cover duplicate/delayed/out-of-order broker updates. Fault tests cover DB commit/publication gap and broker timeout after receipt. Security tests prove workers cannot reach broker, secrets or persistence write endpoints. Shutdown tests prove no account/position lifecycle mutation. Service extraction requires ADR with measured need, ownership, contracts, migration, consistency, SLO, security boundary, rollback, runbook and benchmark.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Registers the full canonical position event family under Position Projection Service. |
