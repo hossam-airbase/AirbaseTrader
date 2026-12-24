@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners  
 **Last reviewed:** 2026-12-24  
@@ -48,7 +48,7 @@ Event names are immutable facts, not command names. A breaking payload change re
 
 | Schema family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 2.2.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
+| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 2.3.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
 | Backend storage topology and DB implementation guide | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | `AIRBASE-BE-DATA-001 / 1.1.0-proposed` | Data Platform | Derivative; illustrative DDL only, no independent schema authority |
 | Market data/catalog schema | `docs/markets/DATA-CATALOG.md`, `docs/markets/INSTRUMENT-MODEL.md`, `docs/data/DATA-ARCHITECTURE.md` | See owning documents | Market Data | Proposed; provenance/precision/retention validation pending |
 | Portfolio/accounting ledger | `docs/trading/PORTFOLIO-ACCOUNTING.md` | See owning document | Portfolio Accounting | Proposed; accounting golden fixtures and broker reconciliation pending |
@@ -97,3 +97,4 @@ These are governance review findings, not assertions that runtime defects exist:
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial canonical registry and reconciliation backlog. |
 | 1.2.0-proposed | 2026-12-24 | Updates event/schema versions and registers canonical position lifecycle state and entity mapping. |
+| 1.3.0-proposed | 2026-12-24 | Updates the logical schema registry to AIR-DATA-SCHEMA-001 version 2.3.0 after cross-document field reconciliation. |
