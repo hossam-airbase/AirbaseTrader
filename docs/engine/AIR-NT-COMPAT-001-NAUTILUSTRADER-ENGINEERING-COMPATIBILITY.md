@@ -190,7 +190,7 @@ Any new difference discovered in testing must be added here; unexplained diverge
 
 - [ ] Exact NautilusTrader release and commit pinned in test manifests.
 - [ ] Airbase interface versions and supported subset approved.
-- [ ] All 33 differential tests implemented in a separate conformance harness.
+- [ ] All 36 differential tests implemented in a separate conformance harness.
 - [ ] No test result claimed without artifact, command, environment and commit.
 - [ ] Every deviation classified intentional, accepted adaptation, defect or open.
 - [ ] Risk, OMS, EMS, Portfolio and reconciliation owners approve mappings.
@@ -202,3 +202,32 @@ Any new difference discovered in testing must be added here; unexplained diverge
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-compatibility-baseline | 2026-12-24 | Established component mapping, Airbase deviations, runtime requirements and 33 differential conformance test specifications. |
+
+
+## 10. Explicit high-risk semantic deviations
+
+### 10.1 Risk bypass
+
+The pinned NautilusTrader RiskEngine contains a configurable `bypass` branch that forwards a submit command directly to execution. Airbase SHALL NOT expose an equivalent production bypass through operator, strategy, AI, API, configuration or emergency controls. A test-only bypass, if ever needed, must be compile-time/test-harness scoped, unavailable in production artifacts, and independently proven unreachable in LIVE. Risk Authority unavailability fails closed for exposure increase.
+
+### 10.2 Inferred fills
+
+The reference ExecutionEngine may infer fill events for execution clients whose reports do not require authoritative fills; for clients requiring authoritative fills, fill-dependent state transitions are deferred until fill reports arrive. Airbase canonical `BrokerExecutionFact` and confirmed filled quantity SHALL advance only from verified broker execution evidence. Any estimate, inferred fill or simulator fill must use a distinct non-authoritative type and cannot satisfy reconciliation or ledger posting as a broker-confirmed fill.
+
+### 10.3 Fill corrections and snapshots
+
+A snapshot may report a cumulative fill decrease that represents a void/correction. Airbase must require verified snapshot scope/freshness and explicit broker evidence, preserve the original fact, and append a correction/reversal record. A stale or incomplete snapshot cannot decrease confirmed cumulative fills.
+
+Additional required tests:
+
+| Test ID | Test | Acceptance criteria |
+|---|---|---|
+| NT-COMP-034 | Risk bypass negative-path | All production builds/configurations reject or make the bypass capability unreachable; no actor/agent/API path can route around Risk Authority |
+| NT-COMP-035 | Inferred vs confirmed fill typing | Simulated/inferred estimates never increment broker-confirmed filled quantity or post to the authoritative broker execution ledger |
+| NT-COMP-036 | Snapshot correction evidence | Fill decrease is accepted only with fresh, complete, broker-authoritative correction evidence; original fact remains immutable and reversal is linked |
+
+## 11. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0-compatibility-safety | 2026-12-24 | Added explicit no-risk-bypass, inferred-fill authority and snapshot correction constraints with three additional differential tests. |
