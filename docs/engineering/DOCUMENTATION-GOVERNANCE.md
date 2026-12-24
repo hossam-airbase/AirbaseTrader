@@ -1,7 +1,7 @@
 # Documentation Governance and Cross-Artifact Consistency Standard
 
 **Document ID:** AIRBASE-GOV-DOC-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed governance standard; adoption and enforcement evidence pending  
 **Owner:** Engineering Governance / System Architecture  
 **Last reviewed:** 2026-12-24  
@@ -57,6 +57,8 @@ The following hierarchy defines ownership, not permission to contradict safety c
 Safety invariants in the Master Engineering Mandate and Production Software Engineering Standards are cross-cutting constraints. No lower-level artifact can weaken them. Where authorities appear to conflict, the conflict is unresolved until the accountable owners record a decision.
 
 ## 4. Artifact identity, naming and versioning
+
+Finding identifiers are scoped to their owning register. A finding ID MUST NOT be reused across independent audit registers. Repository-wide inventory findings use the `AIR-AUD-NNN` namespace; the historical consistency review retains its own `DOC-NNN` identifiers. References MUST include the owning register or full identifier; unqualified `DOC-00x` references outside the owning review are prohibited. New registers MUST declare their identifier namespace and crosswalk any historical findings they supersede.
 
 ### 4.1 Document and service naming
 
@@ -244,3 +246,5 @@ The initial static enforcement is introduced in `scripts/check_docs.py` and `scr
 The following remain explicitly **pending**, not passed: OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration checksums/runner/schema drift; generated diagram conformance; model-checked state transition consistency; runtime producer/consumer contract tests. The checks report these gaps instead of silently treating absent artifacts as success.
 
 **Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
+
+| 1.1.0-proposed | 2026-12-24 | Establishes finding-ID namespace isolation and cross-register traceability requirements. |
