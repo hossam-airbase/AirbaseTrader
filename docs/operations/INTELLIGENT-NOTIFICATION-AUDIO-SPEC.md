@@ -112,3 +112,16 @@ Pin commit; inspect SPDX/license, dependencies/advisories, security posture, tax
 ## 13. Traceability
 
 Canonical requirements: REQ-NOT-001 through REQ-NOT-012 in SRS. Related: REQ-BBX-*, REQ-OPS-*, REQ-UX-*, REQ-MOD-*, REQ-EXE-*, REQ-RSK-* and incident-response, broker-health and Black Box specifications.
+
+
+## 14. Detailed implementation package
+
+This document remains the parent notification architecture overview. Implementation detail is decomposed into the following normative companion specifications:
+
+1. [Notification Architecture and Canonical Event Taxonomy](NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md) — component ownership, canonical event envelope, semantic stages, persistence, provenance and failure isolation.
+2. [Notification Priority, Escalation and Delivery Policy](NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md) — P0–P3 classification, severity, routing, quiet hours, deduplication, escalation state and retry.
+3. [Audio Alert Catalog and Semantic Sound Mapping](AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md) — stable sound IDs, semantic patterns, playback arbitration, accessibility and asset governance.
+4. [Visual Notification, Inbox and Accessibility](VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md) — notification cards, persistent inbox, deep links, WCAG target, responsive behavior and privacy.
+5. [Notification API, Event and Preference Contracts](NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md) — REST/stream resources, schemas, idempotency, concurrency, preference precedence and authorization.
+
+The companion documents expand REQ-NOT-001–026. In any conflict, source-domain truth, system invariants and approved ADRs take precedence; resolve documentation conflicts with an ADR rather than silently changing semantics.
