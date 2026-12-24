@@ -52,3 +52,8 @@ The implementation specifications are indexed in [Trading & Quantitative Enginee
 ## Broker integration engineering
 
 The Capital.com broker integration package is indexed in [Broker Integration Engineering](broker/README.md). Component-level reverse engineering is documented in [Broker Adapter Reference Component Review](research/BROKER-ADAPTER-REFERENCE-COMPONENT-REVIEW.md). It defines the adapter architecture, authentication/session lifecycle, endpoint and wire-schema mapping, instrument/market-data ingestion, execution and position synchronization, error/rate-limit/recovery policy, integration testing and independent LIVE activation gates. All unverified broker semantics remain `VERIFY_AGAINST_BROKER_SPEC`.
+
+
+## Frontend and UX engineering
+
+The [Frontend and UX Engineering Package](frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md) defines frontend bounded contexts, trust boundaries, runtime topology and implementation standards. Supporting specifications cover [Information Architecture and User Journeys](frontend/INFORMATION-ARCHITECTURE-AND-USER-JOURNEYS.md), [Screen Specifications](frontend/SCREEN-SPECIFICATIONS.md), [Component Library](frontend/COMPONENT-LIBRARY-SPECIFICATION.md), [Design Tokens, Color, Typography and Iconography](frontend/DESIGN-TOKENS-COLOR-TYPOGRAPHY-ICONOGRAPHY.md), [Interaction, Responsive Layout and Accessibility](frontend/INTERACTION-RESPONSIVE-ACCESSIBILITY-SPEC.md), [State Management and UI-to-Backend Contracts](frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md), and [Frontend Implementation and Acceptance](frontend/FRONTEND-IMPLEMENTATION-AND-ACCEPTANCE.md). Existing UI Architecture, Design System and Command Center specifications remain foundational and must be reconciled through ADRs where details differ.
