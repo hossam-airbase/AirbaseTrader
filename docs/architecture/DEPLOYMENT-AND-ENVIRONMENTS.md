@@ -68,3 +68,8 @@ Scale stateless API/UI separately from stateful risk, OMS and adapters. Preserve
 - [ ] Backup restore and audit verification are demonstrated.
 - [ ] Broker outage and stream-gap recovery are exercised.
 - [ ] Runbooks match deployed release.
+
+
+## Capital.com adapter configuration contract
+
+The normative `CAP_ENV` and `CAP_ALLOW_TRADING` semantics, safe defaults, environment-specific deployment profiles, LIVE activation record and effective-permission conjunction are specified in [Broker Testing, Deployment and Operational Readiness](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md). `CAP_ENV` is immutable per adapter deployment; DEMO and LIVE are never fallback targets. `CAP_ALLOW_TRADING=true` is necessary but insufficient and must never be committed as active production configuration. Environment teardown must not change broker-account existence or configuration.
