@@ -45,6 +45,7 @@ flowchart LR
 | [Model Evaluation Procedures](MODEL-EVALUATION-PROCEDURES.md) | Dataset governance, metrics, red-team, shadow/canary and promotion |
 | [AI Decision Audit](AI-DECISION-AUDIT-SPECIFICATION.md) | Evidence events, provenance, integrity, reconstruction and retention |
 | [AI Governance](AI-GOVERNANCE.md) | Repository-wide policy overview and authority boundary |
+| [AI Integration Reference Review](../research/AI-INTEGRATION-REFERENCE-REVIEW.md) | Component mapping and adoption gates for NautilusTrader, LEAN, Freqtrade and Hummingbot |
 
 ## Core invariants
 
