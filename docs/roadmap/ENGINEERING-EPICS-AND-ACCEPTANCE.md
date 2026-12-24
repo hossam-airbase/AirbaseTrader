@@ -167,3 +167,16 @@ Each implementation issue/PR must include:
 **Deliverables:** global shell; 20 modules; responsive terminal; workspace/layout service; drag/resize/dock; saved and multi-monitor layouts; watchlists/favorites/chart templates/alerts/shortcuts; safe import/export; accessibility and E2E workflows.  
 **Acceptance:** all modules distinguish broker facts from estimates and pending state; server-side authorization is enforced; account/environment/risk state cannot be hidden; workspace import cannot grant permissions or change account/risk settings; critical workflows pass accessibility and browser tests.  
 **Depends on:** E3, E7, E9, E10, E11 read models and command contracts.
+
+
+### E16 — Trading mode orchestration and authorization
+**Domains:** I, III, IV, V, VI  
+**Deliverables:** server-authoritative mode assignment and transition state machine; scoped autonomy grants; assisted proposal hash/approval; operator suspension/resume; intervention audit; policy APIs and UI read models.  
+**Acceptance:** Manual, Assisted and Autonomous share Risk Authority/reservation/OMS/EMS; stale or modified assisted proposals cannot execute; autonomous grants are narrow, expiring and revocable; suspension wins defined dispatch races and blocks new exposure; account existence/configuration is never altered; fault-injection and replay evidence pass.  
+**Depends on:** E1, E2, E3, E4, E6, E8 and E11. LIVE autonomy additionally depends on E12 and E13.
+
+### E17 — Advanced charting, market analysis and analytics
+**Domains:** II, IV, V, VI, VII  
+**Deliverables:** canonical chart query/realtime APIs; bars and indicator/feature engine; multi-chart workstation; drawing/annotation/templates; strategy/order/fill/position overlays; replay integration; portfolio, drawdown, correlation and execution-quality analytics.  
+**Acceptance:** indicators and analytics pass golden-vector/determinism/no-lookahead tests; chart overlays match reconciled OMS/ledger state; stale/gapped feeds are visible and block chart-originated exposure approvals; replay is isolated from live execution; performance is benchmarked under documented workload; custom indicators are sandboxed.  
+**Depends on:** E1, E2, E5, E6, E7, E10, E11 and canonical market-data/portfolio read models.
