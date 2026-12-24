@@ -41,3 +41,8 @@ Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operatio
 | Broker/messaging | [Broker adapter and internal messaging](backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md) | BrokerPort, authorization envelope, ambiguous submit, capabilities and event delivery |
 | IAM/configuration | [Authentication, authorization and configuration](backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md) | OIDC, RBAC/ABAC, environment isolation, secret references and immutable config activation |
 | Operations/recovery | [Observability, backup and recovery](backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md) | Logging, metrics, traces, backup tiers, restore procedures and recovery verification |
+
+
+## Trading and quantitative engineering
+
+The implementation specifications are indexed in [Trading & Quantitative Engineering](quant/README.md). The package defines the strategy SDK and lifecycle, signal pipeline, canonical trade intents, OMS/EMS, position management, deterministic risk and capital allocation, intelligent trade management, backtesting, simulation, validation, performance attribution and execution analytics. Strategies emit proposals; Risk Authority authorizes and reserves; OMS/EMS route; broker reconciliation establishes execution truth; accounting owns financial postings.

@@ -255,3 +255,35 @@ Detailed architecture constraints and measurement rules: [Architecture Implement
 - **REQ-BE-019 — Recovery safety:** replay/restore SHALL not replay broker side effects; recovered broker state SHALL be treated as stale until reconciled. Emergency recovery SHALL preserve broker account existence/configuration.
 
 Implementation contracts: [Backend service specifications](../backend/SERVICE-AND-MODULE-SPECIFICATIONS.md), [data specification](../backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md), [API/protocol specification](../backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md), [streaming specification](../backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md), [broker contracts](../backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md), [IAM/configuration](../backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md), [operations/recovery](../backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md).
+
+
+## Addendum — trading and quantitative engineering requirements
+
+### Strategy runtime and signal integrity
+- **REQ-QUANT-001 Strategy SDK:** Strategies SHALL consume typed, versioned context and emit canonical TradeIntent proposals; they SHALL have no broker credentials, direct broker network egress or order mutation capability.
+- **REQ-QUANT-002 Determinism:** Decisions and feature calculations SHALL be reproducible from ordered inputs, immutable configuration, artifact/SDK versions and injected clock/seed.
+- **REQ-QUANT-003 Lifecycle:** Deployment, warm-up, activation, pause, resume, quarantine and retirement SHALL be explicit audited transitions bound to immutable artifact digests.
+- **REQ-QUANT-004 Signal lineage:** Signals/features SHALL retain source, event/receive time, quality, sequence, feature version and dataset lineage; stale, missing, out-of-order or lookahead-contaminated inputs SHALL be non-actionable.
+- **REQ-QUANT-005 Canonical intent:** Intents SHALL be immutable, schema-versioned proposals with explicit account/environment/instrument scope, expiry, quantity/notional bounds, thesis, invalidation, protection proposal, evidence references and idempotency identity.
+
+### Order, execution and positions
+- **REQ-QUANT-006 OMS authority:** OMS SHALL own canonical order identity, intent linkage, state transitions, amendment/cancel history and idempotency; local acceptance, broker acknowledgement and execution SHALL remain distinct.
+- **REQ-QUANT-007 EMS boundary:** Only EMS/broker adapter SHALL dispatch broker mutations, after revalidating authorization digest, scope, expiry, capability evidence, reservation and emergency restriction state.
+- **REQ-QUANT-008 Unknown outcomes:** Ambiguous broker submission SHALL enter an explicit unknown state and be reconciled before retry; blind resubmission is prohibited.
+- **REQ-QUANT-009 Position truth:** Position projections SHALL derive from broker-confirmed executions and reconciliation; close requested is not flat, and flatness requires broker-confirmed evidence.
+- **REQ-QUANT-010 Protection truth:** Internal stop logic, requested broker amendments and broker-confirmed protection SHALL be separately represented.
+
+### Risk, allocation and intelligent management
+- **REQ-QUANT-011 Risk authority:** Every exposure-increasing intent SHALL receive deterministic central authorization and atomic capacity reservation; unavailable/stale critical inputs SHALL fail closed.
+- **REQ-QUANT-012 Risk calculation:** Sizing SHALL account for stop distance, contract multiplier, currency conversion, spread, slippage, fees, financing, margin, instrument constraints and stress/gap buffers using explicit decimal precision and conservative rounding.
+- **REQ-QUANT-013 Allocation hierarchy:** Mission/strategy/instrument allocations SHALL respect parent budgets under concurrent reservations; allocation alone SHALL NOT authorize execution.
+- **REQ-QUANT-014 Intelligent trade management:** ITM SHALL emit evidence-backed, version-bound proposals; it SHALL NOT call brokers or bypass Risk Authority/OMS. Reallocation SHALL create a fresh intent and risk decision.
+
+### Research, simulation and measurement
+- **REQ-QUANT-015 Backtest reproducibility:** Backtests SHALL be content-addressed by strategy, code, configuration, engine, dataset, seed and execution/cost model; they SHALL be isolated from LIVE credentials/endpoints.
+- **REQ-QUANT-016 Simulation fidelity:** Paper, historical replay, stochastic simulation and broker DEMO integration SHALL declare distinct fidelity profiles and shall never be presented as equivalent evidence.
+- **REQ-QUANT-017 Strategy validation:** Promotion SHALL require correctness/security, out-of-sample and walk-forward evaluation, robustness/cost stress, operational tests and explicit review; metrics alone SHALL NOT authorize LIVE execution.
+- **REQ-QUANT-018 Performance attribution:** Reports SHALL derive financial facts from Portfolio Accounting and distinguish realized/unrealized results, cash flows, fees, spread, slippage, financing and FX without double counting.
+- **REQ-QUANT-019 Execution analytics:** Execution metrics SHALL preserve source timestamps, clock quality, quote freshness, benchmark definitions and completeness; estimates SHALL NOT replace broker facts or ledger postings.
+
+See [docs/quant](../quant/README.md). Each requirement maps to owner, API/event/schema, tests and evidence.

@@ -132,3 +132,17 @@ Each NFR must link to a named implementation owner, exact test(s), CI run, artif
 | REQ-BE-017–019 | I, IV, VI | telemetry, Black Box, backup platform, recovery controller | trace context, audit checkpoint, restore manifest | redaction, correlation, restore drill, event replay dedupe, broker reconciliation |
 
 Every requirement maps to named owner, implementation PR, exact tests, CI run and operational evidence. No proposed contract is evidence of deployment.
+
+
+## Trading and quantitative requirement traceability
+
+| Requirement | Domain | Owning components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-QUANT-001–005 | II, III, V, VI | Strategy SDK, Runtime, Signal Pipeline, Intent Gateway | SDK interfaces, FeatureSnapshot, TradeIntent, artifact digest | deterministic vectors, sandbox/resource tests, schema/expiry/scope, no-lookahead and lineage |
+| REQ-QUANT-006–008 | IV, V, VI | OMS, EMS, Broker Adapter, Reconciler | Order aggregate, AuthorizationEnvelope, DispatchAttempt, BrokerExecutionReport | state machine, idempotency, ambiguous submit, cancel race, capability/no-blind-retry |
+| REQ-QUANT-009–010 | IV, V, VI | Position Projector, Reconciler, Protection Planner | PositionSnapshot, Execution, ProtectionState | partial close, external activity, flat confirmation, requested-vs-confirmed protection |
+| REQ-QUANT-011–014 | I, III, V | Risk Authority, Allocation Service, ITM | RiskDecision, RiskReservation, CapitalBudget, ManagementProposal | concurrent budget invariant, stale fail-closed, conservative rounding, proposal expiry |
+| REQ-QUANT-015–017 | II, III, V, VII | Backtest Engine, Simulator, Validation Pipeline | DatasetManifest, ExperimentRun, FidelityProfile, ValidationPlan | deterministic rerun, leakage/survivorship, cost stress, isolation, walk-forward |
+| REQ-QUANT-018–019 | IV, V, VII | Portfolio Accounting, Attribution, Execution Analytics | LedgerSnapshot, AttributionReport, ExecutionObservation | ledger tie-out, cash-flow/FX, cost double-count, timestamp quality, metric vectors |
+
+The 15 documents under docs/quant are normative design specifications, not proof of implementation. Acceptance requires exact commit, CI, fixtures and environment evidence.
