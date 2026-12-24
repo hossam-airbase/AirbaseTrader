@@ -1,7 +1,7 @@
 # Capital.com Capability Verification Matrix
 
 **Document ID:** AIR-BROKER-CAP-001  
-**Version:** 1.2.0-detailed-design  
+**Version:** 1.3.0-detailed-design  
 **Status:** Mixed official-documentation verification and DEMO-required capability checklist  
 **Owner:** Broker Integration / Execution Engineering  
 **Last reviewed:** 2026-12-24  
@@ -23,7 +23,8 @@ A generic adapter interface or old code sample is not proof of broker support. V
 | Streaming | subscribe, heartbeat, gap/reconnect | protocol and disconnect tests | VERIFY_AGAINST_BROKER_SPEC |
 | Order types | market/limit/stop and TIF mapping | exact support by instrument/account | VERIFY_AGAINST_BROKER_SPEC |
 | Stops/limits | attach/modify/remove protection | distance, freeze and amendment rules | VERIFY_AGAINST_BROKER_SPEC |
-| Close/reduce | GET/DELETE /positions/{dealId}; exact partial/full-close and hedge isolation | Official route documented; behavior, quantity units and partial-close semantics require DEMO evidence | OFFICIAL_ROUTE_VERIFIED / DEMO_REQUIRED |
+| Full close | DELETE /positions/{dealId}; dealReference confirmation | Official full-close route documented; DEMO confirmation/reconciliation test pending | OFFICIAL_ROUTE_VERIFIED / DEMO_REQUIRED |
+| Partial close | Partial quantity reduction | No partial-size field is documented for DELETE /positions/{dealId}; no quantity update in PUT /positions/{dealId} | NOT_SUPPORTED_BY_DOCUMENTED_API / DO_NOT_ASSUME |
 | Confirmation | GET /confirms/{dealReference}; affectedDeals fan-out | Official API documentation verified 2026-12-24; multi-deal DEMO fixture pending | OFFICIAL_SPEC_VERIFIED / DEMO_REQUIRED |
 | Execution reports | partial fills, price, fees, timestamps | stream/history consistency | VERIFY_AGAINST_BROKER_SPEC |
 | Cancel/replace | cancellation and race behavior | DEMO cancel/fill race | VERIFY_AGAINST_BROKER_SPEC |
@@ -55,11 +56,12 @@ No execution approval until required capabilities are evidenced for the actual s
 |---|---|---|
 | Read-only API keys | No read-only API-key privilege class is documented; API keys permit trading. | Read-only discovery is an Airbase method/path allowlist. Negative tests must prove mutation routes send zero network requests. |
 | Account mode | `GET /accounts/preferences` returns `hedgingMode`; `PUT /accounts/preferences` can change it. | Read mode only. Airbase MUST NOT mutate preferences, leverage or hedging mode. DEMO/LIVE values must be read from each selected account independently. |
-| Position identity | `GET /positions/{dealId}` and `DELETE /positions/{dealId}` use permanent deal ID for a confirmed trade. | Preserve broker dealId as position reference; test independent hedges and partial close on DEMO. |
+| Position identity | `GET /positions/{dealId}` and `DELETE /positions/{dealId}` use permanent deal ID for a confirmed trade; POST/PUT/DELETE responses require dealReference confirmation. | Preserve broker dealId as position reference; test independent hedges and close confirmation on DEMO. Partial close is not documented and must not be assumed. |
 | Opening confirmation | `POST /positions` returns dealReference; `GET /confirms/{dealReference}` returns status and affectedDeals, which may contain several opened position IDs. | Persist parent-intent to every affected deal ID; no single-position assumption. |
-| Protection constraints | Guaranteed stop and trailing stop have documented mutual exclusions; guaranteed stop cannot be used when hedgingMode is true; real-stock stop/take-profit support is limited. | Capability is instrument/account scoped; CFD assumptions cannot be generalized to all instruments. |
+| Protection constraints | PUT /positions/{dealId} amends protection only; guaranteed stop and trailing stop have documented mutual exclusions; guaranteed stop cannot be used when hedgingMode is true; real-stock stop/take-profit support is limited. | Capability is instrument/account scoped; CFD assumptions cannot be generalized to all instruments. |
 | Rate/stream quotas | Official per-endpoint request rate, auth/POST quotas, 5-minute WebSocket idle close, 40 market-data and 40 OHLC instruments per connection, 4500 slow-consumer and 1008 session-revoked close codes. | Configure headroom; test reconnect/backfill and quotas in DEMO. Do not apply POST quotas to DELETE routes without documentation. |
 
 **Source:** [Capital.com Public API](https://open-api.capital.com/), current documentation/changelog observed 2026-12-24. This verifies documentation facts, not behavior of the operator's actual accounts or instruments.
 
 | 1.2.0-detailed-design | 2026-12-24 | Adds official-doc verified session/account-mode/position identity/confirmation/quota facts while preserving DEMO test gates. |
+| 1.3.0-detailed-design | 2026-12-24 | Distinguishes full close from protection amendment and records that partial close is not documented by the current API route set. |
