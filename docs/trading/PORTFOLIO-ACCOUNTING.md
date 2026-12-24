@@ -6,8 +6,6 @@
 **Owner:** Portfolio Accounting / Quantitative Engineering  
 **Last reviewed:** 2026-12-24
 
-**Status:** Proposed financial-domain specification; broker field semantics and accounting policy require independent review.
-
 ## 1. Authority
 
 The broker is authoritative for broker-side cash, equity, margin, orders, executions and positions to the extent verified reports support them. Airbase maintains an auditable internal ledger and projections; it must not silently replace broker facts. Every displayed value identifies source, currency, as-of time and freshness.
