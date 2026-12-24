@@ -61,7 +61,7 @@ No exactly-once claim is made across the broker boundary.
 
 ## 6. Position synchronization
 
-Position identity MUST preserve broker `dealId`/position references, canonical account/environment/instrument and parent `dealReference` lineage. Official API documentation exposes `GET /positions/{dealId}`, `DELETE /positions/{dealId}` and `GET /confirms/{dealReference}` with `affectedDeals`; the adapter MUST persist all affected deal IDs and MUST NOT assume one submit maps to one position. Reconciliation compares:
+Position identity MUST preserve broker `dealId`/position references, canonical account/environment/instrument and parent `dealReference` lineage. Official API documentation exposes `GET /positions/{dealId}`, `PUT /positions/{dealId}` (protection amendment), `DELETE /positions/{dealId}` (full close) and `GET /confirms/{dealReference}` with `affectedDeals`; the adapter MUST persist all affected deal IDs and MUST NOT assume one opening submit maps to one position. The DELETE route documents no partial-size parameter; Capital.com partial close is therefore NOT_SUPPORTED_BY_DOCUMENTED_API until the broker provides an explicit supported route and controlled DEMO evidence. Reconciliation compares:
 - open positions and quantities;
 - working orders and remaining quantity;
 - executions/affected deals;
