@@ -1,6 +1,10 @@
 # Capital.com Error Handling, Rate Limits and Connection Recovery
 
-**Document ID:** AIRBASE-BRK-OPS-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-BRK-OPS-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed; current official rate-limit snapshot verified; runtime throttle/DEMO tests pending  
+**Owner:** Broker Integration / Reliability Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Error taxonomy
 
@@ -41,7 +45,7 @@ The current official documentation describes:
 - market/watchlist/client-sentiment bulk parameters have documented 50-item limits;
 - WebSocket market-data and OHLC subscriptions each allow 40 instruments per connection.
 
-These values are documentation snapshots only. Verify live quotas and error semantics before setting production throttles.
+Source status as of 2026-12-24: the official Capital.com Public API page confirms the endpoint-level 10 requests/second limit, session/encryption-key quotas, 1,000/hour limits for POST /positions and POST /workingorders (separate DEMO/LIVE), and the WebSocket limits/close codes. The 1,000/hour POST limits MUST NOT be assumed to cover DELETE /positions or other endpoints unless separately documented. These values are documentation snapshots only. Verify live quotas and error semantics before setting production throttles.
 
 ## 4. Throttler design
 
@@ -88,3 +92,10 @@ Logs must redact tokens, API keys, passwords, full account identifiers and sensi
 ## 8. Fault-injection acceptance
 
 Kill network before/after request write; inject delayed 429/401/5xx; expire session during streaming; revoke session; close socket 4500/1008; reorder/duplicate stream messages; exhaust queue; restart adapter with in-flight command; make reconciliation endpoint unavailable; and restore with external/manual broker activity. Prove no duplicate order and no false fill/flat state.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Records official quota confirmation and explicitly limits the 1,000/hour quota scope to documented POST endpoints. |
