@@ -1,8 +1,10 @@
 # Intelligent Event-Driven Notification and Audio Alert Specification
 
 **Document ID:** AIRBASE-OPS-NOTIFY-001  
-**Version:** 1.1.0-proposed  
-**Status:** Proposed engineering baseline
+**Version:** 1.2.0-proposed  
+**Status:** Proposed engineering baseline  
+**Owner:** Notifications / Product Experience  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose
 
@@ -40,7 +42,7 @@ Provide distinct accessible sound patterns for:
 - buy/sell signal generated;
 - order submitted, broker acknowledged/rejected;
 - buy/sell fill confirmed;
-- position opened/closed after reconciliation;
+- position opened, modified, partially closed and closed after broker confirmation/reconciliation; protection state and reconciliation-required alerts remain distinct;
 - profitable/loss-making trade closed after accounting finalization;
 - unrealized P&L milestone (explicitly provisional);
 - profit protection activated;
@@ -130,3 +132,14 @@ The companion documents expand REQ-NOT-001–026. In any conflict, source-domain
 ## 15. Reference-engine evidence
 
 The pinned component review is maintained in [Notification Reference-Engine Component Review](../research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md). It records source revisions, concrete implementation/test paths, license screening, fit, operational risks and explicit non-adoption decisions. No upstream test execution, SBOM or vulnerability scan is claimed by that review.
+
+
+## 12. Canonical position source events
+
+Position/audio semantics consume AIR-EVT-POS-001..008 from EVENT-CONTRACTS. A sound ID is a presentation asset identifier, not a source event type. A close sound is permitted only for AIR-EVT-POS-005 (`position.closed`) after broker-confirmed zero quantity and current reconciliation. AIR-EVT-POS-006/007/008 must remain distinguishable from closure. Replayed events are silent by default and cannot sound as current live events.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-24 | Aligns notification/audio semantics with canonical position fact events and confirmed-close requirements. |
