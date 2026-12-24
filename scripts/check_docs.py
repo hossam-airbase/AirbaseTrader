@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free repository documentation integrity and semantic governance checks.
 
-This static validator reports compatibility automation as pending until approved
+This static validator reports payload-level compatibility as pending until approved
 machine-readable OpenAPI/JSON Schema baselines exist. It never claims a proposed
 human-readable contract is implemented or runtime-verified.
 """
@@ -33,8 +33,7 @@ REQUIRED = [
     "docs/ai/AI-GOVERNANCE.md", "docs/security/THREAT-MODEL.md",
     "docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md",
     "docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md",
-    "docs/roadmap/ROADMAP.md",
-    "scripts/check_contract_compatibility.py",
+    "docs/roadmap/ROADMAP.md", "scripts/check_contract_compatibility.py",
 ]
 CONTROLLED_METADATA = [
     "docs/engineering/DOCUMENTATION-GOVERNANCE.md",
@@ -69,9 +68,9 @@ for md in ROOT.rglob("*.md"):
         target = target.strip().split()[0].strip("<>")
         if not target or target.startswith(("https://", "http://", "mailto:", "#")):
             continue
-        path = target.split("#", 1)[0]
-        if path:
-            resolved = (md.parent / path).resolve()
+        path_part = target.split("#", 1)[0]
+        if path_part:
+            resolved = (md.parent / path_part).resolve()
             if not resolved.exists():
                 errors.append(f"{md.relative_to(ROOT)}: broken local link: {target}")
 
@@ -81,8 +80,7 @@ for rel in CONTROLLED_METADATA:
     path = ROOT / rel
     if not path.is_file():
         continue
-    header = "
-".join(path.read_text(encoding="utf-8").splitlines()[:20])
+    header = "\n".join(path.read_text(encoding="utf-8").splitlines()[:20])
     values = {}
     for field in REQUIRED_METADATA:
         match = re.search(rf"\*\*{re.escape(field)}:\*\*\s*(.+)", header)
@@ -230,20 +228,16 @@ if migration_root.exists():
 else:
     notices.append("Migration ordering check pending: canonical database/migrations/postgresql/ root is not yet implemented")
 
-# Compatibility comparisons require an approved machine-readable baseline.
+# Payload-level compatibility requires machine-readable schema baselines.
 if not (ROOT / "contracts/openapi/openapi.yaml").is_file():
     notices.append("API payload-level compatibility pending: approved OpenAPI baseline is not present; route-level compatibility is checked by check_contract_compatibility.py")
 if not (ROOT / "contracts/events").is_dir():
     notices.append("Event payload compatibility check pending: machine-readable event schemas are not present")
 
 if errors:
-    print("
-".join(errors))
+    print("\n".join(errors))
     if notices:
-        print("
-Governance checks pending:
-- " + "
-- ".join(notices))
+        print("\nGovernance checks pending:\n- " + "\n- ".join(notices))
     sys.exit(1)
 
 print(
