@@ -234,7 +234,7 @@ The initial static enforcement is introduced in `scripts/check_docs.py` and `scr
 - Controlled metadata fields and unique controlled document IDs.
 - Unique requirement definitions at their source documents.
 - Unique event contract IDs/types and event schema SemVer format.
-- Unique service catalogue names and public REST method/path pairs.
+- Unique canonical lowercase kebab-case service IDs and public REST method/path pairs.
 - PR-base compatibility checks for public API route changes, event type/schema versions and logical database entity changes, enforcing SemVer major/minor rules.
 - Canonical OMS/EMS state-machine references and required state/event identifiers.
 - Canonical schema entity presence and explicit derivative/non-deployable backend DDL.
