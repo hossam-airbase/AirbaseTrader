@@ -2,7 +2,7 @@
 
 **File:** agent.md  
 **Version:** 1.0.0  
-**Status:** Proposed repository-wide AI engineering instruction  
+**Status:** Approved repository-wide AI and engineering contributor contract  
 **Applies to:** AI coding agents, architecture agents, quant/research agents, UI agents, test agents, DevOps agents, security agents and human contributors using AI assistance  
 **Authority:** Approved Airbase Trader Pro requirements and architecture baseline; accepted ADRs; versioned domain/API/event contracts  
 **Repository:** hossam-airbase/AirbaseTrader

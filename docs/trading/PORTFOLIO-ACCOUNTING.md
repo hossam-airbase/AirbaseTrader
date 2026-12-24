@@ -1,0 +1,52 @@
+# Portfolio Accounting, Valuation and Reconciliation
+
+**Status:** Proposed financial-domain specification; broker field semantics and accounting policy require independent review.
+
+## 1. Authority
+
+The broker is authoritative for broker-side cash, equity, margin, orders, executions and positions to the extent verified reports support them. Airbase maintains an auditable internal ledger and projections; it must not silently replace broker facts. Every displayed value identifies source, currency, as-of time and freshness.
+
+## 2. Separate ledgers and projections
+
+- Execution ledger: broker-confirmed fills, corrections, fees and references.
+- Cash/financing ledger: deposits, withdrawals, adjustments, financing, dividends, taxes and charges where reported.
+- Position projection: quantity, direction, average entry, realized/unrealized P&L estimate, protection and broker snapshot.
+- Risk ledger: authorization, reservations, consumption, release and policy version.
+- Valuation snapshot: prices, FX rates, instrument metadata, calculation version and timestamp.
+- Audit ledger: immutable evidence and correction events.
+
+Do not collapse these into one mutable balance field.
+
+## 3. Financial event fields
+
+Each event includes internal ID, broker/account/environment reference, instrument, event type, signed amount/currency, quantity/price units, broker event or execution ID, broker event time, receive/effective time, source payload reference, adapter version, correction reference and correlation ID.
+
+Deduplicate by broker identity plus account/environment where stable IDs exist. If stable IDs are absent, use a documented composite fingerprint with collision handling; never silently discard ambiguous events.
+
+## 4. Valuation
+
+For a simple linear contract, candidate gross P&L is signed quantity × price movement × contract multiplier × quote-to-account FX. This is not universal. Long/short sign, contract currency, multiplier, point value, inverse/quanto payoff, broker spread convention, financing and fee treatment must be defined per verified instrument.
+
+Every valuation records instrument metadata revision, side/quantity, mark source and bid/ask/last convention, price/FX timestamps and freshness, payoff model version, cost inputs, account currency, rounding policy, calculation version and uncertainty. Unknown charges are disclosed, not silently treated as zero.
+
+## 5. Risk reservation versus broker margin
+
+Maintain separate values for approved risk budget, active Airbase reservation, estimated exposure, broker-reported margin used/free, pending order exposure, broker-confirmed position exposure and stressed exposure. Reservation is not broker margin.
+
+Reservation consumption/release is deterministic, transactional and idempotent. Partial fills convert corresponding reserved amount to consumed exposure under policy; residual reservation remains while unfilled order outcome is unresolved. Timeout alone never releases capacity.
+
+## 6. Reconciliation
+
+Compare account snapshot, working orders, transactions, executions, positions, cash and margin where available. Store query window, cursor/page coverage, source timestamps, adapter/spec version, completeness flags, internal snapshot version, discrepancies and operator disposition.
+
+Outcomes include MATCHED, INTERNAL_MISSING, BROKER_MISSING, QUANTITY_MISMATCH, PRICE_MISMATCH, CASH_MISMATCH, DUPLICATE, STALE_SOURCE, INCOMPLETE_WINDOW, UNKNOWN and MANUAL_REVIEW.
+
+Missing position data is not proof of flatness. Authoritative flat state requires a complete broker response for the correct account/instrument/time horizon with no unresolved stream/history gap. Unresolved financial discrepancy blocks new exposure for affected scope.
+
+## 7. Corrections and audit
+
+Never rewrite historical fill, fee, balance or position events. Append correction/reversal events referencing original record and broker evidence. Preserve original and corrected calculations, model versions and approvals. Rebuild projections from ordered events and compare with broker snapshots.
+
+## 8. Golden fixtures
+
+Test long/short linear positions, partial/multiple fills, fees, financing, FX conversion, currency rounding, stale FX, broker adjustments, duplicate events, corrected fills, partial close, overnight holding, market gaps, incomplete history and reconciliation mismatch. Expected values require independent review and verified contract metadata.
