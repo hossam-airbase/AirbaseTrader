@@ -41,6 +41,8 @@ Use stable IDs:
 
 Do not renumber IDs after they are cited by code/tests/ADRs. Deprecated requirements retain a tombstone and superseding ID.
 
+The AIR-domain identifiers are a supplementary grouping scheme, not replacements for the canonical `REQ-*` identifiers in `docs/requirements/SRS.md` and `docs/governance/TRACEABILITY.md`. Every AIR ID cited by code, tests or ADRs must have an explicit mapping to one or more canonical REQ IDs. New workstation and deployment requirements use `REQ-UX-*` and `REQ-DEP-*` directly.
+
 ## 5. Minimum cross-domain invariants
 
 - `AIR-X-001`: No exposure increase without central risk authorization and atomic reservation.
@@ -67,3 +69,21 @@ Review this matrix at every architecture-changing PR, epic boundary, broker capa
 | REQ-DEP-001–010 | IV, V, VI | Broker adapter, OMS/EMS, Risk Authority, release controller | Broker wire/canonical schemas, state machines, activation record | contract, paper, DEMO, reconciliation, fault-injection, environment-isolation and release dossier evidence |
 
 These requirement IDs are defined in the SRS addendum and must be retained when implementation issues and tests are created.
+
+
+## 7. Canonical requirement crosswalk
+
+| AIR grouping | Canonical SRS requirement groups |
+|---|---|
+| AIR-I-### | REQ-CMD-*, REQ-FLT-004, REQ-UX-* |
+| AIR-II-### | REQ-MKT-* |
+| AIR-III-### | REQ-FLT-* |
+| AIR-IV-### | REQ-EXE-*, REQ-DEP-* |
+| AIR-V-### | REQ-RSK-*, REQ-ITM-* |
+| AIR-VI-### | REQ-GOV-003, REQ-GOV-006, REQ-GOV-007, REQ-DEP-* |
+| AIR-VII-### | REQ-AUD-*, REQ-AI-*, REQ-UX-* |
+| AIR-X-001–010 | REQ-GOV-001–008, REQ-RSK-*, REQ-EXE-* |
+| AIR-ITME-### | REQ-ITM-* |
+| AIR-OPS-### | REQ-DEP-*, REQ-GOV-*, release-gate requirements |
+
+Where an AIR ID covers multiple REQ IDs, implementation traceability must identify the specific REQ IDs relevant to that code/test. No new AIR identifier may be treated as an independent unlinked requirement.
