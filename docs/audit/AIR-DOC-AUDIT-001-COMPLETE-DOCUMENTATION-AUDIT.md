@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.3.0-audit-in-progress  
+**Version:** 0.4.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -224,6 +224,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.1.0-audit-baseline | 2026-12-24 | Captured complete recursive baseline inventory, provisional canonical map and verified initial discrepancies. |
 | 0.2.0-audit-in-progress | 2026-12-24 | Recorded new audit deliverables, source-level review expansion and updated discrepancy disposition. |
 | 0.3.0-audit-in-progress | 2026-12-24 | Recorded risk-bypass/inferred-fill compatibility deviations and CI evidence for the expanded compatibility matrix. |
+| 0.4.0-audit-in-progress | 2026-12-24 | Added DOC-008 and registered the netting/hedging position lifecycle specification and D0 roadmap gate. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -237,10 +238,11 @@ The baseline inventory above remains immutable evidence for commit `db7b5db9ba97
 | `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | Normative compatibility mapping and differential test requirements | Proposed; no subsystem yet certified compatible |
 | `docs/data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md` | Integrated relational model and ledger semantics | Proposed; schema/accounting owner reconciliation pending |
 | `docs/quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md` | Engine conformance and test acceptance criteria | Proposed; tests not implemented/executed |
+| `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md` | Canonical position lifecycle, netting/hedging and protection state machines | Proposed; broker mode and event/schema mappings pending |
 
-Updated in place: `docs/README.md`, `docs/architecture/ADRs.md`, and `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md`. The historical NautilusTrader review now points to the pinned source report and compatibility specification.
+Updated in place: `docs/README.md`, `docs/architecture/ADRs.md`, `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md`, `docs/engine/ENGINE-ARCHITECTURE.md`, `docs/architecture/C4.md`, `docs/architecture/TECHNOLOGY.md`, `docs/architecture/ADRs.md`, `docs/data/SCHEMA-SPECIFICATION.md`, OMS/EMS and portfolio accounting references, `docs/trading/POSITION-MANAGEMENT-ITME-SPEC.md`, and `docs/roadmap/ROADMAP.md`. The historical NautilusTrader review now points to the pinned source report and compatibility specification.
 
-The post-change Markdown count is expected to be 141 if no concurrent repository changes occurred; verify against the final branch tree before reporting the final count.
+The post-change Markdown count is expected to be 142 if no concurrent repository changes occurred; verify against the final branch tree before reporting the final count.
 
 ## 10. Updated discrepancy status
 
