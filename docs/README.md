@@ -5,9 +5,11 @@
 | Area | Document | Authority |
 |---|---|---|
 | Product | [Product charter](product/PRODUCT-CHARTER.md) | Vision, principles, claims policy and scope |
-| Requirements | [SRS](requirements/SRS.md) | Scope, functional and quality requirements |
+| Requirements | [SRS](requirements/SRS.md) | System scope and baseline requirements |
+| Requirements | [Engine requirements supplement](requirements/ENGINE-REQUIREMENTS.md) | Rust core, parity, data catalog and assurance requirements |
 | Architecture | [SAD](architecture/SAD.md) | System boundaries and architecture |
-| Architecture | [C4](architecture/C4.md) | Context, containers, sequences and deployment |
+| Architecture | [C4](architecture/C4.md) | Context, containers, modes, sequences and deployment |
+| Architecture | [Repository structure](architecture/REPOSITORY-STRUCTURE.md) | Target monorepo and package dependency rules |
 | Architecture | [Component specifications](architecture/COMPONENT-SPECS.md) | Ownership, dependency rules and responsibilities |
 | Domain model | [Domain model](architecture/DOMAIN-MODEL.md) | Bounded contexts and ownership |
 | Decisions | [ADRs](architecture/ADRs.md) | Decision rationale and consequences |
