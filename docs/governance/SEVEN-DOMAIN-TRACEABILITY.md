@@ -175,3 +175,20 @@ The AI package under docs/ai is normative. Model/agent approval does not grant t
 | REQ-BRK-014–016 | I, IV, V, VI, VII | CI, security, release controller, operator authorization | TestDossier, SBOM, LiveActivationRecord, AccountPreservationEvidence | full test pyramid, independent approvals, no account-lifecycle API, emergency drill preserving account and positions |
 
 Every requirement must map to an implementation PR, exact test, CI run, broker spec revision and evidence artifact. A documentation-derived endpoint table is not proof of runtime compatibility.
+
+
+## Frontend and UX requirement traceability
+
+| Requirement | Domains | Components | Contract/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-UX-001–003 | I, IV, V, VI | App Shell, Account Boundary projections, Risk/OMS read models | EnvironmentRail, DataState, ProvenanceViewModel | always-visible status, source/time, unknown/stale and broker-vs-internal tests |
+| REQ-UX-004–005 | I, IV, V, VI | Command Client, BFF, IAM, Risk, OMS/EMS | CommandEnvelope, PayloadDigest, CommandStatus | idempotency, approval invalidation, timeout unknown, ack/fill/position separation |
+| REQ-UX-006, 008 | I, VI | Workspace Service, Cache/Stream Manager | WorkspaceSchema, ScopedCacheKey | import fuzzing, privilege-field rejection, cross-environment cache isolation |
+| REQ-UX-007, 017 | I, VI | BFF, IAM, CSP/session layer, Audit | API contracts, AccessDecision, OperatorActionEvent | IDOR, CSRF/XSS, secret scans, cross-account authorization and audit redaction |
+| REQ-UX-009 | II, IV, VI | Event Gateway, Stream Client, Query Snapshot API | StreamEnvelope, SequenceCursor, ReplayRequest | duplicate/out-of-order/gap/reconnect/replay and bounded backpressure tests |
+| REQ-UX-010–012 | I, VI | Design System, Token Registry, Responsive Shell | TokenSchema, AccessibilityReport, VisualSnapshots | WCAG 2.2 AA audit, keyboard/screen reader, contrast, zoom and visual regression |
+| REQ-UX-013–014 | I, II, IV, V, VI | Screen modules, generated clients, Decimal formatter | ScreenContract, DecimalString, Currency/Unit | route-state matrix, schema compatibility, decimal precision and localization tests |
+| REQ-UX-015–016 | I, III, IV, V, VI | Risk Console, AI Console, Suspension Workflow | SuspensionCommand, AIRecommendationView | no account lifecycle call, position visibility continuity, AI non-authority tests |
+| REQ-UX-018 | I, VI, VII | Frontend Platform, Observability, Error Boundaries | PerformanceBudget, FrontendTelemetry | named workload benchmarks, panel fault isolation and alert visibility tests |
+
+Requirements map to the frontend package under docs/frontend. Screen completion requires exact implementation PR, API/event schema version, accessibility and security evidence, E2E run and source commit.
