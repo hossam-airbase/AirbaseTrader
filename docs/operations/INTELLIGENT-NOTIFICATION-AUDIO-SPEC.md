@@ -1,7 +1,7 @@
 # Intelligent Event-Driven Notification and Audio Alert Specification
 
 **Document ID:** AIRBASE-OPS-NOTIFY-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed engineering baseline
 
 ## 1. Purpose
