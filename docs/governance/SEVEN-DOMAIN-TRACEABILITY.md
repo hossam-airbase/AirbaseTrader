@@ -223,3 +223,17 @@ Every requirement maps to an owning component, API/event schema, automated test 
 | ENG-020 | I, III–VII | Account boundary, broker adapter, release and operations | AccountPreservationInvariant, SuspensionCommand, RecoveryEvidence | static/API surface scan and fault-injected emergency/rollback tests proving account existence/configuration preserved |
 
 Each ENG requirement must link to its owning implementation PR, exact test identifiers, CI run and retained evidence. A technology evaluation or reference-engine source inspection alone does not satisfy implementation traceability.
+
+
+## Performance and reliability traceability
+
+| Requirement group | Domains | Components / owners | Contracts and evidence | Minimum verification |
+|---|---|---|---|---|
+| PERF-001–004 | II, IV, V, VI, VII | Market-data adapter, event kernel, signal/strategy runtime, Risk Authority, OMS/EMS, broker adapter, reconciliation, frontend | LatencyBoundary, StageSpan, SLI/SLODefinition, WorkloadManifest | monotonic clock tests, boundary/correlation tests, stage histograms and SLO denominator validation |
+| PERF-005–008 | I, II, IV, VI, VII | Performance engineering, benchmark harness, event transport, service owners | BenchmarkManifest, BenchmarkReport, CapacityModel | reproducible baseline/3×/degraded profiles, load-generator validation, no critical event loss |
+| PERF-009–011 | I, II, IV, V, VI | Queue owners, scheduler, worker sandbox, OMS/EMS, reconciliation | QueuePolicy, AdmissionDecision, WorkerQuota | saturation, backpressure, fairness, starvation and worker isolation tests |
+| PERF-012–014 | I, IV, V, VI | IAM, Risk Authority, reservation store, OMS/EMS, broker adapter | AuthorizationEnvelope, RiskReservation, DispatchRecord, BrokerCapabilityRecord | concurrency/expiry tests, dispatch-boundary validation, broker quota/timeout/unknown-outcome tests |
+| PERF-015–018 | II, IV, V, VI, VII | Reconciliation, event store, Black Box, SRE | ProjectionWatermark, ReconciliationReport, ReplayManifest, AvailabilitySLI | stream-gap recovery, crash/replay, safe-trading availability and evidence reconstruction |
+| PERF-019–023 | I, II, VI, VII | Frontend, observability, architecture governance, release engineering | UIInteractionSpan, DegradationPolicy, PerformanceADR, AccountPreservationInvariant | UI stale-state tests, dependency fault injection, before/after benchmark review, no-HFT-claim review and account-preservation tests |
+
+Every performance report links to the exact code/artifact SHA, workload and dataset digest, environment, raw histograms, test IDs, owner/reviewer and ADR. A target without a reproducible workload and retained evidence is not an accepted SLO.

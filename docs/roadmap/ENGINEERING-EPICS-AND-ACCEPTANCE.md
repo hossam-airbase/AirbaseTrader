@@ -255,3 +255,13 @@ E19 is decomposed by the notification companion specifications under docs/operat
 **Depends on:** E0, E1–E4, E12, E18, E20–E27 as applicable. E28 is a cross-cutting implementation and release gate; it does not itself authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
 
 **E28 implementation clarification:** Treat languages, frameworks, databases, caches, brokers, analytics stores and protocol technologies listed in the standards as candidates only. Each adoption must compare a simpler alternative and produce a reproducible workload dossier, security/license review, operating-cost assessment and ADR. No distributed service, Kafka-compatible cluster, Redis tier, ClickHouse deployment, C++ component or additional runtime is introduced solely because it is listed as an option.
+
+
+### E29 — Performance, Latency, Throughput and Reliability Engineering
+
+**Domains:** II, IV, V, VI, VII (cross-cutting)  
+**Deliverables:** stage-level latency contracts; SLI/SLO registry; versioned workload profiles; reproducible benchmark harness and reports; queue/backpressure/resource policies; broker capability timing matrix; controlled-degradation and recovery tests; performance dashboards and regression gates; component-level performance research across NautilusTrader, LEAN, Freqtrade and Hummingbot.  
+**Acceptance:** PERF-001–023 trace to owners, tests and retained evidence; internal and broker latency are reported separately; provisional targets are benchmarked on baseline, 3× burst and degraded workloads; critical events are durable and replayable; risk/OMS invariants hold under load; queue and worker resources are bounded; broker objectives are capability-verified; position reconciliation and safe-trading availability are observable; no HFT/ultra-low-latency guarantee is claimed without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved in all test, failover and rollback paths.  
+**Depends on:** E0, E1–E8, E12, E18–E20, E21–E29 as applicable, including production engineering standards E28. E29 does not authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
+
+**E29 implementation clarification:** NFR-LAT-001/002 remain the initial risk/order internal budgets. PERF-SLO values are provisional stage budgets; percentiles are not additive. Broker round-trip, execution confirmation and market fill are external/capability-dependent and cannot be represented as Airbase internal latency.
