@@ -1,7 +1,7 @@
 # Agent Communication Contracts
 
 **Document ID:** AIRBASE-AI-MSG-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Version:** 1.1.0-proposed  
 **Status:** Normative messaging contract  
 **Owner:** AI Platform / Messaging Engineering  
@@ -63,3 +63,10 @@ Retry only transient infrastructure failures with bounded exponential backoff an
 ## 8. Acceptance tests
 
 Duplicate delivery; replay; out-of-order sequence; expired grant; wrong environment; spoofed producer; schema downgrade; oversized payload; poison message; cancellation propagation; dead-letter access control; and replay-without-side-effects.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns agent messages with canonical position IDs, aggregate versions and source watermarks; proposal messages remain non-authoritative. |
