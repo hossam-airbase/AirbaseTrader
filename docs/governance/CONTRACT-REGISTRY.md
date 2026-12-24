@@ -3,7 +3,9 @@
 **Document ID:** AIRBASE-GOV-REG-001  
 **Version:** 1.1.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
-**Owner:** Engineering Governance with domain contract owners
+**Owner:** Engineering Governance with domain contract owners  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
 
 ## 1. Purpose
 
