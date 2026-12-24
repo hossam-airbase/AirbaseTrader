@@ -1,5 +1,11 @@
 # Operations, Monitoring and Incident Runbooks
 
+**Document ID:** AIRBASE-OPS-RUNBOOK-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed procedures; release-specific commands, thresholds and owners must be bound before operational use  
+**Owner:** Site Reliability Engineering / Operations  
+**Last reviewed:** 2026-12-24
+
 **Status:** Proposed procedures. Commands, thresholds and owners must be bound to the deployed release before operational use.
 
 ## 1. Service operating contract
