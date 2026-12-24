@@ -152,3 +152,44 @@ Allowed statuses: NOT ASSESSED, INVESTIGATE, PARTIAL, INCOMPATIBLE, COMPATIBLE, 
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-proposed | 2026-12-25 | Established pinned compatibility target, matrix, semantic mapping and conformance gates; all subsystem compatibility claims remain unverified. |
+
+
+## 11. Pinned-source clarifications that constrain compatibility
+
+The following details are source-verified at the pinned NautilusTrader revision and are normative constraints on the Airbase mapping:
+
+1. **MessageBus routing is not interchangeable.** Typed and Any-based routing use separate internal paths. A publisher/subscriber mismatch can silently lose messages. Airbase must detect mismatched route registration and test it explicitly; cross-process durability remains an outbox/inbox responsibility.
+2. **Live queue capacity does not bound all pending work.** The Python live engines use bounded asyncio queues, but when full the shared enqueuer creates pending asynchronous `put` tasks. Airbase must budget queue contents plus pending producers/tasks and define shutdown drain/cancellation semantics.
+3. **Fail-stop behavior is explicit.** Live RiskEngine and ExecutionEngine queue handlers either request graceful system shutdown or terminate the process immediately on configured exception behavior. Airbase must make its supervisor/recovery policy explicit and must not equate process exit with safe broker-state recovery.
+4. **Replay is not live restart.** Nautilus event-store replay restores cache state and opens a child inspection run while skipping engine/client/trader startup and live reconciliation. Airbase live startup must independently reconcile broker orders, executions, positions, account and protection before authorizing exposure.
+5. **ExecutionEngine spans multiple Airbase ownership domains.** Nautilus execution orchestration handles order commands/events, execution reports, positions and reconciliation. Airbase deliberately splits OMS, EMS, Position Management and Reconciliation; compatibility must preserve Airbase ownership rather than clone the Nautilus boundary.
+6. **Reconciliation may infer missing events.** Nautilus can synthesize inferred fill/order events from reports and local state. Airbase must classify inferred reconstruction separately from immutable raw broker facts and must never present inferred data as a broker-originated confirmation.
+7. **Strategy OrderApi is not Airbase Strategy SDK parity.** Nautilus strategy APIs can construct order objects and expose execution-oriented order methods. Airbase strategy and AI workers remain intent-only; any conversion to Nautilus-style order objects must occur behind Risk Authority and OMS/EMS.
+8. **Price/Quantity conversions have explicit rounding paths.** The source documents banker's rounding for Decimal conversion and also provides floating-point constructors. Airbase broker-wire financial inputs must avoid lossy float round trips and must bind precision/increment/rounding policy to versioned instrument metadata.
+9. **Portfolio and cache are projections.** Nautilus cache and Portfolio expose useful query, margin, balance, PnL and position state. They do not replace Airbase's immutable financial postings, external broker fact store or durable risk reservation records.
+10. **Performance numbers are not independently verified here.** MessageBus source comments include upstream benchmark comparisons; this review inspected the comments but did not run the benchmark suite. No performance claim is accepted as Airbase evidence.
+
+## 12. Airbase differential conformance additions
+
+The following tests are required before any relevant matrix row can move from PARTIAL/INVESTIGATE to COMPATIBLE:
+
+| Test ID | Scenario | Required assertion |
+|---|---|---|
+| NT-COMP-001 | Typed publisher with Any subscriber and inverse | Mismatch rejected or detected; no silent event loss |
+| NT-COMP-002 | Saturated live queue with sustained producer pressure | Total pending work remains within Airbase memory/deadline budget; critical facts are durably retained |
+| NT-COMP-003 | Queue worker exception | Airbase supervisor transitions to declared degraded/fail-stop state; new exposure is blocked and broker reconciliation remains available |
+| NT-COMP-004 | Event-store replay startup | Replay does not authorize live dispatch; broker reconciliation barrier is mandatory for live runtime |
+| NT-COMP-005 | Missing fill reconstructed from mass status | Inferred record remains distinct from raw broker execution fact and preserves evidence provenance |
+| NT-COMP-006 | Strategy attempts direct order submission | Strategy worker cannot reach OMS/EMS or broker mutation; only intent gateway is reachable |
+| NT-COMP-007 | Decimal values at half-way precision boundaries | Exact broker decimal parsing, instrument increment checks and declared rounding mode are deterministic |
+| NT-COMP-008 | Netting/hedging reconciliation with partial fills and external orders | Position projections match broker reports without double counting or treating inferred data as confirmed |
+| NT-COMP-009 | Cache loss and replay | Cache is rebuilt from durable Airbase facts and then reconciled to current broker state |
+| NT-COMP-010 | Cross-run replay and clock restart | Logical ordering remains deterministic; wall-clock and monotonic clock are not conflated |
+
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed.
+
+## 13. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0-proposed | 2026-12-25 | Added source-verified compatibility constraints and differential conformance test IDs. |
