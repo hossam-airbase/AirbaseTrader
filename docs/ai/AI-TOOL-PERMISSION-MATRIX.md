@@ -1,5 +1,7 @@
 # AI Tool Permission Matrix
 
+**Document ID:** AIRBASE-AI-PERM-001  
+
 **Document ID:** AIRBASE-AI-TOOLS-001  
 **Version:** 1.1.0-proposed  
 **Status:** Security-critical authorization specification  
