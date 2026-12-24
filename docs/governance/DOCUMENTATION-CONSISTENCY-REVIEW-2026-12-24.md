@@ -44,11 +44,12 @@ The original conflict arose because the API, execution, OMS and broker specifica
 
 ### DOC-003 — Multiple schema authorities
 **Severity:** P1 — persistence correctness and migration risk  
-**Evidence:** `docs/data/SCHEMA-SPECIFICATION.md`, `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`, `docs/data/DATA-ARCHITECTURE.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/audit/BLACK-BOX-TRADE-RECORDER-SPEC.md`.
+**Disposition:** Documentation reconciliation completed in PR #19 as a proposed canonical model and migration policy; Data Platform/domain-owner approval and physical migration implementation remain pending.  
+**Evidence:** `docs/data/SCHEMA-SPECIFICATION.md`, `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`, `docs/data/DATA-ARCHITECTURE.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`.
 
-The data schema and backend database specification both describe persistence models. Domain-specific documents add further entities. The registry designates the data schema as the logical canonical source, but the physical DDL/migration owner and reconciliation against the backend specification remain open.
+**Resolution applied:** SCHEMA-SPECIFICATION.md is now the sole canonical logical schema and ownership authority. It explicitly maps OMS Order, OrderTransition, EMS ExecutionAttempt, ExecutionAttemptTransition, BrokerExecutionFact, position projection and reconciliation records. The backend database specification is derivative and its SQL is explicitly partial/non-deployable. The proposed sole physical migration root is `database/migrations/postgresql/`; the repository baseline has no migration directory or executable schema, so this is a planned path, not existing implementation. Event schema_version is aligned to string SemVer.
 
-**Required resolution:** Approve one canonical migration directory/toolchain and schema owner. Reconcile entities, field types, keys, constraints, retention, account references, broker raw facts, projections, accounting ledger, audit and outbox/inbox. Define migration IDs, compatibility windows, rollback/forward-fix, backfill and restore tests. Domain documents own semantics; they do not create shadow physical schemas.
+**Remaining acceptance:** Data Platform, OMS, EMS, Risk, Portfolio and Security owners must approve entities, keys, constraints, retention and RLS. The physical migration root, complete DDL, migration ledger, checksums, migration runner, schema drift checks, clean-install/upgrade/restore tests and deployment procedures remain unimplemented. No database migration is claimed to have run.
 
 ### DOC-004 — API surface overlap and trust classification
 **Severity:** P1 — security and integration clarity  
