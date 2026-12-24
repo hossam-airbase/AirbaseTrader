@@ -1,5 +1,9 @@
 # System Requirements Specification
 
+**Document ID:** AIRBASE-SRS-001  
+**Owner:** Product Engineering / System Architecture  
+**Last reviewed:** 2026-12-24
+
 **Version:** 1.4.0-proposed | **Status:** proposed baseline
 
 ## Purpose and scope
