@@ -1,5 +1,11 @@
 # Data Architecture
 
+**Document ID:** AIRBASE-DATA-ARCH-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed data architecture; SCHEMA-SPECIFICATION is field-level authority  
+**Owner:** Data Platform / System Architecture  
+**Last reviewed:** 2026-12-24
+
 ## Storage responsibilities
 | Store | Data | Authority |
 |---|---|---|
