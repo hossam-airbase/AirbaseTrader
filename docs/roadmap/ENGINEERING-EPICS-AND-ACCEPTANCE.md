@@ -194,3 +194,10 @@ Each implementation issue/PR must include:
 **Acceptance:** signal/order/ack/fill/position semantics have distinct sounds and labels; P0 critical routing survives quiet hours and ordinary filters; deduplication preserves distinct fills/incidents; permission failures are visible; deep links enforce authorization; notification failure cannot affect execution or risk.  
 **Depends on:** E1, E2, E4, E6, E8, E11, E16 and E18.
 
+
+
+### E20 — Architecture conformance, deployment topology and NFR verification
+**Domains:** I–VII  
+**Deliverables:** implementation baseline conformance; maintained C4/component/deployment/network/data-flow diagrams; service dependency map; architecture review checklist; registered NFR-ARCH requirements; workload profiles and benchmark harnesses; SLO dashboards; trust-boundary and cross-environment negative tests; infrastructure and recovery ADRs.  
+**Acceptance:** every critical component has a single state owner and forbidden responsibilities; every service boundary has a versioned contract; all trust boundaries have enforced network/IAM policies and negative tests; all NFRs map to tests and operational evidence; latency/throughput targets are measured under a versioned workload; RPO/RTO are approved only after topology selection; architecture diagrams match implementation; no unapproved upstream dependency or copied code is introduced.  
+**Depends on:** E0–E4 for foundational authority and event semantics; E5–E12 for broker, strategy and operational evidence. E20 conformance is a prerequisite to E12 sign-off and E13 LIVE release approval.
