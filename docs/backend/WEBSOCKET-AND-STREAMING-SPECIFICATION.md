@@ -10,11 +10,25 @@ Endpoint: wss://host/api/v1/stream. Authenticate with OIDC session or short-live
 ## 3. Frame envelope
 ~~~json
 {
- "type":"event","schema_version":"1.0.0","event_id":"uuid","stream":"orders",
- "sequence":4812,"occurred_at":"2026-12-24T10:00:00Z",
- "published_at":"2026-12-24T10:00:00.120Z","correlation_id":"uuid",
- "environment":"DEMO","resource_id":"uuid",
- "state":"BROKER_ACKNOWLEDGED","freshness":"CURRENT","payload":{}
+ "type": "event",
+ "event_id": "uuid",
+ "event_type": "order.state.changed",
+ "schema_version": "1.0.0",
+ "aggregate_type": "order",
+ "aggregate_id": "uuid",
+ "aggregate_version": 12,
+ "stream": "orders",
+ "sequence": 4812,
+ "occurred_at": "2026-12-24T10:00:00Z",
+ "recorded_at": "2026-12-24T10:00:00.120Z",
+ "producer": "oms",
+ "correlation_id": "uuid",
+ "causation_id": "uuid",
+ "environment": "DEMO",
+ "account_ref": "opaque-scoped-reference",
+ "payload_digest": "sha256:...",
+ "freshness": "CURRENT",
+ "payload": {"from_state": "EXECUTION_PENDING", "to_state": "WORKING"}
 }
 ~~~
 Sequence is monotonic per stream partition, not globally. Event ID enables dedupe. No secrets or unnecessary account identifiers.
