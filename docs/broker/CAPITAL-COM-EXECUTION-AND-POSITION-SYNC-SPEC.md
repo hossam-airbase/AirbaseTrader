@@ -1,0 +1,114 @@
+# Capital.com Order Execution and Position Synchronization Specification
+
+**Document ID:** AIRBASE-BRK-EXEC-001 | **Version:** 1.0.0-proposed
+
+## 1. Authority
+
+OMS owns Airbase order aggregate and idempotency. EMS owns dispatch attempts and broker mutation access. Capital.com owns broker-side order/deal/position facts. Reconciliation owns convergence between broker facts and internal projections. Portfolio Accounting owns financial postings. The adapter translates; it does not make risk decisions.
+
+## 2. Pre-dispatch authorization
+
+Immediately before network dispatch, EMS validates:
+- exact account/environment/instrument binding;
+- current broker capability and instrument mapping revision;
+- risk decision and unconsumed atomic reservation;
+- command digest over all material order fields;
+- grant audience, operation, expiry, nonce and revocation state;
+- operator/mode policy and release/environment state;
+- current quote/account freshness and reconciliation status;
+- idempotency record and prior dispatch attempt.
+
+Any changed quantity, side, price, order type, stop, target, account, instrument or expiry invalidates the authorization and requires a new risk decision.
+
+## 3. Dispatch protocol
+
+1. Persist canonical command, authorization reference and immutable dispatch attempt in a DB transaction.
+2. Commit outbox event with dispatch attempt; dispatcher claims with lease.
+3. Revalidate grant and current environment immediately before sending.
+4. Send once using broker-specific request schema.
+5. Persist response and raw evidence.
+6. If broker returns asynchronous reference, mark `ACKNOWLEDGED_PENDING_CONFIRMATION`; query confirmation endpoint.
+7. Reconcile orders, positions and transaction history before declaring execution state final.
+8. Publish canonical events through outbox; consumers are idempotent.
+
+Do not hold a DB transaction open across broker network I/O. A timeout after request transmission is `SUBMISSION_UNKNOWN`, not rejected and not safe to retry.
+
+## 4. Order state machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> CREATED
+  CREATED --> RISK_PENDING
+  RISK_PENDING --> REJECTED
+  RISK_PENDING --> AUTHORIZED: decision + reservation committed
+  AUTHORIZED --> DISPATCH_PENDING
+  DISPATCH_PENDING --> SUBMISSION_UNKNOWN: timeout / lost response
+  DISPATCH_PENDING --> ACKNOWLEDGED_PENDING_CONFIRMATION
+  DISPATCH_PENDING --> BROKER_REJECTED
+  SUBMISSION_UNKNOWN --> RECONCILING
+  ACKNOWLEDGED_PENDING_CONFIRMATION --> RECONCILING
+  RECONCILING --> WORKING
+  RECONCILING --> PARTIALLY_FILLED
+  RECONCILING --> FILLED
+  RECONCILING --> CANCELLED
+  RECONCILING --> BROKER_REJECTED
+  RECONCILING --> MANUAL_REVIEW: unresolved ambiguity
+  WORKING --> CANCEL_PENDING
+  WORKING --> PARTIALLY_FILLED
+  PARTIALLY_FILLED --> FILLED
+  PARTIALLY_FILLED --> CANCEL_PENDING
+  CANCEL_PENDING --> CANCELLED
+  CANCEL_PENDING --> PARTIALLY_FILLED: fill/cancel race
+```
+
+Every transition includes source authority, broker evidence, event time, receive time, aggregate version and correlation IDs. No timer alone can mark filled, cancelled or closed.
+
+## 5. Unknown outcome resolution
+
+On ambiguous submit:
+- freeze retries for that idempotency identity;
+- query deal confirmation if a reference exists;
+- query open/working orders and positions;
+- query transaction/activity history over a bounded overlapping time window;
+- correlate by broker IDs, epic, side, quantity, price/time and any broker-supported client reference;
+- persist all raw evidence and classify MATCHED, REJECTED, NOT_FOUND_CONFIRMED or UNRESOLVED;
+- only retry if authoritative evidence proves the original request was not accepted and broker-specific semantics support safe retry;
+- otherwise escalate to operator review and keep risk reservation conservative.
+
+No exactly-once claim is made across the broker boundary.
+
+## 6. Position synchronization
+
+Position identity must preserve broker deal/position identifiers and canonical account/instrument. Reconciliation compares:
+- open positions and quantities;
+- working orders and remaining quantity;
+- executions/affected deals;
+- average/open price and direction;
+- stop-loss/take-profit values and whether broker-confirmed;
+- realized/unrealized P&L, currency and costs where documented;
+- account balance/equity/margin snapshots with explicit field semantics.
+
+Position projection is rebuildable. Broker evidence wins over stale local projection, but contradictions are retained as discrepancies, not silently overwritten. External/manual broker activity is imported as externally-originated activity with unknown strategy attribution.
+
+A close request is not flatness. Partial close is represented as a separate execution/quantity change. Position becomes `FLAT_CONFIRMED` only after broker snapshot and relevant transaction evidence agree within the documented reconciliation policy.
+
+## 7. Protection truth
+
+Track separately:
+- desired protection;
+- authorized protection command;
+- submitted amendment;
+- broker acknowledgement;
+- broker-confirmed stop/limit values;
+- last verification timestamp;
+- unsupported/rejected/unknown state.
+
+Never display internal stop logic as a broker-held stop. Do not assume stop/limit behavior for real-stock instruments or all CFDs. Verify guaranteed stop, trailing stop, distance/freeze rules, amendment semantics and fill behavior per instrument/account.
+
+## 8. Reservation lifecycle
+
+Reservation is committed atomically with risk decision. Release/reduce reservation only from authoritative state transitions and recalculated residual exposure. Partial fills retain proportional or policy-defined reservation. Unknown submit retains conservative reservation until reconciled. Cancellation request alone does not release reserved risk; broker-confirmed cancellation and reconciliation are required.
+
+## 9. Required tests
+
+Partial fills; multiple affected deals; duplicate confirmation; delayed confirmation; timeout before/after request write; fill-vs-cancel race; partial close; external broker order; stop amendment rejection; gap through stop; account switch attempt; duplicate transaction history; inconsistent position snapshot; and unknown outcome persisting across process restart.
