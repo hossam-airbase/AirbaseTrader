@@ -1,5 +1,5 @@
 # WebSocket and Streaming Protocol Specification
-**Document ID:** AIRBASE-BE-WS-001 | **Version:** 1.0.0-proposed | **Status:** Proposed contract; broker stream details require verification.
+**Document ID:** AIRBASE-BE-WS-001 | **Version:** 1.1.0-proposed | **Status:** Proposed contract; broker stream details require verification.
 
 ## 1. Separation
 WebSocket serves operator live updates. It is not a command authorization channel and does not replace durable REST commands or event storage. Client disconnect cannot cancel an order or alter a position/risk policy. Separate Airbase client stream, broker adapter stream and internal durable event transport; vendor messages never go directly to browser.
