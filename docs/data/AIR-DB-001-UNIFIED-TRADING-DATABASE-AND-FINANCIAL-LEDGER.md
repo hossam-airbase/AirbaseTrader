@@ -1,9 +1,9 @@
 # AIR-DB-001 — Unified Trading Database and Financial Ledger Specification
 
 **Document ID:** AIR-DB-001  
-**Version:** 0.1.0-unified-model  
+**Version:** 0.2.0-unified-model  
 **Status:** Proposed canonical integrated database/ledger design; schema-owner and accounting-owner approval pending  
-**Authority:** Defines entity ownership, ledger semantics, integrity invariants and transaction boundaries. Physical table/column DDL remains governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
+**Authority:** Defines entity relationships, ledger semantics, integrity invariants and transaction boundaries. Canonical table names and field-level logical schema remain governed by `docs/data/SCHEMA-SPECIFICATION.md`; backend operations by `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`.  
 **Related:** `docs/interfaces/EVENT-CONTRACTS.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`, `docs/quant/RISK-ENGINE-SPECIFICATION.md`.
 
 ## 1. Design principles and authority
@@ -44,12 +44,12 @@
 
 ## 4. Canonical logical entities
 
-All tables use an internal primary key `id` unless a natural composite key is explicitly specified. Foreign keys are restrictive by default; delete cascades are prohibited for financial and evidence records.
+The names in this table MUST resolve to the canonical table names in `SCHEMA-SPECIFICATION.md`; this document defines cross-domain entity relationships and ledger semantics, not a second DDL authority. All tables use an internal primary key `id` unless a natural composite key is explicitly specified. Foreign keys are restrictive by default; delete cascades are prohibited for financial and evidence records. `reconciliation_discrepancy` is the single discrepancy aggregate; broker-specific discrepancy classification and resolution are attributes/records within that aggregate, not a parallel discrepancy table.
 
 | Entity / table | Key attributes | Relationships and constraints |
 |---|---|---|
-| `broker_account` | id, broker_code, environment, external_account_ref_encrypted/hash, label, capability_version, verification_state | Unique (broker_code, environment, external_ref_hash); environment immutable; no lifecycle mutation API |
-| `account_environment` | id, environment, endpoint_profile, credential_ref, enabled_permission | Unique environment/profile; secret reference only; permission is independent of broker account existence |
+| `broker_account_ref` | id, broker_code, environment, external_account_ref_encrypted/hash, label, capability_version, verification_state | Unique (broker_code, environment, external_ref_hash); environment immutable; no lifecycle mutation API |
+| `environment_profile` | id, environment, endpoint_profile, credential_ref, enabled_permission | Unique environment/profile; secret reference only; permission is independent of broker account existence |
 | `instrument` | id, canonical_symbol, asset_class, quote/base/settlement_currency, price_scale, quantity_scale | Unique canonical identity; validated precision |
 | `broker_instrument` | id, broker_account_id, instrument_id, external_epic, capability_snapshot_id | Unique (broker_account_id, external_epic); instrument mapping versioned |
 | `instrument_capability_snapshot` | id, instrument_id, broker_account_id, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size | Immutable evidence; no capability inferred from another broker/account |
@@ -58,10 +58,10 @@ All tables use an internal primary key `id` unless a natural composite key is ex
 | `trade_intent` | id, strategy_version_id, account_id, environment, instrument_id, side, quantity, order_proposal, expires_at, status | FK to strategy/account/instrument; expiry mandatory; immutable request payload/digest |
 | `risk_decision` | id, intent_id, policy_version_id, portfolio_version, decision, reason_codes, evaluated_inputs_digest, decided_at | One or more evaluations per intent; immutable; approved decision references reservation |
 | `risk_reservation` | id, risk_decision_id, account_id, environment, currency, amount, exposure_vector, status, expires_at, version | Unique active reservation key per decision; atomic capacity invariant; reservation release requires evidence |
-| `oms_order` | id, intent_id, account_id, environment, instrument_id, client_order_id, order_type, side, quantity, price/stop, TIF, state, version | Unique client_order_id within account/environment; intent FK; state changes event-backed |
-| `ems_order_attempt` | id, order_id, attempt_no, command_type, request_digest, dispatch_state, broker_order_ref, started_at, completed_at | Unique (order_id, attempt_no); every mutation attempt persisted before network write |
+| `orders` | id, intent_id, account_id, environment, instrument_id, client_order_id, order_type, side, quantity, price/stop, TIF, state, version | Unique client_order_id within account/environment; intent FK; state changes event-backed |
+| `execution_attempt` | id, order_id, attempt_no, command_type, request_digest, dispatch_state, broker_order_ref, started_at, completed_at | Unique (order_id, attempt_no); every mutation attempt persisted before network write |
 | `broker_execution_fact` | id, account_id, environment, broker_execution_id, broker_order_ref, instrument_id, side, quantity, price, currency, broker_time, raw_evidence_ref, adapter_version | Unique stable broker execution key where available; immutable; composite fingerprint and collision handling if no stable ID |
-| `position` | id, account_id, environment, instrument_id, broker_position_ref, position_mode, side, quantity, average_price, state, projection_version | Broker reference unique when stable; projection rebuilt from fills/reconciliation |
+| `position_projection` | id, account_id, environment, instrument_id, broker_position_ref, position_mode, side, quantity, average_price, state, projection_version | Broker reference unique when stable; projection rebuilt from fills/reconciliation |
 | `position_allocation` | id, position_id, strategy_version_id, intent_id, allocated_quantity, allocation_version | Sum allocations cannot exceed reconciled position quantity absent explicitly modeled external/unallocated quantity |
 | `protection_order` | id, position_id, oms_order_id, protection_type, trigger_price, quantity, state, broker_ref | Position/order FK; broker capability evidence required; protection is not presumed active until broker confirmation |
 | `portfolio_snapshot` | id, account_id, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | Immutable snapshot; source and as-of mandatory |
@@ -70,17 +70,16 @@ All tables use an internal primary key `id` unless a natural composite key is ex
 | `financing_fact` | id, account_id, position_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | Immutable; dedupe broker reference |
 | `commission_fact` | id, execution_fact_id, amount, currency, broker_reference, raw_evidence_ref | Immutable; execution FK; multiple fee components allowed |
 | `reconciliation_run` | id, account_id, environment, scope, started_at, completed_at, broker_as_of, status, adapter_version | Immutable run metadata; unique idempotent run key |
-| `reconciliation_item` | id, run_id, aggregate_type, internal_ref, broker_ref, outcome, delta_digest, resolution_state | Append-only discrepancy/result; no silent overwrite |
-| `broker_discrepancy` | id, account_id, environment, discrepancy_type, severity, evidence_refs, status, resolved_by, resolution_event_id | Open critical discrepancy blocks affected new exposure; resolution audited |
-| `audit_record` | id, actor_id, action, resource_type, resource_id, correlation_id, payload_digest, occurred_at, signature/checkpoint | Append-only; tamper-evident; no secret values |
+| `reconciliation_discrepancy` | id, run_id, account_id, environment, aggregate_type, internal_ref, broker_ref, outcome, discrepancy_type, severity, delta_digest, evidence_refs, resolution_state, resolved_by, resolution_event_id | One append-only discrepancy/result aggregate; no silent overwrite; open critical discrepancy blocks affected new exposure; resolution audited |
+| `audit_event` | id, actor_id, action, resource_type, resource_id, correlation_id, payload_digest, occurred_at, signature/checkpoint | Append-only; tamper-evident; no secret values |
 | `agent_decision` | id, agent_id, model_version, prompt/template_digest, input_refs, output_digest, tool_scope, decision_type, expiry, status | Immutable provenance; no broker credentials or raw unrestricted execution grants |
-| `configuration_version` | id, scope, version, config_digest, schema_version, approved_by, activated_at | Unique (scope, version); immutable after activation |
+| `config_version` | id, scope, version, config_digest, schema_version, approved_by, activated_at | Unique (scope, version); immutable after activation |
 
 ## 5. Core relational and accounting invariants
 
 1. Every `trade_intent` references one immutable `strategy_version`, account, environment and instrument capability snapshot.
 2. A risk-approved intent has a committed `risk_reservation` in the same transaction as the approval result; no EMS dispatch may occur without both.
-3. `ems_order_attempt` is durably created before any broker mutation request is sent.
+3. `execution_attempt` is durably created before any broker mutation request is sent.
 4. An ambiguous transport result remains `SUBMISSION_UNKNOWN`; a retry must reference the unresolved attempt and reconciliation evidence.
 5. Confirmed filled quantity equals the sum of immutable non-voided execution facts plus explicit correction/reversal semantics. Never trust an OMS mutable filled_quantity as sole proof.
 6. A posted ledger transaction is balanced per currency: sum(debits) = sum(credits). FX conversions are represented as explicit paired currency entries with rate source/time/model.
