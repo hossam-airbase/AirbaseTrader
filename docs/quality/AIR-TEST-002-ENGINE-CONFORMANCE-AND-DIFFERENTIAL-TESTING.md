@@ -3,6 +3,7 @@
 **Document ID:** AIR-TEST-002  
 **Version:** 0.2.0-rc11-conformance  
 **Status:** Proposed test specification; implementation and execution evidence pending  
+**Owner:** Quality Engineering / Engine Architecture  
 **Authority:** Defines engine conformance, safety, recovery and NautilusTrader differential verification. Test execution is recorded separately with exact commit, command, environment and artifacts.  
 **Related:** `docs/quality/VALIDATION-STRATEGY.md`, `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md`, `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`.
 
