@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.10.0-audit-in-progress  
+**Version:** 0.11.0-audit-in-progress  
 **Status:** Baseline inventory completed; per-document content verification and discrepancy closure in progress  
 **Audit baseline:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (`main`, 2026-12-24)  
 **Scope:** Entire tracked repository tree; Markdown inventory plus repository governance, scripts and workflows  
@@ -233,6 +233,7 @@ Where an existing document omits a field, record `NOT DECLARED`. Where a field h
 | 0.8.0-audit-in-progress | 2026-12-24 | Re-pinned the NautilusTrader evidence to v2.0.0rc11 and recorded the 28-path source/blob comparison and RC11-specific deviations. |
 | 0.9.0-audit-in-progress | 2026-12-24 | Completed another key-attribute reconciliation across AIR-DB-001, SCHEMA-SPECIFICATION, contract registry and traceability; schema baseline advanced to 2.4.0. |
 | 0.10.0-audit-in-progress | 2026-12-24 | Records successful documentation/contract CI evidence and upgrades governance automation finding to partially resolved while retaining payload/migration/diagram/model-checking gaps. |
+| 0.11.0-audit-in-progress | 2026-12-24 | Adds AIR-AUD-009 for repository-wide document metadata/identity gaps; resolves duplicate seven-domain traceability ID and adds metadata to key canonical documents. |
 
 
 ## 9. Audit workstream change set after baseline
@@ -264,6 +265,7 @@ Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown fi
 | AIR-AUD-006 | PARTIALLY RESOLVED | Current branch documentation integrity and Airbase CI pass. `check_docs.py` validates 42 required artifacts, 212 requirement definitions, 44 canonical event types, 24 service names and 19 public routes; `check_contract_compatibility.py` reports 0 removed/renamed, 7 added event types and 11 added logical schema entities; `check_doc_impact.py` passes 31 changed files. Pending: full OpenAPI payload compatibility, machine-readable event JSON Schema/AsyncAPI, physical migration ordering/checksums, generated diagram conformance and model-checked state machines. |
 | AIR-AUD-007 | PARTIALLY RESOLVED | Latest published prerelease pinned (`v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772`); annotated tag object reports unsigned/unverified. Final stable 2.0.x re-review, independent provenance verification and complete transitive license/SBOM review remain open. |
 | AIR-AUD-008 | PARTIALLY RESOLVED | Position lifecycle document adds netting/hedging/protection diagrams and 18 tests; it now maps to `position_projection` and `AIR-EVT-POS-001..008`. Account-mode verification, broker position-reference semantics, close-by-ID/reduce-only/protection capability and Capital.com DEMO evidence remain open. No broker capability is inferred. |
+| AIR-AUD-009 | PARTIALLY RESOLVED | Duplicate `AIRBASE-GOV-TRACE-001` is corrected: `SEVEN-DOMAIN-TRACEABILITY.md` now uses `AIRBASE-GOV-TRACE-7DOM-001`. Added IDs and owner/version/status/last-reviewed metadata to core architecture, deployment, technology, data, broker, requirements, trading, operations, security, roadmap and RC11/position/ledger/conformance specifications. Remaining supporting docs still have missing identity/owner/version metadata; CI currently checks 42 required artifacts rather than all controlled Markdown files. |
 
 
 ## 13. Current branch and verification status
@@ -283,6 +285,7 @@ Verified current branch tree: 176 entries, 149 tracked blobs and 142 Markdown fi
 | ID | Severity | Finding | Evidence / impact | Required action | Status |
 |---|---|---|---|---|---|
 | AIR-AUD-008 | High | Existing OMS/EMS and ITME documents did not define complete independent netting and hedging position lifecycle state machines. | Initial review found order/attempt diagrams but no netting/hedging aggregation state machines. | Canonical position lifecycle spec created; netting/hedging/protection/partial/full close/correction/reconciliation diagrams added; event IDs and schema mapping registered; broker mode verification remains open. | PARTIALLY RESOLVED |
+| AIR-AUD-009 | High | Repository-wide document identity and metadata are inconsistent outside the 42 CI-required artifacts. | Full 142-Markdown header scan found a duplicate `AIRBASE-GOV-TRACE-001` ID in TRACEABILITY.md and SEVEN-DOMAIN-TRACEABILITY.md, plus multiple canonical documents without standalone Document ID, version or owner metadata. | Assign unique IDs and owner/version/status/last-reviewed metadata to all controlled documents; explicitly classify index/contributor/history artifacts; extend CI uniqueness/metadata validation from 42 required artifacts to all controlled `docs/**/*.md`; maintain complete dependency/related-spec/test/priority records in the audit inventory. | PARTIALLY RESOLVED |
 
 Created `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md` with four state diagrams and 18 acceptance tests. The document is proposed; broker capability, event registry and database constraints remain unverified. The position specification is now registered in `docs/README.md` and linked from the ITME position-management specification.
 
@@ -298,3 +301,12 @@ Verified on branch head `fd1751184fb49ca35c3dae0ba2798a54a18329c3`:
 
 The CI job explicitly reports these gates as PENDING: PostgreSQL migration ordering because the migration root is not implemented; API payload-level compatibility because no approved OpenAPI baseline exists; event payload compatibility because machine-readable JSON Schema/AsyncAPI definitions are absent. No application runtime tests, NautilusTrader tests, broker DEMO tests or performance benchmarks were run.
 
+
+
+## 16. AIR-AUD-009 metadata scan evidence
+
+The recursive Markdown scan covered all 142 files on the current branch. It confirmed that metadata completeness is not uniform: some normative documents contain standalone Document ID/version/status but omit owner or last-reviewed fields; several supporting documents and architecture overviews omit one or more of Document ID, version and status. The 42-artifact CI allowlist therefore does not yet enforce the governance standard across the full documentation tree.
+
+The duplicate ID was corrected by changing `SEVEN-DOMAIN-TRACEABILITY.md` to `AIRBASE-GOV-TRACE-7DOM-001`; `TRACEABILITY.md` retains `AIRBASE-GOV-TRACE-001`. Metadata was added to key canonical architecture, deployment, technology, data, broker, requirements, trading, operations, security, roadmap and current audit/compatibility artifacts. This is a partial remediation, not a claim that all 142 documents now satisfy metadata policy.
+
+**Next audit action:** complete the per-file metadata/authority/dependency/related-spec/problems/corrections/missing-information/tests/priority record, then expand automated metadata/ID validation to every controlled Markdown file while excluding explicitly classified contributor templates and generated/historical artifacts.
