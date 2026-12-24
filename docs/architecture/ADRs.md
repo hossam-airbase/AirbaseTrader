@@ -96,3 +96,14 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Consequences:** All producers/consumers, streaming, notification, audit, broker adapter and traceability documents must use the canonical event registry. Machine-readable schemas and compatibility checks are required before contracts are frozen for implementation. Legacy labels require bounded translation/deprecation, not indefinite dual publishing.  
 **Alternatives rejected:** Global integer schema version (does not support independent event evolution); PascalCase as transport names (inconsistent with naming standard); generic UI labels as event types (presentation semantics are not source facts).  
 **Safety:** Event delivery failure cannot authorize or mutate trading. Broker acknowledgement, execution, cancellation and position facts remain distinct. No broker account lifecycle capability is introduced.
+
+
+## ADR-018 — Single canonical database schema and migration authority
+
+**Status:** Proposed; Data Platform, OMS, EMS, Risk, Portfolio and Security approval pending.  
+**Date:** 2026-12-24  
+**Context:** `docs/data/SCHEMA-SPECIFICATION.md` and `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` both described persistence entities and DDL. Their naming and completeness differed; the backend reference DDL omitted canonical OMS order, execution attempt and broker execution fact tables. No migration directory or executable schema was found in the repository baseline.  
+**Decision:** `docs/data/SCHEMA-SPECIFICATION.md` is the single canonical logical schema and ownership authority. `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` becomes a derivative storage/implementation guide with explicitly illustrative, non-deployable DDL. The sole proposed PostgreSQL migration root is `database/migrations/postgresql/`, to be created when implementation starts.  
+**Consequences:** Entity/table names, ownership, key/constraint semantics and schema versioning are maintained once. Domain docs reference canonical entities. Migrations are immutable, ordered, checksummed, expand-contract compatible, tested from clean install and supported prior versions, and include restore/forward-recovery evidence. The absence of migration code remains explicit.  
+**Alternatives rejected:** Multiple DDL copies in domain/backend docs (drift); treating a partial example as production schema (unsafe); creating migrations before canonical contract review (premature implementation).  
+**Safety:** Financial evidence and account references are non-cascading; broker account existence/configuration remains outside Airbase lifecycle authority.
