@@ -1,7 +1,7 @@
 # Canonical Event Contracts and Event Type Catalogue
 
 **Document ID:** AIR-IF-EVENT-001  
-**Version:** 2.2.0-proposed  
+**Version:** 2.3.0-proposed  
 **Status:** Proposed canonical transport taxonomy; payload schemas and compatibility automation pending  
 **Owner:** Event Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -115,7 +115,7 @@ The versions below are **proposed initial schema baselines**, not released contr
 
 ## 4. State-transition event payload rules
 
-For position events (`AIR-EVT-POS-001..008`), payloads MUST include scoped account/environment, instrument ID, Airbase position ID, broker position reference when available, verified position mode or `UNKNOWN`, aggregate version, source watermark, relevant execution/fact references, source/record timestamps, quantity before/after where applicable, currency/precision metadata and correction lineage. `position.closed` requires authoritative zero remaining quantity; a close request or timeout is insufficient. `position.reconciliation_required` must carry discrepancy reference and affected exposure scope.
+For position events (`AIR-EVT-POS-001..008`), payloads MUST include scoped account/environment, instrument ID, Airbase position ID, broker position reference when available, verified position mode or `UNKNOWN`, aggregate version, source watermark, relevant execution/fact references, source/record timestamps, quantity before/after where applicable, currency/precision metadata and correction lineage. `position.closed` requires authoritative zero remaining quantity; a close request or timeout is insufficient. `position.reconciliationrequired` must carry discrepancy reference and affected exposure scope.
 
 For `order.state.changed` and `execution.attempt.state.changed`, payload MUST include:
 - aggregate ID and version in envelope;
@@ -189,3 +189,4 @@ Required tests: duplicate/out-of-order delivery; missing aggregate sequence; inc
 | 2.0.0-proposed | 2026-12-24 | Establish a breaking canonical transport taxonomy, stable event contract IDs, per-event schema version baselines and legacy label mapping. |
 | 2.1.0-proposed | 2026-12-24 | Registers position lifecycle fact event IDs AIR-EVT-POS-002..008 and adds scoped payload requirements for position event family AIR-EVT-POS-001..008. |
 | 2.2.0-proposed | 2026-12-24 | Normalizes proposed position event type names to canonical lowercase alphanumeric dotted segments. |
+| 2.3.0-proposed | 2026-12-24 | Aligns the event payload guidance prose with the canonical position.reconciliationrequired event type. |
