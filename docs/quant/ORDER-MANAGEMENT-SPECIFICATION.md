@@ -97,3 +97,8 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Compatibility and canonical lifecycle references
+
+The canonical state definitions are owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); this document owns OMS responsibilities and implementation requirements, not a competing state vocabulary. NautilusTrader execution mapping is specified in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Durable order/attempt/fill relationships follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
