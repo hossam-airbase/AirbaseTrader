@@ -4,6 +4,8 @@
 **Version:** 1.2.0-proposed  
 **Status:** Proposed canonical transport taxonomy; payload schemas and compatibility automation pending  
 **Owner:** Event Platform / Domain Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Authority:** Canonical internal domain-event transport names, envelope semantics, producer/consumer mapping and event version policy. Broker raw event names remain adapter-private evidence and are not canonical Airbase event types.
 
 ## 1. Contract rules
