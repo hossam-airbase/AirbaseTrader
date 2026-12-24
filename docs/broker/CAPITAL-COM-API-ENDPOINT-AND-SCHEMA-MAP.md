@@ -40,13 +40,14 @@ The following paths are the currently documented `/api/v1` family. Verify exact 
 | Single position | GET `/positions/{dealId}` | Position-specific read; dealId is permanent reference for confirmed trade | No |
 | Create position | POST `/positions` | OMS/EMS only after gates | Yes |
 | Amend position | PUT `/positions/{dealId}` | Protection/position mutation; exact semantics verify | Yes |
-| Close position | DELETE `/positions/{dealId}` | Risk-authorized OMS/EMS only; exact close/partial-close behavior requires DEMO evidence | Yes |
+| Amend position protection | PUT `/positions/{dealId}` | Stop-loss/take-profit and guaranteed/trailing protection fields; confirmation required; not a quantity amendment | Yes |
+| Close position | DELETE `/positions/{dealId}` | Full close by permanent dealId; response dealReference must be confirmed; no partial-size field is documented | Yes |
 | Deal confirmation | GET `/confirms/{dealReference}` | Resolve asynchronous deal result | No |
 | Transactions | GET `/history/transactions` | Reconciliation/accounting evidence | No |
 | Activity history | GET `/history/activity` | Reconciliation evidence | No |
 | Prices/market details | Official documented market routes | Market data | No |
 
-A successful `POST /positions` returns a `dealReference`, not a confirmed position ID. `GET /confirms/{dealReference}` returns status and `affectedDeals`; one submission may affect multiple deals, so the adapter MUST persist every returned deal identity and its parent intent lineage. `GET /accounts/preferences` exposes `hedgingMode`; `PUT /accounts/preferences` can change it and is prohibited to Airbase because broker account configuration must remain unchanged.
+A successful `POST /positions` returns a `dealReference`, not a confirmed position ID. `GET /confirms/{dealReference}` returns status and `affectedDeals`; one opening submission may affect multiple deals, so the adapter MUST persist every returned deal identity and its parent intent lineage. Close and protection-amendment responses also return a dealReference and MUST be confirmed; an HTTP 200 response is not a terminal position state. `GET /accounts/preferences` exposes `hedgingMode`; `PUT /accounts/preferences` can change it and is prohibited to Airbase because broker account configuration must remain unchanged.
 
 The table is not permission to call an endpoint. A route may be excluded from a deployment's allowlist even if the broker supports it.
 
