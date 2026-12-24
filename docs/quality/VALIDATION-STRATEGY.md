@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-QA-001  
 **Version:** 1.2.0-proposed  
-**Status:** Proposed quality baseline.
+**Status:** Proposed quality baseline.  
+**Owner:** Quality Engineering / Risk Validation  
+**Last reviewed:** 2026-12-24
 
 ## 1. Verification layers
 
@@ -40,7 +42,7 @@
 ## 3. Quantitative validation
 Backtests include point-in-time data, survivorship controls, bid/ask spread, fees, financing, slippage, latency, rejection, instrument contract multipliers/currencies, sessions, gaps, partial fills, stop gaps, liquidity constraints, train/validation/test separation, walk-forward, parameter sensitivity and multiple-testing controls. Never use tuning data as final performance evidence. A backtest is not proof of live performance.
 
-## 4. Release gates\n\nOrder/attempt state-machine acceptance MUST use the canonical transition tables and test IDs in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); broker-specific mappings are verified against the official broker contract and DEMO evidence.
+## 4. Release gates\n\nOrder/attempt state-machine acceptance MUST use the canonical transition tables and test IDs in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); position/account-mode acceptance MUST use [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Broker-specific mappings are verified against the official broker contract and DEMO evidence. For Capital.com, unsupported partial-close requests must be rejected without issuing a full close.
 - G0 Architecture: owners, contracts, ADRs and traceability reviewed.
 - G1 Foundation: reproducible build, identity, config, audit/outbox, migrations and security baseline.
 - G2 Demo discovery: verified selected account, read-only market/account access, capability registry and stream health.
