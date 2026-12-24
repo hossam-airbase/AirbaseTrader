@@ -1,0 +1,56 @@
+# Broker Adapter Contracts and Internal Messaging
+**Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.0.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.
+
+## 1. Adapter boundary
+Strategies, AI, UI and Risk Authority never import vendor SDKs or access broker credentials. OMS/EMS invoke narrow BrokerPort; adapter owns vendor protocol, auth/session, rate limiting, normalization, raw evidence and reconnect. Separate adapter process is preferred for credential/network isolation; early DEMO read-only in-process adapter requires equivalent controls.
+
+## 2. Canonical port
+~~~text
+BrokerPort
+  discover_accounts(scope) -> AccountDiscoveryResult
+  get_account_snapshot(account_ref) -> BrokerAccountSnapshot
+  list_instruments(scope) -> InstrumentCatalogPage
+  get_instrument_capabilities(instrument_ref) -> CapabilitySnapshot
+  subscribe_market_data(instruments, subscriptions) -> StreamHandle
+  get_market_history(instrument, range, resolution) -> HistoryPage
+  list_orders(account_ref, cursor) -> BrokerOrderPage
+  list_executions(account_ref, cursor, range) -> BrokerExecutionPage
+  list_positions(account_ref) -> BrokerPositionSnapshot
+  submit_order(AuthorizedBrokerOrder) -> SubmitOutcome
+  cancel_order(AuthorizedCancel) -> CancelOutcome
+  amend_order(AuthorizedAmend) -> AmendOutcome
+  close_position(AuthorizedClose) -> CloseOutcome
+  health() -> AdapterHealth
+~~~
+Only capability-enabled methods callable. Discovery/read permissions separate from mutation permissions. No method disables/deletes/deactivates/closes a broker account.
+
+## 3. Authorization envelope
+Every mutation receives integrity-protected authorization: authorization ID, decision ID, reservation ID, canonical request digest, broker/account/environment binding, instrument, side, quantity/order constraints, allowed operation, policy version, expiry, audience, approver/grant context, correlation ID and nonce. Adapter validates signature, expiry, audience, environment/account, operation scope and replay.
+
+## 4. Outcome and state semantics
+Submit outcomes: ACCEPTED (ack only), REJECTED (definitive), UNKNOWN (ambiguous; no blind retry), NOT_SENT (adapter proves not transmitted). Order lifecycle includes CREATED, AUTHORIZED, DISPATCH_PENDING, SUBMISSION_UNKNOWN, ACKNOWLEDGED, PARTIALLY_FILLED, FILLED, CANCEL_PENDING, CANCELLED, REJECTED, EXPIRED, RECONCILIATION_REQUIRED. Raw broker state is retained. Executions are separate immutable facts with broker reference, order, quantity, price, currency, costs, broker time and raw evidence hash. Deduplicate by stable execution ID where available.
+
+## 5. Ambiguous submit algorithm
+1. Persist order intent, request digest, authorization and dispatch outbox.
+2. Adapter claims attempt ID and persists SUBMIT_STARTED.
+3. Submit once.
+4. Persist definitive response and raw payload.
+5. On timeout/connection loss/malformed response after possible send, persist SUBMISSION_UNKNOWN.
+6. Query broker order/transaction/execution/position sources.
+7. Match using verified client reference, broker reference and request attributes; classify accepted, rejected, not found after authoritative consistency window or unresolved.
+8. Retry only if proven NOT_SENT or documented broker idempotency allows same identity; otherwise reconciliation/operator decision.
+Capital.com client-reference behavior, lookup coverage, consistency delay and idempotency: VERIFY_AGAINST_BROKER_SPEC.
+
+## 6. Reconnect and quotas
+Track session expiry, auth refresh, REST quotas, streaming heartbeat, subscription state, sequence gaps, jittered backoff, circuit breaker and snapshot recovery. Rate limit per credential/account/endpoint class as verified. Retries must not amplify outage. Preserve safe quota headers and raw response evidence.
+
+## 7. Internal messaging
+Synchronous commands use typed interface or gRPC; events use durable transport with outbox/inbox. Event key is aggregate ID for ordered transitions; market data may partition by instrument/source. At-least-once delivery; inbox receipt and projection update commit atomically. Poison events enter bounded DLQ with alert and authorized replay.
+Command envelope: command ID/type/schema, actor/workload identity, issued_at/deadline, environment/account scope, expected aggregate version, idempotency key, correlation/causation IDs, payload digest and authorization reference.
+Event envelope: event ID/type/schema, aggregate ID/version, producer, occurred/recorded times, environment, correlation/causation, payload digest and provenance.
+
+## 8. Capability matrix
+For each broker/instrument/account record market data/history, order types, time-in-force, min/max quantity, increment, precision, stop/limit/guaranteed-stop rules, attached protection, amend/cancel semantics, hedging/netting, margin, financing, fees, trading hours, market status, quotas, idempotency, stream coverage and reconciliation endpoints. Each field is SUPPORTED/UNSUPPORTED/UNKNOWN with evidence URL/spec version/time/test. UNKNOWN blocks dependent action.
+
+## 9. Security and verification
+Adapter has least-privilege identity, secret references, egress allowlist, no general browsing, encrypted evidence and token redaction. DEMO/LIVE use separate deployments and secret namespaces. Test official schema fixtures, DEMO read-only discovery, auth expiry, 401/403/429, before/after-send timeout, duplicate/out-of-order stream, partial-fill/cancel race, reconnect/gap/backfill, quota exhaustion, malformed payload, unknown capability, account/environment mismatch and absence of account lifecycle methods. All unverified broker details remain VERIFY_AGAINST_BROKER_SPEC.

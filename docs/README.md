@@ -8,18 +8,18 @@
 | Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Mission, domain ownership, invariants and lifecycle |
 | Governance | [Completeness review](PROJECT-COMPLETENESS-REVIEW.md) | Whole-project coverage, gaps and implementation work packages |
 | Product/requirements | [Product charter](product/PRODUCT-CHARTER.md) · [SRS](requirements/SRS.md) · [Engine requirements](requirements/ENGINE-REQUIREMENTS.md) | Scope, functional and non-functional requirements |
-| Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [Autonomous operations](architecture/AUTONOMOUS-OPERATIONS-SPEC.md) · [ADRs](architecture/ADRs.md) | Boundaries, authority, responsibilities, mission/fleet lifecycle and decisions |
+| Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Architecture implementation baseline](architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [Autonomous operations](architecture/AUTONOMOUS-OPERATIONS-SPEC.md) · [ADRs](architecture/ADRs.md) | System boundaries, implementation constraints, C4 views, NFRs, authority and decisions |
 | Deployment | [Deployment and environments](architecture/DEPLOYMENT-AND-ENVIRONMENTS.md) | Runtime topology, trust domains, promotion and recovery |
 | Technology | [Technology evaluation](architecture/TECHNOLOGY.md) · [Repository structure](architecture/REPOSITORY-STRUCTURE.md) | Candidate stack, package layout and dependencies |
 | Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) · [Clock/replay](engine/CLOCK-EVENT-REPLAY.md) · [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Engine, time and strategy runtime |
-| Markets/data | [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
+| Markets/data | [Advanced charting and analytics](markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md) · [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
 | Interfaces | [API contracts](interfaces/API-CONTRACTS.md) · [Event contracts](interfaces/EVENT-CONTRACTS.md) | Commands, queries, events and compatibility |
 | Broker/execution | [Broker abstraction and Capital.com integration](broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md) · [Capital.com adapter baseline](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [OMS/EMS](trading/EXECUTION.md) | Broker-neutral port, Capital.com REST/WebSocket integration, capability verification and order lifecycle |
 | Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [ITME pre-trade, exits and reallocation](trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, pre-trade intelligence, thesis-aware position management, multi-factor exits, opportunity reallocation, protection and financial records |
 | Fleet/governance | [Seven-domain traceability](governance/SEVEN-DOMAIN-TRACEABILITY.md) | Requirement-to-domain/component/contract/test/evidence mapping |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) · [Design system](frontend/DESIGN-SYSTEM.md) · [Command Center and workspace specification](frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md) | 20-module trading workstation, customizable layouts, safety semantics and accessibility |
 | AI | [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model lifecycle and tool authorization |
-| Research | [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [Component evaluation](research/REFERENCE-ENGINE-EVALUATION.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Component mapping, licensing, security, test evidence and independent adaptation |
+| Research | [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [Component evaluation](research/REFERENCE-ENGINE-EVALUATION.md) · [Source review 2026-12-24](research/REFERENCE-ENGINE-SOURCE-REVIEW-2026-12-24.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) · [Quantitative reference component mapping](research/QUANT-REFERENCE-COMPONENT-MAPPING.md) | Component mapping, source/license snapshots, security, test evidence and independent adaptation |
 | Quality | [Validation](quality/VALIDATION-STRATEGY.md) · [Broker testing and deployment](quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) · [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | API contracts, paper trading, broker integration/reconciliation tests, fault simulation and controlled deployment |
 | Security | [Threat model](security/THREAT-MODEL.md) · [Supply-chain assurance](security/SUPPLY-CHAIN-RELEASE.md) | Assets, threats, controls, SBOM and provenance |
 | Operations/release | [Runbooks](operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md) · [Real-capital gates](operations/RELEASE-AND-REAL-CAPITAL-GATES.md) | Monitoring, incidents, recovery and LIVE authorization |
@@ -28,3 +28,21 @@
 SRS defines requirements; SAD/C4/ADRs define architecture; component specs define ownership; API/event/schema docs define contracts; code/tests implement and verify; deployment/runbooks describe actual deployed behavior. A proposed document does not imply implementation. Conflicts require impact analysis and an ADR.
 
 Status vocabulary: Proposed, Accepted, Implemented, Tested, Integrated, Operational, Production-approved. Every implementation claim must reference exact commit and evidence.
+
+| Trading modes | [Trading Mode Orchestration](trading/TRADING-MODE-ORCHESTRATION-SPEC.md) | Manual/Assisted/Autonomous policy, authorization, single-action approval and human intervention |
+
+| Audit and reconstruction | [Black Box Trade Recorder](audit/BLACK-BOX-TRADE-RECORDER-SPEC.md) | Tamper-evident trade lifecycle evidence, mission reconstruction, replay and reporting |
+| Notifications and audio | [Intelligent Notifications and Audio](operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md) | Event semantics, audio profiles, critical routing, persistent inbox and escalation |
+
+| Backend services | [Service and module specifications](backend/SERVICE-AND-MODULE-SPECIFICATIONS.md) | Service ownership, module boundaries, command contracts, lifecycle and extraction gates |
+| Backend data | [Database and data models](backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md) | Storage authority, relational model, reference PostgreSQL DDL, consistency and migration controls |
+| Backend APIs | [API and internal protocols](backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md) | REST endpoint inventory, idempotency, gRPC rules, errors and authorization tests |
+| Streaming | [WebSocket and streaming](backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md) | Authenticated topics, event frames, sequence/replay, backpressure and semantic labels |
+| Broker/messaging | [Broker adapter and internal messaging](backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md) | BrokerPort, authorization envelope, ambiguous submit, capabilities and event delivery |
+| IAM/configuration | [Authentication, authorization and configuration](backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md) | OIDC, RBAC/ABAC, environment isolation, secret references and immutable config activation |
+| Operations/recovery | [Observability, backup and recovery](backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md) | Logging, metrics, traces, backup tiers, restore procedures and recovery verification |
+
+
+## Trading and quantitative engineering
+
+The implementation specifications are indexed in [Trading & Quantitative Engineering](quant/README.md). The package defines the strategy SDK and lifecycle, signal pipeline, canonical trade intents, OMS/EMS, position management, deterministic risk and capital allocation, intelligent trade management, backtesting, simulation, validation, performance attribution and execution analytics. Strategies emit proposals; Risk Authority authorizes and reserves; OMS/EMS route; broker reconciliation establishes execution truth; accounting owns financial postings.

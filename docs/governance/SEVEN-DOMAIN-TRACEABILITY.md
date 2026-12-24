@@ -87,3 +87,62 @@ These requirement IDs are defined in the SRS addendum and must be retained when 
 | AIR-OPS-### | REQ-DEP-*, REQ-GOV-*, release-gate requirements |
 
 Where an AIR ID covers multiple REQ IDs, implementation traceability must identify the specific REQ IDs relevant to that code/test. No new AIR identifier may be treated as an independent unlinked requirement.
+
+## Trading modes and charting traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-MOD-001–010 | I, III, IV, V, VI | Mode Policy, IAM, Strategy Runtime, Risk Authority, OMS/EMS, Intervention Controller | ModeAssignment, AutonomyGrant, ExecutionApproval, transition/intervention events | transition/property tests, scope-negative tests, suspension/dispatch race tests, approval-hash tests, replay and DEMO soak |
+| REQ-CHT-001–012 | II, IV, V, VI, VII | Market Data, Bar/Aggregation, Indicator Engine, Chart Query/Fanout, Overlay Projector, Replay, Analytics | Bar/Feature snapshots, TradeOverlay, AnalyticsSnapshot, DataGap/Resync events | golden vectors, no-lookahead, deterministic replay, reconciliation, sandbox/security, load and accessibility evidence |
+
+Each REQ must map to the exact component, contract, test and evidence artifact; the specification document alone is not implementation proof.
+
+
+## Black Box and notification traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-BBX-001–014 | I–VII | Event adapters, outbox, evidence store, integrity service, trade/mission projector, replay, reporting | Canonical event envelope, EvidenceManifest, TradeCase, MissionCase | schema/contract, ordering/idempotency, tamper verification, fault injection, reconciliation, replay determinism, backup restore |
+| REQ-NOT-001–012 | I, III–VII | Domain event adapters, notification policy, inbox, fanout, audio renderer, preferences, deep-link resolver | NotificationEvent, DeliveryAttempt, NotificationPreference | semantic mapping, dedupe, P0 routing, channel failure, access-control, accessibility, load/recovery |
+
+Every requirement must map to implementation component, API/event contract, automated test and retained evidence. A specification or notification delivery is not proof that an underlying trade event occurred.
+
+
+## Architecture NFR traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| NFR-ARCH-001–005 | I, IV, V, VI | IAM, Risk Authority, reservation store, OMS/EMS, broker adapter, emergency controller, Black Box | AuthorizationEnvelope, RiskReservation, OrderCommand, BrokerExecutionReport, EmergencyRestriction | authorization binding/property tests, no-account-lifecycle static scan, cross-environment negative tests, crash/outbox tests, unknown-submit tests |
+| NFR-ARCH-006–010 | II, IV, V, VI, VII | Event Kernel, clock, replay, event transport, UI/BFF, Risk Authority, telemetry | EventEnvelope, ReplayManifest, SLI/SLO definitions | golden replay, load/3x burst, latency histogram, queue/backpressure and recovery tests |
+| NFR-ARCH-011–015 | I, III, IV, V, VI | IAM, secret vault, worker sandbox, API gateway, build/release pipeline | Grant, SecretReference, WorkerPolicy, SBOM, provenance attestation | MFA/authorization matrix, sandbox escape, secret scan, clean build and provenance verification |
+| NFR-ARCH-016–018 | I, VI | Workstation, accessibility layer, service ownership registry, telemetry and runbooks | UI accessibility evidence, ServiceHealth, RunbookIndex | manual/automated accessibility, alert routing, runbook drill and component recovery test |
+
+Each NFR must link to a named implementation owner, exact test(s), CI run, artifact/commit and operational evidence. Provisional targets do not become accepted SLOs until workload definitions and measurements are approved.
+
+
+## Backend/infrastructure requirement traceability
+
+| Requirement | Domains | Components | Contract/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-BE-001–002 | I, VI | service registry, bounded contexts, module architecture tests | service manifest, module dependency graph | ownership review, no cycles/cross-schema writes |
+| REQ-BE-003–007 | IV, V, VI | PostgreSQL, Risk Authority, OMS, outbox/inbox, accounting | schema/migrations, idempotency record, event envelope | decimal precision, concurrent reservation, crash/outbox, dedupe and key-conflict tests |
+| REQ-BE-008–010 | I, VI, VII | API gateway, BFF, gRPC, WebSocket gateway | OpenAPI, protobuf, stream envelope | auth matrix, compatibility, sequence/replay, overflow and no-side-effect disconnect |
+| REQ-BE-011–013 | IV, VI | EMS, broker adapter, capability registry, reconciler | BrokerPort, AuthorizationEnvelope, CapabilitySnapshot | adapter contract tests, environment mismatch, unknown-submit, no blind retry |
+| REQ-BE-014–016 | I, III, VI | IAM, secret manager, config registry, release policy | OIDC claims, Grant, SecretReference, ConfigDigest | MFA, ABAC, secret scans, config tamper and environment isolation |
+| REQ-BE-017–019 | I, IV, VI | telemetry, Black Box, backup platform, recovery controller | trace context, audit checkpoint, restore manifest | redaction, correlation, restore drill, event replay dedupe, broker reconciliation |
+
+Every requirement maps to named owner, implementation PR, exact tests, CI run and operational evidence. No proposed contract is evidence of deployment.
+
+
+## Trading and quantitative requirement traceability
+
+| Requirement | Domain | Owning components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-QUANT-001–005 | II, III, V, VI | Strategy SDK, Runtime, Signal Pipeline, Intent Gateway | SDK interfaces, FeatureSnapshot, TradeIntent, artifact digest | deterministic vectors, sandbox/resource tests, schema/expiry/scope, no-lookahead and lineage |
+| REQ-QUANT-006–008 | IV, V, VI | OMS, EMS, Broker Adapter, Reconciler | Order aggregate, AuthorizationEnvelope, DispatchAttempt, BrokerExecutionReport | state machine, idempotency, ambiguous submit, cancel race, capability/no-blind-retry |
+| REQ-QUANT-009–010 | IV, V, VI | Position Projector, Reconciler, Protection Planner | PositionSnapshot, Execution, ProtectionState | partial close, external activity, flat confirmation, requested-vs-confirmed protection |
+| REQ-QUANT-011–014 | I, III, V | Risk Authority, Allocation Service, ITM | RiskDecision, RiskReservation, CapitalBudget, ManagementProposal | concurrent budget invariant, stale fail-closed, conservative rounding, proposal expiry |
+| REQ-QUANT-015–017 | II, III, V, VII | Backtest Engine, Simulator, Validation Pipeline | DatasetManifest, ExperimentRun, FidelityProfile, ValidationPlan | deterministic rerun, leakage/survivorship, cost stress, isolation, walk-forward |
+| REQ-QUANT-018–019 | IV, V, VII | Portfolio Accounting, Attribution, Execution Analytics | LedgerSnapshot, AttributionReport, ExecutionObservation | ledger tie-out, cash-flow/FX, cost double-count, timestamp quality, metric vectors |
+
+The 15 documents under docs/quant are normative design specifications, not proof of implementation. Acceptance requires exact commit, CI, fixtures and environment evidence.

@@ -132,3 +132,158 @@ Each requirement maps to implementation owner, contract/schema, automated test, 
 - **REQ-DEP-010** Never disable, delete, deactivate, close or change the existence/configuration of the broker DEMO or LIVE account during deploy, rollback, emergency suspension or permission revocation.
 
 Detailed acceptance is in [Broker Testing and Deployment](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) and [Command Center and Workspace](../frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md).
+
+
+## Addendum — trading mode orchestration
+
+### Mode requirements
+- **REQ-MOD-001** Support Manual, Assisted and Autonomous modes as explicit server-authoritative policy assignments scoped to operator, environment, account, strategy/agent, instrument universe and action class.
+- **REQ-MOD-002** Require audited, authorized state-machine transitions with optimistic concurrency, idempotency, expiry and rejection reasons.
+- **REQ-MOD-003** Route all exposure-increasing intents in every mode through the same deterministic Risk Authority, atomic reservation and OMS/EMS path.
+- **REQ-MOD-004** Assisted approval shall bind to an immutable proposal hash, exact account/environment and bounded order/protection/risk fields; approval expires and any material change invalidates it.
+- **REQ-MOD-005** Provide a single deliberate Approve and Execute action for a fully previewed Assisted proposal, without bypassing server-side identity, freshness, policy, risk, reservation or instrument checks.
+- **REQ-MOD-006** Autonomous execution requires a scoped, expiring, revocable grant bound to strategy/agent artifact digest, environment/account, instruments, actions and risk limits.
+- **REQ-MOD-007** AI/strategy agents shall not access broker credentials, raw broker endpoints or self-grant authority; their intents remain untrusted proposals subject to central policy and risk.
+- **REQ-MOD-008** Operator suspension shall immediately block new autonomous exposure at the authorization boundary while preserving existing-position supervision, reconciliation and bounded risk reduction.
+- **REQ-MOD-009** Mode changes and emergency intervention shall never disable, delete, deactivate, close or alter the existence/configuration of broker DEMO or LIVE accounts.
+- **REQ-MOD-010** Resume requires fresh readiness, reconciliation, grant validity and audited operator approval; it cannot reuse stale approvals or restore revoked/expired grants.
+
+Detailed contracts, state machines, race semantics, failure behavior and acceptance tests are in [Trading Mode Orchestration and Authorization](../trading/TRADING-MODE-ORCHESTRATION-SPEC.md).
+
+## Addendum — advanced charting and analytics
+
+### Charting and analytics requirements
+- **REQ-CHT-001** Provide real-time and historical chart series with multiple timeframes, session-aware aggregation and explicit source/time provenance.
+- **REQ-CHT-002** Support candlestick/OHLC, line, area, bar and clearly labeled derived chart types, including volume only where source data supports it.
+- **REQ-CHT-003** Support multi-chart layouts, synchronized navigation, technical/custom indicators, drawing tools, support/resistance, trendlines, Fibonacci, market structure, volatility and momentum analysis.
+- **REQ-CHT-004** Overlay strategy signals, proposed/approved intents, orders, broker acknowledgements, fills, positions, protection levels and historical trades as distinct lifecycle states.
+- **REQ-CHT-005** Support deterministic historical replay and simulation using the canonical event log, injected clock and stable event ordering; replay shall be isolated from live broker execution.
+- **REQ-CHT-006** Support chart templates, workspace integration, watchlists, favorites, annotations and saved user preferences without granting execution permissions.
+- **REQ-CHT-007** Provide versioned market regime, trade performance, risk/reward, equity, drawdown, strategy comparison, execution quality, correlation, exposure and realized/unrealized P&L analytics.
+- **REQ-CHT-008** Every metric shall expose formula/version, account/environment, currency convention, time range, data watermark, costs treatment, completeness and source lineage.
+- **REQ-CHT-009** Indicator and feature computations shall be deterministic/versioned, expose warm-up and missing-data behavior, and prevent look-ahead bias.
+- **REQ-CHT-010** Custom indicators shall run in resource-limited isolation without broker credentials, unrestricted network/filesystem access or trading mutation authority.
+- **REQ-CHT-011** Detect stale data, sequence gaps, backpressure and analytics lag; show explicit stale/divergent/unknown states and block chart-originated exposure approvals when critical freshness is unknown.
+- **REQ-CHT-012** Validate chart/analytics correctness with golden vectors, property tests, replay parity, reconciliation, security, load and accessibility tests.
+
+Detailed architecture, data contracts, formulas, service boundaries and acceptance evidence are in [Advanced Charting, Market Analysis and Performance Analytics](../markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md).
+
+
+## Addendum — Black Box trade recording
+
+- **REQ-BBX-001** Record a complete correlated lifecycle from opportunity detection through final broker reconciliation, including market context, feature snapshots, strategy/model identity and configuration, original thesis, signals, decisions, risk authorization, orders, acknowledgements, fills, position/protection changes, interventions, exits, costs, P&L references, latency, warnings and errors.
+- **REQ-BBX-002** Distinguish observed facts, derived features, strategy decisions, AI recommendations, human approvals, risk decisions, OMS commands, broker acknowledgements, broker-confirmed fills and accounting postings.
+- **REQ-BBX-003** Use stable trade-case and mission identifiers to correlate multiple orders, partial fills, reductions, replacements and close events without assuming one order equals one position.
+- **REQ-BBX-004** Preserve append-only, versioned, attributable evidence; corrections are linked compensating events and never destructive edits.
+- **REQ-BBX-005** Capture source identity, event/ingest timestamps, sequence, correlation/causation IDs, schema version, quality and integrity metadata; represent missing, late, contradictory and unknown states explicitly.
+- **REQ-BBX-006** Durably capture mandatory authorization/order/fill evidence using outbox/event-log semantics; fail closed for new exposure if mandatory audit durability is unavailable.
+- **REQ-BBX-007** Provide tamper-evident hashes/manifests, independent integrity anchoring, key management, privilege separation, encryption, audit of privileged access and verified backup/restore.
+- **REQ-BBX-008** Reconstruct a chronological trade/mission timeline and explain entry, hold, modify, reduce and exit decisions using contemporaneous inputs and immutable rationale.
+- **REQ-BBX-009** Compare intended, acknowledged, filled and reconciled execution quantities/prices/costs; distinguish requested protection from broker-confirmed protection.
+- **REQ-BBX-010** Support deterministic isolated replay with pinned event sets, algorithms, configuration and clock; replay must not access live broker execution.
+- **REQ-BBX-011** Generate reports with provenance, integrity verification, completeness watermark, data coverage and export audit.
+- **REQ-BBX-012** Keep accounting ledger and broker reconciliation authoritative for P&L and positions; Black Box references evidence and must not create competing financial truth.
+- **REQ-BBX-013** Apply privacy, secret redaction, market-data licensing, retention, legal hold, residency and export controls.
+- **REQ-BBX-014** Validate capture/reconstruction with schema, idempotency, ordering, fault injection, tamper, security, replay, reconciliation and recovery tests.
+
+Detailed design: [Black Box Trade Recorder and Mission Reconstruction](../audit/BLACK-BOX-TRADE-RECORDER-SPEC.md).
+
+## Addendum — Intelligent notifications and audio
+
+- **REQ-NOT-001** Deliver event-driven in-platform and desktop notifications from canonical domain events using durable inbox/history and idempotent consumers.
+- **REQ-NOT-002** Maintain distinct semantic stages and visual/audio patterns for signal, intent/approval, order command, broker acknowledgement, fill execution and reconciled position state.
+- **REQ-NOT-003** Provide configurable event-specific sound profiles, master/channel volume, mute, preview and accessible non-audio alternatives.
+- **REQ-NOT-004** Support P0–P3 priority, severity, filtering, per-strategy/instrument/account rules, quiet hours and focus modes with critical exceptions.
+- **REQ-NOT-005** Critical events cannot be silently suppressed by ordinary preferences; route through explicit critical policy and expose delivery state.
+- **REQ-NOT-006** Support grouping, deduplication, expiry, acknowledgement, snooze and controlled escalation without hiding distinct fills or incidents.
+- **REQ-NOT-007** Persist notification history and delivery attempts; distinguish event time from delivery time and expose failed channels.
+- **REQ-NOT-008** Provide concise floating notifications and persistent critical alerts with instrument, strategy, severity, timestamp, context and authorized deep links.
+- **REQ-NOT-009** Deep links must resolve authorization server-side for positions, charts, missions, trade reconstruction and system health.
+- **REQ-NOT-010** Quiet hours, replay, browser permissions, OS mute and connectivity must have explicit safe behavior; replay does not emit live alerts by default.
+- **REQ-NOT-011** Notification failure or acknowledgement must never change execution, risk authorization or underlying incident state.
+- **REQ-NOT-012** Validate semantics, deduplication, critical routing, delivery fallback, access control, resilience, accessibility and rate-limited escalation.
+
+Detailed design: [Intelligent Event-Driven Notification and Audio Alerts](../operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md).
+
+
+## Addendum — Architecture non-functional requirements
+
+These requirements are provisional measurable targets. They must be benchmarked against a declared workload and retained as acceptance evidence; they are not production SLO claims until accepted.
+
+- **NFR-ARCH-001 — Risk authorization integrity:** 100% of exposure-increasing dispatches must carry valid, unexpired authorization bound to the exact canonical request digest, account, environment, instrument, strategy/mission, policy version and atomic reservation. Missing, mismatched, expired or reused authorization is rejected.
+- **NFR-ARCH-002 — Broker-account preservation:** Airbase exposes no code path or automated operation that disables, deletes, deactivates or closes Capital.com DEMO or LIVE accounts. Emergency controls restrict Airbase permissions only.
+- **NFR-ARCH-003 — Environment isolation:** zero successful cross-environment secret access or broker-route access. DEMO and LIVE use separate identities, secrets, network policy, storage scope and release gates.
+- **NFR-ARCH-004 — Audit durability:** no acknowledged critical risk, authorization, order, fill or position event may be lost after process crash. Prove with transactional-outbox fault injection and restore tests.
+- **NFR-ARCH-005 — Execution correctness:** ambiguous broker submission is never blindly retried; acknowledgement is never treated as fill; close request is never treated as confirmed flatness.
+- **NFR-ARCH-006 — Deterministic replay:** identical versioned input events, configuration, policy and clock produce identical deterministic domain outputs and event digests.
+- **NFR-ARCH-007 — Control-plane availability:** provisional monthly target 99.9% for Airbase-operated authenticated control-plane endpoints; external broker and public-network outages are reported separately.
+- **NFR-ARCH-008 — Recovery:** RPO/RTO are defined only after hosting and data-tier selection; new exposure remains blocked for an affected scope until broker reconciliation and integrity checks pass.
+- **NFR-ARCH-009 — Latency:** local UI feedback p95 <=200 ms and internal risk-decision p99 <=50 ms under a documented baseline workload. These budgets exclude broker round-trip and execution confirmation.
+- **NFR-ARCH-010 — Throughput:** sustain 3x measured expected peak event rate without loss of critical events; queue saturation triggers backpressure and safe admission control.
+- **NFR-ARCH-011 — Security:** MFA/step-up for account selection, policy mutation and LIVE release; least-privilege service identities and authorization at every service boundary.
+- **NFR-ARCH-012 — Observability:** 100% of material order/risk transitions correlate across intent, reservation, OMS, broker report and reconciled position; secrets and full account identifiers are redacted.
+- **NFR-ARCH-013 — Contract compatibility:** APIs and events are versioned; compatibility tests gate producer/consumer changes; breaking changes require migration and deprecation plan.
+- **NFR-ARCH-014 — Reproducible builds:** clean-checkout builds use pinned toolchains and dependencies; release artifacts carry source commit, SBOM and provenance.
+- **NFR-ARCH-015 — Worker isolation:** strategy and AI workers have CPU, memory, process, file and event-rate limits; runaway workers are quarantined without stopping central position management.
+- **NFR-ARCH-016 — Accessibility:** core operator workflows target WCAG 2.2 AA, verified by automated and manual review.
+- **NFR-ARCH-017 — Data quality:** missing, stale, out-of-order and contradictory market/account data are explicitly represented; invalid critical snapshots cannot authorize new exposure.
+- **NFR-ARCH-018 — Operational maintainability:** every critical component has a named owner, health/readiness contract, dashboard, alert policy, runbook and tested recovery procedure.
+
+Detailed architecture constraints and measurement rules: [Architecture Implementation Baseline](../architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md).
+
+
+## Addendum — Backend and infrastructure requirements
+
+- **REQ-BE-001 — Service ownership:** each backend service/module SHALL declare a bounded context, authoritative data, owner, permitted interfaces, forbidden responsibilities, readiness semantics, SLO, runbook and recovery test.
+- **REQ-BE-002 — Modular boundaries:** cross-context writes and direct access to another module's persistence SHALL be prohibited; contracts and published read models are the integration boundary.
+- **REQ-BE-003 — Financial persistence:** monetary, price and quantity values SHALL use decimal/fixed precision with explicit currency and instrument precision; binary floating point SHALL NOT be used for financial authority.
+- **REQ-BE-004 — Environment binding:** broker-facing aggregates SHALL bind immutably to DEMO or LIVE and an internally referenced, operator-verified broker account. No fallback or runtime environment switch is permitted.
+- **REQ-BE-005 — Referential integrity:** broker account references SHALL not cascade-delete financial evidence. Airbase SHALL expose no operation to disable, delete, deactivate or close Capital.com DEMO or LIVE accounts.
+- **REQ-BE-006 — Transactional outbox:** state changes requiring event publication SHALL commit with their outbox event atomically; consumers SHALL deduplicate using durable inbox receipts.
+- **REQ-BE-007 — Idempotency:** every mutating API/command SHALL bind an idempotency key to a canonical request digest and stored outcome; key reuse with a different digest SHALL fail.
+- **REQ-BE-008 — API contracts:** REST APIs SHALL be versioned, described in OpenAPI 3.1, use object-level authorization, safe problem responses, optimistic concurrency and decimal strings for financial values.
+- **REQ-BE-009 — Internal protocols:** gRPC calls SHALL use workload identity/mTLS, deadlines and explicit retry policies; external broker submission SHALL not be blindly retried.
+- **REQ-BE-010 — Streaming:** WebSocket subscriptions SHALL enforce per-topic account/environment authorization, sequence/gap detection, replay and bounded backpressure; disconnect SHALL have no trading side effect.
+- **REQ-BE-011 — Broker adapter isolation:** only the broker adapter SHALL hold broker credentials and broker network egress. All mutations require an integrity-protected authorization bound to exact request digest, environment and account.
+- **REQ-BE-012 — Broker outcome semantics:** acknowledgement SHALL not imply execution; ambiguous submit SHALL enter SUBMISSION_UNKNOWN and require reconciliation before retry.
+- **REQ-BE-013 — Capability evidence:** broker operations SHALL be gated by versioned account/instrument capability evidence; UNKNOWN capability SHALL block dependent mutations. Broker facts remain VERIFY_AGAINST_BROKER_SPEC until verified.
+- **REQ-BE-014 — IAM:** human access SHALL use OIDC and MFA; service access SHALL use least-privilege workload identities; RBAC/ABAC decisions SHALL bind operation and resource scope.
+- **REQ-BE-015 — Secret hygiene:** application databases, logs, events, traces, prompts and exports SHALL contain secret references only, never plaintext broker credentials/tokens.
+- **REQ-BE-016 — Configuration integrity:** security-sensitive configuration SHALL be schema-validated, immutable when published, digest-addressed, approved and rollback-capable. Feature flags alone SHALL never authorize LIVE execution.
+- **REQ-BE-017 — Observability:** material order/risk transitions SHALL correlate across service boundaries; logs SHALL be structured and redacted; metrics SHALL avoid unbounded cardinality.
+- **REQ-BE-018 — Backup/recovery:** critical stores SHALL have encrypted backups, tested restore procedures, integrity checks and broker reconciliation before new exposure resumes. RPO/RTO remain OPEN until topology and business-impact analysis are approved.
+- **REQ-BE-019 — Recovery safety:** replay/restore SHALL not replay broker side effects; recovered broker state SHALL be treated as stale until reconciled. Emergency recovery SHALL preserve broker account existence/configuration.
+
+Implementation contracts: [Backend service specifications](../backend/SERVICE-AND-MODULE-SPECIFICATIONS.md), [data specification](../backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md), [API/protocol specification](../backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md), [streaming specification](../backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md), [broker contracts](../backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md), [IAM/configuration](../backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md), [operations/recovery](../backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md).
+
+
+## Addendum — trading and quantitative engineering requirements
+
+### Strategy runtime and signal integrity
+- **REQ-QUANT-001 Strategy SDK:** Strategies SHALL consume typed, versioned context and emit canonical TradeIntent proposals; they SHALL have no broker credentials, direct broker network egress or order mutation capability.
+- **REQ-QUANT-002 Determinism:** Decisions and feature calculations SHALL be reproducible from ordered inputs, immutable configuration, artifact/SDK versions and injected clock/seed.
+- **REQ-QUANT-003 Lifecycle:** Deployment, warm-up, activation, pause, resume, quarantine and retirement SHALL be explicit audited transitions bound to immutable artifact digests.
+- **REQ-QUANT-004 Signal lineage:** Signals/features SHALL retain source, event/receive time, quality, sequence, feature version and dataset lineage; stale, missing, out-of-order or lookahead-contaminated inputs SHALL be non-actionable.
+- **REQ-QUANT-005 Canonical intent:** Intents SHALL be immutable, schema-versioned proposals with explicit account/environment/instrument scope, expiry, quantity/notional bounds, thesis, invalidation, protection proposal, evidence references and idempotency identity.
+
+### Order, execution and positions
+- **REQ-QUANT-006 OMS authority:** OMS SHALL own canonical order identity, intent linkage, state transitions, amendment/cancel history and idempotency; local acceptance, broker acknowledgement and execution SHALL remain distinct.
+- **REQ-QUANT-007 EMS boundary:** Only EMS/broker adapter SHALL dispatch broker mutations, after revalidating authorization digest, scope, expiry, capability evidence, reservation and emergency restriction state.
+- **REQ-QUANT-008 Unknown outcomes:** Ambiguous broker submission SHALL enter an explicit unknown state and be reconciled before retry; blind resubmission is prohibited.
+- **REQ-QUANT-009 Position truth:** Position projections SHALL derive from broker-confirmed executions and reconciliation; close requested is not flat, and flatness requires broker-confirmed evidence.
+- **REQ-QUANT-010 Protection truth:** Internal stop logic, requested broker amendments and broker-confirmed protection SHALL be separately represented.
+
+### Risk, allocation and intelligent management
+- **REQ-QUANT-011 Risk authority:** Every exposure-increasing intent SHALL receive deterministic central authorization and atomic capacity reservation; unavailable/stale critical inputs SHALL fail closed.
+- **REQ-QUANT-012 Risk calculation:** Sizing SHALL account for stop distance, contract multiplier, currency conversion, spread, slippage, fees, financing, margin, instrument constraints and stress/gap buffers using explicit decimal precision and conservative rounding.
+- **REQ-QUANT-013 Allocation hierarchy:** Mission/strategy/instrument allocations SHALL respect parent budgets under concurrent reservations; allocation alone SHALL NOT authorize execution.
+- **REQ-QUANT-014 Intelligent trade management:** ITM SHALL emit evidence-backed, version-bound proposals; it SHALL NOT call brokers or bypass Risk Authority/OMS. Reallocation SHALL create a fresh intent and risk decision.
+
+### Research, simulation and measurement
+- **REQ-QUANT-015 Backtest reproducibility:** Backtests SHALL be content-addressed by strategy, code, configuration, engine, dataset, seed and execution/cost model; they SHALL be isolated from LIVE credentials/endpoints.
+- **REQ-QUANT-016 Simulation fidelity:** Paper, historical replay, stochastic simulation and broker DEMO integration SHALL declare distinct fidelity profiles and shall never be presented as equivalent evidence.
+- **REQ-QUANT-017 Strategy validation:** Promotion SHALL require correctness/security, out-of-sample and walk-forward evaluation, robustness/cost stress, operational tests and explicit review; metrics alone SHALL NOT authorize LIVE execution.
+- **REQ-QUANT-018 Performance attribution:** Reports SHALL derive financial facts from Portfolio Accounting and distinguish realized/unrealized results, cash flows, fees, spread, slippage, financing and FX without double counting.
+- **REQ-QUANT-019 Execution analytics:** Execution metrics SHALL preserve source timestamps, clock quality, quote freshness, benchmark definitions and completeness; estimates SHALL NOT replace broker facts or ledger postings.
+
+See [docs/quant](../quant/README.md). Each requirement maps to owner, API/event/schema, tests and evidence.

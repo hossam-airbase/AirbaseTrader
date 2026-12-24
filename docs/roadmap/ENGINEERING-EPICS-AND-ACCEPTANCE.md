@@ -167,3 +167,51 @@ Each implementation issue/PR must include:
 **Deliverables:** global shell; 20 modules; responsive terminal; workspace/layout service; drag/resize/dock; saved and multi-monitor layouts; watchlists/favorites/chart templates/alerts/shortcuts; safe import/export; accessibility and E2E workflows.  
 **Acceptance:** all modules distinguish broker facts from estimates and pending state; server-side authorization is enforced; account/environment/risk state cannot be hidden; workspace import cannot grant permissions or change account/risk settings; critical workflows pass accessibility and browser tests.  
 **Depends on:** E3, E7, E9, E10, E11 read models and command contracts.
+
+
+### E16 — Trading mode orchestration and authorization
+**Domains:** I, III, IV, V, VI  
+**Deliverables:** server-authoritative mode assignment and transition state machine; scoped autonomy grants; assisted proposal hash/approval; operator suspension/resume; intervention audit; policy APIs and UI read models.  
+**Acceptance:** Manual, Assisted and Autonomous share Risk Authority/reservation/OMS/EMS; stale or modified assisted proposals cannot execute; autonomous grants are narrow, expiring and revocable; suspension wins defined dispatch races and blocks new exposure; account existence/configuration is never altered; fault-injection and replay evidence pass.  
+**Depends on:** E1, E2, E3, E4, E6, E8 and E11. LIVE autonomy additionally depends on E12 and E13.
+
+### E17 — Advanced charting, market analysis and analytics
+**Domains:** II, IV, V, VI, VII  
+**Deliverables:** canonical chart query/realtime APIs; bars and indicator/feature engine; multi-chart workstation; drawing/annotation/templates; strategy/order/fill/position overlays; replay integration; portfolio, drawdown, correlation and execution-quality analytics.  
+**Acceptance:** indicators and analytics pass golden-vector/determinism/no-lookahead tests; chart overlays match reconciled OMS/ledger state; stale/gapped feeds are visible and block chart-originated exposure approvals; replay is isolated from live execution; performance is benchmarked under documented workload; custom indicators are sandboxed.  
+**Depends on:** E1, E2, E5, E6, E7, E10, E11 and canonical market-data/portfolio read models.
+
+
+### E18 — Black Box trade recorder and mission reconstruction
+**Domains:** I, II, III, IV, V, VI, VII  
+**Deliverables:** canonical event envelope and producer adapters; transactional outbox; append-only evidence store; integrity manifests/anchoring; trade/mission projections; reconstruction timeline; deterministic isolated replay; report/export service.  
+**Acceptance:** every mandatory risk/order/fill/position/accounting event is traceable to source authority; partial fills and unknown outcomes reconstruct correctly; hash/manifest verification and restore drills pass; recorder outage fails closed for new exposure at mandatory audit boundary; replay cannot reach live broker adapters; P&L remains sourced from accounting ledger.  
+**Depends on:** E1, E2, E3, E4, E5, E6, E7, E8, E10, E11 and E17.
+
+### E19 — Intelligent notifications and audio alerting
+**Domains:** I, III, IV, V, VI, VII  
+**Deliverables:** canonical event adapters; notification policy engine; persistent inbox/delivery store; desktop/in-app fanout; semantic audio catalogue; preference/rule service; deep-link resolver; escalation and observability.  
+**Acceptance:** signal/order/ack/fill/position semantics have distinct sounds and labels; P0 critical routing survives quiet hours and ordinary filters; deduplication preserves distinct fills/incidents; permission failures are visible; deep links enforce authorization; notification failure cannot affect execution or risk.  
+**Depends on:** E1, E2, E4, E6, E8, E11, E16 and E18.
+
+
+
+### E20 — Architecture conformance, deployment topology and NFR verification
+**Domains:** I–VII  
+**Deliverables:** implementation baseline conformance; maintained C4/component/deployment/network/data-flow diagrams; service dependency map; architecture review checklist; registered NFR-ARCH requirements; workload profiles and benchmark harnesses; SLO dashboards; trust-boundary and cross-environment negative tests; infrastructure and recovery ADRs.  
+**Acceptance:** every critical component has a single state owner and forbidden responsibilities; every service boundary has a versioned contract; all trust boundaries have enforced network/IAM policies and negative tests; all NFRs map to tests and operational evidence; latency/throughput targets are measured under a versioned workload; RPO/RTO are approved only after topology selection; architecture diagrams match implementation; no unapproved upstream dependency or copied code is introduced.  
+**Depends on:** E0–E4 for foundational authority and event semantics; E5–E12 for broker, strategy and operational evidence. E20 conformance is a prerequisite to E12 sign-off and E13 LIVE release approval.
+
+
+### E21 — Backend contracts, persistence, security and recovery
+**Domains:** I, III, IV, V, VI, VII  
+**Deliverables:** service/module manifests; owner and dependency registry; schema migrations and data ownership; transactional outbox/inbox; OpenAPI 3.1 and protobuf contracts; WebSocket stream envelope/topic authorization/replay; broker-neutral adapter port and capability evidence; OIDC/RBAC/ABAC and secret references; immutable configuration registry; OpenTelemetry instrumentation; backup/restore automation and recovery runbooks.  
+**Acceptance:** all critical services have authoritative ownership and tested health/readiness; no cross-context database writes; decimal and currency invariants are enforced; risk reservation and outbox commits are atomic; APIs enforce object/environment/account scope and idempotency; WebSocket sequence gaps can be recovered without trading side effects; only broker adapter has broker credentials/egress; ambiguous broker submit is reconciled before retry; secret scans pass; config activation is versioned and approved; restore drill verifies data integrity and reconciles broker state before exposure is re-enabled. Capital.com account lifecycle operations are absent.  
+**Depends on:** E0–E4, E5–E7, E18 and E20. E21 must be accepted before DEMO execution soak and is a prerequisite to E12 operational sign-off and E13 LIVE release approval.
+
+
+### E22 — Trading and quantitative engine contracts
+**Domains:** II, III, IV, V, VII  
+**Deliverables:** strategy SDK/sandbox; lifecycle state machine; signal/feature pipeline and lineage; canonical TradeIntent; OMS aggregate; EMS authorization/dispatch; position projection/protection truth; deterministic Risk Authority/atomic reservation; hierarchical allocation; ITM proposals; reproducible backtest; fidelity-labelled simulation; staged validation; ledger-based attribution; execution analytics; reference-engine decision records.  
+**Acceptance:** strategy/AI workers cannot reach broker credentials/endpoints; SDK parity passes across backtest/simulation/runtime; feature/strategy outputs are deterministic and no-lookahead; intents are immutable and cannot route directly; concurrent reservations respect parent budgets; unknown broker outcomes reconcile before retry; positions are broker-reconciled and flatness confirmed; ITM is proposal-only; backtests are content-addressed and isolated from LIVE; simulation fidelity is explicit; promotion requires out-of-sample/robustness/cost/operational evidence and human approval; analytics reconcile to source facts; no broker account lifecycle operations exist.  
+**Depends on:** E1, E2, E3, E4, E6, E7, E8, E9, E10, E18, E20 and E21. E22 is required before E12 DEMO soak acceptance and is a prerequisite to E13 LIVE release assessment. E22 does not itself authorize DEMO or LIVE trading.
