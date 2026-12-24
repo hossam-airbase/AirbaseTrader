@@ -44,7 +44,7 @@ Event names are immutable facts, not command names. A breaking payload change re
 
 | Schema family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Core transactional logical schema | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 1.1.0-detailed-design` | Data Platform | Proposed logical schema; physical DDL/migrations pending |
+| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 1.2.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
 | Backend persistence and entities | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | See owning document | Data Platform | Reconcile entity names/ownership with canonical schema before implementation |
 | Market data/catalog schema | `docs/markets/DATA-CATALOG.md`, `docs/markets/INSTRUMENT-MODEL.md`, `docs/data/DATA-ARCHITECTURE.md` | See owning documents | Market Data | Proposed; provenance/precision/retention validation pending |
 | Portfolio/accounting ledger | `docs/trading/PORTFOLIO-ACCOUNTING.md` | See owning document | Portfolio Accounting | Proposed; accounting golden fixtures and broker reconciliation pending |
@@ -75,7 +75,7 @@ The canonical service/module catalogue is `docs/backend/SERVICE-AND-MODULE-SPECI
 ## 8. Known reconciliation items
 
 These are governance review findings, not assertions that runtime defects exist:
-1. Reconcile `docs/data/SCHEMA-SPECIFICATION.md` with `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`; nominate one physical migration authority and ensure logical entities/owners match.
+1. DOC-003 establishes `docs/data/SCHEMA-SPECIFICATION.md` as the canonical logical schema and proposes `database/migrations/postgresql/` as the sole physical migration root. The root is not present; physical migration implementation, full DDL, RLS and migration CI remain pending.
 2. Reconcile API inventory in `docs/interfaces/API-CONTRACTS.md` with backend protocol and broker internal messaging documents; mark public, internal and adapter-private surfaces distinctly.
 3. DOC-002 establishes canonical transport names and per-event schema version baselines in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). Machine-readable schemas, frozen producer/consumer contracts and compatibility tests remain pending.
 4. DOC-001 is addressed by the canonical [OMS/EMS state-machine specification](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); domain/API/broker documents now reference it. UI/operator state labels and implementation tests remain to be mapped and verified.
