@@ -1,0 +1,148 @@
+# Documentation Consistency Review — 2026-12-24
+
+**Document ID:** AIRBASE-GOV-AUDIT-001  
+**Version:** 1.0.0-proposed  
+**Status:** Review findings; remediation in progress  
+**Review baseline:** `main` at `1100c8344f07bac5ce4cee179d200a242d692e7b`  
+**Review scope:** Repository inventory and cross-domain engineering review of normative requirements, architecture, API/event contracts, schemas, OMS/risk/position lifecycle, broker integration, UI, AI, quality, operations and CI.
+
+## 1. Executive assessment
+
+The repository contains a broad and generally coherent engineering specification baseline. It consistently establishes several critical safety principles: central deterministic risk authority, broker-neutral intents, OMS/EMS separation, broker-confirmed execution truth, reconciliation before retry after ambiguous submission, DEMO/LIVE isolation, least-privilege AI, append-only evidence, and preservation of broker account existence/configuration.
+
+The repository is not an implemented or production-approved trading system. The review confirms that documents describe proposed behavior and logical target architecture; the repository completeness review also records that deployable engine, broker integration, database migrations, strategy fleet and workstation implementation/evidence are outstanding.
+
+**Disposition: Do not treat the documentation baseline as internally closed or production-ready.** The most important remaining work is semantic reconciliation of competing state-machine and event definitions, selection of a single physical schema/migration authority, and expansion of CI from structural checks to contract-aware validation.
+
+## 2. Review method and coverage
+
+The review inventoried the recursive `main` tree (135 tracked files) and examined repository governance and automation, documentation index, completeness review, master mandate, SAD/C4/ADRs, component/service ownership, domain model, API and event contracts, backend protocol and persistence specifications, data architecture/schema, broker capability and execution specifications, OMS/EMS, risk, position management, UI/backend contracts and screen specifications, AI safety, traceability, validation, broker deployment tests, operations runbooks and LIVE gates.
+
+This is a repository-wide structural inventory with targeted deep cross-document review of the highest-risk interfaces. It is not a claim that every line of all 135 files, every rendered drawing, or any unimplemented runtime behavior has been independently verified. The findings below identify concrete inconsistencies observed and the additional review required.
+
+## 3. Findings and required disposition
+
+### DOC-001 — Competing order lifecycle definitions
+**Severity:** P1 — safety-critical contract inconsistency  
+**Evidence:** `docs/interfaces/API-CONTRACTS.md`, `docs/trading/EXECUTION.md`, `docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md`, `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md`.
+
+The API contract presents states including `VALIDATING`, `RISK_AUTHORIZED`, `READY_TO_DISPATCH`, `SUBMISSION_PENDING`, `RECONCILIATION_REQUIRED`, `FAILED_PRE_DISPATCH`. The execution state diagram uses `AUTHORIZED`, `DISPATCH_PENDING`, `RECONCILED_ABSENT`, `MANUAL_REVIEW`; the quantitative OMS summary uses `READY_TO_ROUTE`. The broker execution specification adds `CREATED` and `ACKNOWLEDGED_PENDING_CONFIRMATION`.
+
+These may represent different layers (order aggregate, dispatch attempt, broker confirmation), but the documents do not yet define a single mapping and ownership boundary sufficient to prove that. Do not collapse distinct concepts merely to force identical names.
+
+**Required resolution:** OMS and EMS owners produce one canonical aggregate state machine plus a separately owned execution-attempt/confirmation state machine. Define legal transitions, state mapping, persistence, events, idempotency, timeout/retry, cancellation race, late fills and reconciliation outcomes. Update API, event, schema, UI, runbook and test contracts together. Add transition/property/contract tests.
+
+### DOC-002 — Event naming and catalogue drift
+**Severity:** P1 — integration/contract inconsistency  
+**Evidence:** `docs/interfaces/EVENT-CONTRACTS.md` uses dot-separated names such as `risk.authorization.approved` and `broker.execution.confirmed`; `docs/architecture/COMPONENT-SPECS.md` lists names such as `RiskAuthorized`, `QuoteUpdated`, `TradeIntentProposed` and `ExecutionReportReceived`.
+
+These may be illustrative domain event labels versus transport names, but no mapping is declared.
+
+**Required resolution:** Choose one canonical transport event naming convention, register stable event IDs/types and per-event schema versions, and map any domain-internal event type separately. Update producer/consumer matrices, AsyncAPI/JSON Schema artifacts when available, audit, replay and notification taxonomy. Test unknown, duplicate, out-of-order and incompatible events.
+
+### DOC-003 — Multiple schema authorities
+**Severity:** P1 — persistence correctness and migration risk  
+**Evidence:** `docs/data/SCHEMA-SPECIFICATION.md`, `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md`, `docs/data/DATA-ARCHITECTURE.md`, `docs/trading/PORTFOLIO-ACCOUNTING.md`, `docs/audit/BLACK-BOX-TRADE-RECORDER-SPEC.md`.
+
+The data schema and backend database specification both describe persistence models. Domain-specific documents add further entities. The registry designates the data schema as the logical canonical source, but the physical DDL/migration owner and reconciliation against the backend specification remain open.
+
+**Required resolution:** Approve one canonical migration directory/toolchain and schema owner. Reconcile entities, field types, keys, constraints, retention, account references, broker raw facts, projections, accounting ledger, audit and outbox/inbox. Define migration IDs, compatibility windows, rollback/forward-fix, backfill and restore tests. Domain documents own semantics; they do not create shadow physical schemas.
+
+### DOC-004 — API surface overlap and trust classification
+**Severity:** P1 — security and integration clarity  
+**Evidence:** `docs/interfaces/API-CONTRACTS.md`, `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md`, `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`, broker adapter specifications.
+
+The documents cover adjacent endpoint/protocol inventories. The canonical client API, internal service protocol, adapter-private broker port and streaming topics need an explicit boundary map. The API contract already states that broker mutation APIs remain private to EMS/adapter, which must be enforced consistently in every inventory.
+
+**Required resolution:** Classify each operation as public/client, internal service, worker protocol, adapter-private or broker-external. Give each one contract ID/version, caller/callee, auth scope, environment binding, idempotency, error semantics, owner and test. Prove no frontend, strategy or AI path reaches broker mutation.
+
+### DOC-005 — Requirement traceability remains partly grouped
+**Severity:** P2 — assurance/coverage gap  
+**Evidence:** `docs/governance/TRACEABILITY.md`, `docs/governance/SEVEN-DOMAIN-TRACEABILITY.md`.
+
+The existing matrices provide useful domain/component/contract/UI/verification summaries, but some rows group requirement ranges. The detailed implementation package, architecture diagram, help/manual, operational procedure, exact test IDs and evidence commit/run are not consistently explicit for every atomic requirement.
+
+**Required resolution:** Preserve the current matrices as indexes, then create requirement-level records with stable IDs and complete mappings. Mark missing implementation/evidence as NOT_IMPLEMENTED or NOT_VERIFIED; never infer from a document reference.
+
+### DOC-006 — Capability maturity and artifact status vocabularies need separation
+**Severity:** P2 — governance ambiguity  
+**Evidence:** `docs/MASTER-ENGINEERING-MANDATE.md` uses capability maturity terms (Specified, Implemented, Tested, Integrated, Operational, Production-approved); the documentation index previously used Accepted/Tested while individual documents use Proposed and pending language.
+
+These labels describe two different things: artifact lifecycle and system capability maturity.
+
+**Required resolution:** Use Draft/Proposed/Approved/Implemented/Verified/Deprecated/Retired for artifact lifecycle. Retain capability maturity as a separate evidence-backed dimension and define its meanings in the governance standard. A document's Approved status does not imply the described feature is implemented or verified.
+
+### DOC-007 — State-machine semantics are not consistently reflected in UI and operator docs
+**Severity:** P1 — operator safety  
+**Evidence:** `docs/frontend/SCREEN-SPECIFICATIONS.md`, `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md`, order, position, broker and operations specifications.
+
+The UI correctly distinguishes pending, acknowledged, filled, stale, unavailable and unknown concepts in several places, but the competing lifecycle definitions prevent a provable complete mapping from backend state to screen labels/actions.
+
+**Required resolution:** For each canonical state, define API representation, user-visible label, permitted action, confirmation requirement, stale/unknown behavior, accessibility announcement, telemetry and runbook. Ensure UI cannot represent a local request as broker-confirmed execution or flatness.
+
+### DOC-008 — Architecture diagrams need a governed source-to-text relationship
+**Severity:** P2 — architecture drift risk  
+**Evidence:** C4 diagrams in `docs/architecture/C4.md`, Mermaid state/flow diagrams embedded in trading and operational specifications, visual architecture package and screen diagrams.
+
+The repository contains diffable Mermaid diagrams and visual specifications. Their authority, stable IDs, source references and validation against service/event names are not consistently standardized.
+
+**Required resolution:** Register each normative diagram with ID, view type, owner, source document and version. Derive diagrams from canonical service/contract/state definitions where possible. Validate service names, trust boundaries, data flows and state labels. Exported images must be reproducible and non-authoritative unless explicitly designated.
+
+### DOC-009 — CI does not yet validate semantic consistency
+**Severity:** P1 — governance enforcement gap  
+**Evidence:** `scripts/check_docs.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`.
+
+Current documentation integrity checks verify required-file presence and local links. Repository policy checks are separate. These checks do not validate requirement ID uniqueness, metadata, registry resolution, contract schemas, API/event compatibility, migration ordering, state-machine cross-references or UI/backend consistency.
+
+**Required resolution:** Implement the staged CI roadmap in the governance standard. Add machine-readable contracts only after owner-approved semantics exist. Keep manual checks explicit and blocking for critical changes until automated.
+
+### DOC-010 — Architecture and broker capability claims are correctly cautious but need evidence binding
+**Severity:** P1 — external integration uncertainty  
+**Evidence:** SAD, broker capability matrix, Capital.com endpoint/schema, authentication/session and execution specifications.
+
+The documents appropriately mark account discovery, streaming, order types, stops, cancellation, rate limits and regional eligibility as `VERIFY_AGAINST_BROKER_SPEC`. This is correct, but each capability needs official specification revision, retrieval date, account/region/instrument scope, evidence reference and DEMO verification result before implementation or release claims.
+
+**Required resolution:** Maintain per-capability evidence and explicit unsupported states. Do not generalize a single successful DEMO test to all accounts, regions or instruments.
+
+## 4. Positive architectural consistency
+
+The following principles are repeatedly supported across the reviewed architecture and engineering documents:
+- Broker accounts are preserved; Airbase trading authorization is a separate control.
+- Risk Authority is the sole deterministic exposure-increasing authorization authority.
+- OMS owns Airbase order state; EMS owns dispatch; broker facts/reconciliation establish execution truth; accounting owns financial postings.
+- No blind retry after ambiguous broker submission.
+- Broker acknowledgement, fill, cancellation request and confirmed cancellation are distinct.
+- DEMO and LIVE credentials, state and permissions are isolated.
+- AI and strategy workers cannot access broker credentials or bypass risk.
+- Market/account/risk uncertainty fails closed for new exposure.
+- Audit evidence is append-only and corrections use compensating records.
+- A modular core with isolated workers is preferred over premature microservice decomposition.
+
+These are suitable invariants for automated policy tests and architecture conformance checks.
+
+## 5. Priority remediation plan
+
+| Priority | Work item | Exit evidence |
+|---|---|---|
+| P0 | Confirm all critical safety invariants and prevent contradictory execution semantics from reaching code | Owner-approved ADR/contract baseline; negative authorization tests |
+| P1 | Reconcile OMS order state vs EMS attempt/confirmation state | One approved transition model; API/event/UI mapping; property and failure tests |
+| P1 | Normalize event names and version every event payload | Registry complete; producer/consumer map; compatibility CI |
+| P1 | Select physical schema/migration authority and reconcile logical models | Approved schema ADR; immutable migrations; drift/restore tests |
+| P1 | Classify all API surfaces and broker mutation boundaries | Endpoint registry; IAM matrix; contract tests |
+| P1 | Expand semantic documentation CI | Required checks and test fixtures; demonstrated failure on intentional inconsistency |
+| P1 | Bind broker capabilities to official revision and DEMO evidence | Per-capability evidence matrix |
+| P2 | Complete atomic requirement-to-implementation/UI/test/manual/evidence mapping | No unowned or unverified requirement hidden in grouped ranges |
+| P2 | Register and validate diagrams | Diagram inventory and service/state consistency checks |
+| P2 | Standardize metadata and capability maturity reporting | Repository-wide lint and status audit |
+
+## 6. Acceptance and release boundary
+
+This review and the governance PR are documentation work only. They do not demonstrate that runtime components pass the proposed test matrix. No real-money autonomous deployment is approved by this review. Release gates, independent technical/risk/security/operations sign-offs and explicit operator authorization remain mandatory.
+
+Capital.com DEMO and LIVE account existence/configuration must remain intact. Emergency controls may restrict Airbase-originated trading authorization and exposure, never disable or close broker accounts.
+
+## 7. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0-proposed | 2026-12-24 | Initial cross-document review and prioritized consistency findings. |
