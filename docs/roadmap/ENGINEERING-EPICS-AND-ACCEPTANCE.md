@@ -101,7 +101,7 @@ flowchart TD
 **Domains:** VII, II, IV, V  
 **Deliverables:** deterministic historical replay; execution/cost models; walk-forward evaluation; attribution; data manifests; model/strategy evaluation.  
 **Acceptance:** no lookahead; fees/spread/slippage/financing included; experiment reproducible by digest; backtest cannot access LIVE endpoints.  
-**Depends on:** E1, E2, E7.
+**Depends on:** E1, E2, E7, E8 (shared strategy SDK and lifecycle contract must be identical across backtest, simulation and live).
 
 ### E11 — Workstation and AI governance
 **Domains:** I, VI, VII  
