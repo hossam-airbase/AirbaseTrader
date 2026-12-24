@@ -5,6 +5,8 @@ on:
     paths:
       - "**/*.md"
       - "scripts/check_docs.py"
+      - "scripts/check_doc_impact.py"
+      - ".github/PULL_REQUEST_TEMPLATE.md"
       - ".github/workflows/docs.yml"
   push:
     branches: [main]
@@ -20,6 +22,10 @@ jobs:
   docs-integrity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate required documents and local links
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 0
+      - name: Validate documentation integrity and semantic governance
         run: python3 scripts/check_docs.py
+      - name: Validate PR change-impact record
+        run: python3 scripts/check_doc_impact.py
