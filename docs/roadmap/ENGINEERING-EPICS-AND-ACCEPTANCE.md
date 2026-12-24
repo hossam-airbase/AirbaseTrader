@@ -1,8 +1,10 @@
 # Engineering Epics, Dependencies and Acceptance Gates
 
 **Document ID:** AIRBASE-DELIVERY-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed delivery baseline  
+**Owner:** Engineering Program / System Architecture  
+**Last reviewed:** 2026-12-24  
 **Purpose:** Turn the seven-domain architecture into an ordered, verifiable implementation backlog.
 
 ## 1. Delivery principles
@@ -69,8 +71,8 @@ flowchart TD
 
 ### E5 — Read-only broker adapter and account discovery
 **Domains:** IV, VI  
-**Deliverables:** Capital.com read-only adapter; instrument/account capability records; session lifecycle; rate-limit handling; normalized errors; audit.  
-**Acceptance:** operator explicitly selects account; environment/account visible in every screen/log; no account lifecycle operations exposed; DEMO account and LIVE account remain untouched; capabilities marked verified only after contract evidence.  
+**Deliverables:** Capital.com discovery adapter using Airbase client-side read-only method/path allowlist; instrument/account capability records; read-only hedgingMode discovery; session lifecycle; rate-limit handling; normalized errors; audit. The API credential may be trading-capable; no broker read-only key is assumed.  
+**Acceptance:** operator explicitly selects account; environment/account visible in every screen/log; no account lifecycle or account-preference mutation exposed; DEMO account and LIVE account remain untouched; capabilities marked official-doc verified or DEMO verified separately. Capital.com partial-close requests are rejected unless a supported route is documented; never fall back to full close.  
 **Depends on:** E3; risk authority available for subsequent execution.
 
 ### E6 — OMS/EMS and reconciliation
@@ -283,3 +285,10 @@ E19 is decomposed by the notification companion specifications under docs/operat
 **Depends on:** E0–E8, E12, E18–E28 as applicable, including production engineering standards E28. E29 itself is not a prerequisite. E29 does not authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
 
 **E29 implementation clarification:** NFR-LAT-001/002 remain the initial risk/order internal budgets. PERF-SLO values are provisional stage budgets; percentiles are not additive. Broker round-trip, execution confirmation and market fill are external/capability-dependent and cannot be represented as Airbase internal latency.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies client-side read-only discovery, account preference immutability and broker capability gating. |
