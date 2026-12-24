@@ -129,7 +129,7 @@ If a close/stop command has ambiguous outcome, reconcile before any repeated dis
 ## 9. Protection logic
 
 Candidate long trailing stop:
-`candidate = max(previous_stop, high_watermark - k * ATR`.
+`candidate = max(previous_stop, high_watermark - k * ATR)`.
 Candidate short logic is mirrored using the low watermark. This formula is illustrative and not a universal strategy. ATR period, multiplier, high/low watermark update, bar/quote sampling, gap treatment and threshold require strategy-specific validation.
 
 Before amendment verify:
