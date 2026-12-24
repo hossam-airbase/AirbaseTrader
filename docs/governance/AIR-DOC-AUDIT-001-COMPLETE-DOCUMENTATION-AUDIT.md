@@ -490,3 +490,81 @@ The audit cannot be marked complete until the per-file metadata/dependency extra
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0-proposed | 2026-12-25 | Reconciled current branch inventory to 142 candidates; added 15 substantive cross-document findings, proposed canonical authorities and independent DOC-001..010 revalidation. |
+
+
+## 16. Repository automation and validation scope review
+
+**Files inspected:** `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `scripts/check_repo_policy.py`.
+
+| Check | Actual behavior observed | What it does not prove | Audit disposition |
+|---|---|---|---|
+| Required-file check | Checks a curated list of required repository files exist | Does not ensure every inventoried document is indexed or reviewed | Keep; add inventory/index parity |
+| Markdown local-link check | Regex-scans local Markdown link targets and checks path existence | Does not validate fragment anchors, Markdown syntax, links embedded in HTML/reference definitions, Mermaid references or rendered docs | Keep; improve parser and anchor checks |
+| Metadata check | Checks six metadata fields and duplicate IDs for a curated set of ten controlled documents | Does not enforce the governance metadata policy across all 139 Markdown files or 142 current candidates | P1 gap; expand to all controlled docs or registry-driven inventory |
+| Requirement ID uniqueness | Checks definition IDs in SRS and ENGINE-REQUIREMENTS | Does not validate all requirement references, atomicity, traceability completeness or test evidence | Partial |
+| Event catalogue | Checks canonical event IDs/types/version syntax and two required event names | Does not validate payload schemas, producers/consumers, state transition mapping or runtime publication | Partial |
+| Service registry | Checks service ID formatting/uniqueness in the service catalogue | Does not prove deployed service boundaries or permission enforcement | Partial |
+| Public API routes | Checks route prefix and duplicate method/path definitions | Does not validate request/response schemas, authorization behavior or generated OpenAPI | Partial |
+| Contract compatibility | Compares route set, event ID/type set and logical schema entity names against PR base; applies document-level SemVer rules | Does not compare field-level schema changes, constraints, foreign keys, state machines, event payloads or broker fixtures | Partial |
+| PR change impact | Requires named sections/fields in the PR body | Does not validate the accuracy/completeness of the declared impact | Partial |
+| Repository policy | Regex-scans source suffixes for selected secret patterns, prohibited account lifecycle function names, strategy network imports and committed env files | Not SAST/DAST, secret scanning, dependency scanning, license scanning or proof against dynamically constructed calls | Lightweight guard only |
+| Workflow triggers | PR CI and docs workflows run on relevant Markdown/script changes; main-branch push workflow exists | Workflow definition is not evidence a particular run passed | Pending run evidence |
+
+**Required governance correction:** the documentation checker should derive its controlled-file set from an explicit registry or exhaustive inventory, not a short hard-coded list. It must report per-file metadata completeness and clearly separate hard errors, warnings, pending semantic gates and out-of-scope checks.
+
+**Validation status:** workflow and script source inspected. No local validator or GitHub Actions run is claimed as executed in this audit entry.
+
+## 17. First-pass per-file review map
+
+The following map records the current review scope and the principal authority/dependency issue observed. It is not a substitute for the final row-by-row register fields required in Section 14.
+
+| File | Observed role / authority | Review finding or dependency |
+|---|---|---|
+| `docs/MASTER-ENGINEERING-MANDATE.md` | Product-level engineering mandate | Explicitly distinguishes specified from implemented/tested/operational; must defer detailed contracts to canonical domain docs |
+| `docs/requirements/SRS.md` | Requirements authority | Large multi-addendum baseline; atomization and traceability remain open |
+| `docs/requirements/ENGINE-REQUIREMENTS.md` | Engine requirements supplement | Must remain additive to SRS; Rust/Python requirements depend on approved FFI decision |
+| `docs/architecture/SAD.md` | System architecture candidate authority | Metadata incomplete; Rust/Python target remains proposed |
+| `docs/architecture/C4.md` | Architecture view set | Metadata/diagram IDs missing; align with implementation baseline and visual derivatives |
+| `docs/architecture/ADRs.md` | Architecture decision collection | Document-level metadata missing; ADR-020 proposed and not owner-approved |
+| `docs/architecture/TECHNOLOGY.md` | Technology candidate matrix | Correctly not locked; reconcile wording with SAD/Engine Architecture/ADR-010 |
+| `docs/architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md` | Consolidated architecture constraints | Broad coverage; ensure no proposed topology is read as deployed implementation |
+| `docs/architecture/COMPONENT-SPECS.md` | Component authority matrix | Align service and aggregate IDs with service registry and contract registry |
+| `docs/architecture/DOMAIN-MODEL.md` | Domain aggregate overview | No full metadata header; maintain as overview, not competing field-level contract |
+| `docs/engine/ENGINE-ARCHITECTURE.md` | Engine runtime authority candidate | Clear volatile runtime vs durable application authority; benchmark/implementation pending |
+| `docs/engine/CLOCK-EVENT-REPLAY.md` | Clock and replay semantics | Must distinguish replay, cache rebuild and live broker recovery |
+| `docs/engine/STRATEGY-SDK-PARITY.md` | Strategy parity summary | Derivative of quant Strategy SDK contract; intent-only boundary must remain explicit |
+| `docs/data/SCHEMA-SPECIFICATION.md` | Canonical logical schema/migration authority | Physical migrations absent; cross-domain entity and accounting mapping pending |
+| `docs/data/DATA-ARCHITECTURE.md` | Storage responsibility overview | No metadata header; references schema authority and event ledger rules |
+| `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | Derivative DB implementation guide | Correctly names SCHEMA-SPECIFICATION as canonical; verify DDL/entity completeness against it |
+| `docs/interfaces/API-CONTRACTS.md` | Canonical public API | Proposed; OpenAPI generation and field-level compatibility remain pending |
+| `docs/interfaces/EVENT-CONTRACTS.md` | Canonical event taxonomy | Proposed; payload schemas and producer/consumer automation pending |
+| `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md` | Canonical OMS/EMS lifecycle | Two aggregates correctly separated; detailed TODO/open decisions remain and need explicit closure |
+| `docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md` | OMS domain model and invariants | Must not define competing state transitions; references lifecycle authority |
+| `docs/quant/EXECUTION-MANAGEMENT-SPECIFICATION.md` | EMS domain model and attempt semantics | Must not define competing transport states; references lifecycle authority |
+| `docs/quant/RISK-ENGINE-SPECIFICATION.md` | Risk domain contracts | Proposed detailed authority candidate; align with RISK-ITME and allocation ownership |
+| `docs/trading/RISK-ITME.md` | Concise risk/ITME overview | Metadata missing and responsibilities overlap; establish derivative role |
+| `docs/quant/POSITION-MANAGEMENT-SPECIFICATION.md` | Position projection domain | Correctly distinct from order lifecycle; must bind only confirmed/reconciled execution evidence |
+| `docs/trading/POSITION-MANAGEMENT-ITME-SPEC.md` | ITME active-position proposal | Decision service only; not execution/risk authority |
+| `docs/trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md` | ITME extension | Explicitly additive; quantitative calibration and architecture approval remain open |
+| `docs/trading/PORTFOLIO-ACCOUNTING.md` | Accounting posting/valuation semantics | Metadata missing; ledger/entity and correction invariants require full schema crosswalk |
+| `docs/broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md` | Canonical broker integration candidate | Large integration spec; numerous VERIFY markers; broker capabilities not verified |
+| `docs/broker/CAPITAL-COM-CAPABILITY-MATRIX.md` | Capability verification authority | Rows remain unverified; do not promote without evidence |
+| `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` | Broker wire mapping | Documentation-derived only; fixtures required |
+| `docs/ai/AI-GOVERNANCE.md` | AI authority and lifecycle | Metadata incomplete; permission enforcement belongs in gateway/service identity |
+| `docs/ai/AI-TOOL-PERMISSION-MATRIX.md` | AI grant/action matrix | Security-critical; verify grant schema against IAM and audit records |
+| `docs/ai/AI-DECISION-AUDIT-SPECIFICATION.md` | Agent/model/tool provenance | Align event identity/schema with canonical event and audit envelope |
+| `docs/security/THREAT-MODEL.md` | Security threat/control model | Metadata incomplete; update against real deployment and actual implementation |
+| `docs/quality/VALIDATION-STRATEGY.md` | Quality and release verification authority | Planned tests must remain distinct from executed evidence |
+| `docs/quality/BROKER-TESTING-DEPLOYMENT-SPEC.md` | Broker-specific test and deployment gate | No LIVE authorization; keep broker-specific tests evidence-bound |
+| `docs/quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md` | Provisional performance/SLO contract | Numeric targets are hypotheses pending reproducible benchmark evidence |
+| `docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md` | Operational procedures | Metadata and deployment-specific command/owner binding missing |
+| `docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md` | LIVE release control | Correctly does not itself authorize LIVE; bind gates to evidence |
+| `docs/visual/COMPLETE-VISUAL-DESIGN-AND-ARCHITECTURE.md` | Presentation/visual design package | 597 lines and 13 TODO markers observed; canonical architecture diagram source must be explicit |
+
+The remaining AI, frontend, market-data, notification, research, security, operations and roadmap documents were included in the first-pass content-family review. Their final individual metadata/dependency/test fields remain subject to the per-file extraction gate in Section 14.
+
+## 18. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.3.0-proposed | 2026-12-25 | Added automation scope review and first-pass per-file authority/dependency map; no validation run or owner approval claimed. |
