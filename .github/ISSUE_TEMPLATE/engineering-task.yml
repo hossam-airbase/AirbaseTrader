@@ -1,0 +1,30 @@
+name: Engineering task
+description: Propose a traceable engineering task
+title: "[TASK] "
+labels: ["engineering"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / objective
+      description: What needs to change and why?
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement IDs
+      placeholder: "REQ-..."
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Define observable, testable outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Dependencies, risks and failure modes
+    validations:
+      required: true
