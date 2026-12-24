@@ -2,11 +2,13 @@
 
 **Document ID:** AIRBASE-AI-MODEL-001  
 **Version:** 1.0.0-proposed  
-**Status:** Provider-neutral integration contract
+**Status:** Provider-neutral integration contract  
+**Owner:** AI Platform / Model Runtime  
+**Last reviewed:** 2026-12-24
 
 ## 1. Supported model classes
 
-Text/reasoning models, embedding models, rerankers, classification models, time-series/forecasting models and approved local models may be integrated behind provider adapters. A model's output is advisory unless a deterministic domain contract explicitly consumes a validated typed result. No model is a source of broker truth or authorization.
+Text/reasoning models, embedding models, rerankers, classification models, time-series/forecasting models and approved local models may be integrated behind provider adapters. A model's output is advisory unless a deterministic domain contract explicitly consumes a validated typed result. No model is a source of broker truth, position state, risk authorization or execution permission.
 
 ## 2. Model registry record
 
