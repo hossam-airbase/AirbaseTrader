@@ -58,4 +58,9 @@
 
 ## Verification method
 Each requirement maps to a component owner, contract, schema, test ID, CI job, operational evidence and reviewer in the traceability matrix. Performance and availability targets remain provisional until measured. No requirement is considered verified solely because documentation or a diagram exists. REQ-POS-001..005 are proposed requirements linked to AIR-TRD-POSITION-STATE-001, EVENT-CONTRACTS and SCHEMA-SPECIFICATION; they require Position, Broker, Risk, OMS/EMS, Data and Accounting owner approval.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.3.0-proposed | 2026-12-24 | Adds atomic REQ-POS-001..005 for position identity, account modes, broker execution authority, close/protection confirmation and immutable financial corrections. |
