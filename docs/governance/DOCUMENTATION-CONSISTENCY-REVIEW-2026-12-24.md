@@ -173,3 +173,25 @@ The historical count in Section 8 is tied to the review baseline commit, not a s
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Clarified immutable historical baseline counts and reserved DOC-001..010 finding identifiers; linked the repository-wide AIR-AUD namespace. |
+
+
+## 10. Current disposition after repository-wide and RC11 reconciliation
+
+The table below updates the status of the stable DOC finding IDs in this review. These IDs are distinct from the AIR-AUD finding namespace in AIR-DOC-AUDIT-001. "Documentation reconciled" does not imply implementation, runtime verification or owner approval.
+
+| Finding | Current status | Work now reflected in canonical documents | Remaining acceptance / evidence |
+|---|---|---|---|
+| DOC-001 | PARTIALLY RESOLVED | Canonical OMS Order and EMS ExecutionAttempt state machines remain authoritative; AIR-TRD-POSITION-STATE-001 adds separate netting/hedging position and protection state machines; frontend state projection now maps position states to user-visible labels and safe actions. | OMS/EMS/Risk/Position owner approval; machine-readable event payloads; physical migrations; runtime state-machine and UI tests. |
+| DOC-002 | PARTIALLY RESOLVED | EVENT-CONTRACTS registers position fact events AIR-EVT-POS-001..008 and scoped payload requirements; position state machine references registered event IDs. | JSON Schema/AsyncAPI payload definitions, producer/consumer inventory and compatibility CI; domain-owner approval. |
+| DOC-003 | PARTIALLY RESOLVED | SCHEMA-SPECIFICATION remains the sole field-level logical schema authority; AIR-DB-001 now aligns canonical entity names and key fields and adds ledger, allocation, protection and agent provenance entities. | Full FK/cardinality/index/retention review; typed source-fact reference design; PostgreSQL DDL/migrations, clean-install/upgrade/restore tests and owner approval. |
+| DOC-004 | PARTIALLY RESOLVED | Interface boundary registry, public REST route authority, adapter-private BrokerPort and C4 trust-boundary diagram remain canonical. | IAM scope/route permission approval, workload identity and egress enforcement, and negative authorization tests. |
+| DOC-005 | PARTIALLY RESOLVED | TRACEABILITY.md now maps POS-001..018 to state/event/schema ownership and proposes REQ-POS-001..005 atomic requirement slices. | Approve proposed REQ-POS IDs and complete atomic requirement-to-package/UI/help/runbook/test/evidence mapping for every remaining requirement. |
+| DOC-006 | PARTIALLY RESOLVED | DOCUMENTATION-GOVERNANCE.md now separates artifact lifecycle status from capability maturity and defines evidence-based promotion gates. | Add/validate capability-maturity metadata across applicable artifacts; automate metadata validation and enforce owner evidence in CI. |
+| DOC-007 | PARTIALLY RESOLVED | Frontend state-management contract maps canonical position/protection states, freshness, safe actions, unknown and reconciliation-required states; OMS/EMS UI projection remains linked to canonical state machine. | Update screen-level wireframes/copy and accessibility details; implement and execute E2E/API tests proving no optimistic closed/flat/protected claims. |
+| DOC-008 | PARTIALLY RESOLVED | C4.md now assigns stable IDs, view types, owners and canonical sources to eight C4 diagrams and registers four position state diagrams. | Inventory and register all remaining normative diagrams; automate diagram/service/event/state label consistency and generated-image provenance. |
+
+**Cross-register rule:** DOC-001..010 belong to this consistency review; AIR-AUD-001..008 belong to AIR-DOC-AUDIT-001. References must use the full ID and owning register when ambiguity is possible.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-24 | Updates DOC-001..008 dispositions after position, UI, event, schema, maturity and diagram reconciliation. |
