@@ -257,7 +257,7 @@ The inventory stage is complete for the pinned baseline. The full audit remains 
 
 The baseline inventory remains pinned to `main` commit `db7b5db9ba97fa6c8de99aeda71164d5af858e88` (139 documentation/governance candidates: 136 Markdown and 3 YAML). The audit branch adds three new Markdown artifacts and updates existing files.
 
-**Current audit-branch snapshot:** `docs/nautilustrader-compatibility-audit`, tree commit `badd730da3eef22dda621b865df8705f29394faf` at the time of this update.
+**Current audit-branch snapshot:** `docs/nautilustrader-compatibility-audit`, latest verified head `655e9c8b7b49288a7337a1278b2dbcdaf13da0ec`. The inventory count was calculated from the recursive tree and remains 142 candidates at this head.
 
 | Metric | Baseline main | Current audit branch |
 |---|---:|---:|
