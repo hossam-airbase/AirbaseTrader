@@ -129,14 +129,14 @@ if event_doc.is_file():
             errors.append(f"Duplicate event contract ID {contract_id}: {event_ids[contract_id]} and EVENT-CONTRACTS.md:{line_no}")
         if event_type in event_types:
             errors.append(f"Duplicate canonical event type {event_type}: {event_types[event_type]} and EVENT-CONTRACTS.md:{line_no}")
-        if not re.match(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+$", event_type):
+        if not re.match(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9]*)+$", event_type):
             errors.append(f"EVENT-CONTRACTS.md:{line_no}: invalid canonical event type '{event_type}'")
         if not re.match(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$", version):
             errors.append(f"EVENT-CONTRACTS.md:{line_no}: invalid event schema version '{version}'")
         event_ids[contract_id] = f"EVENT-CONTRACTS.md:{line_no}"
         event_types[event_type] = f"EVENT-CONTRACTS.md:{line_no}"
 
-for required_event in ("order.state.changed", "execution_attempt.state.changed"):
+for required_event in ("order.state.changed", "execution.attempt.state.changed"):
     if required_event not in event_types:
         errors.append(f"Canonical event missing from event registry: {required_event}")
 
@@ -184,7 +184,7 @@ if not state_doc.is_file():
     errors.append("Missing canonical OMS/EMS state-machine specification")
 else:
     state_text = state_doc.read_text(encoding="utf-8")
-    for token in ("SUBMISSION_UNKNOWN", "RECONCILED_ABSENT", "REQUIRES_REAUTHORIZATION", "order.state.changed", "execution_attempt.state.changed"):
+    for token in ("SUBMISSION_UNKNOWN", "RECONCILED_ABSENT", "REQUIRES_REAUTHORIZATION", "order.state.changed", "execution.attempt.state.changed"):
         if token not in state_text:
             errors.append(f"Canonical OMS/EMS state-machine document missing required token: {token}")
 for rel in (
