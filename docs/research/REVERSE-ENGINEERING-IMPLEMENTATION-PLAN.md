@@ -1,7 +1,7 @@
 # Reference Engine Reverse-Engineering and Integration Plan
 
 **Document ID:** AIR-RE-PLAN-002  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed
 **Status:** Engineering work plan; no third-party source code imported  
 **Owner:** Engineering Research / Architecture  
 **Last reviewed:** 2026-12-24  
@@ -135,3 +135,10 @@ The reverse-engineering phase is complete only when:
 - no third-party code or dependency has been introduced without explicit review;
 - all safety invariants and traceability links are updated;
 - broker capability claims remain marked `VERIFY_AGAINST_BROKER_SPEC` until validated against Capital.com and the selected account.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-24 | Links completed NautilusTrader RC11 source review and clarifies remaining stable-release/other-engine audit work. |
