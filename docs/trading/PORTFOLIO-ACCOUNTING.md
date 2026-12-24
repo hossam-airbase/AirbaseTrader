@@ -1,5 +1,11 @@
 # Portfolio Accounting, Valuation and Reconciliation
 
+**Document ID:** AIRBASE-TRD-PORTFOLIO-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed accounting authority; Accounting/Risk/Data owner approval and golden fixture execution pending  
+**Owner:** Portfolio Accounting / Quantitative Engineering  
+**Last reviewed:** 2026-12-24
+
 **Status:** Proposed financial-domain specification; broker field semantics and accounting policy require independent review.
 
 ## 1. Authority
@@ -62,4 +68,9 @@ Posted financial transactions use `ledger_account`, `ledger_transaction` and `le
 
 This document owns ledger posting, valuation provenance and accounting invariants. The integrated entity model, immutable fact storage, transaction boundaries and recovery rules are defined in [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md); canonical field-level logical schema remains in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). NautilusTrader Portfolio is treated as a derived runtime projection, not Airbase's financial ledger authority; see [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Links position state authority and defines double-entry posting and non-authoritative synthetic reconciliation boundaries. |
