@@ -4,6 +4,8 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed canonical design; domain-owner approval, contract generation and implementation tests pending  
 **Owner:** Trading Engineering (OMS) and Broker Integration (EMS)  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x  
 **Authority:** Canonical lifecycle semantics for Airbase order aggregates and external execution attempts. API, broker, UI, event and data documents are projections/mappings of this specification.
 
 ## 1. Purpose and non-negotiable boundary
