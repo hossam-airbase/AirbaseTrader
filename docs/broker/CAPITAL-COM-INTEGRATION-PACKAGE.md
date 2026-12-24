@@ -1,7 +1,7 @@
 # Capital.com Broker Integration — Engineering Package
 
 **Document ID:** AIRBASE-BRK-MASTER-001  
-**Version:** 1.1.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed implementation baseline; no trading authorization  
 **Owner:** Domain IV — Execution & Engagement, with Domain V Risk and Domain VI Security/Operations  
 **Review date:** 2026-12-24
@@ -116,7 +116,7 @@ This package is **Specified**, not Implemented, Tested, Integrated, Operational 
 - Capital.com API limits: https://help.capital.com/hc/en-us/articles/6630830103058-Do-you-have-any-limitations-on-your-API
 - Capital.com API availability: https://help.capital.com/hc/en-us/articles/6630762294418-Which-kind-of-APIs-do-you-have
 
-Official documentation was checked on 2026-12-24. It confirms: no read-only API-key privilege class; 10-minute REST session idle expiry; GET /accounts/preferences exposes hedgingMode while PUT can change account preferences; POST /positions returns dealReference and GET /confirms/{dealReference} returns affectedDeals; GET/DELETE /positions/{dealId} address a confirmed deal; the documented quotas and WebSocket limits are summarized in CAPITAL-COM-CAPABILITY-MATRIX.md. These are documentation-verified facts only. The operator-selected DEMO/LIVE account values, per-instrument protection support, multi-deal behavior and partial close semantics still require controlled DEMO verification.
+Official documentation was checked on 2026-12-24. It confirms: no read-only API-key privilege class; 10-minute REST session idle expiry; GET /accounts/preferences exposes hedgingMode while PUT can change account preferences; POST /positions returns dealReference and GET /confirms/{dealReference} returns affectedDeals; GET/DELETE /positions/{dealId} address a confirmed deal; the documented quotas and WebSocket limits are summarized in CAPITAL-COM-CAPABILITY-MATRIX.md. `DELETE /positions/{dealId}` is a full-close route with asynchronous dealReference confirmation; `PUT /positions/{dealId}` changes protection settings only. No partial-close quantity field is documented, so partial close must not be assumed. These are documentation-verified facts only. The operator-selected DEMO/LIVE account values, per-instrument protection support, multi-deal behavior and partial close semantics still require controlled DEMO verification.
 
 Re-check official sources at implementation and before each broker release. Preserve a dated snapshot and digest; the web page is authoritative over this specification if the two conflict, subject to explicit Airbase safety invariants.
 
@@ -126,3 +126,4 @@ Re-check official sources at implementation and before each broker release. Pres
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Records official Capital.com documentation verification and distinguishes documented API facts from selected-account DEMO evidence. |
+| 1.2.0-proposed | 2026-12-24 | Adds full-close confirmation semantics and explicitly excludes undocumented partial-close behavior. |
