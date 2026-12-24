@@ -1,7 +1,7 @@
 # Reverse-Engineering Reference Engine Register
 
 **Document ID:** AIR-ENG-REF-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Status:** Candidate analysis plan; no third-party code is imported.
 
 ## 1. Method
@@ -15,6 +15,15 @@ Airbase is original software. Mature repositories are evidence sources for archi
 | QuantConnect LEAN — https://github.com/QuantConnect/Lean | algorithm lifecycle, portfolio accounting, transaction processing | order tickets, transaction manager, security models, fees/slippage, history | reference for model extensibility and research/runtime separation; broad framework may not fit CFD semantics |
 | Freqtrade — https://github.com/freqtrade/freqtrade | strategy callbacks, protections, dry-run, backtesting | strategy interface, protections, persistence, adapters, tests | learn strategy lifecycle and dry-run operations; crypto/exchange assumptions and callback limits |
 | Hummingbot — https://github.com/hummingbot/hummingbot | connectors, executors, strategy controllers, market data | connector lifecycle, order tracking, rate limits, executor boundaries | learn connector isolation and recovery; market-making/exchange semantics are not a risk engine |
+
+## 2.1 Current repository-level license evidence (re-check at pinned revision)
+
+- NautilusTrader repository states LGPL-3.0; optional bundled features may include additional licenses.
+- LEAN repository states Apache-2.0.
+- Freqtrade project metadata states GPL-3.0-only.
+- Hummingbot repository states Apache-2.0.
+
+These are not legal opinions. Review exact source tree, dependency manifests, optional features, notices, CLA and distribution model before any reuse. See [reverse-engineering implementation plan](REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md).
 
 ## 3. Architectural conclusions to validate
 - Airbase owns broker-neutral order and position contracts; adapters are anti-corruption layers.
@@ -53,3 +62,19 @@ REF-01 NautilusTrader order lifecycle and replay. REF-02 LEAN accounting, fee/sl
 
 ## 7. Gate
 No external engine is adopted until a component-level spike proves functional fit, test parity, performance, security and license compatibility. Airbase contracts remain the stable boundary.
+
+
+## 8. Current primary source links
+
+- NautilusTrader architecture: https://nautilustrader.io/docs/latest/concepts/architecture/
+- NautilusTrader overview and backtest/live caveats: https://nautilustrader.io/docs/latest/concepts/overview/
+- NautilusTrader source and license: https://github.com/nautechsystems/nautilus_trader
+- LEAN repository and license: https://github.com/QuantConnect/Lean
+- LEAN security/instrument model example: https://github.com/QuantConnect/Lean/blob/master/Common/Securities/Security.cs
+- Freqtrade strategy/backtesting documentation: https://www.freqtrade.io/en/stable/backtesting/
+- Freqtrade protection documentation: https://www.freqtrade.io/en/stable/plugins/
+- Freqtrade source and license metadata: https://github.com/freqtrade/freqtrade
+- Hummingbot connector architecture: https://hummingbot.org/connectors/connectors/architecture/
+- Hummingbot source and license: https://github.com/hummingbot/hummingbot
+
+Source links are mutable. A work package must record the exact inspected commit/tag, source file path, line/range or documentation version, retrieval date and findings before implementation begins.
