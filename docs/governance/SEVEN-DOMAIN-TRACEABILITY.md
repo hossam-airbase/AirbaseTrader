@@ -146,3 +146,18 @@ Every requirement maps to named owner, implementation PR, exact tests, CI run an
 | REQ-QUANT-018–019 | IV, V, VII | Portfolio Accounting, Attribution, Execution Analytics | LedgerSnapshot, AttributionReport, ExecutionObservation | ledger tie-out, cash-flow/FX, cost double-count, timestamp quality, metric vectors |
 
 The 15 documents under docs/quant are normative design specifications, not proof of implementation. Acceptance requires exact commit, CI, fixtures and environment evidence.
+
+## AI engineering requirement traceability
+
+| Requirement | Domain | Owning components | Contract/evidence | Minimum verification |
+|---|---|---|---|---|
+| REQ-AI-010–013 | I, III, VI | AI Gateway, Orchestrator, Agent Registry, Sandbox, IAM | AgentManifest, TaskEnvelope, WorkloadIdentity | no broker egress/secret read, resource exhaustion, delegation attenuation, lifecycle/digest tests |
+| REQ-AI-014 | I, VI | Agent Message Bus, Schema Registry | AgentMessageEnvelope, schema digest | spoofing, duplicate/replay, expiry, ordering, environment mismatch, dead-letter ACL |
+| REQ-AI-015–016 | VI, VII | Model Registry, Provider Adapter, Inference Router/API | ModelRevision, ModelRequest/Response, OpenAPI | provider contract, revision drift, classification routing, IDOR, deadline, budget and fallback tests |
+| REQ-AI-017–018 | I, III, IV, V, VI | Tool Gateway, Policy Engine, Domain APIs | ToolGrant, AuthorizationDecision, ToolCall | privilege escalation, prompt injection, revocation race, no raw broker/LIVE/account lifecycle tools |
+| REQ-AI-019–020 | II, VI, VII | Context Builder, Retrieval, Memory Store | ContextSnapshot, MemoryRecord, source provenance | ACL-before-retrieval, cross-tenant/environment, stale data, deletion, retention and injection tests |
+| REQ-AI-021 | I, IV, V, VI | Safety Controller, IAM, Risk, Reconciliation, Audit | SafetyIncident, DegradationState | provider/audit/policy outage, emergency quarantine, position visibility and reconciliation continuity |
+| REQ-AI-022, 024–025 | VI, VII | Evaluation Service, Model Registry, Provider Governance | EvaluationReport, DatasetManifest, ReproducibilityClass | holdout leakage, red-team, drift, privacy terms, rollback and replay classification |
+| REQ-AI-023 | VI, VII | AI Audit Recorder, Black Box integration | AIAuditEvent, ContextDigest, ToolDecision | outbox durability, integrity, reconstruction, redaction, access/export and no ledger mutation |
+
+The AI package under docs/ai is normative. Model/agent approval does not grant trading authority or LIVE activation.

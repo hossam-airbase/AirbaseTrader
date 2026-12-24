@@ -67,3 +67,7 @@ Classify and minimize context before provider routing. Never send broker credent
 - [ ] Model outage does not disable risk, reconciliation or position visibility.
 - [ ] Model/prompt changes trigger required evaluation.
 - [ ] LIVE activation is unavailable to AI tools.
+
+## Normative AI engineering specifications
+
+This governance document is the policy overview. Detailed implementation contracts are indexed in [AI Engineering Specifications](README.md): system architecture, agent manifests/lifecycle, agent messaging, model/provider integration, inference APIs, tool permissions, context and memory, safety controls, model evaluation and decision audit. Prompts are never an authorization boundary; the Tool Gateway and domain services enforce policy.

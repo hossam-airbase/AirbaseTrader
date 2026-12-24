@@ -287,3 +287,24 @@ Implementation contracts: [Backend service specifications](../backend/SERVICE-AN
 - **REQ-QUANT-019 Execution analytics:** Execution metrics SHALL preserve source timestamps, clock quality, quote freshness, benchmark definitions and completeness; estimates SHALL NOT replace broker facts or ledger postings.
 
 See [docs/quant](../quant/README.md). Each requirement maps to owner, API/event/schema, tests and evidence.
+
+## Addendum — AI engineering requirements
+
+- **REQ-AI-010 Architecture boundary:** AI services SHALL operate as an advisory/proposal plane; deterministic domain services retain identity, risk, reservation, OMS/EMS, reconciliation, accounting and audit authority.
+- **REQ-AI-011 Agent manifest:** Every agent SHALL have an immutable versioned manifest, owner, artifact digest, purpose, schemas, model/prompt references, capabilities, environment scope, resource limits and lifecycle state.
+- **REQ-AI-012 Runtime isolation:** Agent workers SHALL use short-lived workload identity, bounded resources, ephemeral workspace and deny-by-default egress; they SHALL have no broker credentials, secret reads or trading database write access.
+- **REQ-AI-013 Delegation:** Child agents SHALL receive explicit narrower grants, bounded deadlines and schemas; parent permissions SHALL NOT be inherited implicitly; cancellation and fan-out limits SHALL be enforced.
+- **REQ-AI-014 Message integrity:** Agent messages SHALL be authenticated, schema-versioned, correlated, scoped, expiring and idempotently consumed; replay SHALL NOT cause side effects.
+- **REQ-AI-015 Model registry:** Every production model integration SHALL record provider/revision, adapter, modality, classification ceiling, region, retention/training terms, evaluation and approval state.
+- **REQ-AI-016 Inference contract:** Inference APIs SHALL enforce object-level authorization, purpose, environment, classification, deadlines, budgets, idempotency and safe errors; no broker execution or LIVE activation endpoint SHALL exist.
+- **REQ-AI-017 Tool authorization:** All tool calls SHALL pass the deny-by-default Tool Gateway, which rechecks principal, agent version, user delegation, exact action/resource/schema, expiry, rate budget and revocation at dispatch.
+- **REQ-AI-018 Forbidden capabilities:** AI SHALL NOT read secrets, mutate risk policy or grants, call broker APIs, execute orders, activate LIVE, alter broker account lifecycle or rewrite audit evidence.
+- **REQ-AI-019 Context provenance:** Context snapshots SHALL be permission-filtered, minimized, classified, versioned, time-bounded and source-attributed; retrieved content SHALL be treated as untrusted data.
+- **REQ-AI-020 Memory controls:** AI memory SHALL be purpose-bound, scoped, expiring, auditable and non-authoritative; it SHALL NOT store credentials, hidden chain-of-thought or substitute for current broker/risk state.
+- **REQ-AI-021 Safety:** Provider/agent failure, stale context or policy/audit unavailability SHALL fail closed for consequential tool side effects while preserving risk, reconciliation, position visibility and operator controls.
+- **REQ-AI-022 Evaluation:** Model/agent promotion SHALL require versioned holdout evaluation, red-team testing, security/privacy review, shadow/canary evidence, monitoring, rollback and independent approval.
+- **REQ-AI-023 Decision audit:** Consequential AI tasks, context digests, model/prompt revisions, tool decisions/results, human review and downstream domain decisions SHALL be append-only and reconstructable.
+- **REQ-AI-024 Reproducibility:** AI evidence SHALL declare exact/configuration/evidence reconstruction or nondeterministic replay class; hosted stochastic outputs SHALL NOT be represented as exactly reproducible without evidence.
+- **REQ-AI-025 Provider privacy:** Provider routing SHALL enforce data minimization, residency, retention/training policy and approved classification; secrets and unnecessary personal/account data SHALL never be transmitted.
+
+See [AI engineering specifications](../ai/README.md). Each requirement must map to an owner, policy/API/schema, negative tests, evaluation artifact and operational evidence.
