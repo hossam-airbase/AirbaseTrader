@@ -97,11 +97,14 @@ The repository contains diffable Mermaid diagrams and visual specifications. The
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Evidence:** `scripts/check_docs.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`.
+**Disposition:** Initial static governance and PR impact checks implemented and passed in CI run #73 and documentation run #97 on commit `fbf738bb0c2a176532782d4e3bb3a98496b27ff0`. The subsequent contract-registry version-only commit requires its own latest-head check.  
+**Evidence:** `scripts/check_docs.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
-Current documentation integrity checks verify required-file presence and local links. Repository policy checks are separate. These checks do not validate requirement ID uniqueness, metadata, registry resolution, contract schemas, API/event compatibility, migration ordering, state-machine cross-references or UI/backend consistency.
+**Implemented and CI-verified:** 37 required documents, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references, canonical schema entity presence, backend DDL derivative guard, outbox string schema version and structured PR impact fields. Repository safety policy check also passed.
 
-**Required resolution:** Implement the staged CI roadmap in the governance standard. Add machine-readable contracts only after owner-approved semantics exist. Keep manual checks explicit and blocking for critical changes until automated.
+**Explicitly pending:** Machine-readable OpenAPI baseline and API compatibility checks; machine-readable JSON Schema/AsyncAPI and event payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; runtime producer/consumer and code-level contract tests. CI reports these as PENDING rather than claiming they passed.
+
+**Required resolution:** Continue staged implementation only after owner-approved machine-readable contracts exist. Keep manual owner reviews and critical safety checks blocking until automation is evidenced.
 
 ### DOC-010 — Architecture and broker capability claims are correctly cautious but need evidence binding
 **Severity:** P1 — external integration uncertainty  
