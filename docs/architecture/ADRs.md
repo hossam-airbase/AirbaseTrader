@@ -67,3 +67,9 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Decision:** Pin toolchains/dependencies, generate SBOMs, attest provenance, sign immutable releases and verify post-publish artifacts. Certification attaches to exact release evidence.  
 **Rationale:** Protect contributor and production supply chain.  
 **Trade-offs:** Signing-key operations, CI complexity and maintenance burden; no assurance level is claimed before evidence exists.
+
+## ADR-015 — Reference-engine patterns, independently implemented
+**Status:** Proposed; implementation spikes required.  
+**Decision:** Use NautilusTrader, LEAN, Freqtrade and Hummingbot as component-level research references only. Airbase owns its domain model, EngineKernel, risk authority, broker-neutral contracts and implementation. Adopt architectural patterns only after pinned-source analysis, license/security review, benchmark and acceptance tests.  
+**Rationale:** Capture mature operational patterns without inheriting incompatible assumptions, unreviewed dependencies or license obligations.  
+**Trade-offs:** Independent implementation costs more initially and may delay feature breadth; it preserves control over account safety, CFD semantics and financial authority. GPL/LGPL code reuse requires explicit legal review.
