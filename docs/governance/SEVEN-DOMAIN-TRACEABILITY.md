@@ -106,3 +106,15 @@ Each REQ must map to the exact component, contract, test and evidence artifact; 
 | REQ-NOT-001–012 | I, III–VII | Domain event adapters, notification policy, inbox, fanout, audio renderer, preferences, deep-link resolver | NotificationEvent, DeliveryAttempt, NotificationPreference | semantic mapping, dedupe, P0 routing, channel failure, access-control, accessibility, load/recovery |
 
 Every requirement must map to implementation component, API/event contract, automated test and retained evidence. A specification or notification delivery is not proof that an underlying trade event occurred.
+
+
+## Architecture NFR traceability addendum
+
+| Requirement group | Domain | Components | Contracts/evidence | Minimum verification |
+|---|---|---|---|---|
+| NFR-ARCH-001–005 | I, IV, V, VI | IAM, Risk Authority, reservation store, OMS/EMS, broker adapter, emergency controller, Black Box | AuthorizationEnvelope, RiskReservation, OrderCommand, BrokerExecutionReport, EmergencyRestriction | authorization binding/property tests, no-account-lifecycle static scan, cross-environment negative tests, crash/outbox tests, unknown-submit tests |
+| NFR-ARCH-006–010 | II, IV, V, VI, VII | Event Kernel, clock, replay, event transport, UI/BFF, Risk Authority, telemetry | EventEnvelope, ReplayManifest, SLI/SLO definitions | golden replay, load/3x burst, latency histogram, queue/backpressure and recovery tests |
+| NFR-ARCH-011–015 | I, III, IV, V, VI | IAM, secret vault, worker sandbox, API gateway, build/release pipeline | Grant, SecretReference, WorkerPolicy, SBOM, provenance attestation | MFA/authorization matrix, sandbox escape, secret scan, clean build and provenance verification |
+| NFR-ARCH-016–018 | I, VI | Workstation, accessibility layer, service ownership registry, telemetry and runbooks | UI accessibility evidence, ServiceHealth, RunbookIndex | manual/automated accessibility, alert routing, runbook drill and component recovery test |
+
+Each NFR must link to a named implementation owner, exact test(s), CI run, artifact/commit and operational evidence. Provisional targets do not become accepted SLOs until workload definitions and measurements are approved.
