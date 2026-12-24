@@ -125,3 +125,25 @@ See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Can
 | REQ-FLT-002 | Strategy workers have no broker credentials or direct execution endpoints | Strategy Fleet / Security | TradeIntent-only worker protocol | Strategy Fleet | Sandbox network-deny, secret access denial and direct OMS/EMS call tests |
 
 **Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The registry documents intended boundaries; runtime IAM, network policies and executable negative tests remain pending.
+
+
+## Phase C critical failure-test traceability
+
+The test IDs are acceptance specifications defined in [VALIDATION-STRATEGY.md](../quality/VALIDATION-STRATEGY.md). They are **not executed** until runtime implementation and the test harness exist.
+
+| Test ID | Requirement IDs | Architecture / owner | Contract / data | UI / runbook | Acceptance procedure |
+|---|---|---|---|---|---|
+| SYS-FAIL-001 Broker disconnect during submit | REQ-EXE-009, REQ-BRK-010 | EMS / Broker Adapter / Reconciler | ExecutionAttempt, broker reconciliation | Orders unknown-state warning; ambiguous-submit runbook | SUBMISSION_UNKNOWN; no retry; reconcile broker orders/transactions/positions |
+| SYS-FAIL-002 Duplicate execution messages | REQ-EXE-006, REQ-EXE-010, REQ-DAT-006 | EMS / Event Platform / Accounting | broker_execution_fact, inbox, ledger | Fill timeline and audit evidence | Duplicate event produces one immutable execution fact and one ledger effect |
+| SYS-FAIL-003 Delayed broker acknowledgement | REQ-EXE-004, REQ-EXE-009, REQ-UX-019 | EMS / OMS / Frontend | ACKNOWLEDGED_PENDING_CONFIRMATION; order.state.changed | “Broker acknowledged — confirmation pending”; retry disabled | No working/fill claim until confirmation/reconciliation |
+| SYS-FAIL-004 Partial fill and cancel race | REQ-EXE-010, REQ-BRK-011, REQ-DAT-006 | EMS / OMS / Position / Accounting | broker_execution_fact, order/attempt transitions | Partial fill and cancel-pending timeline | Unique fills determine cumulative quantity; reconcile remaining quantity before cancel/reservation release |
+| SYS-FAIL-005 Market-data interruption | REQ-MKT-002, REQ-RSK-005, REQ-BRK-007 | Market Data / Risk Authority | market.data.quality.changed, risk decision | Stale-data banner and risk status | Stale/gapped data blocks new exposure; existing positions remain visible |
+| SYS-FAIL-006 Incorrect position state | REQ-EXE-007, REQ-BRK-011 | Reconciliation / Position | position.reconciled, reconciliation discrepancy | Reconciliation exception and manual-review workflow | Broker evidence overrides stale projection; no false flat state |
+| SYS-FAIL-007 Concurrent strategy orders | REQ-RSK-002, REQ-RSK-004 | Risk Authority / Intent Gateway | RiskReservation and aggregate risk state | Risk capacity/denial reason | Concurrent schedule never reserves beyond portfolio/instrument limits |
+| SYS-FAIL-008 Risk limit breach | REQ-RSK-004, REQ-RSK-005 | Risk Authority / Control | risk.authorization.denied, trading.suspension.activated | Risk breach and suspension status | Deny new exposure; apply approved reduction policy; preserve broker accounts |
+| SYS-FAIL-009 Strategy process crash | REQ-FLT-004, REQ-BRK-013 | Strategy Fleet / OMS / Reconciler | strategy.lifecycle.changed, order/attempt states | Fleet quarantine and open-order monitoring | Revoke grant; stop new intents; reconcile outstanding orders/positions |
+| SYS-FAIL-010 AI service unavailable | REQ-AI-002, REQ-AI-021 | AI Gateway / Risk / OMS | Tool grant and recommendation events | AI unavailable indicator; deterministic fallback | AI failure cannot bypass or weaken deterministic risk/execution controls |
+| SYS-FAIL-011 Emergency suspension failure | REQ-RSK-005, REQ-BRK-016 | Control / Risk / Broker Adapter | trading.suspension.activated; account reference | Emergency control status and account visibility | Block new Airbase exposure; never disable/delete/deactivate/close broker accounts |
+| SYS-FAIL-012 Infrastructure recovery | REQ-BRK-013, REQ-DAT-007, REQ-EXE-007 | Data Platform / Reconciler / OMS / EMS | Migration ledger, outbox/inbox, reconciliation runs | Recovery status and operator runbook | Restore/checksum/rebuild/reconcile before dispatch resumes |
+
+**Implementation/evidence mapping:** All SYS-FAIL test cases are currently SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The implementation package, executable test source, UI route IDs, operator manual references and evidence artifact links must be populated when Phase C begins.
