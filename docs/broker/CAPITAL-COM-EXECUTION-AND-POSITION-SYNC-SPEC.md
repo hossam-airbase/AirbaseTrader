@@ -93,7 +93,7 @@ Reservation is committed atomically with risk decision. Release/reduce reservati
 
 ## 9. Required tests
 
-Partial fills; multiple affected deals; duplicate confirmation; delayed confirmation; timeout before/after request write; fill-vs-cancel race; partial close; external broker order; stop amendment rejection; gap through stop; account switch attempt; duplicate transaction history; inconsistent position snapshot; and unknown outcome persisting across process restart.
+Partial fills; multiple affected deals; duplicate confirmation; delayed confirmation; timeout before/after request write; fill-vs-cancel race; reject unsupported partial-close request without issuing full close; external broker order; stop amendment rejection; gap through stop; account switch attempt; duplicate transaction history; inconsistent position snapshot; and unknown outcome persisting across process restart.
 
 
 ## Change history
