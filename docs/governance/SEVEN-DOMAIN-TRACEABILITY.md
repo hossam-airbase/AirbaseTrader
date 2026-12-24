@@ -204,3 +204,16 @@ Requirements map to the frontend package under docs/frontend. Screen completion 
 | REQ-NOT-021–026 | I, VI, VII | Preference API, audio catalogue, visual inbox, notification API/stream, retry/DLQ, replay policy | PreferenceDocument, SoundCatalogEntry, OpenAPI/JSON Schema, StreamCursor, DeliveryAttempt | optimistic concurrency, critical override, asset license, WCAG, cursor resume, backpressure, replay isolation |
 
 Every requirement maps to an owning component, API/event schema, automated test and retained evidence artifact. Notification records are not proof that the underlying trade event occurred; source-domain and broker/accounting evidence remains authoritative.
+
+
+## Interactive tool guidance and contextual help traceability
+
+| Requirement | Owning domains | Implementation responsibilities | Verification evidence |
+|---|---|---|---|
+| HELP-001–006 | II, VI | Help identity registry, tooltip/panel surfaces, onboarding state, safe tutorial runner | Coverage inventory, interaction tests, sandbox isolation tests |
+| HELP-007–008 | I, II, III, VI | Server authorization, risk revalidation, immutable review snapshot, digest-bound confirmation | Authorization-negative tests, digest mutation tests, audit evidence |
+| HELP-009–011 | II, VI | Version/locale/role-aware search, shortcut registry, canonical documentation resolver | Search ACL tests, shortcut collision tests, link validation |
+| HELP-012–018 | I, II, VI, VII | Content ownership/review, sanitization, AI retrieval boundaries, privacy telemetry, fallback and lifecycle | Security tests, content approvals, outage/fallback and rollback tests |
+| HELP-019–020 | II, VI, VII | WCAG conformance, coverage/freshness/usability metrics | Accessibility audit, usability report, quality dashboards |
+
+Each requirement must link to a named owner, content/component contract, automated test and retained evidence artifact. Help content never grants permissions or substitutes for risk and execution authority.
