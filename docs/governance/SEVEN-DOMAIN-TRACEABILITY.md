@@ -1,0 +1,59 @@
+# Seven-Domain Requirement Traceability Matrix
+
+**Document ID:** AIRBASE-GOV-TRACE-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed; update as implementation evidence lands.
+
+## 1. Traceability rules
+
+Every requirement must map to: domain owner → bounded context/component → API/event/schema → implementation package → test evidence → operational metric/runbook → release gate. A document link alone does not prove implementation. A test name alone does not prove a test ran. Record exact commit, CI run, environment and artifact where evidence exists.
+
+## 2. Domain traceability
+
+| Domain | Requirement group | Components | Primary contracts / aggregates | Minimum verification |
+|---|---|---|---|---|
+| I Command & Control | Mission authority, fleet coordination, capital allocation, identity, policy, config | Command Center, Mission Control, Fleet Orchestrator, Capital Allocator, Policy Engine, IAM, Config Registry | Mission, Allocation, Approval, PolicyVersion, Identity; Create/Approve/Pause Mission | Authorization matrix, invalid mission transitions, allocation hierarchy, operator approval audit |
+| II Intelligence & Surveillance | Market observation, regime, volatility, liquidity, correlation, events, opportunity and features | Market Data, Intelligence, Regime, Feature, Opportunity | MarketEvent, MarketSnapshot, FeatureSet, Opportunity; MarketDataUpdated | Source lineage, freshness, gap/out-of-order handling, feature determinism, no lookahead |
+| III Fleet & Strategy Operations | Versioned strategy runtime, deployment, lifecycle, typed intent | Registry, Runtime, Agent Supervisor, Deployment, Intent Gateway | StrategyVersion, Deployment, AgentRun, TradeIntent; SubmitTradeIntent | Sandbox escape tests, artifact provenance, intent schema/scope, runaway worker quarantine |
+| IV Execution & Engagement | OMS/EMS, broker adapter, order lifecycle, position management and reconciliation | OMS, EMS, Broker Adapter, Position Projector, Reconciler | Order, Fill, Position, BrokerSnapshot; Submit/Cancel/Amend Order | Ambiguous submit, duplicate/out-of-order fill, partial fill, cancel race, reconnect reconciliation |
+| V Defense & Risk | Pre-trade authorization, sizing, portfolio risk, drawdown, exposure, profit protection, emergency controls | Risk Authority, Sizer, Portfolio Risk, ITME, Emergency Controller | RiskDecision, Reservation, LimitBreach, ManagementProposal; AuthorizeExposure | Atomic concurrency, boundary/property tests, stale fail-closed, no AI override, account preservation |
+| VI Base Operations & Infrastructure | Runtime, event transport, observability, IAM, secrets, backup/DR | Platform Runtime, Event Bus, Telemetry, Secret Vault, Backup/Restore | ServiceHealth, AuditEvent, ConfigRevision, Incident | Secret isolation, delivery/replay, restore drills, alert tests, SBOM/provenance |
+| VII Mission Analysis & Learning | Attribution, backtest, simulation, walk-forward, AI evaluation, strategy governance | Analytics, Simulator, Backtest, Model Evaluation, Promotion Governance | Experiment, DatasetManifest, EvaluationRun, PromotionRecord | Reproducibility, cost models, leakage tests, drift evaluation, approval/rollback evidence |
+
+## 3. Cross-domain critical flows
+
+| Flow | Domain sequence | Safety property | Required evidence |
+|---|---|---|---|
+| Opportunity to order | II → III → V → IV | Strategy intent is not execution authority | intent, risk decision, reservation, OMS command and broker response linked by correlation ID |
+| Position protection | IV → II/V → V → IV | ITME proposes; Risk authorizes; OMS executes | position snapshot, feature snapshot, proposal, authorization, broker confirmation |
+| Mission activation | I → III → V → VI | Only approved, scoped artifacts run | mission approval, artifact digest, grants, risk budget, deployment health |
+| Broker recovery | IV → VI → V | Unknown outcomes reconcile before retry | stream gap, snapshot, transaction/fill evidence, reconciliation classification |
+| Strategy promotion | VII → I → III | Evaluation recommends; command authority approves | dataset, code/config digest, evaluation, approver and rollout record |
+| Emergency restriction | V → I/III/IV/VI | Stop new exposure; preserve account existence and position visibility | control event, blocked intent evidence, existing position disposition and broker state |
+
+## 4. Requirement ID scheme
+
+Use stable IDs:
+- `AIR-I-###` through `AIR-VII-###` for domain requirements.
+- `AIR-X-###` for cross-domain invariants.
+- `AIR-ITME-###` for position management.
+- `AIR-OPS-###` for operations and release gates.
+
+Do not renumber IDs after they are cited by code/tests/ADRs. Deprecated requirements retain a tombstone and superseding ID.
+
+## 5. Minimum cross-domain invariants
+
+- `AIR-X-001`: No exposure increase without central risk authorization and atomic reservation.
+- `AIR-X-002`: No blind retry after ambiguous broker submission.
+- `AIR-X-003`: Only broker-confirmed evidence establishes fills and flatness.
+- `AIR-X-004`: DEMO/LIVE identity, credentials, state and deployment are isolated.
+- `AIR-X-005`: AI/strategy agents cannot access broker secrets or bypass risk.
+- `AIR-X-006`: Audit facts are append-only; corrections are compensating records.
+- `AIR-X-007`: Stale/unknown critical state fails closed for new exposure.
+- `AIR-X-008`: Emergency controls never disable, delete, deactivate or close broker accounts.
+- `AIR-X-009`: Every live capability is gated by verified broker capability evidence.
+- `AIR-X-010`: Specified, implemented, tested, integrated, operational and production-approved are distinct claims.
+
+## 6. Review cadence
+
+Review this matrix at every architecture-changing PR, epic boundary, broker capability change and release gate. Missing mappings block acceptance for financial-authority, execution, risk, identity and reconciliation changes.
