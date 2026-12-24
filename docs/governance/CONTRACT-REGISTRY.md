@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.5.0-proposed  
+**Version:** 1.6.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners  
 **Last reviewed:** 2026-12-24  
@@ -23,7 +23,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Contract family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.2.0-proposed`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
+| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.3.0-proposed`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
 | Backend internal protocols | `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` | See owning document | Backend Platform | Proposed; protocol-to-canonical mapping review required |
 | Broker adapter port | `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md` | See owning documents | Broker Integration | Proposed; adapter contract tests and broker verification required |
 | Capital.com REST/WebSocket mapping | `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` and capability/session specifications | Broker revision must be recorded per evidence | Broker Integration | VERIFY_AGAINST_BROKER_SPEC; never infer live capability from this registry |
@@ -100,3 +100,4 @@ These are governance review findings, not assertions that runtime defects exist:
 | 1.3.0-proposed | 2026-12-24 | Updates the logical schema registry to AIR-DATA-SCHEMA-001 version 2.3.0 after cross-document field reconciliation. |
 | 1.4.0-proposed | 2026-12-24 | Registry links to AIR-NT-RE-002/AIR-NT-COMPAT-001 now reference the RC11 pinned source revision and 41-test compatibility plan. |
 | 1.5.0-proposed | 2026-12-24 | Updates the schema authority registry to logical schema version 2.4.0 after final key-attribute reconciliation. |
+| 1.6.0-proposed | 2026-12-24 | Updates public API contract version to 1.3.0 and records canonical position projection/management boundaries. |
