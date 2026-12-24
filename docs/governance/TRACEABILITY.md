@@ -12,6 +12,12 @@
 | REQ-AUD-001..004 | Black Box | AuditEvent, checkpoint | Black Box | Tamper detection and reconstruction |
 | REQ-AI-001..003 | AI Gateway | ToolGrant, Recommendation | AI & Agents | Permission denial and credential isolation |
 | REQ-NOT-001/002 | Notification | NotificationEvent | Notifications | Distinct alert and escalation |
+| REQ-ENG-001..007 | Rust Engine / Python Boundary | Model types, clock, event sequence, FFI | Engine Health | Type, clock, FFI, recovery and benchmark tests |
+| REQ-REP-001..006 | Replay / Simulation / Catalog | RunManifest, DatasetRevision | Research / Black Box | Seeded digest parity, immutable correction and no-live-route tests |
+| REQ-MDL-001..005 | Instrument Catalog / Broker Adapter | InstrumentSpec, CapabilityEvidence | Broker / Charts | Payoff, precision, unsupported-capability tests |
+| REQ-DAT-001..004 | Market Data Catalog | DatasetManifest, QualityReport | Intelligence / Research | Golden fixtures, checksum, gap and unit tests |
+| REQ-SEC-010..012 | Build / Release Engineering | SBOM, Provenance, Signature | Release status | Pinned build, signature, provenance and immutability tests |
+| REQ-QA-010..012 | Quality Engineering | SeedArtifact, BenchmarkReport | CI / System Health | Reproducible failures, fault matrix and benchmark metadata |
 | NFR-LAT-001..003 | Risk, OMS, Market Data | Traces/metrics | System Health | Tail-latency benchmarks |
 | NFR-DUR-001 / NFR-REC-001 | Outbox, Audit, Reconciler | Event/outbox/position | Black Box / Orders | Crash recovery and reconciliation |
 
