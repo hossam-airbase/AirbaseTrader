@@ -1,7 +1,7 @@
 # Database and Persistence Specification
 
 **Document ID:** AIR-DATA-SCHEMA-001  
-**Version:** 2.0.0-proposed  
+**Version:** 2.1.0-proposed  
 **Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
 **Owner:** Data Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -48,7 +48,37 @@
 | outbox_event / inbox_receipt | event payload and publish state; consumer/event receipt | unique consumer/event | Infrastructure |
 | config_version | id, namespace, version, digest, author, approval, activated_at | immutable | Config |
 | notification | id, dedupe_key, severity, category, subject, state, timestamps | unique active dedupe key | Notification |
+| environment_profile | id, environment, endpoint_profile, secret_ref, configuration_version | unique environment/profile; secret reference only; endpoint/environment explicitly bound; does not grant trading permission | Account Boundary |
+| instrument_capability_snapshot | id, broker_instrument_ref, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size, capability_digest | immutable evidence snapshot; unique broker instrument/revision; no capability inferred across accounts | Catalog |
+| position_allocation | id, position_projection_id, strategy_version_id, trade_intent_id, allocated_quantity, allocation_version | allocation sum cannot exceed reconciled quantity unless explicit unallocated quantity is recorded | Position |
+| protection_order | id, position_projection_id, order_id, protection_type, trigger_price, quantity, state, broker_ref | broker-confirmed status only; position and OMS order FKs; account/environment scope enforced | Position / OMS |
+| portfolio_snapshot | id, account_ref, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | immutable source snapshot; account/environment/as-of index | Portfolio |
+| ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned | Portfolio Accounting |
+| ledger_transaction | id, account_ref, environment, transaction_type, source_fact_id, effective_at, recorded_at, currency, status, correction_of | immutable posting batch; source fact or approved internal adjustment required; unique source posting idempotency | Portfolio Accounting |
+| ledger_entry | id, transaction_id, ledger_account_id, debit, credit, currency, instrument_id, position_projection_id | exactly one of debit/credit positive; transaction balances per currency; posted entries immutable | Portfolio Accounting |
+| financing_fact | id, account_ref, position_projection_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | immutable broker fact; dedupe by broker/account/environment identity | Broker Adapter / Accounting |
+| commission_fact | id, execution_fact_id, amount, currency, broker_reference, raw_evidence_ref | immutable broker fact; execution FK; multiple fee components allowed | Broker Adapter / Accounting |
+| agent_decision | id, agent_id, model_version, prompt_digest, input_refs, output_digest, tool_scope, decision_type, expiry, status | immutable provenance; no credentials or unrestricted execution grants | AI Governance |
 | experiment_run | id, strategy version, dataset/cost model versions, params digest, seed, metrics, artifact_ref | immutable inputs | Research |
+
+## 3.1 Integrated ledger, position and governance entities
+
+The following rows extend the initial core schema to cover the ledger, allocation, protection, snapshot and agent evidence requirements in [AIR-DB-001](AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md). They are canonical logical entities, not deployed tables; the physical migration root remains unimplemented.
+
+| environment_profile | id, environment, endpoint_profile, secret_ref, configuration_version | unique environment/profile; secret reference only; endpoint/environment explicitly bound; does not grant trading permission | Account Boundary |
+| instrument_capability_snapshot | id, broker_instrument_ref, verified_at, source_ref, supported_order_types, min_size, size_step, tick_size, capability_digest | immutable evidence snapshot; unique broker instrument/revision; no capability inferred across accounts | Catalog |
+| position_allocation | id, position_projection_id, strategy_version_id, trade_intent_id, allocated_quantity, allocation_version | allocation sum cannot exceed reconciled quantity unless explicit unallocated quantity is recorded | Position |
+| protection_order | id, position_projection_id, order_id, protection_type, trigger_price, quantity, state, broker_ref | broker-confirmed status only; position and OMS order FKs; account/environment scope enforced | Position / OMS |
+| portfolio_snapshot | id, account_ref, environment, as_of, source, currency, balance, equity, margin_used, margin_available, unrealized_pnl, freshness | immutable source snapshot; account/environment/as-of index | Portfolio |
+| ledger_account | id, account_ref, environment, account_code, currency, account_class | unique scoped account_code/currency; chart-of-accounts versioned | Portfolio Accounting |
+| ledger_transaction | id, account_ref, environment, transaction_type, source_fact_id, effective_at, recorded_at, currency, status, correction_of | immutable posting batch; source fact or approved internal adjustment required; unique source posting idempotency | Portfolio Accounting |
+| ledger_entry | id, transaction_id, ledger_account_id, debit, credit, currency, instrument_id, position_projection_id | exactly one of debit/credit positive; transaction balances per currency; posted entries immutable | Portfolio Accounting |
+| financing_fact | id, account_ref, position_projection_id, broker_reference, amount, currency, effective_at, raw_evidence_ref | immutable broker fact; dedupe by broker/account/environment identity | Broker Adapter / Accounting |
+| commission_fact | id, execution_fact_id, amount, currency, broker_reference, raw_evidence_ref | immutable broker fact; execution FK; multiple fee components allowed | Broker Adapter / Accounting |
+| agent_decision | id, agent_id, model_version, prompt_digest, input_refs, output_digest, tool_scope, decision_type, expiry, status | immutable provenance; no credentials or unrestricted execution grants | AI Governance |
+
+
+`reconciliation_discrepancy` is the single discrepancy entity. Broker discrepancy type, severity, evidence and resolution are attributes of the same aggregate; do not create a second `broker_discrepancy` table. `audit_record` maps to `audit_event`; `configuration_version` maps to `config_version`; `account_environment` maps to `environment_profile`.
 
 ## 4. Sizing and money
 Every amount pairs value and currency. Conversion records retain rate, source, timestamp, pair, direction and freshness. Inputs include equity/free margin snapshot age, risk budget, entry/stop, contract multiplier, currency conversion, quantity constraints, spread/slippage, fees/financing, margin and portfolio concentration.
@@ -130,6 +160,7 @@ Migration requirements:
 | Version | Date | Change |
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish canonical logical schema, separate OMS/EMS/broker fact persistence and proposed PostgreSQL migration root/policy; replaces the prior fills entity with broker_execution_fact. |
+| 2.1.0-proposed | 2026-12-24 | Adds canonical logical entities for environment profiles, capability snapshots, allocations, protection, portfolio snapshots, double-entry ledger, financing/commission facts and agent decisions; maps AIR-DB-001 concepts to one schema authority. |
 
 
 ## Integrated trading database authority
