@@ -1,7 +1,7 @@
 # AIR-TRD-POSITION-STATE-001 — Position Lifecycle and Netting/Hedging State Machines
 
 **Document ID:** AIR-TRD-POSITION-STATE-001  
-**Version:** 0.4.0-proposed  
+**Version:** 0.5.0-proposed  
 **Status:** Proposed canonical position lifecycle; Broker, OMS/EMS, Risk and Portfolio owner approval pending  
 **Owner:** Trading Engineering / Broker Integration  
 **Last reviewed:** 2026-12-24  
@@ -19,7 +19,7 @@ Account position mode is one of:
 - **HEDGING:** multiple independent position identities may coexist for the same account/instrument, including opposing sides.
 - **UNKNOWN:** mode or broker identity semantics have not been verified. UNKNOWN is not silently coerced to NETTING or HEDGING.
 
-**Broker mode, close-by-ID support, reduce-only semantics and position identifier behavior: VERIFY_AGAINST_BROKER_SPEC.** Do not infer Capital.com capabilities from NautilusTrader, another broker or a generic CFD assumption.
+**Broker mode, close-by-ID support, reduce-only semantics and position identifier behavior are broker-specific.** Capital.com official documentation confirms `GET /accounts/preferences` exposes `hedgingMode`, and `GET/DELETE /positions/{dealId}` use a permanent deal reference; opening/close/amend commands require `GET /confirms/{dealReference}`. The selected DEMO/LIVE account mode and exact behavior still require runtime read and controlled DEMO tests. Capital.com documents no partial-close size field; do not assume partial close. Never call `PUT /accounts/preferences` to change hedging mode or leverage.
 
 ## 2. Position aggregate
 
@@ -225,6 +225,10 @@ Persist position projections and allocations using AIR-DB-001. Broker execution 
 
 No broker account is disabled, deleted, deactivated or closed by any position state transition. Airbase trading permissions may be independently restricted without changing broker account lifecycle.
 
+## 10.1 Capital.com documentation facts (2026-12-24)
+
+Official API documentation confirms the `hedgingMode` account preference, permanent `dealId` position reference, position-specific GET/DELETE routes, protection-only PUT route and asynchronous `dealReference` confirmation with `affectedDeals`. The close endpoint has no documented partial-size parameter. These facts do not verify the actual selected account mode or guarantee support for every CFD instrument. See [Capital.com API endpoint map](../broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md) and [capability matrix](../broker/CAPITAL-COM-CAPABILITY-MATRIX.md).
+
 ## 11. Revision history
 
 | Version | Date | Change |
@@ -233,3 +237,4 @@ No broker account is disabled, deleted, deactivated or closed by any position st
 | 0.2.0-proposed | 2026-12-24 | Mapped all position facts to registered AIR-EVT-POS event IDs and separated in-flight states from emitted facts. |
 | 0.3.0-proposed | 2026-12-24 | Assigned stable diagram IDs and registered all four position state machines in the C4 diagram registry. |
 | 0.4.0-proposed | 2026-12-24 | Normalizes position event type identifiers to the canonical lowercase alphanumeric dotted-segment grammar enforced by CI. |
+| 0.5.0-proposed | 2026-12-24 | Adds Capital.com official position identity and confirmation facts; prohibits undocumented partial-close assumptions and account preference mutation. |
