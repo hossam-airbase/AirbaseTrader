@@ -78,8 +78,7 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 - **REQ-AI-001** AI accesses only scoped tools and policy-filtered context.
 - **REQ-AI-002** AI has no broker credentials or raw execution capability.
 - **REQ-AI-003** AI outputs include model/version, timestamp, input references, uncertainty and recommendation status.
-- **REQ-NOT-001** Signal, authorization, submission, acknowledgement and confirmed execution have distinct visual/audio alerts.
-- **REQ-NOT-002** Critical alerts persist and support escalation.
+Notification requirements are owned by the detailed [Intelligent Notifications and Audio addendum](#addendum--intelligent-notifications-and-audio) below.
 
 ## Operating modes
 | Mode | Behavior | Execution authority |
@@ -112,15 +111,10 @@ Each requirement maps to implementation owner, contract/schema, automated test, 
 ## Addendum — workstation and broker deployment requirements
 
 ### Workstation and customization
-- **REQ-UX-001** Provide the 20 primary workstation modules defined in the Command Center specification, with consistent navigation and permission-aware read models.
-- **REQ-UX-002** Show environment, selected broker account, trading permission, connection health, risk state and critical incidents persistently across relevant screens.
-- **REQ-UX-003** Distinguish broker-confirmed facts, Airbase calculations, AI recommendations, pending commands, stale values and unknown states.
-- **REQ-UX-004** Support resizable, draggable, dockable panels; multiple named workspaces; saved/versioned layouts; configurable dashboards/watchlists/favorites/charts/alerts/shortcuts; and multi-monitor arrangements where host platform permits.
-- **REQ-UX-005** Support validated, versioned workspace import/export that excludes credentials, account permissions, risk policy and LIVE activation grants.
-- **REQ-UX-006** Provide scalping, intraday momentum, discretionary and autonomous monitoring presets without changing execution permissions or risk policy.
-- **REQ-UX-007** Financial actions display exact account/environment, instrument, side, quantity, protection, risk estimate, data freshness and execution state; no optimistic fill or unconfirmed protection.
-- **REQ-UX-008** Meet WCAG 2.2 AA target for applicable UI surfaces, including keyboard, focus, semantic labels, screen reader announcements, non-color state cues and reduced motion.
-- **REQ-UX-009** Enforce all permissions server-side; hidden UI controls are not authorization.
+- **REQ-UX-020** Provide the 20 primary workstation modules defined in the Command Center specification, with consistent navigation and permission-aware read models.
+- **REQ-UX-021** Provide validated scalping, intraday momentum, discretionary and autonomous monitoring presets without changing execution permissions or risk policy.
+
+The detailed UX requirements below own shared shell, workspace, data semantics, security, accessibility and financial-action behavior.
 
 ### Broker testing and deployment
 - **REQ-DEP-001** Maintain broker wire, canonical adapter and OMS/EMS contracts with versioned schemas and compatibility tests.
