@@ -65,4 +65,9 @@ A close request, API acknowledgement or timeout does not close the Airbase posit
 ## 9. Security and verification
 Adapter has least-privilege identity, secret references, egress allowlist, no general browsing, encrypted evidence and token redaction. DEMO/LIVE use separate deployments and secret namespaces. Test official schema fixtures, DEMO read-only discovery, auth expiry, 401/403/429, before/after-send timeout, duplicate/out-of-order stream, partial-fill/cancel race, reconnect/gap/backfill, quota exhaustion, malformed payload, unknown capability, account/environment mismatch and absence of account lifecycle methods. All unverified broker details remain VERIFY_AGAINST_BROKER_SPEC.
 
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Adds position-scoped close authorization, netting/hedging restrictions and broker-confirmed close semantics. |
