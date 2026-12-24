@@ -1,7 +1,7 @@
 # Interface Boundary and API Surface Registry
 
 **Document ID:** AIRBASE-GOV-IFACE-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed canonical interface classification; implementation route inventory and IAM enforcement pending  
 **Owner:** API Platform / System Architecture / Security  
 **Last reviewed:** 2026-12-24  
@@ -28,6 +28,8 @@ No undocumented interface, hidden dependency, direct database access across boun
 | Broker-external API | Broker Adapter only | Capital.com | Official broker HTTPS/WebSocket | Broker-issued credentials held only by adapter; verified capabilities and per-environment endpoint binding | Broker endpoint/schema and capability specifications |
 
 ## 3. Public client API route ownership
+
+Position queries return only broker-reconciled projections with NETTING/HEDGING/UNKNOWN mode, source watermark and freshness. Position management proposals do not mutate positions; Risk Authority, OMS and EMS are required for execution. Broker position close remains adapter-private and requires verified broker position identity and capability.
 
 The only normative public REST route inventory is in `docs/interfaces/API-CONTRACTS.md`. Backend API protocol documentation MUST NOT create a competing path list. Public route permission names below are proposed IAM scopes and require approval in the IAM policy registry.
 
@@ -92,3 +94,10 @@ Before implementation/release, each operation records stable contract ID/version
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial interface classification and public/internal/worker/adapter trust-boundary registry. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position projection and position management authorization boundaries; retains BrokerPort as EMS-private. |
