@@ -36,7 +36,7 @@ The preferred engine direction is Rust-native for typed domain models, event seq
 No UI, strategy or AI component calls broker adapter directly.
 
 ## Event engine and time
-Commands express requests; events express facts. In-process event dispatch is distinct from durable inter-process transport. Strategies receive an injected clock and immutable events; direct system-clock reads are prohibited in deterministic strategy handlers. Event, receive, process, persist and monotonic time are separately represented. Stable per-run/partition sequence ordering supports replay. Nanosecond timestamp representation is not a promise of nanosecond timing accuracy or end-to-end execution.
+Commands express requests; events express facts. Canonical transport names and versions are defined in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). In-process event dispatch is distinct from durable inter-process transport. Strategies receive an injected clock and immutable events; direct system-clock reads are prohibited in deterministic strategy handlers. Event, receive, process, persist and monotonic time are separately represented. Stable per-run/partition sequence ordering supports replay. Nanosecond timestamp representation is not a promise of nanosecond timing accuracy or end-to-end execution.
 
 ## Research/live parity
 Backtest, replay, simulation and live share strategy-facing domain contracts and lifecycle semantics. They use distinct data/execution adapters and isolated permission domains. Cache restore does not run strategies or connect to venues. Full simulation uses virtual time and seeded venue/fill models. Live fills are not expected to match simulation.
@@ -45,7 +45,7 @@ Backtest, replay, simulation and live share strategy-facing domain contracts and
 - PostgreSQL is transactional authority for Airbase-owned risk reservations, order intents, permissions and state transitions.
 - Use transactional outbox and idempotent consumers.
 - Do not assume exactly-once broker execution. Use at-least-once messaging and idempotent internal effects.
-- Ambiguous submission becomes SUBMISSION_UNKNOWN; block duplicate dispatch until broker lookup/reconciliation resolves it.
+- Ambiguous submission moves the EMS ExecutionAttempt to `SUBMISSION_UNKNOWN` and the OMS Order to `EXECUTION_UNCERTAIN`; block duplicate dispatch until broker lookup/reconciliation resolves it. See [canonical OMS/EMS state machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 - Stale account/position state or unavailable risk authority fails closed for new exposure.
 - Emergency suspension blocks new exposure first. Existing positions remain visible; close/reduce requires explicit emergency policy and broker confirmation.
 - Kill switch never disables/deletes/deactivates broker accounts.

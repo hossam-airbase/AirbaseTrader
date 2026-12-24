@@ -1,6 +1,6 @@
 # System Requirements Specification
 
-**Version:** 1.2.0-notification-requirements | **Status:** proposed baseline
+**Version:** 1.3.0-proposed | **Status:** proposed baseline
 
 ## Purpose and scope
 Airbase Trader Pro coordinates market data, strategy agents, centralized risk, broker execution, active position management and auditable operations. This is a requirements baseline, not proof of implementation.
@@ -58,6 +58,9 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 - **REQ-EXE-005** Unknown submit outcome triggers lookup/reconciliation before retry.
 - **REQ-EXE-006** Duplicate and out-of-order broker events are idempotent.
 - **REQ-EXE-007** Reconciliation compares broker positions/orders/transactions to internal projections.
+- **REQ-EXE-008** OMS Order and EMS ExecutionAttempt SHALL be separate aggregates with independently owned state machines; public order state SHALL not expose or conflate EMS transport states.
+- **REQ-EXE-009** Each broker dispatch attempt SHALL have a unique immutable identity; ambiguous outcomes SHALL block retry, and any retry after authoritative absence SHALL use a new attempt identity and fresh risk authorization/reservation.
+- **REQ-EXE-010** Broker-confirmed executions SHALL be immutable, uniquely deduplicated facts; cumulative fill quantity SHALL derive from accepted facts, and late fills/corrections SHALL be appended and reconciled.
 
 ### ITME and Black Box
 - **REQ-ITM-001** Continuously assess positions against thesis, regime, momentum, volatility, liquidity, P&L, risk and portfolio context.
@@ -75,8 +78,7 @@ Operator; administrator; strategy developer; risk authority; strategy agent; AI 
 - **REQ-AI-001** AI accesses only scoped tools and policy-filtered context.
 - **REQ-AI-002** AI has no broker credentials or raw execution capability.
 - **REQ-AI-003** AI outputs include model/version, timestamp, input references, uncertainty and recommendation status.
-- **REQ-NOT-001** Signal, authorization, submission, acknowledgement and confirmed execution have distinct visual/audio alerts.
-- **REQ-NOT-002** Critical alerts persist and support escalation.
+Notification requirements are owned by the detailed [Intelligent Notifications and Audio addendum](#addendum--intelligent-notifications-and-audio) below.
 
 ## Operating modes
 | Mode | Behavior | Execution authority |
@@ -109,15 +111,10 @@ Each requirement maps to implementation owner, contract/schema, automated test, 
 ## Addendum — workstation and broker deployment requirements
 
 ### Workstation and customization
-- **REQ-UX-001** Provide the 20 primary workstation modules defined in the Command Center specification, with consistent navigation and permission-aware read models.
-- **REQ-UX-002** Show environment, selected broker account, trading permission, connection health, risk state and critical incidents persistently across relevant screens.
-- **REQ-UX-003** Distinguish broker-confirmed facts, Airbase calculations, AI recommendations, pending commands, stale values and unknown states.
-- **REQ-UX-004** Support resizable, draggable, dockable panels; multiple named workspaces; saved/versioned layouts; configurable dashboards/watchlists/favorites/charts/alerts/shortcuts; and multi-monitor arrangements where host platform permits.
-- **REQ-UX-005** Support validated, versioned workspace import/export that excludes credentials, account permissions, risk policy and LIVE activation grants.
-- **REQ-UX-006** Provide scalping, intraday momentum, discretionary and autonomous monitoring presets without changing execution permissions or risk policy.
-- **REQ-UX-007** Financial actions display exact account/environment, instrument, side, quantity, protection, risk estimate, data freshness and execution state; no optimistic fill or unconfirmed protection.
-- **REQ-UX-008** Meet WCAG 2.2 AA target for applicable UI surfaces, including keyboard, focus, semantic labels, screen reader announcements, non-color state cues and reduced motion.
-- **REQ-UX-009** Enforce all permissions server-side; hidden UI controls are not authorization.
+- **REQ-UX-020** Provide the 20 primary workstation modules defined in the Command Center specification, with consistent navigation and permission-aware read models.
+- **REQ-UX-021** Provide validated scalping, intraday momentum, discretionary and autonomous monitoring presets without changing execution permissions or risk policy.
+
+The detailed UX requirements below own shared shell, workspace, data semantics, security, accessibility and financial-action behavior.
 
 ### Broker testing and deployment
 - **REQ-DEP-001** Maintain broker wire, canonical adapter and OMS/EMS contracts with versioned schemas and compatibility tests.
@@ -352,6 +349,7 @@ See [Broker Integration Engineering](../broker/README.md). Broker-specific facts
 - **REQ-UX-016 AI presentation:** AI recommendations SHALL be visibly labelled, sourced/versioned and non-authoritative; UI SHALL not convert model output into a command without the normal permission and risk workflow.
 - **REQ-UX-017 Evidence and audit:** Consequential operator actions, command correlation IDs, approval digest and result/evidence references SHALL be auditable without logging credentials or sensitive secrets.
 - **REQ-UX-018 Performance and resilience:** UI budgets SHALL be measured on versioned device/browser/network profiles; failure of an optional panel SHALL not blank critical status or order/position monitoring.
+- **REQ-UX-019 Order lifecycle projection:** Orders UI SHALL map canonical OMS states to user-facing labels/actions, expose EMS attempt diagnostics only under separate authorization, disable retry for unresolved attempts, and never represent acknowledgement as fill or cancel request as cancellation.
 
 See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md). These requirements specify intended behavior and do not imply frontend implementation or accessibility certification.
 

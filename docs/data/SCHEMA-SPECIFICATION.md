@@ -1,8 +1,11 @@
 # Database and Persistence Specification
 
 **Document ID:** AIR-DATA-SCHEMA-001  
-**Version:** 1.1.0-detailed-design  
-**Status:** Proposed logical schema; physical DDL requires implementation review.
+**Version:** 2.0.0-proposed  
+**Status:** Proposed canonical logical schema and migration authority; physical migration implementation not yet present.  
+**Owner:** Data Platform / Domain Architecture  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
 
 ## 1. Persistence strategy
 - PostgreSQL: transactional authority for Airbase-owned risk reservations, order intents, state transitions, configuration and reconciliation. It does not replace the broker as authority for broker-side balances, positions, orders or fills.
@@ -29,14 +32,15 @@
 | instrument | id, canonical_symbol, asset_class, currencies, metadata_version | unique canonical identity | Catalog |
 | broker_instrument | broker, env, instrument_id, broker_epic, precision, min_size, increment, capabilities, evidence_ref | unique broker/env/epic | Catalog |
 | strategy / strategy_version | id, name; version, artifact_digest, config_digest, approval | immutable version; unique strategy/version | Registry |
-| trade_intent | id, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status | account/env/status/time indexes | Intent Gateway |
+| trade_intent | id, mission_id nullable, strategy_version, env, account_ref, instrument, side, type, quantity_hint, protection, thesis, expiry, status, request_digest | account/env/status/time indexes; immutable request terms | Intent Gateway |
 | risk_policy_version | id, version, digest, effective_at, approved_by | immutable | Risk |
 | risk_decision | id, intent_id, policy_version, outcome, reasons, calculated_risk, currency, snapshot_ref | unique intent/evaluation sequence | Risk |
 | risk_reservation | id, decision_id, account_ref, currency, amount, status, expiry, version | active reservation constraints and transactional locking | Risk |
 | orders | id, intent_id, env, account_ref, instrument, side, type, quantity, state, version, idempotency_key | unique env/account/key | OMS |
 | order_transition | id, order_id, from/to, reason, source, event_ref, occurred_at | append-only; order/time index | OMS |
-| execution_attempt | id, order_id, attempt_no, request_hash, state, broker_ref, submitted/resolved_at | unique order/attempt | EMS |
-| fills | id, order_id, broker_fill_ref, quantity, price, currency, fees, occurred_at, evidence_ref | unique broker/env/fill ref when available | Execution |
+| execution_attempt | id, order_id, attempt_no, request_hash, state, broker_ref, submitted/resolved_at, adapter_version, capability_revision | unique order/attempt; immutable attempt identity | EMS |
+| execution_attempt_transition | id, execution_attempt_id, aggregate_version, from/to, reason, source, event_ref, occurred_at | append-only; unique attempt/version | EMS |
+| broker_execution_fact | id, order_id nullable for external activity, account_ref, environment, broker_execution_ref, instrument, quantity, price, currency, fees/costs, broker_time, received_at, evidence_ref | unique broker/env/account/execution ref when stable; immutable; dedupe fingerprint fallback documented | EMS / Broker Reconciliation |
 | position_projection | id, account_ref, instrument, direction, quantity, average_price, stop/limit, broker_ref, state, as_of | unique broker position ref | Position |
 | reconciliation_run | id, env, account_ref, start/end, status, snapshot_ref | account/time index | Reconciliation |
 | reconciliation_discrepancy | id, run_id, entity, internal/broker refs, classification, state, evidence_ref | unresolved index | Reconciliation |
@@ -70,3 +74,59 @@ Do not partition until measured. Candidate partition keys include audit recorded
 
 ## 7. Acceptance tests
 Concurrent reservations; idempotency same/different payload; crash between commit and publish; duplicate event delivery; out-of-order aggregate version; fill replay; stale FX conversion; decimal rounding; migration rollback; audit hash tampering; account-reference preservation.
+
+
+## 8. Canonical schema authority and ownership
+
+This document is the single canonical logical data model and schema authority. `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` is a derivative implementation guide for storage topology, security, reference SQL and runtime persistence practices; it MUST NOT independently redefine entity names, keys, constraints or ownership. Domain specifications define business semantics and reference this model.
+
+**Canonical ownership:**
+- Risk Authority: risk policies, decisions and reservations.
+- OMS: orders and order transitions.
+- EMS: execution attempts and attempt transitions.
+- Broker Adapter/Reconciliation: immutable broker execution facts and raw evidence references.
+- Position: rebuildable broker-confirmed position projections.
+- Portfolio Accounting: immutable ledger accounts, transactions and entries.
+- Black Box: append-only audit/evidence records and checkpoints.
+- Infrastructure: transactional outbox, inbox and idempotency records.
+- Account Boundary: broker account references and verification metadata.
+
+No service may write another context's authoritative tables. Cross-context access uses versioned contracts/read models, not direct database access.
+
+## 9. Canonical order/execution persistence mapping
+
+The canonical OMS/EMS state machines in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md) map to these logical tables:
+
+| Aggregate / fact | Canonical tables | Write owner | Mutability |
+|---|---|---|---|
+| OMS Order | `orders` | OMS | Current state updated with optimistic version; history append-only |
+| OMS transition | `order_transition` | OMS | Append-only; unique order/version |
+| EMS ExecutionAttempt | `execution_attempt` | EMS | Current attempt state/version; attempt identity immutable |
+| EMS attempt transition | `execution_attempt_transition` | EMS | Append-only; unique attempt/version |
+| Broker execution fact | `broker_execution_fact` | Adapter/Reconciliation | Append-only, deduplicated by broker identity |
+| Position projection | `position_projection` | Position/Reconciliation | Rebuildable projection with broker as-of and source version |
+| Reconciliation evidence | `reconciliation_run`, `reconciliation_discrepancy` | Reconciliation | Run history and discrepancy disposition retained |
+
+The broker remains authoritative for broker-side orders, executions, positions and account facts. Airbase records broker evidence and derived projections; an Airbase order row is not proof that the broker accepted an order.
+
+## 10. Physical migration authority and policy
+
+The physical PostgreSQL migration root is proposed as `database/migrations/postgresql/`. This directory does not yet exist in the reviewed repository; no production migration or physical schema is claimed to exist. When implementation starts, all PostgreSQL DDL changes MUST be made through this single ordered migration stream. Do not maintain a second DDL authority in backend documentation.
+
+Migration requirements:
+1. Each migration has immutable, monotonically ordered ID, description, owner, checksum and target schema version.
+2. Applied migration content is never edited or reused; corrections are new forward migrations.
+3. Migration runner records migration ID, checksum, applied timestamp, deploy artifact digest and execution result in a protected migration ledger.
+4. Use expand-contract for rolling upgrades; old/new application versions must coexist safely during the declared compatibility window.
+5. Destructive operations require data inventory, backup verification, restore test, lock/downtime assessment, approval and forward-recovery plan.
+6. Rollback is permitted only when tested and data-safe; otherwise use a compensating forward migration.
+7. Migration tests cover clean install, upgrade from supported prior versions, constraints, concurrent reservations, RLS/grants, backfill, failure mid-migration and restore.
+8. Schema drift is detected against migration-derived schema; manual production DDL is prohibited except documented emergency with immediate migration reconciliation.
+9. Account references and financial/audit evidence MUST NOT be cascade-deleted. Environment/account scope and financial precision constraints are enforced in the database.
+10. Outbox `schema_version` is a string SemVer matching the canonical event contract, not an integer global event catalogue version.
+
+## 11. Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 2.0.0-proposed | 2026-12-24 | Establish canonical logical schema, separate OMS/EMS/broker fact persistence and proposed PostgreSQL migration root/policy; replaces the prior fills entity with broker_execution_fact. |

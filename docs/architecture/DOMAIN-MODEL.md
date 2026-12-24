@@ -5,7 +5,7 @@
 | Command & Control | Command Center, Mission Control, Fleet Orchestrator, Capital Allocation, Policy, IAM, Config | Missions, modes, permissions, deployment | MissionAuthorized, ModeChanged, StrategyLifecycleChanged |
 | Intelligence & Surveillance | Market Data, Instrument Master, Features, Regime, Volatility, Liquidity, Correlation, Opportunity | Normalized market facts and feature versions | MarketEvent, BarClosed, FeatureSetComputed |
 | Fleet & Strategy | Registry, Artifact Store, Runtime Supervisor, Intent Gateway | Strategy versions, runtime health, intent provenance | StrategyPaused, TradeIntentCreated |
-| Execution & Engagement | OMS, EMS, Broker Adapter, Position Projection, Reconciliation | Canonical order lifecycle and broker references | OrderSubmitted, BrokerAcknowledged, FillReceived |
+| Execution & Engagement | OMS, EMS, Broker Adapter, Position Projection, Reconciliation | Canonical OMS Order and EMS ExecutionAttempt lifecycle | `order.state.changed`, `execution.attempt.state.changed`, `broker.order.acknowledged`, `broker.execution.confirmed` |
 | Defense & Risk | Policy, Sizing, Reservation Ledger, Portfolio Guard, Emergency Controller | Risk policies, decisions, reservations and circuit state | RiskApproved, RiskRejected, CapacityReserved |
 | Base Operations | Deployment, Event Transport, Observability, Secrets, Backup/DR | Operational configuration and health | ServiceHealthChanged, IncidentRaised |
 | Mission Analysis & Learning | Black Box, Analytics, Backtest, Simulation, Model Evaluation | Audit evidence and research results | TradeLifecycleCompleted, EvaluationPublished |

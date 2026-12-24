@@ -29,7 +29,7 @@ Use a stable trade_case_id to correlate a logical trade across strategy intent, 
 
 Aggregates/projections: TradeCase, MissionCase, DecisionEpisode, ExecutionEpisode and EvidenceManifest. IDs are globally unique and non-reusable. Account/environment identifiers are scoped references, never secrets.
 
-## 4. Event envelope and taxonomy
+## 4. Event envelope and taxonomy\n\nUse the canonical event envelope, event type and schema version in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns trade-case evidence families and reconstruction semantics; it does not define alternative transport event names.
 
 Required envelope: event_id, event_type, schema_version, trade_case_id, optional mission_id, occurred_at, observed_at, recorded_at, producer, producer_version, environment, scoped account_ref, instrument_ref, correlation_id, causation_id, sequence, payload_hash, previous_hash or equivalent chain reference, classification, quality and trace_id.
 

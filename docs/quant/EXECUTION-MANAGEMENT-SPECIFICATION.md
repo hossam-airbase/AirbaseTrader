@@ -10,11 +10,13 @@
 
 Specify the controlled dispatch boundary from OMS-authorized commands to broker adapters, including preflight, routing, pacing, retries, execution reports and recovery.
 
-**Authority rule:** ExecutionCommand, AuthorizationEnvelope, RouteDecision, DispatchAttempt, BrokerResponse, ExecutionReport, CapabilitySnapshot, ReconciliationRequest. These contracts are platform-internal and broker-neutral. No strategy, model, indicator, backtest, simulator or analytics service may directly invoke a broker mutation. Risk Authority owns authorization and capacity reservation; OMS owns canonical order state; EMS owns dispatch; broker evidence and reconciliation establish external execution facts; Portfolio Accounting owns financial postings.
+**Authority rule:** ExecutionCommand, AuthorizationEnvelope, RouteDecision, ExecutionAttempt, BrokerResponse, ExecutionReport, CapabilitySnapshot, ReconciliationRequest. These contracts are platform-internal and broker-neutral. No strategy, model, indicator, backtest, simulator or analytics service may directly invoke a broker mutation. Risk Authority owns authorization and capacity reservation; OMS owns canonical order state; EMS owns dispatch; broker evidence and reconciliation establish external execution facts; Portfolio Accounting owns financial postings.
 
 ## 2. Domain model and lifecycle
 
-VALIDATED → QUEUED → DISPATCHING → SENT/NOT_SENT/UNKNOWN; broker response then maps to ACKNOWLEDGED/REJECTED/PARTIALLY_FILLED/FILLED/CANCELLED only with source evidence. Transport timeout after send is UNKNOWN, not failure.
+The canonical EMS aggregate is `ExecutionAttempt`, with its own immutable identity and lifecycle defined exclusively by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). EMS MUST NOT define a competing transport state machine. Internal scheduler/queue phases are implementation telemetry, not persisted domain states unless separately specified and approved.
+
+Canonical progression is `CREATED → DISPATCH_READY → SENDING`; then definitive rejection becomes `BROKER_REJECTED`, ambiguous transmission becomes `SUBMISSION_UNKNOWN`, and asynchronous acknowledgement becomes `ACKNOWLEDGED_PENDING_CONFIRMATION`. Both uncertain and asynchronous paths reconcile to broker-confirmed working/partial/full fill/cancel/rejection, `RECONCILED_ABSENT`, or `MANUAL_REVIEW`. A retry after proven absence creates a new attempt identity and requires fresh risk authorization/reservation. The OMS Order aggregate and its public lifecycle remain separately owned by OMS.
 
 Lifecycle transitions SHALL be explicit, versioned, validated and audited. Each aggregate has a stable identifier, optimistic concurrency version, created/updated timestamps, producer/actor identity, environment/account scope where relevant, correlation and causation IDs, and immutable transition history. Rejected transitions return a stable machine-readable reason and do not partially mutate state.
 
@@ -34,13 +36,13 @@ Additional invariants:
 
 ## 4. Interfaces and event contracts
 
-The implementation SHALL expose versioned commands/queries/events through the API and messaging standards in `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`.
+The implementation SHALL expose versioned commands/queries through the API and internal protocol standards, and facts through [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). BrokerPort remains adapter-private under [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md). The canonical OMS/EMS state machine is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
 Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},

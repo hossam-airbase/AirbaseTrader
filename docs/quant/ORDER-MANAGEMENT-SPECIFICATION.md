@@ -14,9 +14,9 @@ Specify canonical order ownership, order aggregate, command validation, state tr
 
 ## 2. Domain model and lifecycle
 
-DRAFT → RISK_AUTHORIZED → READY_TO_ROUTE → SUBMISSION_PENDING → SUBMISSION_UNKNOWN or ACKNOWLEDGED → PARTIALLY_FILLED → FILLED; reject/cancel/expire states are distinct. Cancel pending is not cancelled; replace is a linked new version; terminal states may receive late execution corrections as append-only facts.
+The canonical order and execution-attempt transition definitions are owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). OMS owns the logical Order aggregate and its business lifecycle. EMS owns each immutable ExecutionAttempt and its dispatch/confirmation lifecycle. The state machines are separate; broker acknowledgement, transport uncertainty and dispatch retry are not collapsed into the OMS order state.
 
-Lifecycle transitions SHALL be explicit, versioned, validated and audited. Each aggregate has a stable identifier, optimistic concurrency version, created/updated timestamps, producer/actor identity, environment/account scope where relevant, correlation and causation IDs, and immutable transition history. Rejected transitions return a stable machine-readable reason and do not partially mutate state.
+This document remains authoritative for OMS domain concepts and invariants. It MUST conform to the canonical lifecycle document for state names, transition guards, retry, cancellation and reconciliation behavior. Every aggregate has a stable identifier, optimistic concurrency version, created/updated timestamps, producer/actor identity, environment/account scope where relevant, correlation and causation IDs, and immutable transition history. Rejected transitions return a stable machine-readable reason and do not partially mutate state.
 
 ## 3. Required behavior and invariants
 
@@ -34,13 +34,13 @@ Additional invariants:
 
 ## 4. Interfaces and event contracts
 
-The implementation SHALL expose versioned commands/queries/events through the API and messaging standards in `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`.
+Commands/queries follow the public/internal boundary in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md); domain facts use the canonical event names and envelope in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This domain specification owns its aggregate semantics only and MUST NOT redefine transport event names.
 
 Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},
@@ -53,7 +53,7 @@ Minimum command envelope:
 }
 ```
 
-The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the shared API contract. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
+The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the canonical API and interface contracts. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
 
 ## 5. Persistence, consistency and recovery
 

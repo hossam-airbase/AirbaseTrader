@@ -47,3 +47,103 @@ For every change: identify requirement and owner; list producers/consumers and p
 | RE-08 Simulation models | Simulation | FillModel, CostModel, RunManifest | Seed reproducibility and cost sensitivity |
 | RE-09 Reference assurance | Security / Legal | SPDX inventory, SBOM, pinned source refs | Written license/security disposition |
 | RE-10 Performance comparison | SRE / Engine | BenchmarkReport | Reproducible p50/p95/p99/max and workload evidence |
+
+
+## Required end-to-end traceability record
+
+The summary matrix above remains the index view. For each individual requirement (not merely a grouped range), maintain a detailed record using this minimum schema. The detailed record may be maintained in a structured CSV/YAML/JSON artifact as implementation scales, but this Markdown matrix remains the discoverable index.
+
+| Field | Required content |
+|---|---|
+| Requirement ID / version | Stable unique ID, source document and revision |
+| Requirement statement | Atomic, testable normative behavior and rationale |
+| Owner | Accountable domain, bounded context, service/module and named role |
+| Architecture | SAD section, C4 view/diagram ID, component and dependency |
+| API contract | Contract ID/version, operation/path, request/response or explicit N/A rationale |
+| Event contract | Event type/schema version, producer/consumers or explicit N/A rationale |
+| Data contract | Schema/table/aggregate/migration version and data owner or explicit N/A rationale |
+| State machine | Owning aggregate, allowed transitions and guards or explicit N/A rationale |
+| Implementation | Repository package/path, target release and commit; mark NOT_IMPLEMENTED until code exists |
+| UI | Route/screen ID, action/state/permission and help topic or explicit N/A rationale |
+| Verification | Test IDs by unit/property/contract/integration/E2E/security/failure/performance/UI/AI category |
+| Operational docs | Runbook, alert/dashboard, recovery procedure and user/operator documentation |
+| Acceptance evidence | CI run, immutable artifact, environment, test result, reviewer and date |
+| Assumptions / decisions | Explicit assumptions, unresolved ADR/decision IDs, risk and impact |
+
+### Traceability quality rules
+
+1. Requirement IDs MUST be unique and stable; never recycle retired IDs.
+2. Each requirement MUST be atomic or explicitly decomposed into child requirements.
+3. A range such as REQ-001..005 is an index convenience, not proof that each child requirement is covered.
+4. Every mapping must resolve to an existing artifact or carry an explicit NOT_YET_DEFINED / NOT_IMPLEMENTED status and accountable owner.
+5. Tests must identify the requirement IDs they verify. A passing test without a requirement mapping is orphaned evidence.
+6. UI and user documentation are required where a requirement affects operator-visible behavior; N/A requires rationale.
+7. Evidence must bind to exact commit, contract/schema version, environment and CI/test run. Never infer current evidence from a historical run.
+8. Changes update the record and every impacted artifact in the same change set or linked blocking changes.
+
+See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Canonical Glossary](GLOSSARY.md) and [Contract Registry](CONTRACT-REGISTRY.md) for ownership and compatibility rules.
+
+
+## DOC-001 — Atomic OMS/EMS lifecycle traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract and data | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-EXE-008 | OMS Order and EMS ExecutionAttempt are separate aggregates and state machines | SAD execution boundary; OMS and EMS | `AIRBASE-TRD-STATE-001`; API `GET /api/v1/orders`, `GET /api/v1/orders/{id}`; schema `orders`, `execution_attempt` | Orders / Order Details; order lifecycle help | OMS-STATE-001; independent aggregate and illegal transition tests |
+| REQ-EXE-009 | Attempts have immutable unique identity; ambiguous outcome blocks retry; proven absence requires new attempt and fresh risk authorization | EMS/Broker Adapter/Reconciler; Risk Authority | `execution_attempt`, `execution_attempt_transition`; `SUBMISSION_UNKNOWN`, `RECONCILED_ABSENT` | Orders shows “Submission outcome unknown”; retry disabled; reconciliation runbook | EMS-ATT-001..004; OMS-REC-001..003; restart/failure injection |
+| REQ-EXE-010 | Only unique broker-confirmed fill facts update executed quantity; late facts are appended | EMS → OMS → Position/Accounting | `broker_execution_fact`; `broker.execution.confirmed` schema | Confirmed/partial fill labels and evidence timeline | OMS-FILL-001/002; duplicate/out-of-order/partial/late-fill tests |
+| REQ-UX-019 | UI maps canonical OMS states and prevents unsafe actions or false confirmation | Frontend Platform; Orders screen | OMS state projection; privileged EMS attempt diagnostics | Orders / Live Terminal; state-specific help and operator runbook | UI state/action E2E; unresolved retry denied; ACK-not-fill and cancel-not-cancelled tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. These mappings supplement (do not redefine) REQ-EXE-001..007.
+
+## DOC-003 — Canonical persistence and migration traceability
+
+| Requirement ID | Requirement | Architecture / owner | Canonical schema | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-DAT-005 | One canonical logical schema and one physical migration authority | Data Platform; bounded contexts own aggregates | `AIR-DATA-SCHEMA-001`; proposed `database/migrations/postgresql/`, not yet present | Schema/Release status and migration runbook | Unique schema owner, migration ordering/checksum, drift and authority tests |
+| REQ-DAT-006 | Persist OMS Order and append-only transitions separately from EMS attempts and broker execution facts | OMS / EMS / Adapter / Reconciliation | `orders`, `order_transition`, `execution_attempt`, `execution_attempt_transition`, `broker_execution_fact` | Orders / Black Box timeline | Optimistic concurrency, append-only history, uniqueness, projection rebuild and recovery tests |
+| REQ-DAT-007 | Migrations are immutable, ordered, checksummed and recoverable | Data Platform / Release Engineering | Proposed migration ledger and migration root | Release Status / migration runbook | Clean install, supported upgrade, checksum tamper, failure mid-migration, rollback/forward fix and restore tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The migration root and production DDL are not present in the repository baseline; these mappings are proposed documentation contracts only.
+
+
+## DOC-002 — Canonical event taxonomy traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract and schema | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-ENG-021 | All internal events use canonical registered transport types and envelope; commands/UI labels/broker raw names remain distinct | Event Platform / all domain producers | `AIR-IF-EVENT-001`; canonical `event_type` and envelope | Black Box, Notifications, System Health; presentation labels remain distinct | Event registry uniqueness, producer schema validation, unknown-type quarantine and source-authority tests |
+| REQ-ENG-022 | Every event has independent SemVer schema, producer/consumer ownership and compatibility policy | Event Platform / producer and consumer owners | Per-event `schema_version`; JSON Schema/AsyncAPI pending | Event/version detail in Black Box and System Health | Backward/forward compatibility, replay, duplicate/out-of-order and breaking-change tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. Canonical names and proposed versions are documented; machine-readable schemas and runtime validation are pending.
+
+
+## DOC-004 — Interface boundary traceability
+
+| Requirement ID | Requirement | Architecture / owner | Contract | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-ENG-023 | Every operation is classified by surface, caller/provider, owner, permission and side-effect boundary; no hidden/direct execution dependency | API Platform / Security / Broker Integration / Fleet | `AIRBASE-GOV-IFACE-001`; public `AIR-API-001`; internal protocol and BrokerPort contracts | API route docs, Broker Connections, Strategy Fleet, AI & Agents, Orders | Forbidden caller/route negative tests, network egress and workload identity tests |
+| REQ-BRK-009 | Only EMS calls broker mutation methods with exact scoped authorization | EMS / Broker Adapter / Risk | BrokerPort and authorization envelope | Orders / privileged attempt diagnostics | Broker mutation caller allowlist and unauthorized operation denial |
+| REQ-FLT-002 | Strategy workers have no broker credentials or direct execution endpoints | Strategy Fleet / Security | TradeIntent-only worker protocol | Strategy Fleet | Sandbox network-deny, secret access denial and direct OMS/EMS call tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The registry documents intended boundaries; runtime IAM, network policies and executable negative tests remain pending.
+
+
+## Phase C critical failure-test traceability
+
+The test IDs are acceptance specifications defined in [VALIDATION-STRATEGY.md](../quality/VALIDATION-STRATEGY.md). They are **not executed** until runtime implementation and the test harness exist.
+
+| Test ID | Requirement IDs | Architecture / owner | Contract / data | UI / runbook | Acceptance procedure |
+|---|---|---|---|---|---|
+| SYS-FAIL-001 Broker disconnect during submit | REQ-EXE-009, REQ-BRK-010 | EMS / Broker Adapter / Reconciler | ExecutionAttempt, broker reconciliation | Orders unknown-state warning; ambiguous-submit runbook | SUBMISSION_UNKNOWN; no retry; reconcile broker orders/transactions/positions |
+| SYS-FAIL-002 Duplicate execution messages | REQ-EXE-006, REQ-EXE-010, REQ-DAT-006 | EMS / Event Platform / Accounting | broker_execution_fact, inbox, ledger | Fill timeline and audit evidence | Duplicate event produces one immutable execution fact and one ledger effect |
+| SYS-FAIL-003 Delayed broker acknowledgement | REQ-EXE-004, REQ-EXE-009, REQ-UX-019 | EMS / OMS / Frontend | ACKNOWLEDGED_PENDING_CONFIRMATION; order.state.changed | “Broker acknowledged — confirmation pending”; retry disabled | No working/fill claim until confirmation/reconciliation |
+| SYS-FAIL-004 Partial fill and cancel race | REQ-EXE-010, REQ-BRK-011, REQ-DAT-006 | EMS / OMS / Position / Accounting | broker_execution_fact, order/attempt transitions | Partial fill and cancel-pending timeline | Unique fills determine cumulative quantity; reconcile remaining quantity before cancel/reservation release |
+| SYS-FAIL-005 Market-data interruption | REQ-MKT-002, REQ-RSK-005, REQ-BRK-007 | Market Data / Risk Authority | market.data.quality.changed, risk decision | Stale-data banner and risk status | Stale/gapped data blocks new exposure; existing positions remain visible |
+| SYS-FAIL-006 Incorrect position state | REQ-EXE-007, REQ-BRK-011 | Reconciliation / Position | position.reconciled, reconciliation discrepancy | Reconciliation exception and manual-review workflow | Broker evidence overrides stale projection; no false flat state |
+| SYS-FAIL-007 Concurrent strategy orders | REQ-RSK-002, REQ-RSK-004 | Risk Authority / Intent Gateway | RiskReservation and aggregate risk state | Risk capacity/denial reason | Concurrent schedule never reserves beyond portfolio/instrument limits |
+| SYS-FAIL-008 Risk limit breach | REQ-RSK-004, REQ-RSK-005 | Risk Authority / Control | risk.authorization.denied, trading.suspension.activated | Risk breach and suspension status | Deny new exposure; apply approved reduction policy; preserve broker accounts |
+| SYS-FAIL-009 Strategy process crash | REQ-FLT-004, REQ-BRK-013 | Strategy Fleet / OMS / Reconciler | strategy.lifecycle.changed, order/attempt states | Fleet quarantine and open-order monitoring | Revoke grant; stop new intents; reconcile outstanding orders/positions |
+| SYS-FAIL-010 AI service unavailable | REQ-AI-002, REQ-AI-021 | AI Gateway / Risk / OMS | Tool grant and recommendation events | AI unavailable indicator; deterministic fallback | AI failure cannot bypass or weaken deterministic risk/execution controls |
+| SYS-FAIL-011 Emergency suspension failure | REQ-RSK-005, REQ-BRK-016 | Control / Risk / Broker Adapter | trading.suspension.activated; account reference | Emergency control status and account visibility | Block new Airbase exposure; never disable/delete/deactivate/close broker accounts |
+| SYS-FAIL-012 Infrastructure recovery | REQ-BRK-013, REQ-DAT-007, REQ-EXE-007 | Data Platform / Reconciler / OMS / EMS | Migration ledger, outbox/inbox, reconciliation runs | Recovery status and operator runbook | Restore/checksum/rebuild/reconcile before dispatch resumes |
+
+**Implementation/evidence mapping:** All SYS-FAIL test cases are currently SPECIFIED / NOT_IMPLEMENTED / NOT_VERIFIED. The implementation package, executable test source, UI route IDs, operator manual references and evidence artifact links must be populated when Phase C begins.

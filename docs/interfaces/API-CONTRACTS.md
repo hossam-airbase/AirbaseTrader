@@ -1,8 +1,11 @@
 # Canonical API Contracts
 
 **Document ID:** AIR-API-001  
-**Version:** 1.1.0-detailed-design  
-**Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.
+**Version:** 1.2.0-proposed  
+**Status:** Proposed; transport mapping and OpenAPI generation remain implementation tasks.  
+**Owner:** API Platform  
+**Last reviewed:** 2026-12-24  
+**Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
 
 ## 1. Contract policy
 Client APIs are versioned under /api/v1. Internal synchronous calls use typed application interfaces or gRPC where justified. Asynchronous events are defined in EVENT-CONTRACTS.md. Schemas are broker-neutral. Broker-specific fields stay inside adapters.
@@ -33,7 +36,7 @@ Every mutation carries authenticated principal, effective permissions, Idempoten
 | GET | /api/v1/audit/aggregates/{type}/{id} | reconstruct evidence timeline | Black Box |
 | GET | /api/v1/analytics/portfolio | read-only analytics | Analytics |
 
-This inventory does not authorize enabling every endpoint in the first release. Account discovery is protected and read-only. Broker mutation APIs remain private to EMS/adapter.
+This is the sole public client REST inventory. Each route is classified, permissioned and mapped to internal operations in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md). It does not authorize enabling every endpoint in the first release. Account discovery is protected and read-only. Risk reservation, OMS order creation, EMS dispatch and broker mutation are internal operations, never direct public endpoints. Broker mutation APIs remain private to EMS/adapter.
 
 ## 3. Canonical TradeIntent example
     {
@@ -69,12 +72,15 @@ Decimal values are strings at JSON boundaries. Supported order types, time-in-fo
 
 Outcomes: AUTHORIZED, DENIED, REQUIRES_REVIEW, STALE_STATE, UNAVAILABLE. Only AUTHORIZED with a live reservation may reach dispatch.
 
-## 5. Canonical order state machine
-Normal path: DRAFT -> VALIDATING -> RISK_PENDING -> RISK_AUTHORIZED -> READY_TO_DISPATCH -> SUBMISSION_PENDING -> ACKNOWLEDGED -> PARTIALLY_FILLED -> FILLED.
+## 5. Canonical order lifecycle
 
-Exception/terminal states: REJECTED, CANCEL_PENDING, CANCELLED, EXPIRED, SUBMISSION_UNKNOWN, RECONCILIATION_REQUIRED, FAILED_PRE_DISPATCH.
+The public order resource exposes the **OMS Order aggregate** state only. It MUST NOT mix EMS transport states into the public order state vocabulary. The canonical definitions, transition guards, retry/cancel semantics and verification IDs are in [Canonical OMS Order and EMS Execution-Attempt State Machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
-ACKNOWLEDGED means broker accepted/recognized the request, not that it filled. PARTIALLY_FILLED records incremental and cumulative quantity. SUBMISSION_UNKNOWN blocks another submit until lookup/reconciliation resolves the attempt. Cancel is a request; a fill may race with cancel; broker-confirmed final state wins. Transitions are append-only and validated.
+OMS order states: `DRAFT`, `VALIDATING`, `RISK_PENDING`, `RISK_AUTHORIZED`, `READY_TO_DISPATCH`, `EXECUTION_PENDING`, `EXECUTION_UNCERTAIN`, `WORKING`, `PARTIALLY_FILLED`, `CANCEL_REQUESTED`, `REQUIRES_REAUTHORIZATION`, `RECONCILIATION_REQUIRED`, `MANUAL_REVIEW`, `FILLED`, `CANCELLED`, `REJECTED`, `EXPIRED`, `FAILED_PRE_DISPATCH`.
+
+EMS execution-attempt states (privileged diagnostics; not substitutes for OMS order state): `CREATED`, `DISPATCH_READY`, `SENDING`, `SUBMISSION_UNKNOWN`, `ACKNOWLEDGED_PENDING_CONFIRMATION`, `RECONCILING`, `WORKING`, `PARTIALLY_FILLED`, `FILLED`, `CANCEL_PENDING`, `CANCELLED`, `BROKER_REJECTED`, `RECONCILED_ABSENT`, `ABORTED_PRE_SEND`, `MANUAL_REVIEW`.
+
+An acknowledgement is not a fill; a cancel request is not a cancellation. Ambiguous submission blocks retries until authoritative reconciliation proves absence. A retry is a new execution attempt with fresh risk authorization/reservation. Only broker-confirmed unique fill facts change executed quantity.
 
 ## 6. Stable error taxonomy
 AUTH_REQUIRED, FORBIDDEN, ENVIRONMENT_MISMATCH, ACCOUNT_UNVERIFIED, INSTRUMENT_UNSUPPORTED, STALE_MARKET_DATA, STALE_ACCOUNT_STATE, RISK_DENIED, RISK_UNAVAILABLE, IDEMPOTENCY_CONFLICT, BROKER_RATE_LIMITED, BROKER_REJECTED, SUBMISSION_UNKNOWN, CONFLICT_VERSION.
@@ -83,3 +89,12 @@ Clients must not automatically repeat risk denials or ambiguous mutations. Rate-
 
 ## 7. Security and contract tests
 All endpoints authenticate; mutations authorize scope, environment and resource ownership. Live-mode and policy changes require step-up auth and attributable approval. No tokens in URLs. Enforce size/schema/rate limits and redaction. Test forbidden direct execution paths, environment mismatch, idempotency, expiry, stale data, invalid transitions, decimal parsing, permission revocation and schema compatibility.
+
+
+## 8. Interface surface classification
+
+Public routes in this document are the only browser/mobile REST surface. Internal synchronous operations, constrained worker/AI protocols, durable domain events, operator WebSocket subscriptions, adapter-private BrokerPort and broker-external endpoints are separately governed by [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md).
+
+Public mutations require explicit permission and object/environment/account scope. `POST /api/v1/risk/evaluate` is a preview/evaluation endpoint and does not dispatch or grant client-controlled reservation. `POST /api/v1/orders/{id}/cancel` creates a cancellation request through OMS; broker cancellation remains unconfirmed until broker evidence is reconciled. `POST /api/v1/positions/{id}/management-proposals` creates a proposal only.
+
+No public route exposes broker account lifecycle, direct broker mutation, EMS attempt creation, direct risk policy mutation or LIVE activation. Any future addition requires interface classification, contract version, security review and ADR/impact analysis.

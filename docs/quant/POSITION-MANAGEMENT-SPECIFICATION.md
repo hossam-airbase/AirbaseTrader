@@ -8,7 +8,7 @@
 
 ## 1. Purpose and authority boundary
 
-Define canonical position projection, broker reconciliation, exposure aggregation, protection state and position lifecycle independently from order lifecycle and strategy-local state.
+Define canonical position projection, broker reconciliation, exposure aggregation, protection state and position lifecycle independently from order lifecycle and strategy-local state. The position lifecycle is a separate aggregate and MUST consume confirmed execution facts; order/attempt transitions remain owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
 **Authority rule:** Position, PositionLot, PositionSnapshot, ProtectionState, PositionAdjustment, BrokerPositionRef, ReconciliationDelta, ExposureVector. These contracts are platform-internal and broker-neutral. No strategy, model, indicator, backtest, simulator or analytics service may directly invoke a broker mutation. Risk Authority owns authorization and capacity reservation; OMS owns canonical order state; EMS owns dispatch; broker evidence and reconciliation establish external execution facts; Portfolio Accounting owns financial postings.
 
@@ -34,13 +34,13 @@ Additional invariants:
 
 ## 4. Interfaces and event contracts
 
-The implementation SHALL expose versioned commands/queries/events through the API and messaging standards in `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`.
+Commands/queries follow the public/internal boundary in [INTERFACE-BOUNDARY-REGISTRY.md](../governance/INTERFACE-BOUNDARY-REGISTRY.md); domain facts use the canonical event names and envelope in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This domain specification owns its aggregate semantics only and MUST NOT redefine transport event names.
 
 Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},
@@ -53,7 +53,7 @@ Minimum command envelope:
 }
 ```
 
-The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the shared API contract. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
+The envelope is illustrative; actual field constraints, authentication and error schemas are defined in the canonical API and interface contracts. Commands SHALL be authenticated, authorized against object and environment scope, validated before mutation, idempotent, and durably recorded. Events are facts emitted after the owning transaction commits via transactional outbox. Consumers use inbox deduplication and tolerate at-least-once delivery.
 
 ## 5. Persistence, consistency and recovery
 

@@ -1,7 +1,7 @@
 # Engine, Research and Release Requirements Supplement
 
 **Document ID:** AIR-SRS-ENG-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.2.0-proposed  
 **Parent:** docs/requirements/SRS.md  
 **Status:** Proposed requirements; owners and tests to be assigned during implementation.
 
@@ -34,8 +34,14 @@
 - **REQ-DAT-002:** Raw source evidence and normalized records shall remain traceable.
 - **REQ-DAT-003:** Data quality pipeline shall detect stale, duplicate, out-of-order, missing, malformed and unit-inconsistent observations.
 - **REQ-DAT-004:** Volume semantics and price basis shall be explicit; CFD tick volume shall not be labeled consolidated exchange volume.
+- **REQ-DAT-005:** `docs/data/SCHEMA-SPECIFICATION.md` SHALL be the single canonical logical schema authority; physical PostgreSQL DDL SHALL be maintained in one ordered migration root.
+- **REQ-DAT-006:** Persistence SHALL store OMS orders, order transitions, EMS execution attempts, attempt transitions and broker execution facts as distinct owned entities with explicit keys, constraints and append-only evidence semantics.
+- **REQ-DAT-007:** Database migrations SHALL be immutable, ordered, checksummed, compatibility-tested and recoverable through tested rollback or forward compensation; applied migrations SHALL never be edited.
 
 ## Assurance
+- **REQ-ENG-021:** All internal domain events SHALL use registered canonical event types and the canonical event envelope defined in `docs/interfaces/EVENT-CONTRACTS.md`; commands, UI labels and broker raw event names SHALL NOT be published as interchangeable domain events.
+- **REQ-ENG-022:** Each event contract SHALL have a stable ID, independent string SemVer schema version, accountable producer/consumer owners and compatibility policy; breaking changes SHALL pass producer/consumer compatibility and replay tests before rollout.
+- **REQ-ENG-023:** Every interface operation SHALL be classified as public client API, internal application/service, worker, AI tool, domain event, operator stream, adapter-private or broker-external, with named caller/provider, owner, permission, scope and side-effect semantics; forbidden direct paths SHALL be denied by network and authorization controls.
 - **REQ-SEC-010:** Builds shall pin toolchains, dependencies, actions and base image digests.
 - **REQ-SEC-011:** Release pipeline shall produce SBOM and provenance evidence and verify artifact signatures where configured.
 - **REQ-SEC-012:** Any certification claim shall identify an immutable release and evidence bundle.

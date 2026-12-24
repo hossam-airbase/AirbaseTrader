@@ -21,7 +21,7 @@
 - Persist schema and producer versions.
 
 ## Initial relational entities
-Principal; RoleBinding; BrokerConnection; TradingAccount; Instrument; Strategy; StrategyVersion; Mission; RiskPolicy; RiskReservation; TradeIntent; Order; Execution; PositionProjection; AuditEvent; Outbox.
+Principal; RoleBinding; BrokerAccountRef; Instrument; StrategyVersion; Mission; RiskPolicyVersion; RiskDecision; RiskReservation; TradeIntent; Order; OrderTransition; ExecutionAttempt; ExecutionAttemptTransition; BrokerExecutionFact; PositionProjection; ReconciliationRun; ReconciliationDiscrepancy; LedgerTransaction/Entry; AuditEvent; OutboxEvent; InboxReceipt.
 
 Constraints: unique account+idempotency key; unique broker execution ID where available; risk check and reservation in one serializable/equivalently safe transaction; idempotent reservation release; optimistic order version checks; FILLED requires confirmed execution records; historical corrections append compensating records.
 
@@ -30,3 +30,6 @@ For ordered events calculate hash = H(previous_hash || canonical_event_bytes). P
 
 ## Recovery
 Define RPO/RTO after hosting/topology selection. Test point-in-time restore, event replay, outbox redelivery and broker reconciliation. Retention and privacy require jurisdictional review before production.
+
+
+The canonical entity definitions, ownership and migration policy are maintained in [SCHEMA-SPECIFICATION.md](SCHEMA-SPECIFICATION.md). This overview is derivative and MUST NOT define a competing schema.

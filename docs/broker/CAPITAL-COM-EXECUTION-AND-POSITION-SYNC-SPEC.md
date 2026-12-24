@@ -33,35 +33,13 @@ Any changed quantity, side, price, order type, stop, target, account, instrument
 
 Do not hold a DB transaction open across broker network I/O. A timeout after request transmission is `SUBMISSION_UNKNOWN`, not rejected and not safe to retry.
 
-## 4. Order state machine
+## 4. EMS execution-attempt state machine
 
-```mermaid
-stateDiagram-v2
-  [*] --> CREATED
-  CREATED --> RISK_PENDING
-  RISK_PENDING --> REJECTED
-  RISK_PENDING --> AUTHORIZED: decision + reservation committed
-  AUTHORIZED --> DISPATCH_PENDING
-  DISPATCH_PENDING --> SUBMISSION_UNKNOWN: timeout / lost response
-  DISPATCH_PENDING --> ACKNOWLEDGED_PENDING_CONFIRMATION
-  DISPATCH_PENDING --> BROKER_REJECTED
-  SUBMISSION_UNKNOWN --> RECONCILING
-  ACKNOWLEDGED_PENDING_CONFIRMATION --> RECONCILING
-  RECONCILING --> WORKING
-  RECONCILING --> PARTIALLY_FILLED
-  RECONCILING --> FILLED
-  RECONCILING --> CANCELLED
-  RECONCILING --> BROKER_REJECTED
-  RECONCILING --> MANUAL_REVIEW: unresolved ambiguity
-  WORKING --> CANCEL_PENDING
-  WORKING --> PARTIALLY_FILLED
-  PARTIALLY_FILLED --> FILLED
-  PARTIALLY_FILLED --> CANCEL_PENDING
-  CANCEL_PENDING --> CANCELLED
-  CANCEL_PENDING --> PARTIALLY_FILLED: fill/cancel race
-```
+The broker adapter's dispatch lifecycle is the EMS **ExecutionAttempt** state machine, not a second definition of the OMS Order aggregate. Canonical state definitions and transitions are maintained in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
-Every transition includes source authority, broker evidence, event time, receive time, aggregate version and correlation IDs. No timer alone can mark filled, cancelled or closed.
+EMS attempt progression: `CREATED → DISPATCH_READY → SENDING`. A synchronous definitive broker rejection becomes `BROKER_REJECTED`; an ambiguous transport result becomes `SUBMISSION_UNKNOWN`; an asynchronous broker acknowledgement becomes `ACKNOWLEDGED_PENDING_CONFIRMATION`. Both uncertain and asynchronous paths proceed to `RECONCILING`. Authoritative evidence resolves to `WORKING`, `PARTIALLY_FILLED`, `FILLED`, `CANCELLED`, `BROKER_REJECTED`, `RECONCILED_ABSENT`, or `MANUAL_REVIEW`.
+
+The OMS order is updated only from normalized broker facts and reconciled attempt outcomes. An attempt is immutable; no resend under the same attempt identity. The full allowed-transition table, terminality and tests are in the canonical state-machine document.
 
 ## 5. Unknown outcome resolution
 

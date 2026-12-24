@@ -1,24 +1,30 @@
 ## Summary
-Describe the change and its motivation.
 
-## Requirements and architecture
-- Requirement IDs:
-- Bounded context:
-- ADR / interface contracts affected:
+Describe the change and intended outcome.
+
+## Change impact
+
+- **Change ID:** [stable change or work-package ID]
+- **Reason:** [why the change is required]
+- **Requirements:** [requirement IDs affected; include N/A rationale]
+- **Architecture / diagrams:** [SAD/C4/sequence/state/ERD views affected]
+- **Services / APIs / events / schemas:** [owners, contract IDs and versions; producers/consumers]
+- **State machines / risk / security:** [transitions, invariants, permissions and threat impact]
+- **UI / runbooks / help:** [screens, operator actions, manuals and operational procedures]
+- **Tests / evidence:** [test IDs, CI, fixtures, commit and evidence references]
+- **Compatibility / rollout / rollback:** [migration, consumer rollout, deprecation and recovery plan]
+- **Assumptions / approvals:** [explicit assumptions, broker verification, ADRs and required reviewers]
 
 ## Verification
-- Tests executed and exact commit:
-- CI run:
-- Failure modes covered:
 
-## Safety and compatibility
-- [ ] No secrets or real account data added.
-- [ ] No broker-account disable/delete/deactivate behavior.
-- [ ] Exposure-increasing paths remain behind deterministic risk authorization.
-- [ ] Unknown broker outcomes reconcile before retry.
-- [ ] Demo/live isolation preserved.
-- [ ] Database/API/event compatibility and rollback considered.
-- [ ] Documentation and traceability updated.
+- [ ] Documentation metadata and local links pass.
+- [ ] Requirement and contract IDs resolve.
+- [ ] API/event/schema/state-machine impacts are reconciled.
+- [ ] Relevant tests and negative/failure tests are identified.
+- [ ] No undocumented interface or hidden dependency is introduced.
+- [ ] Account-preservation and DEMO/LIVE isolation invariants are unchanged.
+- [ ] Evidence references exact commit and environment.
 
-## Operational status
-State clearly whether this is proposed, implemented, verified, operational or production-approved. Do not overstate maturity.
+## Safety and release boundary
+
+State explicitly whether this change affects trading code, broker configuration, credentials, DEMO/LIVE permissions, account lifecycle or real-capital release authorization. Documentation changes do not authorize LIVE trading.
