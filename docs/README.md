@@ -30,7 +30,8 @@
 | Risk | [Risk and ITME](trading/RISK-ITME.md) | Risk authority and position management |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) | Screen inventory and interaction |
 | Frontend | [Design system](frontend/DESIGN-SYSTEM.md) | Workstation shell, components, charts and notifications |
-| Research | [Reference engine analysis](research/REFERENCE-ENGINE-ANALYSIS.md) | Reverse-engineering register and quantitative evaluation |\n| Research | [NautilusTrader architecture review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Evidence-based engine decomposition and Airbase adaptation decisions |
+| Research | [Reference engine analysis](research/REFERENCE-ENGINE-ANALYSIS.md) | Reverse-engineering register and quantitative evaluation |
+| Research | [NautilusTrader architecture review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Evidence-based engine decomposition and Airbase adaptation decisions |
 | Quality | [Validation strategy](quality/VALIDATION-STRATEGY.md) | Test layers, financial safety tests and release gates |
 | Quality | [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | Seeded concurrency, network fault and replay testing |
 | Security | [Supply-chain and release assurance](security/SUPPLY-CHAIN-RELEASE.md) | SBOM, provenance, signing and release evidence |
