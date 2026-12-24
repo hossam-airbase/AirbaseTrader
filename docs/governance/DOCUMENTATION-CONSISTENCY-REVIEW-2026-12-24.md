@@ -34,7 +34,7 @@ The original conflict arose because the API, execution, OMS and broker specifica
 
 **Resolution applied:** A canonical OMS Order state machine and a separate EMS ExecutionAttempt state machine now have explicit ownership, state definitions, transition tables, Mermaid diagrams, ambiguity/retry/cancel/fill semantics and verification cases. API, OMS, execution and broker specifications now reference the canonical lifecycle; C4 sequence view distinguishes the two aggregates; frontend state/screen contracts define user-facing labels and disable unsafe retry; the incident runbook references the canonical procedure; ADR-016 records the proposed architecture decision; REQ-EXE-008..010 and REQ-UX-019 have requirement-level mappings; existing REQ-EXE-001..007 meanings remain unchanged.
 
-**Remaining acceptance:** OMS, EMS, Risk, Data and Frontend owners must approve the semantics. Event payloads, physical schema/migrations and executable tests are still pending DOC-002/DOC-003 and implementation work. No runtime behavior is claimed as implemented or verified.
+**Remaining acceptance:** OMS, EMS, Risk, Data and Frontend owners must approve the semantics. Event payload schemas, physical migrations and executable runtime tests remain pending; DOC-002 and DOC-003 have separate documentation-level reconciliations recorded below. No runtime behavior is claimed as implemented or verified.
 
 ### DOC-002 — Event naming and catalogue drift
 **Severity:** P1 — integration/contract inconsistency  
@@ -83,7 +83,7 @@ These labels describe two different things: artifact lifecycle and system capabi
 **Severity:** P1 — operator safety  
 **Evidence:** `docs/frontend/SCREEN-SPECIFICATIONS.md`, `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md`, order, position, broker and operations specifications.
 
-The UI correctly distinguishes pending, acknowledged, filled, stale, unavailable and unknown concepts in several places, but the competing lifecycle definitions prevent a provable complete mapping from backend state to screen labels/actions.
+The canonical OMS/EMS lifecycle now has an explicit UI label/action projection in the state-machine specification and frontend state/screen documents. Runtime screen implementation, accessibility behavior and E2E evidence remain pending.
 
 **Required resolution:** For each canonical state, define API representation, user-visible label, permitted action, confirmation requirement, stale/unknown behavior, accessibility announcement, telemetry and runbook. Ensure UI cannot represent a local request as broker-confirmed execution or flatness.
 
@@ -91,18 +91,18 @@ The UI correctly distinguishes pending, acknowledged, filled, stale, unavailable
 **Severity:** P2 — architecture drift risk  
 **Evidence:** C4 diagrams in `docs/architecture/C4.md`, Mermaid state/flow diagrams embedded in trading and operational specifications, visual architecture package and screen diagrams.
 
-The repository contains diffable Mermaid diagrams and visual specifications. Their authority, stable IDs, source references and validation against service/event names are not consistently standardized.
+C4 sequence and interface trust-boundary diagrams have been reconciled with the canonical OMS/EMS and interface registries. Repository-wide stable diagram IDs, owner/source metadata and automated diagram/service/event conformance remain pending.
 
 **Required resolution:** Register each normative diagram with ID, view type, owner, source document and version. Derive diagrams from canonical service/contract/state definitions where possible. Validate service names, trust boundaries, data flows and state labels. Exported images must be reproducible and non-authoritative unless explicitly designated.
 
 ### DOC-009 — CI does not yet validate semantic consistency
 **Severity:** P1 — governance enforcement gap  
-**Disposition:** Initial static governance and PR impact checks implemented and passed in CI run #73 and documentation run #97 on commit `fbf738bb0c2a176532782d4e3bb3a98496b27ff0`. The subsequent contract-registry version-only commit requires its own latest-head check.  
-**Evidence:** `scripts/check_docs.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
+**Disposition:** Initial semantic documentation governance, route/catalogue compatibility and PR impact checks implemented and passed in documentation CI run #106 on commit `b2c847c7592f7361815e2dccf657ee97fcf2ace5`. Airbase CI run #81 for the same commit was still in progress at the time of this review update.  
+**Evidence:** `scripts/check_docs.py`, `scripts/check_contract_compatibility.py`, `scripts/check_doc_impact.py`, `.github/workflows/ci.yml`, `.github/workflows/docs.yml`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
-**Implemented and CI-verified:** 37 required documents, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references, canonical schema entity presence, backend DDL derivative guard, outbox string schema version and structured PR impact fields. Repository safety policy check also passed.
+**Implemented and CI-verified:** 38 required artifacts, local Markdown links, controlled metadata and unique document IDs, 212 unique requirement definitions, 37 canonical event contract IDs/types/schema versions, 18 unique service names, 19 unique public API routes, OMS/EMS state-machine cross-references, canonical schema entity presence, backend DDL derivative guard, outbox string schema version, route/event/entity catalogue compatibility against PR base, and structured PR impact fields.
 
-**Explicitly pending:** Machine-readable OpenAPI baseline and API compatibility checks; machine-readable JSON Schema/AsyncAPI and event payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; runtime producer/consumer and code-level contract tests. CI reports these as PENDING rather than claiming they passed.
+**Explicitly pending:** OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration runner/checksum ledger/schema drift; generated diagram consistency; model-checked state transition consistency; runtime producer/consumer and code-level contract tests. CI reports absent baselines as PENDING rather than claiming these checks passed.
 
 **Required resolution:** Continue staged implementation only after owner-approved machine-readable contracts exist. Keep manual owner reviews and critical safety checks blocking until automation is evidenced.
 
