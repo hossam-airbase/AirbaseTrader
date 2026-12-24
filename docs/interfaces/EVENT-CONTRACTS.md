@@ -68,43 +68,43 @@ The versions below are **proposed initial schema baselines**, not released contr
 
 | Contract ID | Canonical event type | Schema version | Producer / owner | Principal consumers | Payload authority |
 |---|---|---|---|---|---|
-| AIR-EVT-IAM-001 | `identity.principal.changed` | 1.0.0-proposed | Identity & Access | Control, Audit | IAM |
-| AIR-EVT-ACC-001 | `account.reference.discovered` | 1.0.0-proposed | Account Boundary | UI, Audit | Account Boundary |
-| AIR-EVT-ACC-002 | `account.health.changed` | 1.0.0-proposed | Account Boundary / Adapter | Control, Risk, UI | Account Boundary |
-| AIR-EVT-CFG-001 | `configuration.version.activated` | 1.0.0-proposed | Configuration & Policy | Services, Audit | Config |
-| AIR-EVT-MKT-001 | `market.quote.received` | 1.0.0-proposed | Market Adapter | Features, UI, Strategy | Market Data |
-| AIR-EVT-MKT-002 | `market.bar.closed` | 1.0.0-proposed | Market Data | Features, Research | Market Data |
-| AIR-EVT-MKT-003 | `market.data.quality.changed` | 1.0.0-proposed | Quality Monitor | Fleet, ITME, Risk, UI | Market Data |
-| AIR-EVT-MKT-004 | `market.regime.changed` | 1.0.0-proposed | Intelligence | Strategy, ITME | Intelligence |
-| AIR-EVT-INS-001 | `instrument.capability.changed` | 1.0.0-proposed | Instrument Catalog | Broker Adapter, Risk, UI | Instrument Catalog |
-| AIR-EVT-FEA-001 | `feature.set.computed` | 1.0.0-proposed | Feature Engine | Strategy, ITME | Feature Engine |
-| AIR-EVT-STR-001 | `strategy.version.approved` | 1.0.0-proposed | Strategy Registry | Fleet, Mission, Audit | Strategy Registry |
-| AIR-EVT-STR-002 | `strategy.lifecycle.changed` | 1.0.0-proposed | Strategy Fleet | Mission, Audit, UI | Fleet |
-| AIR-EVT-INT-001 | `trade.intent.proposed` | 1.0.0-proposed | Strategy / ITME / Operator Gateway | Intent Gateway | Intent source |
-| AIR-EVT-INT-002 | `trade.intent.accepted` | 1.0.0-proposed | Intent Gateway | Risk, Audit | Intent Gateway |
-| AIR-EVT-INT-003 | `trade.intent.rejected` | 1.0.0-proposed | Intent Gateway | UI, Audit | Intent Gateway |
-| AIR-EVT-RSK-001 | `risk.authorization.approved` | 1.0.0-proposed | Risk Authority | OMS, Audit, UI | Risk Authority |
-| AIR-EVT-RSK-002 | `risk.authorization.denied` | 1.0.0-proposed | Risk Authority | OMS, UI, Audit | Risk Authority |
-| AIR-EVT-RSK-003 | `risk.reservation.released` | 1.0.0-proposed | Risk Authority | OMS, Portfolio, Audit | Risk Authority |
-| AIR-EVT-OMS-001 | `order.state.changed` | 1.0.0-proposed | OMS | UI, EMS, Reconciler, Audit | OMS Order aggregate |
-| AIR-EVT-EMS-001 | `execution_attempt.state.changed` | 1.0.0-proposed | EMS | OMS, Reconciler, Audit | EMS ExecutionAttempt aggregate |
-| AIR-EVT-BRK-001 | `broker.order.acknowledged` | 1.0.0-proposed | Broker Adapter | EMS, OMS, Audit | Broker response evidence |
-| AIR-EVT-BRK-002 | `broker.order.rejected` | 1.0.0-proposed | Broker Adapter | EMS, OMS, Risk, Audit | Broker response evidence |
-| AIR-EVT-BRK-003 | `broker.execution.confirmed` | 1.0.0-proposed | Broker Adapter / Reconciler | EMS, OMS, Position, Accounting, Audit | Broker execution evidence |
-| AIR-EVT-BRK-004 | `broker.order.cancelled` | 1.0.0-proposed | Broker Adapter / Reconciler | EMS, OMS, Risk, Audit | Broker cancellation evidence |
-| AIR-EVT-REC-001 | `broker.reconciliation.completed` | 1.0.0-proposed | Reconciler | Position, Risk, OMS, Audit | Reconciliation |
-| AIR-EVT-REC-002 | `broker.reconciliation.exception` | 1.0.0-proposed | Reconciler | Risk, Control, UI, Audit | Reconciliation |
-| AIR-EVT-POS-001 | `position.reconciled` | 1.0.0-proposed | Position / Reconciler | ITME, Risk, UI, Accounting | Position projection |
-| AIR-EVT-ITM-001 | `management.proposal.created` | 1.0.0-proposed | ITME | Risk, OMS, UI | ITME |
-| AIR-EVT-ITM-002 | `management.proposal.expired` | 1.0.0-proposed | ITME | UI, Audit | ITME |
-| AIR-EVT-CTL-001 | `trading.suspension.activated` | 1.0.0-proposed | Control / Risk | Fleet, OMS, UI, Audit | Control / Risk |
-| AIR-EVT-AUD-001 | `audit.checkpoint.created` | 1.0.0-proposed | Black Box | Evidence Storage | Audit |
-| AIR-EVT-AI-001 | `ai.recommendation.created` | 1.0.0-proposed | AI Gateway | UI, Audit | AI Gateway |
-| AIR-EVT-AI-002 | `model.drift.detected` | 1.0.0-proposed | Model Monitor | AI Gateway, Control, Audit | Model Monitor |
-| AIR-EVT-NOT-001 | `notification.delivery.changed` | 1.0.0-proposed | Notification | UI, Observability | Notification |
-| AIR-EVT-OBS-001 | `alert.raised` | 1.0.0-proposed | Observability | Notification, Control | Observability |
-| AIR-EVT-RES-001 | `experiment.completed` | 1.0.0-proposed | Research / Simulation | Research UI, Audit | Experiment Runner |
-| AIR-EVT-ANA-001 | `analytics.updated` | 1.0.0-proposed | Analytics | UI | Analytics |
+| AIR-EVT-IAM-001 | `identity.principal.changed` | `1.0.0-proposed` | Identity & Access | Control, Audit | IAM |
+| AIR-EVT-ACC-001 | `account.reference.discovered` | `1.0.0-proposed` | Account Boundary | UI, Audit | Account Boundary |
+| AIR-EVT-ACC-002 | `account.health.changed` | `1.0.0-proposed` | Account Boundary / Adapter | Control, Risk, UI | Account Boundary |
+| AIR-EVT-CFG-001 | `configuration.version.activated` | `1.0.0-proposed` | Configuration & Policy | Services, Audit | Config |
+| AIR-EVT-MKT-001 | `market.quote.received` | `1.0.0-proposed` | Market Adapter | Features, UI, Strategy | Market Data |
+| AIR-EVT-MKT-002 | `market.bar.closed` | `1.0.0-proposed` | Market Data | Features, Research | Market Data |
+| AIR-EVT-MKT-003 | `market.data.quality.changed` | `1.0.0-proposed` | Quality Monitor | Fleet, ITME, Risk, UI | Market Data |
+| AIR-EVT-MKT-004 | `market.regime.changed` | `1.0.0-proposed` | Intelligence | Strategy, ITME | Intelligence |
+| AIR-EVT-INS-001 | `instrument.capability.changed` | `1.0.0-proposed` | Instrument Catalog | Broker Adapter, Risk, UI | Instrument Catalog |
+| AIR-EVT-FEA-001 | `feature.set.computed` | `1.0.0-proposed` | Feature Engine | Strategy, ITME | Feature Engine |
+| AIR-EVT-STR-001 | `strategy.version.approved` | `1.0.0-proposed` | Strategy Registry | Fleet, Mission, Audit | Strategy Registry |
+| AIR-EVT-STR-002 | `strategy.lifecycle.changed` | `1.0.0-proposed` | Strategy Fleet | Mission, Audit, UI | Fleet |
+| AIR-EVT-INT-001 | `trade.intent.proposed` | `1.0.0-proposed` | Strategy / ITME / Operator Gateway | Intent Gateway | Intent source |
+| AIR-EVT-INT-002 | `trade.intent.accepted` | `1.0.0-proposed` | Intent Gateway | Risk, Audit | Intent Gateway |
+| AIR-EVT-INT-003 | `trade.intent.rejected` | `1.0.0-proposed` | Intent Gateway | UI, Audit | Intent Gateway |
+| AIR-EVT-RSK-001 | `risk.authorization.approved` | `1.0.0-proposed` | Risk Authority | OMS, Audit, UI | Risk Authority |
+| AIR-EVT-RSK-002 | `risk.authorization.denied` | `1.0.0-proposed` | Risk Authority | OMS, UI, Audit | Risk Authority |
+| AIR-EVT-RSK-003 | `risk.reservation.released` | `1.0.0-proposed` | Risk Authority | OMS, Portfolio, Audit | Risk Authority |
+| AIR-EVT-OMS-001 | `order.state.changed` | `1.0.0-proposed` | OMS | UI, EMS, Reconciler, Audit | OMS Order aggregate |
+| AIR-EVT-EMS-001 | `execution_attempt.state.changed` | `1.0.0-proposed` | EMS | OMS, Reconciler, Audit | EMS ExecutionAttempt aggregate |
+| AIR-EVT-BRK-001 | `broker.order.acknowledged` | `1.0.0-proposed` | Broker Adapter | EMS, OMS, Audit | Broker response evidence |
+| AIR-EVT-BRK-002 | `broker.order.rejected` | `1.0.0-proposed` | Broker Adapter | EMS, OMS, Risk, Audit | Broker response evidence |
+| AIR-EVT-BRK-003 | `broker.execution.confirmed` | `1.0.0-proposed` | Broker Adapter / Reconciler | EMS, OMS, Position, Accounting, Audit | Broker execution evidence |
+| AIR-EVT-BRK-004 | `broker.order.cancelled` | `1.0.0-proposed` | Broker Adapter / Reconciler | EMS, OMS, Risk, Audit | Broker cancellation evidence |
+| AIR-EVT-REC-001 | `broker.reconciliation.completed` | `1.0.0-proposed` | Reconciler | Position, Risk, OMS, Audit | Reconciliation |
+| AIR-EVT-REC-002 | `broker.reconciliation.exception` | `1.0.0-proposed` | Reconciler | Risk, Control, UI, Audit | Reconciliation |
+| AIR-EVT-POS-001 | `position.reconciled` | `1.0.0-proposed` | Position / Reconciler | ITME, Risk, UI, Accounting | Position projection |
+| AIR-EVT-ITM-001 | `management.proposal.created` | `1.0.0-proposed` | ITME | Risk, OMS, UI | ITME |
+| AIR-EVT-ITM-002 | `management.proposal.expired` | `1.0.0-proposed` | ITME | UI, Audit | ITME |
+| AIR-EVT-CTL-001 | `trading.suspension.activated` | `1.0.0-proposed` | Control / Risk | Fleet, OMS, UI, Audit | Control / Risk |
+| AIR-EVT-AUD-001 | `audit.checkpoint.created` | `1.0.0-proposed` | Black Box | Evidence Storage | Audit |
+| AIR-EVT-AI-001 | `ai.recommendation.created` | `1.0.0-proposed` | AI Gateway | UI, Audit | AI Gateway |
+| AIR-EVT-AI-002 | `model.drift.detected` | `1.0.0-proposed` | Model Monitor | AI Gateway, Control, Audit | Model Monitor |
+| AIR-EVT-NOT-001 | `notification.delivery.changed` | `1.0.0-proposed` | Notification | UI, Observability | Notification |
+| AIR-EVT-OBS-001 | `alert.raised` | `1.0.0-proposed` | Observability | Notification, Control | Observability |
+| AIR-EVT-RES-001 | `experiment.completed` | `1.0.0-proposed` | Research / Simulation | Research UI, Audit | Experiment Runner |
+| AIR-EVT-ANA-001 | `analytics.updated` | `1.0.0-proposed` | Analytics | UI | Analytics |
 
 ## 4. State-transition event payload rules
 
