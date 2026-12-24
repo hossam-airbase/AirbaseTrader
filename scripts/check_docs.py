@@ -21,7 +21,7 @@ REQUIRED = [
     "docs/architecture/DEPLOYMENT-AND-ENVIRONMENTS.md",
     "docs/data/DATA-ARCHITECTURE.md", "docs/data/SCHEMA-SPECIFICATION.md",
     "docs/interfaces/API-CONTRACTS.md", "docs/interfaces/EVENT-CONTRACTS.md",
-    "docs/governance/DOCUMENTATION-GOVERNANCE.md",
+    "docs/engineering/DOCUMENTATION-GOVERNANCE.md",
     "docs/governance/GLOSSARY.md", "docs/governance/CONTRACT-REGISTRY.md",
     "docs/governance/INTERFACE-BOUNDARY-REGISTRY.md",
     "docs/governance/TRACEABILITY.md",
