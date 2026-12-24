@@ -4,12 +4,15 @@
 Risk service is deterministic and independent of strategies, AI and ITME. It owns policies, reservations and approval/denial. AI may explain or recommend; it cannot alter limits, reserve capacity or route orders.
 
 ## Position sizing
-For a linear instrument, approximate:
-- risk per unit = absolute(entry − stop) × contract value per price unit + estimated costs
+For a verified linear instrument, approximate:
+- risk per unit = absolute(entry − stop) × contract value per price unit + stressed estimated costs
+- risk budget = eligible equity × approved risk fraction, after explicit drawdown and existing-exposure adjustments
 - raw quantity = risk budget / risk per unit
-- valid quantity = round down to broker size step, then verify minimum size, margin, currency conversion, exposure and concentration.
+- candidate quantity = floor raw quantity to the broker-verified quantity increment.
 
-For nonlinear products or broker-specific contract calculations, use verified broker valuation, not this approximation. If stop distance is invalid or cost assumptions exceed policy tolerance, reject. Risk budget may be equity × risk fraction only when equity source, currency, open risk and drawdown scaling are explicit.
+Before authorization, validate the candidate against the broker-verified minimum, maximum-per-order, maximum-position and quantity increment, plus instrument/account limits, margin, currency conversion freshness, concentration, correlation and stressed gap exposure. If the broker publishes a maximum and candidate quantity exceeds it, reject or create separately identified child orders only where an explicit policy permits slicing; never silently clamp or split. If a required bound or precision is unknown, fail closed until capability evidence is obtained. Recompute worst-case loss and margin after all rounding/slicing and reserve that final amount atomically.
+
+For nonlinear products or broker-specific contract calculations, use verified broker valuation and stress scenarios, not the linear approximation. If stop distance is invalid or cost assumptions exceed policy tolerance, reject.
 
 ## Atomic reservation
 In one serializable/equivalently safe transaction: lock/version portfolio risk aggregate; calculate committed and reserved risk; check all limits; insert unique reservation linked to intent; update aggregate version; commit decision and outbox event. Redis lock alone is insufficient. Reservation expiry must reconcile whether broker order/position exists before release.
@@ -39,7 +42,7 @@ Illustrative long candidate: candidate stop = max(previous stop, high watermark 
 Partial close requires valid quantity step and residual risk recalculation. Compare remaining reward with spread, fees, financing and slippage. No arbitrary profit milestones without empirical validation. Stop widening requires separately authorized policy.
 
 ## Emergency behavior
-Suspend new exposure first. Keep existing positions visible and monitored. Close/reduce only under explicit emergency policy with broker confirmation. Never deactivate broker account. If broker unreachable, display last-known state and uncertainty; never claim closure.
+Suspend new exposure first. Keep existing positions visible and monitored. Close/reduce only under explicit emergency policy with broker confirmation. Never deactivate, delete, close or disable the broker account. If broker unreachable, display last-known state and uncertainty; never claim closure.
 
 ## Validation
-Property tests for sizing/rounding; concurrent reservation tests; state-machine tests for partial fills/amendments; replay scenarios for gaps, spread expansion, disconnect, stop rejection, margin and correlated shocks; walk-forward management evaluation; demo soak and incident review.
+Property tests for sizing/rounding; boundary tests for minimum/step/maximum; concurrent reservation tests; state-machine tests for ambiguous submissions, reconciliation outcomes, partial fills and amendments; replay scenarios for gaps, spread expansion, disconnect, stop rejection, margin and correlated shocks; walk-forward management evaluation; demo soak and incident review.
