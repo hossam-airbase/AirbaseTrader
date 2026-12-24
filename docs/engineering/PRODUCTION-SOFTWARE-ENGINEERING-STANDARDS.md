@@ -4,7 +4,7 @@
 **Version:** 1.0.0-proposed  
 **Status:** Proposed engineering standard; adoption and implementation evidence pending  
 **Owner:** Platform Architecture / Engineering Governance  
-**Applies to:** All Airbase services, libraries, workers, adapters, clients, infrastructure code, tests, build pipelines and AI-generated contributions
+**Last reviewed:** 2026-12-24  **Applies to:** All Airbase services, libraries, workers, adapters, clients, infrastructure code, tests, build pipelines and AI-generated contributions
 
 ## 1. Purpose and authority
 
