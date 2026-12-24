@@ -330,3 +330,27 @@ See [AI engineering specifications](../ai/README.md). Each requirement must map 
 - **REQ-BRK-016 Account preservation:** Airbase SHALL NOT disable, delete, deactivate, close or modify the existence/configuration of Capital.com DEMO or LIVE accounts. Broker account lifecycle and account-preference endpoints SHALL be absent from the Airbase adapter command surface.
 
 See [Broker Integration Engineering](../broker/README.md). Broker-specific facts remain `VERIFY_AGAINST_BROKER_SPEC` until pinned and verified against current official documentation and the operator-selected account.
+
+
+## Addendum — Frontend and UX requirements
+
+- **REQ-UX-001 Shell invariants:** The frontend SHALL persistently expose environment, selected account identity, Airbase trading permission, risk state, broker connectivity and critical incidents; workspace customization SHALL NOT hide these controls or states.
+- **REQ-UX-002 Authority separation:** The frontend SHALL remain a presentation/command client and SHALL NOT implement authoritative risk, order, fill, position, portfolio, permission or LIVE activation decisions.
+- **REQ-UX-003 Data semantics:** Every financial/operational datum SHALL distinguish broker-confirmed, Airbase-computed, AI-recommended, operator-input, pending, stale and unknown states with source and timestamps.
+- **REQ-UX-004 Command lifecycle:** Every mutation SHALL use a typed, idempotent backend command; HTTP acceptance, broker acknowledgement, execution/fill and reconciled position SHALL be separate UI states.
+- **REQ-UX-005 Confirmation binding:** Exposure-increasing approvals SHALL be bound to exact immutable payload digest, account/environment, policy version and expiry; edits invalidate prior approval.
+- **REQ-UX-006 Workspace safety:** Workspace import/export and layout preferences SHALL reject executable/privileged content and SHALL NOT alter broker accounts, account selection, environment, permissions, risk policy or LIVE activation.
+- **REQ-UX-007 Frontend security:** The client SHALL NOT connect directly to Capital.com or store broker/API secrets; backend SHALL enforce object-, account- and environment-level authorization for every query, stream and command.
+- **REQ-UX-008 State isolation:** Client caches and subscriptions SHALL be partitioned by environment/account and cleared or segregated on logout/context change; DEMO data SHALL never render as LIVE data.
+- **REQ-UX-009 Streaming integrity:** Clients SHALL deduplicate events, detect sequence gaps, recover through replay/snapshot and expose stale state; execution/position evidence SHALL not be silently dropped.
+- **REQ-UX-010 Accessibility:** Applicable interfaces SHALL target WCAG 2.2 AA, keyboard operation, visible focus, semantic announcements, scalable text, reduced motion and non-color status encoding.
+- **REQ-UX-011 Responsive behavior:** Critical environment/account/risk status SHALL remain available across compact, medium, wide and workstation layouts; financial workflows SHALL be redesigned, not merely shrunk, for narrow screens.
+- **REQ-UX-012 Design system:** Shared components SHALL consume versioned semantic tokens, document accessibility and state contracts, and undergo visual regression and token validation.
+- **REQ-UX-013 Screen completeness:** Every route SHALL define roles, query/stream/command contracts, loading/empty/stale/error/unknown/denied states, provenance, telemetry and E2E tests.
+- **REQ-UX-014 Financial precision:** Money, price and quantity SHALL be transported as canonical decimal strings and displayed with explicit currency/unit; client binary floating-point SHALL not be authoritative.
+- **REQ-UX-015 Emergency UX:** Airbase suspension SHALL block new Airbase-originated exposure while preserving account visibility, existing-position monitoring and reconciliation; it SHALL NOT disable, delete, deactivate, close or modify the existence/configuration of Capital.com DEMO or LIVE accounts.
+- **REQ-UX-016 AI presentation:** AI recommendations SHALL be visibly labelled, sourced/versioned and non-authoritative; UI SHALL not convert model output into a command without the normal permission and risk workflow.
+- **REQ-UX-017 Evidence and audit:** Consequential operator actions, command correlation IDs, approval digest and result/evidence references SHALL be auditable without logging credentials or sensitive secrets.
+- **REQ-UX-018 Performance and resilience:** UI budgets SHALL be measured on versioned device/browser/network profiles; failure of an optional panel SHALL not blank critical status or order/position monitoring.
+
+See [Frontend and UX Engineering](../frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md). These requirements specify intended behavior and do not imply frontend implementation or accessibility certification.
