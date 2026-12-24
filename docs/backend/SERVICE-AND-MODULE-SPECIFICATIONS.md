@@ -1,5 +1,7 @@
 # Backend Service and Module Specifications
-**Document ID:** AIRBASE-BE-SVC-001 | **Version:** 1.1.0-proposed | **Status:** Proposed canonical service ownership baseline  
+**Document ID:** AIRBASE-BE-SVC-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed canonical service ownership baseline  
 **Owner:** Backend Platform / System Architecture  
 **Last reviewed:** 2026-12-24  
 **Applicable baseline:** Airbase Trader Pro engineering baseline 1.x
