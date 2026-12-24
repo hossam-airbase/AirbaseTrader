@@ -53,11 +53,12 @@ The original conflict arose because the API, execution, OMS and broker specifica
 
 ### DOC-004 — API surface overlap and trust classification
 **Severity:** P1 — security and integration clarity  
-**Evidence:** `docs/interfaces/API-CONTRACTS.md`, `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md`, `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`, broker adapter specifications.
+**Disposition:** Documentation reconciliation completed in PR #19 as a proposed interface-boundary baseline; Security/API/Broker/Fleet owner approval and runtime enforcement remain pending.  
+**Evidence:** `docs/interfaces/API-CONTRACTS.md`, `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md`, `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md`, `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md`, `docs/governance/INTERFACE-BOUNDARY-REGISTRY.md`, C4.
 
-The documents cover adjacent endpoint/protocol inventories. The canonical client API, internal service protocol, adapter-private broker port and streaming topics need an explicit boundary map. The API contract already states that broker mutation APIs remain private to EMS/adapter, which must be enforced consistently in every inventory.
+**Resolution applied:** The new interface registry classifies public client REST, internal synchronous application operations, strategy worker intent protocol, AI tool protocol, durable events, operator WebSocket, adapter-private BrokerPort and broker-external APIs. API-CONTRACTS.md is the sole public REST route inventory. Backend protocol documentation now lists internal application commands rather than a competing REST path inventory. BrokerPort is explicitly adapter-private; C4 includes a trust-boundary diagram; ADR-019 records the proposed decision.
 
-**Required resolution:** Classify each operation as public/client, internal service, worker protocol, adapter-private or broker-external. Give each one contract ID/version, caller/callee, auth scope, environment binding, idempotency, error semantics, owner and test. Prove no frontend, strategy or AI path reaches broker mutation.
+**Remaining acceptance:** IAM scope names, public route permissions, workload identities, network egress rules and negative tests must be approved and implemented. No runtime boundary enforcement is claimed as implemented or verified.
 
 ### DOC-005 — Requirement traceability remains partly grouped
 **Severity:** P2 — assurance/coverage gap  
