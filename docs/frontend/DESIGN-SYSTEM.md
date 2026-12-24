@@ -63,3 +63,8 @@ Classes: SIGNAL, RISK_DECISION, ORDER_SUBMITTED, BROKER_ACKNOWLEDGED, EXECUTION_
 
 ## 9. Accessibility validation
 Keyboard navigation, screen-reader names, focus order, non-color severity, reduced motion, scalable text, responsive fallback and WCAG 2.2 AA. Task-test wrong environment detection, stale quote recognition, risk denial, unknown order resolution, exposure suspension and trade reconstruction.
+
+
+## Command Center implementation contract
+
+The [Command Center and Customizable Trading Workstation Specification](COMMAND-CENTER-AND-WORKSPACE-SPEC.md) is the detailed source for workspace behavior, data provenance, module requirements, one-click action safety, responsive layouts, keyboard accessibility, security and acceptance. Shared components must use the semantic tokens and state distinctions defined here.
