@@ -11,7 +11,7 @@
 
 ## 1. Executive assessment
 
-The repository contains a broad and generally coherent engineering specification baseline. It consistently establishes several critical safety principles: central deterministic risk authority, broker-neutral intents, OMS/EMS separation, broker-confirmed execution truth, reconciliation before retry after ambiguous submission, DEMO/LIVE isolation, least-privilege AI, append-only evidence, and preservation of broker account existence/configuration.
+The repository contains a broad and generally coherent engineering specification baseline. This review is a historical snapshot at `1100c8344f07bac5ce4cee179d200a242d692e7b`; its finding IDs DOC-001 through DOC-010 are reserved to this review and must not be reused by later audit registers. It consistently establishes several critical safety principles: central deterministic risk authority, broker-neutral intents, OMS/EMS separation, broker-confirmed execution truth, reconciliation before retry after ambiguous submission, DEMO/LIVE isolation, least-privilege AI, append-only evidence, and preservation of broker account existence/configuration.
 
 The repository is not an implemented or production-approved trading system. The review confirms that documents describe proposed behavior and logical target architecture; the repository completeness review also records that deployable engine, broker integration, database migrations, strategy fleet and workstation implementation/evidence are outstanding.
 
@@ -19,7 +19,7 @@ The repository is not an implemented or production-approved trading system. The 
 
 ## 2. Review method and coverage
 
-The review inventoried the recursive `main` tree (135 tracked files) and examined repository governance and automation, documentation index, completeness review, master mandate, SAD/C4/ADRs, component/service ownership, domain model, API and event contracts, backend protocol and persistence specifications, data architecture/schema, broker capability and execution specifications, OMS/EMS, risk, position management, UI/backend contracts and screen specifications, AI safety, traceability, validation, broker deployment tests, operations runbooks and LIVE gates.
+The review inventoried the recursive `main` tree at `1100c8344f07bac5ce4cee179d200a242d692e7b` (162 tree entries, 135 tracked blobs, 130 Markdown files) and examined repository governance and automation, documentation index, completeness review, master mandate, SAD/C4/ADRs, component/service ownership, domain model, API and event contracts, backend protocol and persistence specifications, data architecture/schema, broker capability and execution specifications, OMS/EMS, risk, position management, UI/backend contracts and screen specifications, AI safety, traceability, validation, broker deployment tests, operations runbooks and LIVE gates.
 
 This is a repository-wide structural inventory with targeted deep cross-document review of the highest-risk interfaces. It is not a claim that every line of all 135 files, every rendered drawing, or any unimplemented runtime behavior has been independently verified. The findings below identify concrete inconsistencies observed and the additional review required.
 
@@ -160,6 +160,16 @@ Capital.com DEMO and LIVE account existence/configuration must remain intact. Em
 
 ## 8. Phase C readiness finding
 
-**Disposition:** BLOCKED — no executable trading implementation or runtime test harness exists in the reviewed repository snapshot. The branch contains 143 tracked files: 130 docs, 4 scripts and 5 GitHub configuration/template files; no tracked runtime source, test suite, physical migration, OpenAPI or event JSON Schema directories.
+**Disposition:** BLOCKED — no executable trading implementation or runtime test harness exists in the reviewed repository snapshot. At this review's historical commit (`1100c8344f07bac5ce4cee179d200a242d692e7b`), the tree contains 135 tracked blobs: 130 Markdown files, 2 scripts and 3 GitHub workflow/template/configuration files. The later audit baseline and active documentation branch have different counts; see AIR-DOC-AUDIT-001 for exact tree snapshots. No tracked runtime source, test suite or physical migration implementation is established by this historical count.
 
 The validation strategy now defines SYS-FAIL-001..012 and the Phase C entry gate. These are acceptance specifications, not executed tests. No reproducible simulation, broker DEMO execution, paper-trading evidence, failure-recovery drill, security qualification or performance benchmark is claimed. Phase C requires implementation and the exact evidence bundle before it can proceed.
+
+## 9. Finding identifier and baseline governance
+
+Finding identifiers DOC-001 through DOC-010 in this document are stable identifiers for the findings defined in Section 3. They are not a repository-global namespace and must not be reused by another audit. The repository-wide inventory register uses AIR-AUD-001 through AIR-AUD-008 to avoid collision. In particular, this document's DOC-001 means "Competing order lifecycle definitions"; AIR-AUD-001 means "Repository inventory snapshot counts and finding-ID namespace". See [AIR-DOC-AUDIT-001](../audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md).
+
+The historical count in Section 8 is tied to the review baseline commit, not a statement about the current branch. The inventory register records three independently verified snapshots: 1100c834... (135 blobs / 130 Markdown), db7b5db... (143 blobs / 136 Markdown), and the current audit branch (149 blobs / 142 Markdown).
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarified immutable historical baseline counts and reserved DOC-001..010 finding identifiers; linked the repository-wide AIR-AUD namespace. |
