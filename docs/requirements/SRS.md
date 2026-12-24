@@ -104,3 +104,31 @@ These targets do not establish low-latency trading, HFT capability, broker execu
 
 ## Acceptance
 Each requirement maps to implementation owner, contract/schema, automated test, operational evidence and reviewer. Live autonomy additionally requires demo soak, fault injection, security review, risk sign-off, broker capability verification, legal/regulatory assessment, tested rollback and explicit operator activation.
+
+
+## Addendum — workstation and broker deployment requirements
+
+### Workstation and customization
+- **REQ-UX-001** Provide the 20 primary workstation modules defined in the Command Center specification, with consistent navigation and permission-aware read models.
+- **REQ-UX-002** Show environment, selected broker account, trading permission, connection health, risk state and critical incidents persistently across relevant screens.
+- **REQ-UX-003** Distinguish broker-confirmed facts, Airbase calculations, AI recommendations, pending commands, stale values and unknown states.
+- **REQ-UX-004** Support resizable, draggable, dockable panels; multiple named workspaces; saved/versioned layouts; configurable dashboards/watchlists/favorites/charts/alerts/shortcuts; and multi-monitor arrangements where host platform permits.
+- **REQ-UX-005** Support validated, versioned workspace import/export that excludes credentials, account permissions, risk policy and LIVE activation grants.
+- **REQ-UX-006** Provide scalping, intraday momentum, discretionary and autonomous monitoring presets without changing execution permissions or risk policy.
+- **REQ-UX-007** Financial actions display exact account/environment, instrument, side, quantity, protection, risk estimate, data freshness and execution state; no optimistic fill or unconfirmed protection.
+- **REQ-UX-008** Meet WCAG 2.2 AA target for applicable UI surfaces, including keyboard, focus, semantic labels, screen reader announcements, non-color state cues and reduced motion.
+- **REQ-UX-009** Enforce all permissions server-side; hidden UI controls are not authorization.
+
+### Broker testing and deployment
+- **REQ-DEP-001** Maintain broker wire, canonical adapter and OMS/EMS contracts with versioned schemas and compatibility tests.
+- **REQ-DEP-002** Version instrument mappings and verify precision, size increments, contract semantics, sessions, margin and protection constraints before trading eligibility.
+- **REQ-DEP-003** Provide deterministic REST session, WebSocket, order lifecycle and reconciliation state-machine tests.
+- **REQ-DEP-004** Provide paper-trading models for spread, slippage, fees, financing, partial fills, rejects, latency, market sessions and stop gaps; paper results are not broker guarantees.
+- **REQ-DEP-005** Simulate execution failures and prove ambiguous submission reconciliation before retry.
+- **REQ-DEP-006** Use safe config defaults: one immutable `CAP_ENV` per adapter deployment and `CAP_ALLOW_TRADING=false` unless separately enabled through all required policy gates.
+- **REQ-DEP-007** Treat `CAP_ALLOW_TRADING=true` as a necessary feature gate only; it cannot replace account identity, release approval, operator entitlement, risk authorization, reservation or OMS/EMS controls.
+- **REQ-DEP-008** Record current broker/account/jurisdiction capability evidence and independent approvals before LIVE activation.
+- **REQ-DEP-009** Provide a one-action entry point to request LIVE activation, but require preflight, required approvals, exact scope and final attributable operator confirmation.
+- **REQ-DEP-010** Never disable, delete, deactivate, close or change the existence/configuration of the broker DEMO or LIVE account during deploy, rollback, emergency suspension or permission revocation.
+
+Detailed acceptance is in [Broker Testing and Deployment](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) and [Command Center and Workspace](../frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md).
