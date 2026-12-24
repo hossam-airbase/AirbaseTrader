@@ -1,7 +1,7 @@
 # AI Integration Reference Review — Trading Engine Patterns
 
 **Document ID:** AIRBASE-RESEARCH-AI-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Architectural mapping; NautilusTrader source-level review completed at v2.0.0rc11; LEAN/Freqtrade/Hummingbot source/test audits remain open  
 **Owner:** AI Architecture / Research Engineering  
 **Last reviewed:** 2026-12-24  
@@ -102,3 +102,10 @@ Hard rejection conditions: incompatible license, critical unresolved vulnerabili
 ## 7. Safety invariants
 
 Capital.com DEMO and LIVE accounts must never be disabled, deleted, deactivated, closed or have their existence/configuration modified by Airbase. Emergency controls revoke Airbase grants and block new Airbase-originated exposure while preserving existing-position visibility and reconciliation. All unverified Capital.com behavior remains VERIFY_AGAINST_BROKER_SPEC.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Links completed NautilusTrader RC11 source audit and distinguishes other engine audits still open. |
