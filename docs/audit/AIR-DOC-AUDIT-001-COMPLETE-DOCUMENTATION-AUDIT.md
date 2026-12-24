@@ -258,7 +258,8 @@ The post-change Markdown count is expected to be 141 if no concurrent repository
 
 - Audit baseline: `db7b5db9ba97fa6c8de99aeda71164d5af858e88`.
 - Documentation branch: `docs/air-nt-compatibility-audit-2026-12-24`.
-- Latest source-review expansion commit at this revision: `f1f688a55197e4f96f7a04205b768995f4292e33`.
+- Source-review expansion commit: `f1f688a55197e4f96f7a04205b768995f4292e33`.
+- Audit status update commit: `2860b7e8554555b1d19411cc9dac3552df908b10`.
 - Pull request: [#20](https://github.com/hossam-airbase/AirbaseTrader/pull/20), draft, not merged.
-- Earlier head `a394ca86525db1f503d91299b6a4e56c26b5366d`: Documentation integrity workflow and Airbase CI both passed. Latest head has new workflows queued/in progress and must be rechecked before PR readiness is reported.
+- Current audited head `2860b7e8554555b1d19411cc9dac3552df908b10`: Documentation integrity and Airbase CI both passed (Documentation integrity run 51647127033; Airbase CI run 51647126957). These are repository governance checks, not trading runtime or NautilusTrader differential tests.
 - The audit remains incomplete: all baseline files are inventoried, but full per-document metadata extraction and line-level content review for all 136 baseline Markdown documents are not yet complete.
