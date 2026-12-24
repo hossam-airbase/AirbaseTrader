@@ -34,6 +34,7 @@ REQUIRED = [
     "docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md",
     "docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md",
     "docs/roadmap/ROADMAP.md",
+    "scripts/check_contract_compatibility.py",
 ]
 CONTROLLED_METADATA = [
     "docs/engineering/DOCUMENTATION-GOVERNANCE.md",
@@ -80,7 +81,8 @@ for rel in CONTROLLED_METADATA:
     path = ROOT / rel
     if not path.is_file():
         continue
-    header = "\n".join(path.read_text(encoding="utf-8").splitlines()[:20])
+    header = "
+".join(path.read_text(encoding="utf-8").splitlines()[:20])
     values = {}
     for field in REQUIRED_METADATA:
         match = re.search(rf"\*\*{re.escape(field)}:\*\*\s*(.+)", header)
@@ -235,9 +237,13 @@ if not (ROOT / "contracts/events").is_dir():
     notices.append("Event payload compatibility check pending: machine-readable event schemas are not present")
 
 if errors:
-    print("\n".join(errors))
+    print("
+".join(errors))
     if notices:
-        print("\nGovernance checks pending:\n- " + "\n- ".join(notices))
+        print("
+Governance checks pending:
+- " + "
+- ".join(notices))
     sys.exit(1)
 
 print(
