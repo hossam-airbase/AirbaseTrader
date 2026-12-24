@@ -97,3 +97,15 @@ See [Documentation Governance](../engineering/DOCUMENTATION-GOVERNANCE.md), [Can
 | REQ-EXE-007 | State recovery/reconciliation preserves facts and blocks unsafe exposure | Reconciler, Risk, Audit | ReconciliationRun, BrokerSnapshot, append-only transitions | Reconciliation status, manual review and operator runbook | OMS-REC-002/003; recovery, audit and fail-closed tests |
 
 **Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED by this documentation change. Exact implementation paths, machine-readable schemas, test IDs in code, UI route IDs and evidence commits must be populated when the corresponding work packages are implemented. The rows above extend the existing REQ-EXE range and do not claim tests have passed.
+
+
+## DOC-003 — Canonical persistence and migration traceability
+
+| Requirement ID | Requirement | Architecture / owner | Canonical schema | UI / operator documentation | Verification |
+|---|---|---|---|---|---|
+| REQ-DAT-005 | One canonical logical schema and one physical migration authority | Data Platform; bounded contexts own their aggregates | `AIR-DATA-SCHEMA-001`; `database/migrations/postgresql/` proposed, not yet present | Schema/Release status and migration runbook | Unique schema owner, migration ordering/checksum, drift and authority tests |
+| REQ-EXE-008 | Persist OMS Order and append-only transition history separately from EMS attempts | OMS | `orders`, `order_transition` | Orders / Black Box timeline | Optimistic concurrency, append-only history and recovery tests |
+| REQ-EXE-009 | Persist immutable EMS attempt identity and attempt transitions | EMS | `execution_attempt`, `execution_attempt_transition` | Privileged attempt diagnostics | Unique order/attempt, no resend under same attempt ID, crash/recovery tests |
+| REQ-EXE-010 | Preserve broker execution facts independently of mutable projections | Adapter/Reconciliation | `broker_execution_fact`, `position_projection` | Confirmed fills and reconciliation evidence | Duplicate broker fact, late fill, projection rebuild and audit integrity tests |
+
+**Implementation status:** NOT_IMPLEMENTED / NOT_VERIFIED. The migration root and production DDL are not present in the repository baseline; these mappings are proposed documentation contracts only.
