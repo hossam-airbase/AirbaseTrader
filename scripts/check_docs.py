@@ -29,6 +29,7 @@ REQUIRED = [
     "docs/broker/CAPITAL-COM.md", "docs/broker/CAPITAL-COM-CAPABILITY-MATRIX.md",
     "docs/trading/EXECUTION.md", "docs/trading/RISK-ITME.md",
     "docs/trading/PORTFOLIO-ACCOUNTING.md",
+    "docs/quality/VALIDATION-STRATEGY.md", "docs/quality/BROKER-TESTING-DEPLOYMENT-SPEC.md",
     "docs/frontend/UI-ARCHITECTURE.md", "docs/frontend/DESIGN-SYSTEM.md",
     "docs/ai/AI-GOVERNANCE.md", "docs/security/THREAT-MODEL.md",
     "docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md",
@@ -189,6 +190,7 @@ for rel in (
     "docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md",
     "docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md",
     "docs/quant/EXECUTION-MANAGEMENT-SPECIFICATION.md",
+    "docs/quality/BROKER-TESTING-DEPLOYMENT-SPEC.md", "docs/quality/VALIDATION-STRATEGY.md",
 ):
     path = ROOT / rel
     if path.is_file() and "ORDER-LIFECYCLE-STATE-MACHINES.md" not in path.read_text(encoding="utf-8"):
