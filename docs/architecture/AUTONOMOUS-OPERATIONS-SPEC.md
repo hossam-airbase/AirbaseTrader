@@ -3,6 +3,8 @@
 **Document ID:** AIRBASE-ARCH-OPS-001  
 **Version:** 1.0.0-proposed  
 **Status:** Proposed; architecture-owner review required  
+**Owner:** Autonomous Operations / System Architecture  
+**Last reviewed:** 2026-12-24  
 **Authority:** Master Engineering Mandate; seven-domain architecture  
 **Scope:** Command authority, intelligence, fleet, missions, execution, defense, infrastructure and learning.
 
