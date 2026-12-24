@@ -381,3 +381,42 @@ Detailed specifications: [Notification architecture and event taxonomy](../opera
 - **HELP-001–020** define help identity coverage, accessible tooltip surfaces, contextual consequence explanations, onboarding/tutorial safety, independent server-side authorization, digest-bound confirmation, version/permission-aware search, shortcut safety, canonical links, content governance, inert content, AI source citation/no command authority, privacy-minimized telemetry, failure isolation, critical-warning availability, lifecycle controls and WCAG 2.2 AA.
 
 Detailed specification: [Interactive Tool Guidance and Contextual Help](../frontend/INTERACTIVE-TOOL-GUIDANCE-AND-CONTEXTUAL-HELP-SPEC.md).
+
+
+## Addendum — production software engineering requirements
+
+The following requirements are governed by [Production Software Engineering Standards](../engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md) and [Production Engineering Reference Research](../research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md).
+
+- **ENG-001** All production code SHALL have a named domain/component owner and explicit module/API boundaries.
+- **ENG-002** Critical domain logic SHALL be independent of transport, UI and vendor-specific SDKs.
+- **ENG-003** Financial values SHALL use exact decimal/fixed-point representations and explicit currency/unit semantics.
+- **ENG-004** Critical state machines SHALL model pending, rejected, confirmed and unknown states explicitly and reject illegal transitions.
+- **ENG-005** Every external and inter-service contract SHALL be versioned, validated and governed by a compatibility policy.
+- **ENG-006** Asynchronous boundaries SHALL define bounded queues, deadlines, cancellation, backpressure, ordering and shutdown behavior.
+- **ENG-007** Retries SHALL be bounded and require idempotency or a stable idempotency key/payload digest; ambiguous broker outcomes SHALL reconcile before retry.
+- **ENG-008** Every command, query, stream and object access SHALL enforce server-side least-privilege and account/environment scope.
+- **ENG-009** Broker credentials and broker network egress SHALL be restricted to the broker adapter; secrets SHALL never enter source, logs or client bundles.
+- **ENG-010** Production dependencies SHALL be pinned and covered by SBOM, license, vulnerability and provenance review.
+- **ENG-011** CI SHALL run risk-appropriate format, lint, type, build, test, security and contract checks against the exact candidate commit.
+- **ENG-012** Critical financial workflows SHALL have unit, property/state-machine, contract, integration, fault-injection and replay evidence as applicable.
+- **ENG-013** Performance claims SHALL cite reproducible workload, environment, dataset, configuration and percentile/resource measurements.
+- **ENG-014** Services SHALL expose actionable health/readiness, structured redacted logs, metrics, traces and correlation identifiers.
+- **ENG-015** Critical components SHALL have documented failure modes, recovery procedures, runbooks and tested backup/restore or replay paths.
+- **ENG-016** Every implementation PR SHALL include requirements traceability, architecture/security impact, tests, telemetry, docs and rollback/recovery notes.
+- **ENG-017** Technology adoption SHALL require a comparative decision dossier and approved ADR; popularity alone SHALL NOT justify adoption.
+- **ENG-018** Reference-engine components SHALL undergo pinned-source, license, security, test-evidence, workload and architecture-fit review before adoption.
+- **ENG-019** AI-generated or third-party-derived code SHALL receive the same provenance, legal, security, testing and human review as other code.
+- **ENG-020** No implementation, test, migration, rollback or emergency workflow SHALL disable, delete, deactivate, close or alter the existence/configuration of Capital.com DEMO or LIVE accounts.
+
+
+## Addendum — performance, latency, throughput and reliability requirements
+
+Detailed definitions, provisional budgets, benchmark methods, degradation behavior and verification criteria are governed by [Performance, Latency, Throughput and Reliability Specification](../quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md). All targets remain hypotheses until measured and approved.
+
+- **PERF-001–003** Define precise monotonic-clock latency boundaries for ingress, event dispatch, signal, strategy, risk, OMS/EMS, broker communication, execution confirmation, reconciliation and UI; internal and external durations SHALL remain separate.
+- **PERF-004–006** SLOs SHALL define population, denominator, exclusions, windows, percentiles, workloads and alerts; benchmarks SHALL report distributions, max, sample count, errors and resource/queue metrics.
+- **PERF-007–008** Versioned workload manifests SHALL define baseline, burst and degraded profiles; demonstrate 3× measured peak throughput without critical-event loss or obtain an approved capacity exception.
+- **PERF-009–011** Queues, retries, fan-out and worker resources SHALL be bounded; critical events cannot be silently dropped; optional workloads cannot starve risk, OMS/EMS, reconciliation or position management.
+- **PERF-012–014** Risk invariants remain enforced under load; internal order latency ends at adapter dispatch; broker objectives derive from verified capabilities and unverified facts carry VERIFY_AGAINST_BROKER_SPEC.
+- **PERF-015–018** Reconciliation exposes age/mismatch/convergence; availability separates service and safe-trading availability; acknowledged critical events are durable/replayable; affected exposure remains blocked until evidence-backed recovery completes.
+- **PERF-019–023** UI feedback and remote freshness are separate; degradation is fail-safe; performance changes include reproducible before/after evidence; no HFT/guaranteed ultra-low-latency claims without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved through all optimization, test, failover and rollback paths.

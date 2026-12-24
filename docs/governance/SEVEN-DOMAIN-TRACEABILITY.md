@@ -217,3 +217,36 @@ Every requirement maps to an owning component, API/event schema, automated test 
 | HELP-019–020 | II, VI, VII | WCAG conformance, coverage/freshness/usability metrics | Accessibility audit, usability report, quality dashboards |
 
 Each requirement must link to a named owner, content/component contract, automated test and retained evidence artifact. Help content never grants permissions or substitutes for risk and execution authority.
+
+
+## Production software engineering traceability
+
+| Requirement group | Domains | Components / owners | Contract / evidence | Minimum verification |
+|---|---|---|---|---|
+| ENG-001–002 | I–VII | Domain modules, architecture governance, service owners | Component manifest, dependency graph, ADR | ownership completeness, dependency-direction and architecture-conformance tests |
+| ENG-003–005 | II–V | Financial value types, domain model, API/event/schema owners | DecimalString, Money/Price/Quantity, versioned schemas | precision/rounding properties, invalid-state tests, schema compatibility |
+| ENG-006–007 | I–V | Event gateway, workers, outbox/inbox, OMS/EMS, broker adapter | QueuePolicy, Deadline, IdempotencyKey, DispatchAttempt | saturation/cancellation tests, duplicate delivery, ambiguous submit and reconciliation |
+| ENG-008–009 | I, III–VI | IAM, API gateway, broker adapter, secret manager | AccessDecision, EnvironmentScope, SecretRef, EgressPolicy | object/account/environment negative tests, secret scan, network-policy verification |
+| ENG-010–011 | I, VII | Build/release pipeline, dependency owners, security | SBOM, provenance attestation, CI dossier | license/vulnerability disposition, exact-commit required checks, reproducible artifact verification |
+| ENG-012–013 | II–VII | Domain test owners, benchmark harness, simulation and execution | TestDossier, WorkloadManifest, BenchmarkReport | deterministic/property/fault tests and reproducible p50/p95/p99/max/resource evidence |
+| ENG-014–015 | I, IV–VII | Service owners, observability, SRE/operations | TelemetrySchema, HealthState, Runbook, RecoveryManifest | alert/trace coverage, failure injection, restore/replay and reconciliation drills |
+| ENG-016 | I–VII | PR owner, reviewers, release governance | PR checklist, TraceabilityLink, RollbackPlan | required evidence review and exact commit/CI binding |
+| ENG-017–018 | I–VII | Architecture, technology owners, legal/security reviewers | ADR, SourceReviewRecord, LicenseReport, SBOM, BenchmarkReport | alternative comparison, pinned-source review, executed tests and approval evidence |
+| ENG-019 | I–VII | AI governance, security, code owners | ProvenanceRecord, ReviewApproval, TestDossier | generated-code review, license/security scans and full standard test gates |
+| ENG-020 | I, III–VII | Account boundary, broker adapter, release and operations | AccountPreservationInvariant, SuspensionCommand, RecoveryEvidence | static/API surface scan and fault-injected emergency/rollback tests proving account existence/configuration preserved |
+
+Each ENG requirement must link to its owning implementation PR, exact test identifiers, CI run and retained evidence. A technology evaluation or reference-engine source inspection alone does not satisfy implementation traceability.
+
+
+## Performance and reliability traceability
+
+| Requirement group | Domains | Components / owners | Contracts and evidence | Minimum verification |
+|---|---|---|---|---|
+| PERF-001–004 | II, IV, V, VI, VII | Market-data adapter, event kernel, signal/strategy runtime, Risk Authority, OMS/EMS, broker adapter, reconciliation, frontend | LatencyBoundary, StageSpan, SLI/SLODefinition, WorkloadManifest | monotonic clock tests, boundary/correlation tests, stage histograms and SLO denominator validation |
+| PERF-005–008 | I, II, IV, VI, VII | Performance engineering, benchmark harness, event transport, service owners | BenchmarkManifest, BenchmarkReport, CapacityModel | reproducible baseline/3×/degraded profiles, load-generator validation, no critical event loss |
+| PERF-009–011 | I, II, IV, V, VI | Queue owners, scheduler, worker sandbox, OMS/EMS, reconciliation | QueuePolicy, AdmissionDecision, WorkerQuota | saturation, backpressure, fairness, starvation and worker isolation tests |
+| PERF-012–014 | I, IV, V, VI | IAM, Risk Authority, reservation store, OMS/EMS, broker adapter | AuthorizationEnvelope, RiskReservation, DispatchRecord, BrokerCapabilityRecord | concurrency/expiry tests, dispatch-boundary validation, broker quota/timeout/unknown-outcome tests |
+| PERF-015–018 | II, IV, V, VI, VII | Reconciliation, event store, Black Box, SRE | ProjectionWatermark, ReconciliationReport, ReplayManifest, AvailabilitySLI | stream-gap recovery, crash/replay, safe-trading availability and evidence reconstruction |
+| PERF-019–023 | I, II, VI, VII | Frontend, observability, architecture governance, release engineering | UIInteractionSpan, DegradationPolicy, PerformanceADR, AccountPreservationInvariant | UI stale-state tests, dependency fault injection, before/after benchmark review, no-HFT-claim review and account-preservation tests |
+
+Every performance report links to the exact code/artifact SHA, workload and dataset digest, environment, raw histograms, test IDs, owner/reviewer and ADR. A target without a reproducible workload and retained evidence is not an accepted SLO.

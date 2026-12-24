@@ -247,6 +247,13 @@ E19 is decomposed by the notification companion specifications under docs/operat
 **Additional E19 acceptance gates:** REQ-NOT-013–026 pass schema, property, contract, authorization, replay, idempotency, preference-concurrency, accessibility and fault-injection tests. Acknowledgement never resolves the source incident. Provider acceptance is not human receipt. P0 critical routing survives quiet hours and ordinary filters. Notification code has no dependency path to broker command, risk mutation, account lifecycle or LIVE activation ports. E19 completion does not authorize DEMO mutation or LIVE activation.
 
 
+### E26 — Security, Quality and Operations Assurance
+
+**Domains:** I, III, VI, VII (cross-cutting)  
+**Deliverables:** threat model and security control baseline; identity, MFA, RBAC/ABAC and approval policy; secret and broker-egress isolation; DEMO/LIVE environment separation; API, stream and object-level authorization; immutable audit and evidence retention; secure SDLC, SBOM and vulnerability disposition; service ownership, health/telemetry and incident runbooks; backup, restore, disaster recovery and reconciliation exercises; quality gates and operational readiness evidence.  
+**Acceptance:** SEC-001–018 and OPSQA-001–016 map to owners, contracts, tests and retained evidence; privileged mutations are authenticated, authorized, idempotent and audited; approvals are immutable and digest-bound; unknown financial state blocks new exposure; broker credentials and network egress remain adapter-restricted; secrets are absent from logs, prompts and traces; event/audit evidence is append-only; service queues, retries, payloads and concurrency are bounded; restore/replay/reconciliation drills prove integrity; RTO/RPO and service objectives are approved only after business-impact and measured recovery analysis; legal/regulatory readiness is not asserted without jurisdictional review. Emergency suspension restricts Airbase-originated exposure while preserving Capital.com DEMO/LIVE account existence/configuration and existing-position visibility/reconciliation.  
+**Depends on:** E0–E7, E12, E18, E20, E21 and E24 as applicable. E26 is a cross-cutting security and operational-readiness gate; it does not authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
+
 ## E27 — Interactive Tool Guidance and Contextual Help
 
 **Objective:** Deliver a secure, accessible, versioned Help and Guidance System across all significant workstation controls and operational workflows.
@@ -256,3 +263,23 @@ E19 is decomposed by the notification companion specifications under docs/operat
 **Dependencies:** E1–E7 for identity, domain and service contracts; E9–E11 for trading/risk/execution controls; E18–E20 for audit, notifications and operational readiness; E25 for frontend architecture; E26 for security and operational controls.
 
 **Acceptance:** HELP-001–020 pass; all significant controls are inventoried; H3/H4 actions enforce server-side authorization and digest-bound review; help content is inert and cannot invoke commands; critical warnings survive Help-service outage; tutorials are read-only/sandbox by default; WCAG 2.2 AA evidence and content ownership are approved. E27 does not authorize broker mutation, LIVE activation or account lifecycle operations.
+
+
+### E28 — Production software engineering standards and technology qualification
+
+**Domains:** I–VII (cross-cutting)  
+**Deliverables:** enforceable engineering standard; modularity/type/contract rules; secure SDLC and supply-chain controls; test and benchmark evidence framework; observability/reliability/runbook requirements; PR/release checklist; technology decision dossier; component-level reference-engine research records for NautilusTrader, LEAN, Freqtrade and Hummingbot.  
+**Acceptance:** ENG-001–020 are mapped to owners, implementation PRs and tests; critical financial types/state machines and asynchronous boundaries have explicit contracts; exact-commit CI evidence is mandatory; SBOM/license/vulnerability/provenance review is retained; critical workflows pass deterministic, contract, integration, fault-injection and recovery tests; performance claims are reproducible; every production technology has an approved ADR and exit strategy; upstream patterns are adopted only after pinned-source, license, security, test and workload evaluation; account-preservation, risk-authority, environment-isolation and audit invariants remain intact.  
+**Depends on:** E0, E1–E4, E12, E18, E20–E27 as applicable. E28 is a cross-cutting implementation and release gate; it does not itself authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
+
+**E28 implementation clarification:** Treat languages, frameworks, databases, caches, brokers, analytics stores and protocol technologies listed in the standards as candidates only. Each adoption must compare a simpler alternative and produce a reproducible workload dossier, security/license review, operating-cost assessment and ADR. No distributed service, Kafka-compatible cluster, Redis tier, ClickHouse deployment, C++ component or additional runtime is introduced solely because it is listed as an option.
+
+
+### E29 — Performance, Latency, Throughput and Reliability Engineering
+
+**Domains:** II, IV, V, VI, VII (cross-cutting)  
+**Deliverables:** stage-level latency contracts; SLI/SLO registry; versioned workload profiles; reproducible benchmark harness and reports; queue/backpressure/resource policies; broker capability timing matrix; controlled-degradation and recovery tests; performance dashboards and regression gates; component-level performance research across NautilusTrader, LEAN, Freqtrade and Hummingbot.  
+**Acceptance:** PERF-001–023 trace to owners, tests and retained evidence; internal and broker latency are reported separately; provisional targets are benchmarked on baseline, 3× burst and degraded workloads; critical events are durable and replayable; risk/OMS invariants hold under load; queue and worker resources are bounded; broker objectives are capability-verified; position reconciliation and safe-trading availability are observable; no HFT/ultra-low-latency guarantee is claimed without evidence; Capital.com DEMO/LIVE account existence/configuration is preserved in all test, failover and rollback paths.  
+**Depends on:** E0–E8, E12, E18–E28 as applicable, including production engineering standards E28. E29 itself is not a prerequisite. E29 does not authorize DEMO mutations, LIVE activation or broker account lifecycle operations.
+
+**E29 implementation clarification:** NFR-LAT-001/002 remain the initial risk/order internal budgets. PERF-SLO values are provisional stage budgets; percentiles are not additive. Broker round-trip, execution confirmation and market fill are external/capability-dependent and cannot be represented as Airbase internal latency.
