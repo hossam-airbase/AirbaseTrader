@@ -1,6 +1,6 @@
 # Capital.com API Endpoint Mapping and Wire Schema Specification
 
-**Document ID:** AIRBASE-BRK-API-001 | **Version:** 1.0.0-proposed  
+**Document ID:** AIRBASE-BRK-API-001 | **Version:** 1.0.1-proposed  
 **Status:** Documentation-derived map; fixture verification required
 
 ## 1. Contract layering
@@ -14,7 +14,7 @@ Never expose raw broker payloads to strategy or AI components. Preserve redacted
 
 ## 2. REST endpoint inventory
 
-The following paths are the currently documented `/api/v1` family. Verify exact path, query parameters, pagination, request body and response schema against the official OpenAPI before generating clients.
+The following paths are a documentation-derived candidate map for the `/api/v1` family. Every broker path, method, parameter, response and mutation semantic remains `VERIFY_AGAINST_BROKER_SPEC` until matched to a pinned official OpenAPI revision and controlled DEMO evidence. Verify exact path, query parameters, pagination, request body and response schema before generating clients.
 
 | Capability | Method/path | Airbase use | Mutation? |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Airbase internal commands carry:
   "environment": "DEMO",
   "account_ref": "opaque-internal-account-ref",
   "operation": "SUBMIT_ORDER",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "stable-command-identity",
   "payload_digest": "sha256:...",
   "deadline": "2026-12-24T12:00:05Z"
@@ -128,3 +128,10 @@ No response should claim FILLED or CLOSED based solely on successful HTTP status
 ## 7. Acceptance tests
 
 Golden fixtures for each endpoint; malformed JSON; missing/null fields; unknown enum; decimal precision; timezone conversion; pagination; 401/403/429/5xx; request timeout before/after write; duplicate responses; schema drift; redaction; and round-trip canonical normalization. All broker-specific facts remain `VERIFY_AGAINST_BROKER_SPEC`.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| **Version:** 1.0.1-proposed | 2026-12-25 | Clarifies broker verification status; aligns illustrative schema_version with SemVer 1.0.0 and marks endpoint mappings unverified. |
