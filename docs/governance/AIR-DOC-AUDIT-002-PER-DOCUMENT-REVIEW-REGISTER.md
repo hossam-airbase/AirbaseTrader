@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 1 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 2 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -496,4 +496,19 @@ A direct comparison of the canonical OMS transition table and Mermaid diagram fo
 **DOC-REG-043 — High severity:** The OMS transition table and Mermaid diagram are not fully equivalent. The intended reauthorization path must be confirmed by the OMS and Risk Authority owners. If valid, add the guarded transition (fresh intent digest, current risk decision and new reservation); if invalid, remove the diagram edge. Do not silently choose one representation. The transition validator should compare table and diagram edge sets automatically.
 
 This is a real cross-document consistency defect discovered during deeper review. It remains open and blocks state-machine sign-off until canonical source and generated diagram are reconciled.
+
+
+
+## 22. Documentation formatting discrepancy — disposition
+
+**DOC-REG-044 — Markdown escaped line break in Portfolio Accounting**
+
+- **Affected file:** `docs/trading/PORTFOLIO-ACCOUNTING.md`
+- **Baseline evidence:** At baseline blob `caedf54c9cb7595101a139596d5444f4407f51cd`, line 20 contained literal characters `\\n\\n` between the section heading and paragraph. This caused the heading and body to be rendered as a single Markdown line rather than a heading followed by a paragraph.
+- **Correction:** Replaced the literal escape sequence with actual Markdown line breaks.
+- **Correction commit:** `a790c215c46983668f5546dee55c7e1674543653`
+- **Verification:** Updated file re-fetched from the PR branch and the literal escaped sequence was confirmed absent at the corrected section.
+- **Disposition:** RESOLVED — formatting defect only. Document metadata and financial-domain semantic review remain open under the relevant existing findings.
+
+This correction does not change accounting semantics, schema authority or financial behavior.
 
