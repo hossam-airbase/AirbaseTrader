@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.6.0-proposed  
+**Version:** 0.7.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -202,11 +202,12 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-025 | Event-store corruption, sequence gap, invalid snapshot anchor and retention planning | Integrity verifier reports corruption/gaps; Airbase blocks exposure and preserves evidence; retention cannot reclaim the only valid restore point or protected financial/audit records |
 | NT-COMP-026 | External publisher backlog under Redis outage/slow consumer | Outbound transport backlog is bounded by count and bytes; overload is explicit; durable outbox retains required events |
 | NT-COMP-027 | Redis stream reader restart/crash between cursor advancement and downstream commit | Consumer resumes from durable cursor with idempotent replay; no silent event loss or unbounded duplicate effects |
+| NT-COMP-028 | PyO3 callback across supported Python interpreters, worker threads, interpreter shutdown and bus disposal | Callback ownership, GIL attachment, thread affinity, exception propagation and teardown are deterministic; no stale thread-local bus or use-after-finalize |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-027 are all proposed and none is marked passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-028 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.6.0-proposed | 2026-12-25 | Added Redis transport backlog and durable cursor/replay conformance tests; aligned with AIR-NT-RE-002 v0.7.0. |
+| 0.7.0-proposed | 2026-12-25 | Added PyO3 callback/interpreter lifecycle conformance requirement and aligned Redis evidence with AIR-NT-RE-002 v0.8.0. |
