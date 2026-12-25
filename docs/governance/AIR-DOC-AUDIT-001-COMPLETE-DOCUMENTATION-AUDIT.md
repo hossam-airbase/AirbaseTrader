@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-001  
 **Version:** 0.12.0-proposed  
-**Status:** Baseline inventory reconciled; 142/142 individual review records completed; discrepancy closure and semantic validation remain incomplete  
+**Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/nautilustrader-compatibility-audit`  
@@ -600,7 +600,7 @@ The branch-head recursive Git tree was independently re-read. It contains 173 tr
 
 ## 20. Per-document review register status
 
-The row-level register is maintained in [AIR-DOC-AUDIT-002 — Per-Document Review Register](AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md). At the latest register update, all 142 candidates in the original audit snapshot have unique individual source-content review records. The row-level records include observed metadata, authority, dependencies, findings, correction actions and evidence status. The register itself was created after that snapshot and is the 143rd candidate in the latest branch tree. Metadata not present in source is recorded as missing rather than inferred.
+The row-level register is maintained in [AIR-DOC-AUDIT-002 — Per-Document Review Register](AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md). At the latest register update, all 142 candidates in the original audit snapshot have unique individual source-content review records. The row-level records include observed metadata, authority, dependencies, findings, correction actions and evidence status. The register itself was created after that snapshot and is the 143rd candidate in the latest branch tree. The first-pass register does not establish that every line and cross-reference in each file has been deeply reviewed. Metadata not present in source is recorded as missing rather than inferred.
 
 The register identifies provisional cross-record findings DOC-REG-001 through DOC-REG-042. These are not closed discrepancy dispositions: closure requires inspecting all affected documents, updating canonical authority mapping, validating dependent references and obtaining owner acceptance where required.
 
@@ -611,11 +611,11 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 ## 21. Updated completion status — baseline record coverage versus closure
 
-**Baseline per-document coverage:** AIR-DOC-AUDIT-002 maps 142 unique review-record IDs to all 142 paths in the original pinned baseline inventory. Path parity was programmatically compared against the recursive Git tree at `842da3333ec5d3618e89fb57b01bc10d49d0d744`: 142 candidates, 142 unique records, zero missing paths, zero extra paths.
+**Baseline per-document record coverage:** AIR-DOC-AUDIT-002 maps 142 unique first-pass record IDs to all 142 paths in the original pinned baseline inventory. Path parity was programmatically compared against the recursive Git tree at `842da3333ec5d3618e89fb57b01bc10d744`: 142 candidates, 142 unique records, zero missing paths, zero extra paths.
 
 **Latest branch inventory:** The latest recursive tree at `bd3c0072e73e8f1c6174d313f15a7ad4b5384e7d` contains 174 tree entries, 147 tracked blobs and 143 documentation/governance candidates (140 Markdown, 3 YAML). The additional candidate is AIR-DOC-AUDIT-002 itself, created after the original baseline inventory; it is explicitly recorded as a post-snapshot artifact.
 
-**What is complete:** individual content-review record coverage for the 142 baseline candidates.
+**What is complete:** inventory and first-pass register record coverage for the 142 baseline candidates. This is not exhaustive substantive review.
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
@@ -656,3 +656,8 @@ The original 15 audit-level themes are mapped to the 42 row-level findings in AI
 **Crosswalk disposition:** No original audit-level theme is fully closed. AUD-01, AUD-12, AUD-13 and AUD-15 have limited partial progress; all others remain open. The three partial themes still require substantive source corrections and/or owner approval. This reconciles the 15 themes to the 42 row-level findings but does not close them.
 
 **Phase gate:** Architecture reconciliation remains blocked until source/test verification is complete, all open themes have approved dispositions, and the affected canonical documents/dependents have been reconciled with exact evidence.
+
+
+## 24. Audit depth clarification
+
+AIR-DOC-AUDIT-002 establishes exact 142-path inventory coverage and first-pass records. It does not establish exhaustive full-text review of every candidate. The remaining substantive audit must inspect complete content, cross-references, requirements, schemas, events, state machines, diagrams, embedded code/config examples and dependencies, recording evidence at section/line granularity where possible. The audit must not proceed to architecture reconciliation until this deeper review and the outstanding NautilusTrader verification are complete.
