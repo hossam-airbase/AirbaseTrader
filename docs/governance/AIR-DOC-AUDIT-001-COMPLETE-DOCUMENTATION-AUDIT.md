@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.15.0-proposed  
+**Version:** 0.16.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -678,3 +678,10 @@ The row-level discrepancy total is now 44: two limited-scope resolved, one parti
 ## 27. Additional formatting disposition
 
 DOC-REG-045 records two confirmed literal escaped-newline defects in the release-gates and operations-runbooks documents. Both were corrected in documentation-only commits and re-fetched for verification. This is limited formatting closure, not approval of release or incident procedures. A repository-wide scan for additional escaped-newline occurrences remains pending.
+
+
+## 28. Additional deep-review evidence pass 4
+
+AIR-DOC-AUDIT-002 section 24 records deeper inspection of IAM authorization/configuration, AI tool permissions, threat model, supply-chain release, real-capital release gates and operational runbooks. These documents are specification-consistent on broker-account preservation, Airbase-only emergency suspension, AI prohibition on LIVE/direct broker actions and separate operator LIVE activation. Implementation, policy-engine, penetration, SBOM/signature, backup/restore and operational drill evidence remain absent or pending.
+
+DOC-REG-045 formatting corrections were made to the two operations documents. This does not close their substantive release/runbook findings. The row-level discrepancy count remains 45: 3 limited-scope resolved, 1 partially resolved and 41 open.
