@@ -11,8 +11,8 @@
 **Baseline commit:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
 **Baseline tree:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
 **Inventory method:** Git tree API, recursive; baseline and branch-head inventories recorded separately  
-**Baseline inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files. **Branch-head inventory at latest snapshot:** 174 tree entries; 147 tracked blobs; 143 candidates; 140 Markdown files; 3 YAML files.  
-**Important limitation:** The baseline tree has 142 candidate paths and AIR-DOC-AUDIT-002 now records an individual content review for every path. This is review coverage, not approval or discrepancy closure; semantic cross-reference, contract, diagram and runtime validation remain incomplete.
+**Baseline inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files. **Source-branch inventory at recorded snapshot:** 174 tree entries; 147 tracked blobs; 143 candidates; 140 Markdown files; 3 YAML files. **Canonical integration-branch snapshot:** see AIR-DOC-AUDIT-005, pinned to commit `4ae064289303f8bf74ddd45d16ca34b0a4fd0ada`.  
+**Important limitation:** The baseline tree has 142 candidate paths and AIR-DOC-AUDIT-002 records a first-pass inventory/review record for every path. This is record coverage, not exhaustive line-by-line review, approval or discrepancy closure; semantic cross-reference, contract, diagram and runtime validation remain incomplete.
 
 ## 1. Purpose and audit rules
 
