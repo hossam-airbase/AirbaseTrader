@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.33.0-proposed  
+**Version:** 0.34.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -817,3 +817,14 @@ Existing open findings were refined, not closed:
 - DOC-REG-054: four agent roles lack explicit permission profiles; Market Intelligence/Market analyst and Operations Assistant/Ops assistant also require stable role IDs or explicit aliases.
 
 No prompt-injection, penetration, tool-gateway, provider, SBOM, signature, or runtime test was executed. The discrepancy register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. Full 142-document substantive review and all approval/CI gates remain pending.
+
+
+## 46. Frontend/backend contract review pass 13
+
+AIR-DOC-AUDIT-002 v0.4.5-proposed records substantive review of ten frontend/backend artifacts: State Management, Screen Specifications, Command Center/Workspace, UI Architecture, API/Internal Protocols, WebSocket/Streaming, Service/Module Ownership, Database/Data Model, Broker Adapter/Internal Messaging and IAM/Authorization.
+
+The review confirmed that the 20-screen inventory in UI Architecture matches the 20 modules in the detailed Command Center specification and that the five workspace presets are represented consistently. It also confirmed that the backend service catalogue prohibits broker-account lifecycle operations and preserves Risk Authority, OMS, EMS, adapter and accounting boundaries.
+
+DOC-REG-020 remains open but is partially clarified: Command Center v1.0.1-proposed now distinguishes command-processing labels from canonical OMS states and EMS attempt diagnostics; full route/action/state mapping and consumer-driven contract tests remain pending. DOC-REG-059 was extended to correct the Frontend State Management illustrative schemaVersion from `1.0` to `1.0.0`.
+
+No new row-level discrepancy was opened. The register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. The full audit, owner approvals, exact-head CI and runtime verification remain incomplete.
