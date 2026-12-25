@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.2.0-proposed  
+**Version:** 0.3.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -430,3 +430,91 @@ The compatibility document's NT-COMP-001 through NT-COMP-010 remain proposed Air
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0-proposed | 2026-12-25 | Corrected document metadata and added pinned upstream test-source inspection evidence, explicit non-execution boundary and remaining verification matrix. |
+
+
+## 16. Deep verification addendum — node lifecycle, queue backpressure and algorithm ownership
+
+**Pinned source:** NautilusTrader v1.231.0 resolved commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. All paths and line numbers below refer to this exact source revision. Source/test inspection only; no upstream test command was executed.
+
+### 16.1 Correct queue source path
+
+The live enqueuer implementation is `nautilus_trader/live/enqueue.py`, not `nautilus_trader/live/queue.py`. Any earlier reference to `live/queue.py` is a path error and must not be used as source evidence.
+
+| Source | Lines | Observed behavior | Airbase consequence |
+|---|---:|---|---|
+| `nautilus_trader/live/enqueue.py` | 24–57 | `ThrottledEnqueuer` stores a weak set of pending asyncio tasks; queue capacity is exposed from the underlying queue | Queue size is not a complete measure of all in-flight pending producer work. |
+| Same | 95–126 | If queue appears to have capacity, schedules thread-safe callback; if full, creates task for `queue.put(msg)`; callback path also creates async put if queue fills between check and callback | Bounded `asyncio.Queue` does not imply a strict total work/memory bound. A sustained producer-over-consumer rate can accumulate waiting put tasks. |
+| Same | 128–146 | Provides `cancel_pending_tasks()`; callback logs task exceptions | Cancellation is a separate explicit operation; exception logging is not durable message recovery. |
+| `nautilus_trader/live/execution_engine.py` | 147–179, 465–482 | Command and event queues each use configured maxsize and separate enqueuers | Both queues need end-to-end pending-work accounting and explicit drain/cancel semantics. |
+| `nautilus_trader/live/risk_engine.py` | 83–99, 192–208 | Risk command/event queues use same enqueuer pattern | Risk command admission must have a stricter bounded backlog and deterministic overload response. |
+| `nautilus_trader/live/data_engine.py` | 254–257, 394–397 | DataEngine explicitly calls `cancel_pending_tasks()` for its four enqueuers during shutdown paths | Do not generalize this cleanup behavior to ExecutionEngine or RiskEngine. |
+
+**Important correction:** Source search at the pinned commit found explicit `cancel_pending_tasks()` calls in DataEngine, but no corresponding calls in the inspected ExecutionEngine or RiskEngine source. Their pending-put tasks are therefore not shown to be explicitly cancelled through this method on those paths. Further lifecycle review is required before claiming cleanup completeness.
+
+### 16.2 Upstream queue tests — exact limits of evidence
+
+| Test source | Lines | What the assertions establish | What they do not establish |
+|---|---:|---|---|
+| `tests/unit_tests/live/test_enqueue.py` | 63–105 | Message is enqueued when capacity exists; when full, a second enqueue does not immediately exceed queue maxsize | Does not assert pending-task count bound, total memory bound, eventual delivery after a consumer drains, fairness, cancellation or shutdown loss policy. |
+| `tests/unit_tests/live/test_execution_engine.py` | 205–269 and 271 onward | Engine queue saturation tests show queue size reaches configured capacity and command/event processing has not yet consumed the test messages | Do not prove an upper bound on waiting producer tasks or recovery behavior after overload. |
+| `tests/unit_tests/live/test_risk_engine.py` | 153–248 | Risk command/event queue saturation tests exercise configured queue capacity | Do not prove aggregate risk-admission backpressure or a bounded pending producer population. |
+
+The earlier shorthand “queue capacity is bounded” must be interpreted narrowly: the *resident asyncio queue* is bounded. The full producer-to-consumer pipeline is not proven bounded by these tests.
+
+### 16.3 Failure and shutdown semantics
+
+- `nautilus_trader/live/execution_engine.py` lines 486–555: command/event loops catch per-message exceptions and delegate to `_handle_queue_exception`. With `graceful_shutdown_on_exception=True`, they request system shutdown; with it disabled, source calls `os._exit(1)`.
+- `nautilus_trader/live/risk_engine.py` lines 218–303: same configurable graceful-shutdown versus immediate process-exit policy is present for RiskEngine queue handling.
+- `tests/unit_tests/live/test_execution_engine.py` lines 596–710 and `tests/unit_tests/live/test_risk_engine.py` lines 341–467: tests mock the shutdown callback or `os._exit` and assert invocation. These are unit-level policy tests, not proof of broker-state recovery or safe process termination in a real deployment.
+- Queue loop finalizers log if messages remain after stopping; logging the residual queue is not equivalent to persisting, replaying or reconciling those messages.
+
+**Airbase requirement:** An engine exception or process exit must trigger a platform-level state transition that blocks new exposure, preserves existing broker-account lifecycle, persists diagnostic evidence, recovers broker truth and reconciles open orders/positions/protection before trading permission can be reconsidered.
+
+### 16.4 TradingNode lifecycle and startup barrier
+
+| Source | Lines | Observed behavior | Compatibility conclusion |
+|---|---:|---|---|
+| `nautilus_trader/live/node.py` | 272–280 | Client build is one-time; data and execution clients are built before start | Airbase must validate all adapter/client registrations and environment bindings before opening sessions. |
+| Same | 283–336 | `run()` either schedules `run_async()` on an already-running loop or runs it to completion; runtime exceptions are logged and optionally re-raised | An asynchronous task can outlive a synchronous caller; Airbase needs explicit lifecycle ownership and observable completion. |
+| Same | 338–379 | `run_async()` requires clients built, starts kernel, then gathers engine queue tasks; optional external message streaming is another task | Node running status alone is not sufficient readiness evidence. |
+| Same | 381–407 | Stop delegates to kernel asynchronous stop | Stop request and completed stop are distinct states. |
+| Same | 409–487 | Dispose waits for stop with timeout, cancels external streaming, disposes kernel/executor and stops/closes loop; catches selected cancellation/runtime exceptions | Disposal is a resource lifecycle operation, not broker account deactivation and not proof that remote positions are flat. |
+| `nautilus_trader/live/node_builder.py` | 143–263 | Builds data/execution clients from registered factories/config and routes by default/venue | Routing/factory configuration is not equivalent to a verified broker capability contract. |
+
+### 16.5 Trader component startup and execution-algorithm restoration
+
+- `crates/system/src/trader.rs` lines 1134–1335: Trader starts actors, then strategies, then execution algorithms. Execution-algorithm subscriptions are restored before the algorithm starts; selected failures trigger subscription cleanup/rollback.
+- Same, lines 1344–1510: stop-after-start-failure attempts cleanup of actors, algorithms and strategies and aggregates errors; disposal deregisters strategy and algorithm endpoints and clears component registries.
+- `nautilus_trader/execution/algorithm.pyx` lines 300–375: algorithm command dispatch accepts submit order, submit order list and cancel order; it checks algorithm identity and processes through algorithm callbacks. Strategy order events and position events are subscribed by strategy ID.
+- Same, lines 1137 onward: public strategy/algorithm order submission methods exist. This is a material authority mismatch with Airbase's intent-only strategy contract.
+
+**Airbase adapter constraint:** NautilusTrader Strategy/ExecutionAlgorithm objects must not be exposed directly to untrusted strategy workers. Any adopted algorithm runtime must emit a typed intent or bounded execution proposal into Airbase's Risk Authority and OMS/EMS boundary. Parent/child order lineage, authorization inheritance, aggregate exposure reservation, cancellation and restart semantics require differential tests.
+
+### 16.6 Startup reconciliation test interpretation
+
+- `crates/live/tests/node.rs` lines 1532–1705: tests cover hung data/execution connect and readiness timeouts, asserting failed start/run, stopped node state and disconnect attempts.
+- Same, lines 2179–2235: test verifies strategy-start failure causes partial-start stop and later resource disposal.
+- Same, lines 2407–2515: tests cover mass-status errors and startup reconciliation timeout, with node returning to stopped state and client disconnect attempted.
+- Same, lines 2554 onward and 2651 onward: tests cover continuous report reconciliation scheduling and serialization, plus timeouts and deferred instrument updates.
+
+These tests support the claim that the pinned upstream implementation has explicit startup and continuous reconciliation machinery. They do **not** prove Airbase's stronger readiness gate: authoritative broker account/order/execution/position/protection snapshots reconciled against durable Airbase state, unresolved ambiguity blocking new exposure, and all broker accounts remaining intact.
+
+### 16.7 New Airbase differential verification requirements
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-011 | Saturate risk/execution queue and producer backlog | Total resident + pending work is bounded; overload produces explicit backpressure/denial and no silent loss. |
+| NT-COMP-012 | Stop/kill with pending producer tasks | All pending tasks are deterministically drained, cancelled or durably handed off; no unobserved task exception or silent command loss. |
+| NT-COMP-013 | Queue handler fatal exception / process restart | New exposure remains blocked; broker state reconciliation precedes readiness; existing broker accounts are untouched. |
+| NT-COMP-014 | Partial node/client/strategy startup failure | All opened sessions and owned resources are cleaned up; state transition and evidence are durable; remote account lifecycle is unchanged. |
+| NT-COMP-015 | Execution algorithm creates child orders | Every child order is linked to parent intent and covered by the same or explicitly re-authorized aggregate Risk reservation. |
+| NT-COMP-016 | Strategy algorithm restart and subscription restoration | No duplicate subscriptions, duplicate dispatch, orphan child orders or authority bypass after restart. |
+| NT-COMP-017 | Readiness after mass-status timeout/error | Node may be operational for diagnosis but cannot receive exposure-increasing permission until Airbase reconciliation barrier passes. |
+
+All NT-COMP-011 through NT-COMP-017 are **proposed, not passed**. Existing NT-COMP-001 through NT-COMP-010 also remain proposed. No upstream or Airbase test execution is claimed.
+
+## 17. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.3.0-proposed | 2026-12-25 | Added exact pinned-source line references for TradingNode, Trader, execution algorithms, queue backpressure, exception handling and upstream test limits; corrected live enqueuer path to `enqueue.py`. |
