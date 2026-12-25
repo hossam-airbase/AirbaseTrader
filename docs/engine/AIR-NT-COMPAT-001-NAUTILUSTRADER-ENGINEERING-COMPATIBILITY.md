@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.9.0-proposed  
+**Version:** 0.10.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -206,11 +206,13 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-029 | Metrics exporter unavailable or runner metrics reset during active operation | Observability loss is surfaced; trading authorization follows explicit risk policy and cannot be inferred from metrics reset/success; critical audit evidence remains durable |
 | NT-COMP-030 | Clock object accessed from non-originating thread / wall-clock step | Thread-affinity violations are detected; wall-clock and monotonic time remain distinct; timers/replay do not create duplicate or reordered financial events |
 | NT-COMP-031 | Pending producer tasks during queue saturation, stop, kill and restart | Every producer task is drained/cancelled/durably handed off; task errors are observed; total queue plus pending work is bounded; no loss or duplicate effects |
+| NT-COMP-032 | Parent intent spawns multiple child orders under partial fill/cancel/deny/reject | Every child is bound to parent intent and a single aggregate risk budget; denied/rejected children release only their own unconsumed reservation; no temporary exposure overrun |
+| NT-COMP-033 | Child order spawn after policy/grant expiry or parent authorization revocation | Dispatch is denied unless a fresh Risk Authority decision and reservation cover the child; inherited metadata cannot bypass current authorization |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-031 are all proposed and none is marked passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-033 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.9.0-proposed | 2026-12-25 | Added pending producer-task shutdown conformance requirement; aligned with AIR-NT-RE-002 v0.10.0. |
+| 0.10.0-proposed | 2026-12-25 | Added parent/child execution-algorithm risk-budget and authorization-expiry conformance requirements; aligned with AIR-NT-RE-002 v0.11.0. |
