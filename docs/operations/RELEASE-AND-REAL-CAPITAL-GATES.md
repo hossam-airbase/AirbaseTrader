@@ -18,7 +18,9 @@ Each transition requires immutable evidence for exact artifact digest, source co
 - Rollback cannot destroy broker accounts, financial history or audit evidence.
 - Emergency suspension and broker-account lifecycle are separate control planes.
 
-## 3. Release evidence package\n\nThe OMS/EMS lifecycle evidence must reference [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md) and its mandatory transition/failure test IDs. Broker-specific state claims must carry official specification revision and controlled DEMO evidence.
+## 3. Release evidence package
+
+The OMS/EMS lifecycle evidence must reference [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md) and its mandatory transition/failure test IDs. Broker-specific state claims must carry official specification revision and controlled DEMO evidence.
 
 1. Source commit, signed artifact digest and reproducible build provenance.
 2. SBOM, dependency/license inventory, vulnerability disposition and secret-scan report.
