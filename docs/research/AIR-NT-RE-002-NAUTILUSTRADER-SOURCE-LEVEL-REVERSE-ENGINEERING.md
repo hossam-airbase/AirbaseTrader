@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.6.0-proposed  
+**Version:** 0.7.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -660,3 +660,48 @@ NT-COMP-024 and NT-COMP-025 are proposed, not passed. Source and test-source rev
 | Version | Date | Change |
 |---|---|---|
 | 0.6.0-proposed | 2026-12-25 | Added kernel state persistence/replay lifecycle, event-store writer/verifier/retention and lifecycle/corruption test-source analysis; added NT-COMP-024 and NT-COMP-025. |
+
+
+## 23. External streaming and Redis transport — backpressure and replay caveats
+
+**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source inspection only; no dedicated Redis message-bus test module was found in the pinned repository tree.
+
+| Source | Lines | Observed behavior | Airbase consequence |
+|---|---:|---|---|
+| `crates/infrastructure/src/redis/msgbus.rs` | 16–28 | Module documentation explicitly states outbound messages use an unbounded Tokio MPSC channel and background publisher | External egress backlog can grow without a channel-level upper bound. Airbase must bound queued bytes/messages and define overload behavior. |
+| Same | 257–305 | Publisher channel is created with `unbounded_channel`; optional inbound stream channel is bounded at 100,000 messages; background tasks are spawned for publish, stream and heartbeat | A bounded inbound channel does not bound outbound backlog or total transport memory. |
+| Same | 335–345 | Publish sends to the unbounded channel; send failure is logged | Logging send failure is not a durable delivery acknowledgement. |
+| Same | 417–525 | Publisher buffers messages and flushes to Redis; channel closure drains buffer before exit | Buffer flush is transport delivery behavior, not atomic coupling with the originating domain transaction. |
+| Same | 620–650 | Stream reader initializes its read IDs from current wall-clock milliseconds when it starts | Restart begins from current time, not a durable per-consumer cursor; earlier unconsumed stream entries are not automatically replayed by this path. |
+| Same | 660–681 | For each returned stream item, local last ID is updated before awaiting send into bounded channel | A process crash after local cursor advancement but before durable downstream handling can lose replay position; no durable consumer checkpoint is shown here. |
+| Same | 700–780 | Retryable Redis read errors reconnect with configured exponential delay and maximum delay | Reconnect is implemented, but reconnect alone does not provide durable exactly-once/at-least-once application delivery. |
+| `crates/common/src/msgbus/external/mod.rs` | 43–95 | External forwarding serializes allowed messages and publishes to backing; serialization failures are logged and dropped | External egress is an optional projection/transport, not a durable event ledger. Explicitly classify which message types may be dropped. |
+| Same | 98–110 | Inbound messages are decoded by payload type/encoding and republished under suppression guard to prevent echo loops | Ingress requires allowlisted type registration and schema compatibility; unsupported payloads are skipped. |
+
+### Evidence limitation
+
+The pinned tree contains Redis/cache integration tests, but no dedicated Redis MessageBus test file was found under `crates/infrastructure/tests/`. The Redis message bus implementation itself has no dedicated integration test module in the inspected tree. This is a test coverage gap, not proof that transport behavior is untested elsewhere in all CI environments.
+
+### Airbase implications
+
+1. Do not use an unbounded producer queue for a transport that can carry state-affecting events. Bound by both message count and bytes, and define event-class-specific overload policy.
+2. Persist producer/outbox sequence and consumer cursor independently of process memory; a Redis stream's existence does not establish a recoverable Airbase event contract.
+3. Choose and test delivery semantics explicitly: at-least-once with idempotent consumer, or another documented model. Exactly-once across broker, database and Redis is not assumed.
+4. Never use external message-bus delivery as the authoritative broker execution fact or financial posting. Preserve raw broker response and reconciliation evidence separately.
+5. On reconnect, replay from durable cursor and deduplicate by immutable event identity; do not initialize from current wall-clock for critical state-affecting streams.
+6. Serialization/unsupported-payload drops must be counted, alerted and auditable where the event class is material.
+
+### New differential tests
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-026 | External publisher backlog under Redis outage/slow consumer | Outbound transport backlog is bounded by count and bytes; overload is explicit; durable outbox retains required events. |
+| NT-COMP-027 | Redis stream reader restart/crash between cursor advancement and downstream commit | Consumer resumes from durable cursor with idempotent replay; no silent event loss or unbounded duplicate effects. |
+
+NT-COMP-026 and NT-COMP-027 are proposed, not passed. This source review materially clarifies the transport limitations but does not complete all streaming protocol, deployment security, telemetry or failure-mode verification.
+
+## 24. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.7.0-proposed | 2026-12-25 | Added pinned Redis external streaming/backpressure/reconnect analysis, noted dedicated test coverage gap and added NT-COMP-026/027. |
