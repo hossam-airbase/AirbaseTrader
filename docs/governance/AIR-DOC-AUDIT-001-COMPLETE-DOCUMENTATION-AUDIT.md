@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.36.0-proposed  
+**Version:** 0.37.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -842,3 +842,13 @@ This closes DOC-REG-059 for the thirteen scoped examples only. It does not estab
 DOC-REG-061 identifies that Notification Architecture listed AIR-EVT-POS-001 through AIR-EVT-POS-008 while canonical EVENT-CONTRACTS contains only AIR-EVT-POS-001 / `position.reconciled`. Seven source-event IDs/types are therefore not registered in the canonical contract. Notification Architecture v1.1.2-proposed now labels POS-002..008 as proposed notification mappings only; it does not assert they are approved producer contracts or emitted events.
 
 Closure requires Position and Event Platform owners to approve stable IDs, schemas, producers/consumers, versioning and compatibility policy, register them in EVENT-CONTRACTS, and validate consumers against the registry. The discrepancy register now contains 61 records: seven limited-scope resolved, one partially resolved and 53 open.
+
+
+## 49. Exact-commit upstream NautilusTrader CI verification
+
+The audit independently queried GitHub Actions for both pinned upstream commits and verified successful workflows at the exact SHAs:
+
+- **NautilusTrader v2.0.0rc11** commit `94490f6e9c61db83253c19a082f45c4ab1079772`: build run `49192654128` succeeded (38 jobs; Rust tests and Python 3.13/3.14/3.15 test jobs succeeded); Docker `49192653940` and docs `49192654058` succeeded.
+- **NautilusTrader v1.231.0** commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`: build run `30745762719` succeeded (31 jobs; Rust tests and build matrix succeeded); security audit `30745762716` succeeded (7 jobs, including OSV, pip-audit, cargo-audit, cargo-deny and cargo-vet); Docker `30745762756` and docs `30745762725` succeeded.
+
+These are upstream CI results, not tests run by Airbase. The earlier “not executed” statements in source-review sections refer to direct execution by this audit; Section 49 records the later verification of upstream CI. The job summaries do not identify the result of each individual inspected test name. No Airbase differential test, targeted queue-saturation stress test, broker DEMO test, benchmark or Airbase runtime was executed. Neither CI success nor source review establishes compatibility certification or dependency approval.
