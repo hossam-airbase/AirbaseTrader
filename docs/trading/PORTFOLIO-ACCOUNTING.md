@@ -1,6 +1,10 @@
 # Portfolio Accounting, Valuation and Reconciliation
 
-**Status:** Proposed financial-domain specification; broker field semantics and accounting policy require independent review.
+**Document ID:** AIRBASE-TRD-PORTFOLIO-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed accounting authority; Accounting/Risk/Data owner approval and golden fixture execution pending  
+**Owner:** Portfolio Accounting / Quantitative Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Authority
 
@@ -50,3 +54,21 @@ Never rewrite historical fill, fee, balance or position events. Append correctio
 ## 8. Golden fixtures
 
 Test long/short linear positions, partial/multiple fills, fees, financing, FX conversion, currency rounding, stale FX, broker adjustments, duplicate events, corrected fills, partial close, overnight holding, market gaps, incomplete history and reconciliation mismatch. Expected values require independent review and verified contract metadata.
+
+
+## Position lifecycle and ledger posting invariants
+
+Position aggregation and netting/hedging identity are defined by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). `position_projection` is a rebuildable projection; broker execution, financing and commission facts are immutable evidence. Synthetic reconciliation fills or inferred adjustments MUST NOT be represented as broker-confirmed execution facts. Corrections append linked compensating transactions and preserve original evidence.
+
+Posted financial transactions use `ledger_account`, `ledger_transaction` and `ledger_entry` from [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). For each posted transaction and currency, total debits MUST equal total credits; each entry has exactly one positive debit or credit side. Posted entries are immutable; corrections use compensating transactions. Broker-reported balances/margin remain external facts and are not overwritten by internal projections.
+
+## Unified database and engine compatibility
+
+This document owns ledger posting, valuation provenance and accounting invariants. The integrated entity model, immutable fact storage, transaction boundaries and recovery rules are defined in [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md); canonical field-level logical schema remains in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). NautilusTrader Portfolio is treated as a derived runtime projection, not Airbase's financial ledger authority; see [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Links position state authority and defines double-entry posting and non-authoritative synthetic reconciliation boundaries. |
