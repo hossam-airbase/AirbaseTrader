@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 47 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 48 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -644,3 +644,23 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 **DOC-REG-052 — Model lifecycle versus evaluation state mismatch (High):** Model Integration and Model Evaluation define different state sequences and ordering of approval/shadow/canary/active. Confirm separate registry lifecycle and promotion-evaluation state machines, or align them. Provide explicit transition guards, owner approvals and tests.
 
 **Deep-review status:** Ten AI documents received a deeper authority/contract review. No AI service, policy engine, inference provider, agent sandbox, memory store or audit pipeline was implemented or tested by this review.
+
+
+## 30. Deep-review pass 8 — backend services, persistence and streaming boundaries
+
+**Baseline source snapshot:** 842da3333ec5d3618e89fb57b01bc10d49f9fc. Four backend contracts were reviewed in depth.
+
+| File | Inspected extent | Positive consistency evidence | Remaining discrepancy / verification |
+|---|---|---|---|
+| docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md | 69 lines; decomposition policy, 24-service catalogue, module architecture, critical commands, health/lifecycle and failure taxonomy | Stable service IDs and ownership; modular-core-first; Risk Authority sole reservation/authorization; OMS/EMS separate; broker adapter private; process liveness explicitly distinct from trading permission; graceful shutdown cannot close broker positions. | Service registry parity and deployment topology not demonstrated; service IDs, contracts, SLOs and runbooks require machine-readable registry/owner evidence. |
+| docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md | 140 lines; store authority, global conventions, logical entities, illustrative DDL, transaction rules and migration ownership | Clearly derivative of SCHEMA-SPECIFICATION; broker is external financial authority; cache is not sole risk/order/fill/audit authority; immutable broker facts, outbox/inbox, risk reservation, OMS/EMS and ledger entities separated. | DDL explicitly incomplete/non-deployable; physical migration root absent; full FKs/RLS/indexes/ledger and restore/concurrency tests pending. |
+| docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md | 59 lines; private BrokerPort, auth envelope, outcome semantics, ambiguous submit, quotas, internal messages, capabilities and security | EMS-only broker mutation; read/discovery separated; no broker-account lifecycle methods; ACCEPTED is acknowledgement, UNKNOWN is ambiguous; no blind retry; events registered and command envelope separate. | Official Capital.com details remain unverified; complete BrokerPort operation schema and signed authorization contract tests absent. |
+| docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md | 54 lines; stream lifecycle, frame envelope, client messages, topics, replay/backpressure, security and acceptance | WebSocket is read/update only, not command authorization; durable REST/event sources remain authority; scope derived server-side; best-effort delivery requires snapshot+cursor replay; critical events cannot be silently dropped. | Example event payload uses OMS state EXECUTION_PENDING, which is absent from the canonical OMS state vocabulary (RISK_PENDING, SUBMISSION_PENDING, SUBMISSION_UNKNOWN, etc.). The example is therefore inconsistent with its own statement that frames carry canonical event/state values. **DOC-REG-053**. |
+
+### DOC-REG-053 — WebSocket example uses a non-canonical OMS state
+
+- **Sources:** WEBSOCKET-AND-STREAMING-SPECIFICATION.md lines 13–34; ORDER-LIFECYCLE-STATE-MACHINES.md lines 50–112; API-CONTRACTS.md lines 75–101.
+- **Observed:** WebSocket example uses from_state EXECUTION_PENDING and to_state WORKING, while the canonical OMS state machine and API vocabulary do not define EXECUTION_PENDING.
+- **Required correction:** Replace the example with an actual legal transition from the canonical OMS table, or explicitly label the field as a UI projection and use a separate presentation-state property. Add automated schema/example validation against canonical state enums.
+- **Status:** OPEN — HIGH event/state contract consistency.
+
