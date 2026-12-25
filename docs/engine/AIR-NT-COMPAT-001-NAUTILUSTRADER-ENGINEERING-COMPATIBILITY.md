@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.3.0-proposed  
+**Version:** 0.4.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -197,11 +197,12 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-020 | Event writer stall, disk-full and corruption | Durable high-watermark never advances on failed append; new exposure blocks on evidence-store failure; recovery is explicit |
 | NT-COMP-021 | Snapshot plus event-tail replay | Snapshot hash and anchor are validated; replay is idempotent, ordered, side-effect-free and does not invoke broker adapter |
 | NT-COMP-022 | Live restart after successful local replay | Broker accounts/orders/executions/positions/protection are independently reconciled before exposure permission; cache replay alone never grants readiness |
+| NT-COMP-023 | CFD price/quantity/money Decimal conversion at tick, step, half-even and range boundaries | Exact decimal ingress, explicit field-specific rounding, post-rounding broker min/max/step validation and broker raw-value provenance; no binary float changes financial intent |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-022 are all proposed and none is marked passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-023 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.3.0-proposed | 2026-12-25 | Reconciled version metadata and expanded proposed differential tests to cover queue backlog, node lifecycle, execution algorithms, Python callbacks and event-store replay. |
+| 0.4.0-proposed | 2026-12-25 | Added proposed CFD Decimal/precision conformance requirement and aligned test inventory with AIR-NT-RE-002 v0.5.0. |
