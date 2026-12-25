@@ -23,7 +23,7 @@ Evidence levels:
 - **S3 — docs corroboration:** official docs support the broad behavior; not a substitute for source evidence.
 - **OPEN:** further inspection required; do not claim verified implementation semantics.
 
-No NautilusTrader test, benchmark, build or runtime was executed in this audit. No third-party code was copied.
+No NautilusTrader test/build command was executed directly by this audit. Exact-commit upstream CI was later verified and is recorded in Section 20; no Airbase differential test or benchmark was executed. No third-party code was copied.
 
 ## 2. Release and licensing assessment
 
@@ -242,7 +242,7 @@ The following line ranges are from the pinned commit and are useful review ancho
 
 ## 9. Source-level test and benchmark inspection
 
-The following test files were fetched and test definitions inspected at the pinned commit. **They were not executed in this assignment.**
+The following test files were fetched and test definitions inspected at the pinned commit. **They were not executed directly in this assignment.** Exact-commit upstream CI test jobs are recorded in Section 20.
 
 | Source/test path | Concrete test evidence | What it demonstrates |
 |---|---|---|
@@ -380,7 +380,7 @@ Primary reference: `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab107977
 | `crates/event_store/tests/integration/replay.rs` | `forensics_replay_loads_entries_from_sealed_redb_run` and catalog replay cases | Sealed-run replay and durable sidecar |
 | `crates/backtest/tests/integration/backtest_engine.rs` | `test_startup_panic_discards_callbacks_until_reset`, `test_panic_discards_callbacks_during_replay_or_end`, buffered callback ordering/failure cases | Backtest callback failure isolation |
 
-**RC11 execution status:** source paths, blob SHAs, interfaces and test names were inspected. No NautilusTrader tests, builds, benchmarks or runtime scenarios were executed. RC11 remains a prerelease and its tag is unsigned. The next review gate is the final stable 2.0.x release and independent tag/provenance verification.
+**RC11 audit execution status:** source paths, blob SHAs, interfaces and test names were inspected; this audit did not directly run tests/builds/benchmarks/runtime scenarios. Upstream GitHub Actions at the exact RC11 commit subsequently reported successful Rust and Python test jobs (Section 20). No Airbase differential test was executed. RC11 remains a prerelease and its tag is unsigned; stable-release and independent tag/provenance verification remain open.
 
 
 ## 18. Independent pinned-source re-fetch — 2026-12-25
@@ -397,7 +397,7 @@ The following upstream files were independently re-fetched from the exact RC11 c
 
 The Git tag reference `v2.0.0rc11` resolves to annotated tag object `b08b0dfd2c65425fa321dbcc562b812864cddfcc`, whose target is the pinned commit above. GitHub reports the tag signature as unsigned/unverified. The commit pin is exact; tag authenticity is not cryptographically established.
 
-Selected test declarations were inspected, including `test_deferred_risk_command_is_checked_before_execution`, `test_deferred_risk_approval_preserves_command_order`, `test_simulate_position_partial_close` and `test_simulate_position_close_and_flip`. **No upstream tests, build, benchmark or Airbase differential tests were executed.** This re-fetch verifies source identity and test-source presence only; it is not runtime or compatibility evidence.
+Selected test declarations were inspected, including `test_deferred_risk_command_is_checked_before_execution`, `test_deferred_risk_approval_preserves_command_order`, `test_simulate_position_partial_close` and `test_simulate_position_close_and_flip`. No tests/build were executed directly by this audit; exact-commit upstream CI test jobs are summarized in Section 20. No benchmark or Airbase differential test was executed. This re-fetch verifies source identity and test-source presence only; it is not runtime or Airbase compatibility evidence.
 
 
 ## 19. Additional independent RC11 test-source re-fetch — 2026-12-25
@@ -423,6 +423,21 @@ These are source-level assertion inspections, not execution results. They do not
 
 - Source re-fetch verified exact Git blob identity for the ten paths above.
 - Test assertions were inspected for the behaviors summarized in the table.
-- No Cargo/Python build, upstream unit/property/integration test, benchmark, or Airbase differential test was executed.
+- No Cargo/Python build or test command was executed directly by this audit. Exact-commit upstream CI executed Rust/Python test jobs and reported success (Section 20); no benchmark or Airbase differential test was executed.
 - RC11 remains a prerelease with an unsigned/unverified annotated tag.
 - The previously listed 28-path comparison remains the recorded broader comparison; the additional re-fetch is a focused independent check, not a claim that every path/test in the upstream tree has now been re-audited.
+
+
+## 20. Exact-commit upstream CI evidence — 2026-12-25
+
+GitHub Actions history was independently queried for the exact RC11 commit `94490f6e9c61db83253c19a082f45c4ab1079772`.
+
+| Workflow | Run ID | Result | Exact-head evidence |
+|---|---:|---|---|
+| `build` | `49192654128` | SUCCESS; completed; attempt 2; 38 jobs | Every returned job reports the pinned RC11 head SHA. `rust tests (ubuntu-22.04)` succeeded; Python test jobs for 3.13, 3.14 and 3.15 on Ubuntu succeeded; cross-platform Python build/test jobs returned success; cargo-deny and supply-chain audit jobs succeeded. |
+| `docker` | `49192653940` | SUCCESS | Run is attached to the pinned RC11 commit. |
+| `build-docs` | `49192654058` | SUCCESS | Run is attached to the pinned RC11 commit. |
+
+The build workflow's 38 jobs include successful Rust test and Python test steps. Some optional publishing/nightly jobs were skipped as configured. This is upstream CI evidence for the upstream repository at this exact commit, not a test execution by Airbase and not a compatibility certification.
+
+**Limits:** GitHub job-level success does not identify the result of each individual test declaration inspected in Sections 17–19. No Airbase differential test, Airbase adapter test, Capital.com DEMO test, benchmark or production runtime was executed. The upstream tag remains unsigned/unverified and v2.0.0rc11 remains a prerelease.
