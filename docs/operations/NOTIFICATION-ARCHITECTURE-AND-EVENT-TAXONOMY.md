@@ -41,7 +41,9 @@ Normative terms MUST, MUST NOT and SHOULD are requirements.
 
 A modular monolith is acceptable initially if module boundaries and data ownership are enforced. Extract services only when measured throughput, isolation or operational requirements justify it. No microservice mandate is implied.
 
-## 3. Canonical event envelope\n\nThe source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
+## 3. Canonical event envelope
+
+The source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
