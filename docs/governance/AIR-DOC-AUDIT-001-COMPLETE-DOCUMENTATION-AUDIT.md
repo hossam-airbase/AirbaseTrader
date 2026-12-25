@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.30.0-proposed  
+**Version:** 0.31.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -787,3 +787,12 @@ DOC-REG-060 records that the Capital.com endpoint map, authentication/session st
 DOC-REG-059 was extended to correct the illustrative `schema_version` from `1.0` to `1.0.0` in both Capital Allocation and the Capital.com API Endpoint Map. Both examples were re-fetched after correction.
 
 The discrepancy register now contains 60 row-level records: seven limited-scope resolved, one partially resolved and 52 open. Broker capability verification, all 142-document substantive audit, exact-head CI and owner approvals remain incomplete.
+
+
+## 43. Additional pinned NautilusTrader source/test-source verification
+
+AIR-DOC-AUDIT-002 v0.4.3-proposed records independent re-fetch of ten additional NautilusTrader v2.0.0rc11 source/test files and three v1.231.0 queue/shutdown source/test files, with exact blob SHAs and selected assertion inspection. The v2 review inspected algorithm child-order routing through RiskEngine, TWAP size-grid/precision behavior, Python callback access guards, event-store writer acknowledgement/backpressure, integrity verification, replay, backtest panic isolation and live reconciliation test sources. The v1 review re-confirmed the pending producer put-task helper and the absence of its invocation in the inspected engine kill paths; selected shutdown tests do not assert pending producer-task cleanup.
+
+No NautilusTrader test, build, benchmark, runtime or Airbase differential test was executed. These are pinned source/test-source findings only. The v2 tag remains an unsigned/unverified prerelease; v1.231.0 remains a separate historical reference. License/provenance review, complete subsystem/test coverage, actual authorized test execution and Airbase conformance evidence remain open. This pass does not close any row-level discrepancy or authorize dependency adoption.
+
+The discrepancy register remains at 60 row-level records: seven limited-scope resolved, one partially resolved and 52 open. Full 142-document substantive audit, owner approvals, exact-head CI and final integration review remain pending.
