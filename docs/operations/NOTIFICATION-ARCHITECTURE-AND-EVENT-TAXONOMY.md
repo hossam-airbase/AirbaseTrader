@@ -1,7 +1,7 @@
 # Notification Architecture and Canonical Event Taxonomy
 
 **Document ID:** AIRBASE-OPS-NOTIFY-002  
-**Version:** 1.1.0-proposed  
+**Version:** 1.1.1-proposed  
 **Status:** Proposed notification architecture; payload schemas and delivery tests pending  
 **Owner:** Notifications / Event Platform  
 **Last reviewed:** 2026-12-24
@@ -45,7 +45,9 @@ Normative terms MUST, MUST NOT and SHOULD are requirements.
 
 A modular monolith is acceptable initially if module boundaries and data ownership are enforced. Extract services only when measured throughput, isolation or operational requirements justify it. No microservice mandate is implied.
 
-## 3. Canonical event envelope\n\nThe source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
+## 3. Canonical event envelope
+
+The source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -171,3 +173,11 @@ AI/strategy proposals and OMS/EMS acknowledgements are separate semantic sources
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Maps canonical AIR-EVT-POS-001..008 to notification semantics without duplicating domain event ownership. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Maps canonical position event family to notification semantics. |
+| 1.1.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in the canonical event envelope section; no event semantics changed. |
