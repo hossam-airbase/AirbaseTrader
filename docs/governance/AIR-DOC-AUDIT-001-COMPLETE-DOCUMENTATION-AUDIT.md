@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.27.0-proposed  
+**Version:** 0.28.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -642,12 +642,12 @@ The original 15 audit-level themes are mapped to the 54 row-level findings in AI
 | AUD-02 Technology decision state | DOC-REG-007, 010, 018 | OPEN | Approved ADR with alternatives, benchmark/license/security evidence; reconcile SAD, TECHNOLOGY, ENGINE-ARCHITECTURE and repository structure. |
 | AUD-03 Risk Authority versus Capital Allocation | DOC-REG-033, 041, 042, 046 | OPEN | Canonical aggregate/command ownership, atomic reservation/consumption contract, cross-strategy concurrency tests and domain-owner approval. |
 | AUD-04 Position Management versus ITME hierarchy | DOC-REG-034, 041, 047 | OPEN | Single owner for position projection, ITME proposal, Risk authorization, OMS/EMS dispatch and reconciliation; state-machine and permission tests. |
-| AUD-05 Logical schema versus physical database | DOC-REG-009, 012, 017, 042 | OPEN | Complete logical-to-physical entity/field/FK/index/RLS/migration crosswalk, accounting journal constraints and migration/rollback tests. |
+| AUD-05 Logical schema versus physical database | DOC-REG-009, 012, 017, 042, 057 | OPEN | Complete logical-to-physical entity/field/FK/index/RLS/migration crosswalk, accounting journal constraints and migration/rollback tests. |
 | AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
 | AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
 | AUD-08 Requirement atomization and traceability | DOC-REG-025, 036, 040, 048, 050 | OPEN | Every atomic requirement mapped to owner, contract/schema, test ID, exact run/artifact, metric/runbook and release gate; full reference validation. |
 | AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
-| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, state-machine and payload validation; exact-head CI evidence. |
+| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 058 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, escaped-newline/formatting, state-machine and payload validation; exact-head CI evidence. |
 | AUD-11 Rust/Python FFI and process isolation | DOC-REG-018, 037, 039 | OPEN | ABI/interpreter support matrix, GIL/callback ownership, panic/error/cancellation semantics, thread/process isolation, crash and memory-boundary tests. |
 | AUD-12 Status vocabulary and maturity | DOC-REG-002, 007, 024, 052 | PARTIAL | Audit snapshots and compatibility metadata corrected; normalize status definitions across all documents and ensure “approved”, “normative”, “baseline” and “implemented” are not conflated. |
 | AUD-13 Strategy SDK intent-only boundary | DOC-REG-018, 022, 033, 054 | PARTIAL | NautilusTrader direct order API mismatch documented and compatibility metadata corrected; Airbase worker isolation, intent gateway, Risk Authority and negative tests remain required. |
@@ -750,7 +750,7 @@ The static crosswalk found 237 unique requirement/NFR identifiers in the pinned 
 
 Static inventory checks in this pass found 19 public API routes with no duplicate method/path pairs and no missing corresponding interface-registry entries, 37 unique canonical event IDs and 19 unique logical schema entity names in the inspected tables. These are text-level checks, not execution of repository scripts or runtime contracts.
 
-The discrepancy register now contains 56 row-level records: five limited-scope resolved (including the DOC-REG-053 false-positive closure), one partially resolved and 50 open. First-pass inventory coverage remains 142/142; this is not exhaustive semantic review of all 142 baseline documents. The broader audit, source verification, automated exact-head validation and owner approvals remain incomplete.
+The discrepancy register now contains 58 row-level records: six limited-scope resolved (including the DOC-REG-053 false-positive closure and DOC-REG-058 formatting corrections), one partially resolved and 51 open. First-pass inventory coverage remains 142/142; this is not exhaustive semantic review of all 142 baseline documents. The broader audit, source verification, automated exact-head validation and owner approvals remain incomplete.
 
 
 ## 39. Re-review correction and discrepancy count
@@ -758,3 +758,16 @@ The discrepancy register now contains 56 row-level records: five limited-scope r
 The re-review of DOC-REG-053 corrected an earlier inaccurate assertion: `EXECUTION_PENDING` is a canonical OMS state and the example transition to `WORKING` is explicitly allowed. The finding is closed as a false positive, not as a result of a code/document change. AIR-DOC-AUDIT-002 is now v0.3.1-proposed.
 
 After adding DOC-REG-055 and DOC-REG-056 and closing DOC-REG-053 as a false positive, the discrepancy register contains 56 row-level records: five limited-scope resolved (including the false-positive closure), one partially resolved and 50 open. No audit-level theme is fully closed. The 142 baseline paths still have first-pass records, but exhaustive substantive review of all 142 documents, all discrepancy dispositions and independent owner approvals remain incomplete.
+
+
+## 40. Trading-contract and imported-document review pass 10
+
+AIR-DOC-AUDIT-002 v0.4.0-proposed and AIR-DOC-AUDIT-006 record substantive review of the OMS/EMS state machine, Position Management/ITME, Portfolio Accounting, Risk Engine, Capital Allocation, Broker Abstraction/Capital.com integration, broker execution/position synchronization and real-capital release gates.
+
+Two additional findings were recorded:
+- DOC-REG-057: Portfolio Accounting referenced `ledger_account`, `ledger_transaction` and `ledger_entry` as entities in SCHEMA-SPECIFICATION, but the complete canonical schema did not define them. Portfolio Accounting was corrected to state that these entities remain required but absent pending owner-approved schema design. The finding remains open.
+- DOC-REG-058: Four selected PR #20 document versions reintroduced literal escaped-newline formatting defects. All four were corrected, versioned and re-fetched; zero literal backslash-n sequences remain in those four files. The formatting finding is closed, but a repository-wide scan remains pending.
+
+DOC-REG-053 was independently re-reviewed and closed as a false positive because EXECUTION_PENDING is a canonical OMS state and EXECUTION_PENDING → WORKING is an allowed transition. The previous incorrect discrepancy statement was removed from the open audit crosswalk.
+
+The discrepancy register now contains 58 row-level records: six limited-scope resolved, one partially resolved and 51 open. The 142 baseline records remain first-pass inventory coverage, not exhaustive review of all baseline documents. Architecture reconciliation and PR merge remain blocked.
