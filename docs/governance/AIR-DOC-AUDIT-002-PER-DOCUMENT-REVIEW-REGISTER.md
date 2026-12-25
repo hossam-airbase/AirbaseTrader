@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.3.1-proposed  
+**Version:** 0.4.0-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -591,6 +591,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.2.0-proposed | 2026-12-25 | Clarified first-pass versus exhaustive review; added deep reviews for primary contracts, broker integration, security/operations and cross-domain state/authority discrepancies; recorded formatting fixes and evidence-based dispositions. |
 | 0.3.0-proposed | 2026-12-25 | Added substantive core requirements/contract review pass 9 and findings DOC-REG-055/056; recorded 99.16% grouped traceability coverage for the 237 unique SRS requirement/NFR identifiers. |
 | 0.3.1-proposed | 2026-12-25 | Re-reviewed DOC-REG-053 against exact OMS/API sources and closed it as a false positive; corrected the register's earlier incorrect assertion. |
+| 0.4.0-proposed | 2026-12-25 | Added trading-contract/schema review pass 10, DOC-REG-057 and DOC-REG-058, and exact re-fetch verification of four formatting corrections. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -712,3 +713,38 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 - No test, build, benchmark, broker DEMO run or repository validation script execution is claimed.
 
 **Deep-review status:** This pass is substantive content review for the scoped artifacts only. It does not complete the remaining baseline-document audit or close either finding.
+
+
+## 33. Deep-review pass 10 — trading contracts, accounting schema and imported-document quality
+
+This pass reviewed the canonical OMS/EMS state machine, Position Management/ITME, Portfolio Accounting, Risk Engine, Capital Allocation, Broker Abstraction/Capital.com integration, broker execution/position synchronization and real-capital release gates. Supporting schema, event, WebSocket and documentation artifacts were cross-checked. Detailed evidence and exact blob SHAs are in [AIR-DOC-AUDIT-006](AIR-DOC-AUDIT-006-CORE-REQUIREMENTS-AND-CONTRACT-REVIEW.md).
+
+### DOC-REG-057 — Portfolio Accounting references ledger entities absent from canonical schema
+
+- **Sources:** PORTFOLIO-ACCOUNTING.md line 63; SCHEMA-SPECIFICATION.md complete text; DATABASE-AND-DATA-MODEL-SPECIFICATION.md line 37.
+- **Observed:** Portfolio Accounting stated that `ledger_account`, `ledger_transaction` and `ledger_entry` are defined in SCHEMA-SPECIFICATION. The complete canonical schema document contains no such entities. The backend database guide has only a derivative illustrative row and cannot override the canonical schema.
+- **Correction applied:** Portfolio Accounting v1.1.3-proposed now states that these entities are required but absent from the canonical schema and require an owner-approved schema addition before implementation. No schema entities or migrations were fabricated.
+- **Required closure:** Data and Accounting owners approve entity definitions, keys, currency balancing constraints, immutability/correction semantics, ownership and migration mapping; update canonical schema and dependents; run accounting golden fixtures and migration validation when implemented.
+- **Status:** OPEN — HIGH financial data-model completeness.
+
+### DOC-REG-058 — Escaped-newline defects reintroduced by selected imports
+
+- **Sources:** Notification Architecture, Operations Runbooks, Release Gates and Portfolio Accounting on the canonical branch after PR #20 candidate import.
+- **Observed:** Each file contained one literal `\\n\\n` sequence joining a Markdown heading and body; these were not actual line breaks.
+- **Correction:** Replaced all four sequences with actual blank-line separation and updated document versions/change histories. Corrected versions: Notification Architecture 1.1.1-proposed; Operations Runbooks 1.0.1-proposed; Release Gates 1.0.1-proposed; Portfolio Accounting 1.1.3-proposed.
+- **Verification:** All four files were re-fetched from the canonical branch; each had zero literal backslash-n sequences.
+- **Status:** RESOLVED — formatting only. Repository-wide scan for any further occurrences remains pending.
+
+### DOC-REG-053 — Corrected false-positive disposition
+
+Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and `EXECUTION_PENDING → WORKING` is an allowed transition. The WebSocket example is valid for this state pair. DOC-REG-053 is closed as a false positive; no source change to the state pair was required. Full machine-readable WebSocket payload validation remains pending.
+
+**Deep-review status:** This pass records source-level document checks only. No broker DEMO, runtime, build, accounting golden fixture, migration or release gate was executed.
+
+| Register metric after pass 10 | Count |
+|---|---:|
+| Row-level discrepancy records | 58 |
+| Limited-scope resolved (includes false-positive closure and formatting corrections) | 6 |
+| Partially resolved | 1 |
+| Open | 51 |
+
