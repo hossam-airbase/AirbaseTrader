@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-004 — Eight-Document Branch Overlap Reconciliation
 
 **Document ID:** AIR-DOC-AUDIT-004  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Comparative review recorded; eight candidate versions integrated on the canonical branch; owner approval and cross-contract validation pending  
 **Owner:** Engineering Governance with Architecture, Engine, Operations and Accounting owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -181,3 +181,10 @@ At canonical branch commit `7b266c7e66699f26301fc33af3881d54c0672954`, the path-
 - Eight literal backslash-n sequences in the two audit records are intentional quoted examples describing the formatting defect; they are not malformed headings.
 
 This check resolves path existence only. It does not validate heading anchors, external URL reachability, rendered Markdown, reference correctness, or links in the rest of the repository.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-25 | Expanded scoped relative-link validation to 20 documents and 145 relative links; zero missing path targets. |
