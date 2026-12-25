@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-004 — Eight-Document Branch Overlap Reconciliation
 
 **Document ID:** AIR-DOC-AUDIT-004  
-**Version:** 1.1.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Comparative review recorded; eight candidate versions integrated on the canonical branch; owner approval and cross-contract validation pending  
 **Owner:** Engineering Governance with Architecture, Engine, Operations and Accounting owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -188,3 +188,17 @@ This check resolves path existence only. It does not validate heading anchors, e
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-25 | Expanded scoped relative-link validation to 20 documents and 145 relative links; zero missing path targets. |
+
+
+## 10. Latest relative-link check at canonical head 5021e0e
+
+At canonical integration branch head `5021e0edc6e5528e40d3710f1c8c17f55c4a7e9f`, a refreshed path-target check covered 20 documents and 142 relative Markdown links. Result: zero missing relative path targets. The set included the documentation index, six audit records, both NautilusTrader reports, Notification Architecture, UI state/Command Center, three Capital.com broker specs, Capital Allocation, Trade Intent, Strategy SDK, Notification API and Operations Runbooks.
+
+This is still a path-only check. It does not validate heading anchors, external URLs, rendered Markdown, link semantics or the remaining repository documents.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-25 | Refreshes the scoped relative-link check at canonical head 5021e0e: 20 documents, 142 links, zero missing path targets. |
