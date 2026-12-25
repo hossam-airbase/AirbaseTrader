@@ -112,7 +112,7 @@ The reviewed artifacts consistently state that:
 - NautilusTrader and other reference engines are research inputs, not implicit dependencies or certifications.
 - Performance figures are hypotheses and must not be represented as achieved SLOs.
 
-Additional known issues already tracked elsewhere remain open and are not duplicated as new findings here: notification API route classification (DOC-REG-050), UI command-to-OMS/EMS state projection (DOC-REG-020), AI audit event registry (DOC-REG-051), AI model lifecycle/evaluation mapping (DOC-REG-052), WebSocket example state vocabulary (DOC-REG-053), and AI role-to-permission mapping (DOC-REG-054).
+Additional issues tracked elsewhere include notification API route classification (DOC-REG-050), UI command-to-OMS/EMS state projection (DOC-REG-020), AI audit event registry (DOC-REG-051), AI model lifecycle/evaluation mapping (DOC-REG-052), and AI role-to-permission mapping (DOC-REG-054). DOC-REG-053 was re-reviewed and closed as a false positive: EXECUTION_PENDING is canonical and EXECUTION_PENDING → WORKING is an allowed OMS transition.
 
 ## 6. Required follow-up
 
@@ -132,3 +132,47 @@ This audit pass changes documentation only. It does not authorize implementation
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-25 | Recorded substantive review of core requirements, architecture, API, event, schema and governance artifacts; identified two cross-document findings. |
+
+
+## 9. Additional findings from trading-contract and imported-document review
+
+### DOC-REG-057 — Portfolio Accounting references ledger entities absent from canonical schema
+
+**Severity:** High — financial data-model completeness  
+**Status:** OPEN — Data and Accounting owner decision required
+
+**Evidence:**
+- `docs/trading/PORTFOLIO-ACCOUNTING.md` previously stated that posted financial transactions use `ledger_account`, `ledger_transaction` and `ledger_entry` “from SCHEMA-SPECIFICATION.md”.
+- The complete current `docs/data/SCHEMA-SPECIFICATION.md` contains no definitions or mentions of those three entities.
+- `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` contains a derivative illustrative row for ledger account/transaction/entry, but that document explicitly is not the canonical schema authority.
+
+**Correction applied:** Portfolio Accounting v1.1.3-proposed now accurately states that these logical entities are required but are not yet present in the canonical schema; field definitions, keys, constraints and ownership require an owner-approved addition before ledger implementation. No schema entity or physical migration was invented.
+
+**Required closure evidence:** Data and Accounting owners approve the logical journal model, including chart-of-accounts semantics, transaction/entry keys, currency balance constraints, immutable posting/correction behavior, ownership, indexes and migration mapping; update SCHEMA-SPECIFICATION and all dependent artifacts in one reviewed change set; validate golden fixtures and migration tests when implementation exists.
+
+### DOC-REG-058 — Escaped-newline formatting defects reintroduced by selected document imports
+
+**Severity:** Low — Markdown presentation integrity  
+**Status:** RESOLVED — formatting correction applied and re-fetched
+
+**Evidence:** The imported PR #20 versions of Notification Architecture, Operations Runbooks and Release Gates each contained one literal `\\n\\n` sequence joining a section heading to its body. Portfolio Accounting contained the same defect in its Financial Event Fields section. These were not actual Markdown line breaks.
+
+**Correction:** Replaced the four literal escaped-newline sequences with actual blank-line separation and updated document versions/change history:
+- Notification Architecture → `1.1.1-proposed`, blob `615a1fbcecd1693e9ac6257375c8b88394968df8`
+- Operations Runbooks → `1.0.1-proposed`, blob `e4aa2564a10e26751d574bf00d99a1f4ce4cc8ad`
+- Release Gates → `1.0.1-proposed`, blob `9a3283de4102058f66c8c53b64bbcfcdfca2e5eb`
+- Portfolio Accounting → `1.1.3-proposed`, blob `4424aceb5c427d319432723cba1f2ab6c9be851c`
+
+**Verification:** Each of the four files was re-fetched from the canonical branch and contained zero literal backslash-n sequences. This closes only the four observed formatting defects; a repository-wide scan remains required.
+
+## 10. Trading-contract review observations
+
+The scoped review reconfirmed:
+- OMS Order and EMS ExecutionAttempt are separate aggregates with separate states and ownership.
+- The canonical OMS table defines `EXECUTION_PENDING`, and explicitly permits `EXECUTION_PENDING → WORKING`; the WebSocket example is valid for that state pair (DOC-REG-053 false-positive closure).
+- Position-management and accounting projections remain distinct from broker-confirmed execution facts.
+- Risk Authority remains the sole exposure-increasing authorization and reservation authority; Capital Allocation is a separate budget hierarchy, with its cross-ledger lifecycle still unresolved under DOC-REG-046.
+- A close request is not flatness; unknown submit retains conservative reservation; broker-confirmed cancellation and reconciliation are required before release.
+- Real-capital gates require independent engineering, risk, security, operations and explicit operator authorization. No account lifecycle operation is permitted.
+
+This pass is source-document review only. No broker endpoint, Capital.com CFD behavior, test suite, build, performance target or release gate was executed or verified at runtime.
