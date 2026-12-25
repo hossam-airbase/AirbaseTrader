@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.3.0-proposed  
+**Version:** 0.3.1-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -590,6 +590,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.1.0-proposed | 2026-12-25 | Created 142 first-pass records for the pinned baseline inventory and recorded initial discrepancy findings. |
 | 0.2.0-proposed | 2026-12-25 | Clarified first-pass versus exhaustive review; added deep reviews for primary contracts, broker integration, security/operations and cross-domain state/authority discrepancies; recorded formatting fixes and evidence-based dispositions. |
 | 0.3.0-proposed | 2026-12-25 | Added substantive core requirements/contract review pass 9 and findings DOC-REG-055/056; recorded 99.16% grouped traceability coverage for the 237 unique SRS requirement/NFR identifiers. |
+| 0.3.1-proposed | 2026-12-25 | Re-reviewed DOC-REG-053 against exact OMS/API sources and closed it as a false positive; corrected the register's earlier incorrect assertion. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -659,14 +660,14 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 | docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md | 69 lines; decomposition policy, 24-service catalogue, module architecture, critical commands, health/lifecycle and failure taxonomy | Stable service IDs and ownership; modular-core-first; Risk Authority sole reservation/authorization; OMS/EMS separate; broker adapter private; process liveness explicitly distinct from trading permission; graceful shutdown cannot close broker positions. | Service registry parity and deployment topology not demonstrated; service IDs, contracts, SLOs and runbooks require machine-readable registry/owner evidence. |
 | docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md | 140 lines; store authority, global conventions, logical entities, illustrative DDL, transaction rules and migration ownership | Clearly derivative of SCHEMA-SPECIFICATION; broker is external financial authority; cache is not sole risk/order/fill/audit authority; immutable broker facts, outbox/inbox, risk reservation, OMS/EMS and ledger entities separated. | DDL explicitly incomplete/non-deployable; physical migration root absent; full FKs/RLS/indexes/ledger and restore/concurrency tests pending. |
 | docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md | 59 lines; private BrokerPort, auth envelope, outcome semantics, ambiguous submit, quotas, internal messages, capabilities and security | EMS-only broker mutation; read/discovery separated; no broker-account lifecycle methods; ACCEPTED is acknowledgement, UNKNOWN is ambiguous; no blind retry; events registered and command envelope separate. | Official Capital.com details remain unverified; complete BrokerPort operation schema and signed authorization contract tests absent. |
-| docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md | 54 lines; stream lifecycle, frame envelope, client messages, topics, replay/backpressure, security and acceptance | WebSocket is read/update only, not command authorization; durable REST/event sources remain authority; scope derived server-side; best-effort delivery requires snapshot+cursor replay; critical events cannot be silently dropped. | Example event payload uses OMS state EXECUTION_PENDING, which is absent from the canonical OMS state vocabulary (RISK_PENDING, SUBMISSION_PENDING, SUBMISSION_UNKNOWN, etc.). The example is therefore inconsistent with its own statement that frames carry canonical event/state values. **DOC-REG-053**. |
+| docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md | 54 lines; stream lifecycle, frame envelope, client messages, topics, replay/backpressure, security and acceptance | WebSocket is read/update only, not command authorization; durable REST/event sources remain authority; scope derived server-side; best-effort delivery requires snapshot+cursor replay; critical events cannot be silently dropped. | Initial DOC-REG-053 concern rechecked against the exact pinned OMS state table and API vocabulary; EXECUTION_PENDING is canonical and the example transition is allowed. Closed as a false positive; full WebSocket schema/contract validation remains pending. |
 
-### DOC-REG-053 — WebSocket example uses a non-canonical OMS state
+### DOC-REG-053 — WebSocket example OMS state (re-review disposition)
 
 - **Sources:** WEBSOCKET-AND-STREAMING-SPECIFICATION.md lines 13–34; ORDER-LIFECYCLE-STATE-MACHINES.md lines 50–112; API-CONTRACTS.md lines 75–101.
-- **Observed:** WebSocket example uses from_state EXECUTION_PENDING and to_state WORKING, while the canonical OMS state machine and API vocabulary do not define EXECUTION_PENDING.
-- **Required correction:** Replace the example with an actual legal transition from the canonical OMS table, or explicitly label the field as a UI projection and use a separate presentation-state property. Add automated schema/example validation against canonical state enums.
-- **Status:** OPEN — HIGH event/state contract consistency.
+- **Original assertion:** The example's `EXECUTION_PENDING` state was reported as absent from the canonical OMS vocabulary.
+- **Re-verification:** The exact pinned OMS state table explicitly defines `EXECUTION_PENDING` (state-machine line 61), and its allowed-transition table explicitly permits `EXECUTION_PENDING → WORKING` (line 91). API-CONTRACTS also lists `EXECUTION_PENDING` as an OMS Order state. The WebSocket example therefore uses a canonical state and legal transition.
+- **Disposition:** RESOLVED — false positive; no source correction is required for this state pair. This does not validate the complete WebSocket payload against a machine-readable schema; that broader contract check remains pending.
 
 
 
