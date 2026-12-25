@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.3.0-proposed  
+**Version:** 0.4.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -518,3 +518,62 @@ All NT-COMP-011 through NT-COMP-017 are **proposed, not passed**. Existing NT-CO
 | Version | Date | Change |
 |---|---|---|
 | 0.3.0-proposed | 2026-12-25 | Added exact pinned-source line references for TradingNode, Trader, execution algorithms, queue backpressure, exception handling and upstream test limits; corrected live enqueuer path to `enqueue.py`. |
+
+
+## 18. Deep verification addendum — message bus, Python callbacks and event-store replay
+
+**Pinned source:** `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Line numbers refer to this exact revision. Tests were inspected as source; no test suite was executed.
+
+### 18.1 MessageBus routing contract and silent mismatch risk
+
+| Source | Lines | Observed behavior | Airbase impact |
+|---|---:|---|---|
+| `crates/common/src/msgbus/core.rs` | 65–85 | Source explicitly documents separate typed routing (`publish_quote`/typed routers) and Any-based routing (`publish_any`/topic map); mismatched publisher/subscriber APIs cause silent message loss | A typed contract registry and runtime registration validation are required; topic names alone do not prove subscriber compatibility. |
+| `crates/common/src/msgbus/typed_router.rs` | 171–305 | Typed router supports subscriptions, unsubscribe, priority-ordered publish and matching handler routing | Airbase should specify delivery order and duplicate registration semantics at the domain event boundary. |
+| `crates/common/src/msgbus/core.rs` | 472–486, 630–708 | Streaming payload types, endpoint/topic inspection and close/dispose APIs are explicit | External streaming eligibility and internal event routing must be separate allowlisted contracts. |
+
+### 18.2 Python callback boundary
+
+- `crates/common/src/python/msgbus.rs` lines 230–275: Python callback wrapper derives handler identity from `repr(callable)`; it attaches to Python runtime when invoking callback; callback exceptions are logged.
+- Same, lines 310–370: Python MessageBus construction registers a Rust thread-local MessageBus and stores optional serializer/backing/config state.
+- `python/tests/unit/test_msgbus.py` lines 33–380: Python tests cover endpoint registration/deregistration, topic subscriptions, wildcard matching, duplicate subscriptions, priority, request/response correlation, streaming type registration and disposal.
+
+**Airbase implication:** Python callback invocation, exception handling, object identity and thread-local bus registration are runtime-boundary concerns. Verify GIL/interpreter behavior, callback reentrancy, thread affinity, Python object lifetime and cancellation on shutdown before using Python callbacks in a safety-critical path. Logging a callback exception is not a durable failure/retry protocol.
+
+### 18.3 Event-store writer durability and replay boundary
+
+| Source | Lines | Observed behavior | Airbase interpretation |
+|---|---:|---|---|
+| `crates/event_store/src/writer/mod.rs` | 20–25 | Writer thread batches append operations; high-watermark advances only on durable acknowledgement; backend disk/corruption failures invoke a halt callback | Useful durability/backpressure pattern, but this event store is not automatically Airbase's financial ledger or transactional domain database. |
+| Same | 51–76, 244–305 | Default writer configuration uses bounded batch entries/latency; submit and high-watermark APIs are explicit | Airbase needs explicit durability latency, channel capacity, halt and backpressure contracts for each event class. |
+| `crates/event_store/src/backend/redb.rs` | 802–845 | Sequence-key consistency is checked; backend uses immediate transaction durability in the shown write helper | Review storage backend failure and corruption semantics before any adoption; durable event append is not atomic with external broker mutation. |
+| `crates/event_store/src/replay.rs` | 619–670 | Cache snapshot restore hook runs before tail replay; replay mutates cache directly and does not publish to live message bus | Cache restoration is a local projection recovery path, not live broker reconciliation. |
+| Same | 802–860 | Sealed event-store replay source open/validation functions are explicit | Replay source lifecycle and sealed-run requirements must be kept distinct from active live runtime startup. |
+
+### 18.4 Upstream tests inspected
+
+| Test source | Lines | Coverage inspected | Evidence limitation |
+|---|---:|---|---|
+| `crates/common/src/msgbus/typed_router.rs` | 398–750 | Typed routing, ordering, wildcard matching, unsubscribe, duplicate subscriptions, match-cache invalidation | Source tests inspected, not executed; not Airbase event-schema or service-auth tests. |
+| `crates/common/src/msgbus/core.rs` | 863–1176 and 1257–1383 | Core MessageBus lifecycle, streaming type registration, response handlers and Any-route ordering | Does not prove typed/Any producer-consumer registry enforcement at Airbase runtime. |
+| `python/tests/unit/test_msgbus.py` | 33–380 | Python bus endpoint, topic, wildcard, priority, request-response and disposal behavior | Does not establish GIL/interpreter safety or production callback latency/failure policy. |
+| `crates/event_store/src/writer/mod.rs` | 1026–1175 | Submit/close durability, snapshot anchor flush, batch size threshold and stalled-writer halt behavior | Does not prove database/ledger/broker cross-system atomicity or Airbase recovery. |
+| `crates/event_store/src/replay.rs` | 2832–2910, 3972–4136 | Snapshot-before-tail, anchor watermark, no bus publication, sealed-run restore and snapshot hash mismatch tests | Does not prove live account/order/position reconciliation or Airbase financial posting recovery. |
+
+### 18.5 Additional Airbase differential tests
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-018 | Typed publisher with Any subscriber and inverse mismatch | Contract registration fails at startup or publish is explicitly rejected/telemetrized; no silent event loss. |
+| NT-COMP-019 | Python callback exception/reentrancy and shutdown | Callback failure cannot corrupt risk/OMS state; callback lifecycle and error evidence are deterministic. |
+| NT-COMP-020 | Event writer stall, disk-full and corruption | Durable high-watermark never advances on failed append; new exposure blocks on evidence-store failure; recovery is explicit. |
+| NT-COMP-021 | Snapshot + event-tail replay | Snapshot hash and anchor are validated; replay is idempotent, ordered, side-effect-free and does not invoke broker adapter. |
+| NT-COMP-022 | Live restart after successful local replay | Broker accounts/orders/executions/positions/protection are independently reconciled before exposure permission; cache replay alone never grants readiness. |
+
+NT-COMP-018 through NT-COMP-022 are proposed, not passed. The upstream source and test evidence expands the reverse-engineering baseline but does not complete Rust/Python FFI, persistence, transport, runtime monitoring or Airbase conformance.
+
+## 19. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.4.0-proposed | 2026-12-25 | Added pinned MessageBus routing, Python callback boundary, event-store durability/replay source and test-source analysis; added NT-COMP-018 through NT-COMP-022. |
