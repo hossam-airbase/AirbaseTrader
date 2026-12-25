@@ -17,7 +17,9 @@ The broker is authoritative for broker-side cash, equity, margin, orders, execut
 
 Do not collapse these into one mutable balance field.
 
-## 3. Financial event fields\n\nPersist broker-confirmed executions using the canonical `broker_execution_fact` entity in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). This accounting specification owns ledger semantics and posting rules, not a competing execution-fact schema.
+## 3. Financial event fields
+
+Persist broker-confirmed executions using the canonical `broker_execution_fact` entity in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). This accounting specification owns ledger semantics and posting rules, not a competing execution-fact schema.
 
 Each event includes internal ID, broker/account/environment reference, instrument, event type, signed amount/currency, quantity/price units, broker event or execution ID, broker event time, receive/effective time, source payload reference, adapter version, correction reference and correlation ID.
 
