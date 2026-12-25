@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-NT-RE-003  
 **Version:** 0.11.0-proposed  
-**Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
+**Status:** Historical pinned v1.231.0 source review; selected upstream test sources inspected but not executed; retained for release-scoped comparison  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
 **Release tag:** `v1.231.0`  
