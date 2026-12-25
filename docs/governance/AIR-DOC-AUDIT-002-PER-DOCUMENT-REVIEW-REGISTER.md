@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 1 resolved (limited scope), 1 partially resolved, 40 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 1 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -480,3 +480,20 @@ The next audit pass must deepen each record using complete file content and reco
 - No broker capability is verified by these documents alone. Official source and controlled DEMO fixture evidence are mandatory.
 
 **Deep-review status:** Seven broker documents reviewed in depth at the specification level. All broker capability and wire claims remain unverified; no broker tests were run and no account or adapter was modified.
+
+
+## 21. Deep-review evidence pass 3 — OMS/EMS state-machine table-to-diagram consistency
+
+**Source:** `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md` at baseline snapshot `842da3333ec5d3618e89fb57b01bc10d49d0d744`.
+
+A direct comparison of the canonical OMS transition table and Mermaid diagram found one explicit transition present in the diagram but absent from the allowed-transition table:
+
+| Aggregate | Source range | Table / diagram comparison | Disposition |
+|---|---|---|---|
+| OMS Order | Allowed transitions table, lines 77–112; OMS Mermaid diagram, lines 147–192 | Diagram contains `REQUIRES_REAUTHORIZATION --> RISK_PENDING`; no corresponding table row exists. The state is classified non-terminal in the state definitions, but the allowed transition table does not define its exit. | **OPEN — DOC-REG-043** |
+| EMS ExecutionAttempt | Allowed-next-state table, lines 118–134; EMS Mermaid diagram, lines 194–227 | The inspected diagram edges are represented by the table's allowed-next-state lists, including `WORKING/PARTIALLY_FILLED/CANCEL_PENDING --> RECONCILING`. | No mismatch found in this comparison. |
+
+**DOC-REG-043 — High severity:** The OMS transition table and Mermaid diagram are not fully equivalent. The intended reauthorization path must be confirmed by the OMS and Risk Authority owners. If valid, add the guarded transition (fresh intent digest, current risk decision and new reservation); if invalid, remove the diagram edge. Do not silently choose one representation. The transition validator should compare table and diagram edge sets automatically.
+
+This is a real cross-document consistency defect discovered during deeper review. It remains open and blocks state-machine sign-off until canonical source and generated diagram are reconciled.
+
