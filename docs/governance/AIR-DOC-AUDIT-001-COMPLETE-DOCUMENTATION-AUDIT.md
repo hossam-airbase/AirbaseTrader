@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.32.0-proposed  
+**Version:** 0.33.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -803,3 +803,17 @@ The discrepancy register remains at 60 row-level records: seven limited-scope re
 AIR-DOC-AUDIT-004 section 9 records a 20-document relative-link path check at canonical branch commit `7b266c7e66699f26301fc33af3881d54c0672954`. It inspected 145 Markdown relative links and found zero missing relative path targets. The scope includes the eight selected documents, six audit records, two pinned NautilusTrader research records, the canonical OMS state machine, Capital Allocation and three Capital.com broker specifications.
 
 This is not repository-wide link closure: heading-anchor validity, external URL reachability, rendered Markdown and the remaining repository links are still unverified. The audit register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. No merge gate is satisfied by this scoped check alone.
+
+
+## 45. AI governance, security and supply-chain review
+
+AIR-DOC-AUDIT-002 v0.4.4-proposed records substantive review pass 12 across ten AI/security artifacts: agent specifications, tool-permission matrix, AI decision audit, AI governance, AI safety controls, AI system architecture, model integration, model evaluation, threat model and supply-chain release.
+
+The review reconfirmed the intended security boundary: AI outputs are untrusted proposals; deterministic services retain trading authority; the Tool Gateway is the sole authorization path; agent workers have no broker credentials, broker network route or trading-aggregate write access; and model/prompt/tool/data changes require evaluation. No implementation or security-test result is inferred from these specifications.
+
+Existing open findings were refined, not closed:
+- DOC-REG-051: 20 named AI audit event types still require canonical event ID/schema mapping or a separately registered internal audit-event family.
+- DOC-REG-052: model lifecycle and evaluation-stage vocabularies still require a state-machine crosswalk.
+- DOC-REG-054: four agent roles lack explicit permission profiles; Market Intelligence/Market analyst and Operations Assistant/Ops assistant also require stable role IDs or explicit aliases.
+
+No prompt-injection, penetration, tool-gateway, provider, SBOM, signature, or runtime test was executed. The discrepancy register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. Full 142-document substantive review and all approval/CI gates remain pending.
