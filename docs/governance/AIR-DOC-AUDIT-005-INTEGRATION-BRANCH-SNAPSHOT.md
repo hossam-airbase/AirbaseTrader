@@ -1,13 +1,13 @@
 # AIR-DOC-AUDIT-005 — Canonical Integration Branch Inventory Snapshot
 
 **Document ID:** AIR-DOC-AUDIT-005  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Inventory refreshed at pinned snapshot; expanded semantic audit, discrepancy closure, owner approval and exact-head CI evidence pending  
 **Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/airbase-canonical-integration-2026-12-25`  
-**Snapshot commit:** `4ae064289303f8bf74ddd45d16ca34b0a4fd0ada`  
-**Tree SHA:** `52fadf75ce88a8ebf0e42d185c1c96bdf9bc4fa4`  
+**Latest inventory snapshot commit:** `e314b27039b71dfbc717023ef515d0fd2ceff9ad`  
+**Latest tree SHA:** `ecb32efa97520b306a5d6e56510487fd5aafe284`  
 **Inventory method:** Git recursive tree API; response complete and not truncated  
 **Scope:** Tracked Markdown and YAML blobs
 
@@ -105,3 +105,10 @@ The new AIR-DOC-AUDIT-006 records substantive review of ten core documents and s
 At pinned commit `7b266c7e66699f26301fc33af3881d54c0672954`, a 20-document scoped relative-link pass inspected 145 Markdown links and found zero missing relative path targets. The four imported operational-document escaped-newline defects were corrected and re-fetched; no such defect remained in those four files. Audit records intentionally quote the literal escape sequence as evidence.
 
 This remains a scoped check. Heading-anchor validation, external URL reachability and repository-wide link validation remain pending. The pinned inventory counts remain unchanged: 179 tree entries, 152 blobs, 145 Markdown files, 3 YAML files and 148 Markdown/YAML candidates.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-25 | Refreshed snapshot identity to the current complete tree and recorded expanded 20-document link validation. |
