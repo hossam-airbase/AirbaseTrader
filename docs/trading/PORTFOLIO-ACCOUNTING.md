@@ -1,7 +1,7 @@
 # Portfolio Accounting, Valuation and Reconciliation
 
 **Document ID:** AIRBASE-TRD-PORTFOLIO-001  
-**Version:** 1.1.1-proposed  
+**Version:** 1.1.2-proposed  
 **Status:** Proposed accounting authority; Accounting/Risk/Data owner approval and golden fixture execution pending  
 **Owner:** Portfolio Accounting / Quantitative Engineering  
 **Last reviewed:** 2026-12-24
@@ -64,7 +64,7 @@ Posted financial transactions use `ledger_account`, `ledger_transaction` and `le
 
 ## Unified database and engine compatibility
 
-This document owns ledger posting, valuation provenance and accounting invariants. The integrated entity model, immutable fact storage, transaction boundaries and recovery rules are defined in [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md); canonical field-level logical schema remains in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). NautilusTrader Portfolio is treated as a derived runtime projection, not Airbase's financial ledger authority; see [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
+This document owns ledger posting, valuation provenance and accounting invariants. The integrated entity model, immutable fact storage, transaction boundaries and recovery rules are defined by the canonical [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). NautilusTrader Portfolio is treated as a derived runtime projection, not Airbase's financial ledger authority; see [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).
 
 
 ## Change history
@@ -73,3 +73,4 @@ This document owns ledger posting, valuation provenance and accounting invariant
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Links position state authority and defines double-entry posting and non-authoritative synthetic reconciliation boundaries. |
 | 1.1.1-proposed | 2026-12-25 | Removes references to unintegrated AIR-TRD-POSITION-STATE-001 and AIR-DB-001 paths; links to the existing position-management, OMS/EMS and canonical schema authorities without claiming absent artifacts. |
+| 1.1.2-proposed | 2026-12-25 | Removes the remaining stale AIR-DB-001 reference and makes SCHEMA-SPECIFICATION the sole linked logical schema authority. |
