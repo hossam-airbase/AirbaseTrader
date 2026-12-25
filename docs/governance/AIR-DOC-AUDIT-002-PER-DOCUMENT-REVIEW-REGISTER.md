@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 80 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 90 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -66,7 +66,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 6 | 51–60 | 10 | Inspected |
 | 7 | 61–70 | 10 | Inspected |
 | 8 | 71–80 | 10 | Inspected |
-| Remaining | 81–142 | 62 | Pending |
+| 9 | 81–90 | 10 | Inspected |
+| Remaining | 91–142 | 52 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -227,4 +228,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-024 | High | 74, 77 | Maintain audit version and inventory snapshots accurately; historical reviews must not be represented as current. |
 | DOC-REG-025 | Critical | 76, 79, 80 | Contract, interface and requirement traceability registries must become machine-readable/validated before claiming repository-wide governance. |
 | DOC-REG-026 | High | 75, 78 | Public claims and domain terminology require provenance and canonical vocabulary enforcement. |
+
+
+
+## 9. Individual review records — batch 9 (candidates 81–90)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 81 | `docs/governance/TRACEABILITY.md` | Document ID/version/status/owner missing | Compact requirements traceability matrix; derivative cross-domain map. | SRS, seven-domain traceability, API/event/schema, UI, verification strategy. | Add metadata and define whether this matrix is a concise view of SEVEN-DOMAIN-TRACEABILITY or a distinct mapping. Populate exact test/evidence IDs only when executed; currently SYS-FAIL tests explicitly not implemented/not verified. | Content inspected; traceability completeness not verified. **PARTIAL** |
+| 82 | `docs/interfaces/API-CONTRACTS.md` | ID AIR-API-001; version 1.2.0-proposed; status proposed, transport mapping/OpenAPI generation pending; owner API Platform; last reviewed 2026-12-24 | Canonical public/client API contract. | Interface-boundary registry, IAM, event contracts, domain specs, generated OpenAPI and compatibility checker. | Strong prohibited route boundary. Need complete operation-level request/response schemas, auth scopes, error/idempotency semantics and OpenAPI artifact; verify no broker lifecycle or LIVE activation route. | Contract source inspected; OpenAPI generation and route-level tests absent. **PARTIAL / API BLOCKER** |
+| 83 | `docs/interfaces/EVENT-CONTRACTS.md` | ID AIR-IF-EVENT-001; version 2.0.0-proposed; status proposed canonical taxonomy, payload schemas/compatibility automation pending; owner Event Platform/Domain Architecture; authority explicit; last reviewed 2026-12-24 | Canonical internal domain-event names, envelope, producers/consumers and version policy. | AI messaging/audit, broker adapter, Black Box, notifications, outbox/inbox, schema registry. | Event catalogue currently exceeds validator's shallow checks; define field-level JSON Schema/Protobuf, required/optional semantics, producer/consumer, ordering, idempotency, retention and state transition mapping. Raw broker events remain adapter-private. | Taxonomy inspected; payload schemas and runtime publication tests absent. **PARTIAL / EVENT BLOCKER** |
+| 84 | `docs/markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md` | ID AIRBASE-MKT-CHART-001; version 1.0.0-proposed; status proposed engineering baseline; owner missing | Charting and analytics workstation specification; views are not financial truth. | Market data, instrument model, portfolio accounting, execution/position events, replay, UI workspace. | Add owner and screen/feature requirement mapping; all displayed trade/position/P&L must carry source and freshness; prevent analytics projections being mistaken for broker/ledger authority. | REQ-CHT-001–012 referenced; no visual/performance/data lineage tests. **PARTIAL** |
+| 85 | `docs/markets/DATA-CATALOG.md` | ID AIR-MKT-CATALOG-001; version 1.1.0-detailed-design; status proposed data contract; owner missing | Dataset catalog and ingestion provenance manifest. | Broker market data, instrument mapping, schema, replay, simulation, backtest, license/retention. | Require dataset digest, schema, unit/timezone/calendar, correction/gap report and provider license evidence; define canonical catalog schema and data quality state. | Acceptance cases listed; no dataset artifact/reload evidence. **PARTIAL** |
+| 86 | `docs/markets/INSTRUMENT-MODEL.md` | ID AIR-MKT-INSTRUMENT-001; version 1.1.0-detailed-design; status extensible model, production scope broker-verified CFD instruments; owner missing | Canonical instrument identity, economic contract and capability model. | Capital.com instrument mapping, market data, financial precision, risk, order factory and schema. | Add metadata and formal field schema; effective-dated mapping, quantity units, multiplier, precision, tick/step and account eligibility must be verified per broker instrument. Unknown economics remain unsupported. | Test vectors listed; no broker instrument fixture evidence. **PARTIAL / FINANCIAL PRECISION** |
+| 87 | `docs/operations/AUDIO-ALERT-CATALOG-AND-SOUND-MAPPING.md` | ID AIRBASE-OPS-NOTIFY-004; version 1.0.0-proposed; status/owner missing | Semantic sound ID catalog and accessibility mapping. | Notification architecture, event taxonomy, priority/delivery policy, asset licensing and accessibility. | Add owner/status; ensure audio never implies execution/protection/profitability beyond source facts. Validate sound asset license, hash, duration, loudness and accessible text. | Asset validation rules listed; catalog/asset tests absent. **PARTIAL** |
+| 88 | `docs/operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md` | ID AIRBASE-OPS-NOTIFY-001; version 1.1.0-proposed; status proposed engineering baseline; owner missing | Notification/audio behavior overview and component reference. | Canonical notification event taxonomy, priority/delivery, API/preferences, audio catalog, reference component review. | Avoid duplicate taxonomy/priority definitions with NOTIFY-002/003/005; keep notifications advisory and non-blocking to risk/execution/accounting. Reference research has no executed upstream tests/SBOM/vulnerability scan. | Content inspected; implementation and operational delivery evidence absent. **PARTIAL** |
+| 89 | `docs/operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md` | ID AIRBASE-OPS-NOTIFY-006; version 1.0.0-proposed; status/owner missing | Notification HTTP/event/preferences contract. | API/EVENT contracts, IAM, notification architecture, inbox and channel delivery. | Generate OpenAPI and event schemas from canonical registry; reconcile route prefixes, decimal serialization, timestamp/ID formats and version rules with API/EVENT contracts. | Contract requirements present; no generated schema or compatibility tests. **PARTIAL / CONTRACT OVERLAP** |
+| 90 | `docs/operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md` | ID AIRBASE-OPS-NOTIFY-002; version 1.0.0-proposed; status/owner missing | Notification event ingestion, classification, durable inbox and channel fanout. | EVENT-CONTRACTS, IAM, outbox/inbox, notification APIs, delivery/escalation, audio. | Clarify canonical event taxonomy ownership versus EVENT-CONTRACTS; define transaction/idempotency and delivery states; notifications must not become synchronous dependency of Risk/OMS/EMS/accounting. | REQ-NOT-001–026 referenced; no durable inbox or delivery test evidence. **PARTIAL** |
+
+### Batch 9 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-027 | Critical | 82, 83, 89, 90 | Canonical API/event contracts need field-level schemas and generated validation; notification-specific routes/events must be subordinate and traceable. |
+| DOC-REG-028 | High | 84–86 | Instrument, dataset and analytics provenance must share stable schema/time/precision and source-authority semantics. |
+| DOC-REG-029 | Medium | 87–90 | Consolidate notification taxonomy, priority, preferences and channel delivery ownership; keep all notification effects advisory. |
 
