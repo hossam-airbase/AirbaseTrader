@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.4.0-proposed  
+**Version:** 0.5.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -577,3 +577,29 @@ NT-COMP-018 through NT-COMP-022 are proposed, not passed. The upstream source an
 | Version | Date | Change |
 |---|---|---|
 | 0.4.0-proposed | 2026-12-25 | Added pinned MessageBus routing, Python callback boundary, event-store durability/replay source and test-source analysis; added NT-COMP-018 through NT-COMP-022. |
+
+
+## 20. Financial value types and CFD instrument validation
+
+**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source/test inspection only.
+
+| Source | Lines | Observed behavior | Airbase decision constraint |
+|---|---:|---|---|
+| `crates/model/src/types/price.rs` | 191–221, 440–512 | Price has float constructors with explicit precision checks and Decimal constructors `from_decimal_dp`/`from_decimal`; Decimal conversion uses integer mantissa/exponent scaling and banker's rounding | Do not ingress broker prices through binary float. Define explicit broker tick rounding policy; banker's rounding is not automatically suitable for conservative order pricing. |
+| Same | 1142–1187 | Tests cover exact Decimal preservation, half-even rounding (1.005→1.00; 1.015→1.02) and inferred precision | Upstream test source demonstrates rounding semantics; Airbase must independently test its chosen rounding per price/order field. |
+| `crates/model/src/types/quantity.rs` | 158–204, 450–507 | Float constructors exist; Decimal constructors validate non-negative quantities, fixed precision and raw range, with banker's rounding at requested precision | Airbase must validate broker min/max/step after conversion and use conservative direction-aware quantity rounding; do not assume upstream semantics match broker increment policy. |
+| Same | 1356–1457 | Tests cover Decimal preservation, half-even rounding, inferred precision, excessive scale and negative quantity rejection | Test declarations inspected only; no execution claimed. |
+| `crates/model/src/types/money.rs` | 180–200, 423–480 | Money has float constructors but also Decimal parsing/construction; currency precision governs scaling and range validation | Use exact decimal string parsing for broker monetary values; preserve currency precision and avoid float ingress. |
+| Same | 1251–1280 | Tests cover exact USD precision and half-even rounding | Airbase ledger rounding must be separately specified by currency, posting type and accounting policy. |
+| `crates/model/src/instruments/cfd.rs` | 55–80, 130–175, 397–457 | CFD model carries price/size precision, price/size increments, lot size, notional bounds, margin and fee fields; constructor validates precision/increment consistency and positive increments/lot size | Useful CFD metadata pattern. It does not establish Capital.com CFD fields, margin semantics, stop/protection rules or account eligibility. |
+| Same | 483–535, 557–599 | Tests cover CFD trait accessors, price-precision mismatch, non-positive lot size, serialization and builder consistency | Test source inspected; not executed. |
+
+**Correction to compatibility interpretation:** NautilusTrader's precision-aware types are useful reference patterns, but their default Decimal half-even rounding is not a broker contract. Airbase must define explicit rounding by semantic field: e.g. quantity down to step when preserving a risk ceiling; buy limit price and sell limit price direction rules; stop/protection rounding based on whether rounding increases or decreases worst-case loss; and accounting currency rounding under approved policy. Every conversion must retain the original broker decimal string and normalized value provenance where auditability requires it.
+
+### New differential requirement
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-023 | CFD price/quantity/money decimal conversion at tick, step, half-even and range boundaries | Airbase uses exact decimal ingress, explicit field-specific rounding, post-rounding min/max/step validation and preserves broker raw-value provenance; no binary float changes financial intent. |
+
+NT-COMP-023 is proposed, not passed. NautilusTrader source and test inspection does not prove Capital.com CFD compatibility.
