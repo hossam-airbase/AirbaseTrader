@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.1.0-proposed  
+**Version:** 0.3.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -185,11 +185,23 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-008 | Netting/hedging reconciliation with partial fills and external orders | Position projections match broker reports without double counting or treating inferred data as confirmed |
 | NT-COMP-009 | Cache loss and replay | Cache is rebuilt from durable Airbase facts and then reconciled to current broker state |
 | NT-COMP-010 | Cross-run replay and clock restart | Logical ordering remains deterministic; wall-clock and monotonic clock are not conflated |
+| NT-COMP-011 | Saturate risk/execution queue and producer backlog | Total resident plus pending work is bounded; overload produces explicit backpressure/denial and no silent loss |
+| NT-COMP-012 | Stop/kill with pending producer tasks | Pending tasks are deterministically drained, cancelled or durably handed off; no unobserved exception or silent command loss |
+| NT-COMP-013 | Queue handler fatal exception / process restart | New exposure remains blocked; broker reconciliation precedes readiness; broker account lifecycle is unchanged |
+| NT-COMP-014 | Partial node/client/strategy startup failure | Opened sessions/resources are cleaned up; state/evidence are durable; remote account lifecycle is unchanged |
+| NT-COMP-015 | Execution algorithm creates child orders | Every child order is linked to parent intent and covered by same or explicitly re-authorized aggregate risk reservation |
+| NT-COMP-016 | Execution algorithm restart/subscription restoration | No duplicate subscriptions, duplicate dispatch, orphan child orders or authority bypass after restart |
+| NT-COMP-017 | Readiness after mass-status timeout/error | Exposure-increasing permission remains blocked until Airbase reconciliation barrier passes |
+| NT-COMP-018 | Typed publisher with Any subscriber and inverse mismatch | Contract registration fails or publish is explicitly rejected/telemetrized; no silent event loss |
+| NT-COMP-019 | Python callback exception/reentrancy and shutdown | Callback failure cannot corrupt risk/OMS state; callback lifecycle and error evidence are deterministic |
+| NT-COMP-020 | Event writer stall, disk-full and corruption | Durable high-watermark never advances on failed append; new exposure blocks on evidence-store failure; recovery is explicit |
+| NT-COMP-021 | Snapshot plus event-tail replay | Snapshot hash and anchor are validated; replay is idempotent, ordered, side-effect-free and does not invoke broker adapter |
+| NT-COMP-022 | Live restart after successful local replay | Broker accounts/orders/executions/positions/protection are independently reconciled before exposure permission; cache replay alone never grants readiness |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-022 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.2.0-proposed | 2026-12-25 | Added source-verified compatibility constraints and differential conformance test IDs. |
+| 0.3.0-proposed | 2026-12-25 | Reconciled version metadata and expanded proposed differential tests to cover queue backlog, node lifecycle, execution algorithms, Python callbacks and event-store replay. |
