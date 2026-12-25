@@ -398,3 +398,31 @@ The following upstream files were independently re-fetched from the exact RC11 c
 The Git tag reference `v2.0.0rc11` resolves to annotated tag object `b08b0dfd2c65425fa321dbcc562b812864cddfcc`, whose target is the pinned commit above. GitHub reports the tag signature as unsigned/unverified. The commit pin is exact; tag authenticity is not cryptographically established.
 
 Selected test declarations were inspected, including `test_deferred_risk_command_is_checked_before_execution`, `test_deferred_risk_approval_preserves_command_order`, `test_simulate_position_partial_close` and `test_simulate_position_close_and_flip`. **No upstream tests, build, benchmark or Airbase differential tests were executed.** This re-fetch verifies source identity and test-source presence only; it is not runtime or compatibility evidence.
+
+
+## 19. Additional independent RC11 test-source re-fetch — 2026-12-25
+
+The following files were independently re-fetched from the exact pinned RC11 commit `94490f6e9c61db83253c19a082f45c4ab1079772`. The returned blob identities match the RC11 source/test inventory.
+
+| Pinned source/test path | Blob SHA | Inspected assertions / behavior |
+|---|---|---|
+| `crates/trading/src/algorithm/mod.rs` | `9c4b4326569649f44cb76e8a6f550fe6f865365d` | `test_algorithm_submit_order_routes_unemulated_spawn_to_risk` asserts one spawned child SubmitOrder is routed to the RiskEngine endpoint; related tests assert denied child restoration and primary-order invariants. |
+| `crates/trading/src/algorithm/twap.rs` | `05afc07b52bb3060484b1e88ad93f4becdbcc58b` | Size-grid tests assert all scheduled slices meet precision/increment/minimum and sum exactly to parent quantity; quote-schedule cases exercise base-size rule exceptions and reject decimal-rounding changes. |
+| `crates/trading/src/python/algorithm.rs` | `44cbdb5f62c4dd739e7fbaea758c478d3cd12f2a` | Direct trait-call test asserts Python hooks are not invoked through forbidden direct paths; callback/borrow tests inspect error propagation and access-release behavior. |
+| `crates/event_store/tests/integration/writer.rs` | `decc7840627bce5b77cc90b797c78cd212fd72ba` | High-watermark test advances only after backend acknowledgement; blocked-backend test fills bounded channel and expects halt rather than silent drop. |
+| `crates/event_store/tests/integration/verifier.rs` | `9968ab50d98c5e95b7aecb42378236eb61cc386f` | Corrupted stored payload byte must produce HashMismatch; additional binary worker abort/timeout cases assert corrupt status without quarantine. |
+| `crates/event_store/tests/integration/replay.rs` | `891d61aa432de046d7a0c930683467f422d17662` | Sealed-run replay asserts run status, high-watermark, requested/event range, sequence order and payload type order. |
+| `crates/backtest/tests/integration/backtest_engine.rs` | `55daa08bfcc7a7de6cb3a7cff54a24257c9e9f85` | Startup-panic test asserts queued callbacks are discarded, run outcome is failed, and reset permits a subsequent run; replay/end panic tests cover callback failure containment. |
+| `crates/execution/src/reconciliation/proptests.rs` | `9412e0937e6bd2035dfc966b5df51f1f697d6299` | Property-test module source retrieved; no property test was executed in this audit. |
+| `crates/live/src/node/reconciliation.rs` | `caa7a286996d0f7236b2552d16a7402541d11384` | Source includes strict-deadline position report acceptance, rejected-fill retry/replay filtering and healthy-snapshot preservation cases. |
+| `crates/risk/src/engine/mod.rs` | `93c9d10ce632fc54e736e179c7774af61da71222` | Pinned risk engine source re-fetched; production bypass branches remain present in upstream source and must be unreachable in Airbase production design. |
+
+These are source-level assertion inspections, not execution results. They do not prove the tests pass, establish Airbase compatibility, prove broker safety, or authorize copying/adopting the upstream implementation.
+
+### 19.1 RC11 evidence boundary
+
+- Source re-fetch verified exact Git blob identity for the ten paths above.
+- Test assertions were inspected for the behaviors summarized in the table.
+- No Cargo/Python build, upstream unit/property/integration test, benchmark, or Airbase differential test was executed.
+- RC11 remains a prerelease with an unsigned/unverified annotated tag.
+- The previously listed 28-path comparison remains the recorded broader comparison; the additional re-fetch is a focused independent check, not a claim that every path/test in the upstream tree has now been re-audited.
