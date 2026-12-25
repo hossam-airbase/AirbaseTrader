@@ -176,3 +176,17 @@ The scoped review reconfirmed:
 - Real-capital gates require independent engineering, risk, security, operations and explicit operator authorization. No account lifecycle operation is permitted.
 
 This pass is source-document review only. No broker endpoint, Capital.com CFD behavior, test suite, build, performance target or release gate was executed or verified at runtime.
+
+
+## 11. Additional contract-example correction
+
+### DOC-REG-059 — Capital Allocation command envelope used non-SemVer schema version
+
+**Severity:** Low — illustrative contract consistency  
+**Status:** RESOLVED — example corrected
+
+**Evidence:** Capital Allocation Specification v1.0.0-proposed used `"schema_version": "1.0"` in its illustrative command envelope (line 43), while the canonical event/data contract policy requires a string semantic version and the Risk Engine, OMS, EMS and backend protocol examples use `1.0.0`.
+
+**Correction:** Capital Allocation Specification is now v1.0.1-proposed and the example uses `"schema_version": "1.0.0"`. No runtime contract or implementation was changed.
+
+**Verification:** The corrected file was re-fetched from the canonical branch; the schema_version example is exactly `1.0.0`.
