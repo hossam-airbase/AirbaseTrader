@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.17.0-proposed  
+**Version:** 0.18.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -695,3 +695,8 @@ Deep-review pass 5 adds three high-impact findings:
 - DOC-REG-048: ITME API/event additions are not fully reconciled into canonical API/EVENT/interface registries.
 
 These findings map to AUD-03, AUD-04, AUD-06 and AUD-08 respectively. The row-level discrepancy total is now 48: three limited-scope resolved, one partially resolved and 44 open.
+
+
+## 30. Per-document register version alignment
+
+AIR-DOC-AUDIT-002 is now v0.2.0-proposed. It contains 142 baseline first-pass records, five deep-review evidence passes and discrepancy dispositions. Its explicit scope clarification remains controlling: record/path coverage is complete, but exhaustive substantive review of all baseline documents is not complete.
