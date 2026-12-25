@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.4-proposed  
+**Version:** 0.4.5-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -205,7 +205,7 @@ This register is not a sign-off. All 142 baseline candidates have individual con
 
 | Finding ID | Severity | Affected records | Required disposition |
 |---|---|---|---|
-| DOC-REG-020 | High | 62–69 | Reconcile client-side command states with canonical OMS/EMS and API idempotency/unknown-outcome contracts. |
+| DOC-REG-020 | High | 62–69 | Command Center initially mixed command-progress labels with canonical OMS order states and EMS attempt diagnostics. Separate these projections, bind every label/action to the canonical OMS/EMS table and verify idempotency/unknown-outcome behavior. A clarification is now present; full route/action coverage and consumer-contract tests remain pending. |
 | DOC-REG-021 | High | 63–65, 68–70 | Establish a single semantic token and accessibility authority for critical environment, account, permission and risk states. |
 | DOC-REG-022 | Critical | 62, 68–70 | UI and help content must preserve operator LIVE activation authority and broker-account lifecycle independence; test as safety-critical journey. |
 
@@ -596,6 +596,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.2-proposed | 2026-12-25 | Extended DOC-REG-059 to the broker endpoint-map example and added DOC-REG-060 for missing pinned broker-source provenance. |
 | 0.4.3-proposed | 2026-12-25 | Added independent NautilusTrader v2 RC11 and v1.231.0 source/test-source re-fetch evidence; execution remains explicitly not performed. |
 | 0.4.4-proposed | 2026-12-25 | Added substantive AI/security review pass 12 and expanded DOC-REG-054 to cover role aliases as well as missing permission profiles. |
+| 0.4.5-proposed | 2026-12-25 | Added frontend/backend review pass 13, clarified DOC-REG-020 UI state projection, and extended DOC-REG-059 to the UI command schema example. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -758,9 +759,9 @@ Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and 
 
 ### DOC-REG-059 — Illustrative command envelope used non-SemVer schema version
 
-- **Sources:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43 and `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` line 58; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
-- **Observed:** Both illustrative Airbase envelopes used `"schema_version": "1.0"`, whereas the canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
-- **Correction:** Capital Allocation Specification and Capital.com API Endpoint Map are both v1.0.1-proposed and now use `"schema_version": "1.0.0"`; both record the correction in change history.
+- **Sources:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43, `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` line 58 and `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md` line 42; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
+- **Observed:** Capital Allocation and the Capital.com API Endpoint Map used `"schema_version": "1.0"`; Frontend State Management used `"schemaVersion": "1.0"`. Canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
+- **Correction:** Capital Allocation Specification and Capital.com API Endpoint Map are v1.0.1-proposed and use `"schema_version": "1.0.0"`; Frontend State Management v1.0.1-proposed uses `"schemaVersion": "1.0.0"`. All three record the correction in change history.
 - **Verification:** Corrected file re-fetched from canonical branch; exact value confirmed.
 - **Status:** RESOLVED — illustrative contract example only; no runtime schema or implementation changed.
 
@@ -817,3 +818,35 @@ Ten AI/security artifacts received substantive review. Exact current branch blob
 - Four agent roles lack permission-profile mapping, and two near-name pairs lack explicit stable alias mapping (expanded DOC-REG-054).
 
 No implementation, penetration test, prompt-injection test, provider review, supply-chain attestation, SBOM, signature verification or CI run was executed in this documentation pass. These controls remain proposed/unverified until exact implementation and evidence exist.
+
+
+## 38. Deep-review pass 13 — frontend, backend, state projection and IAM contracts
+
+Ten UI/backend artifacts received substantive review. The current branch versions and source identities are recorded below.
+
+| Artifact | Blob SHA | Review focus |
+|---|---|---|
+| `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md` | `c50b7bba552d439d90c0fdf510c204ae3c807513` | Frontend state ownership, command envelope, 202/unknown semantics, event replay and canonical OMS/EMS projection |
+| `docs/frontend/SCREEN-SPECIFICATIONS.md` | `c6eeeb99e721d24a8738a37e7419a2f917c9349a` | Screen state taxonomy, actions, permission and freshness requirements |
+| `docs/frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md` | `6d6e2eb585cbcb196821840ae72ed77105212825` | 20 modules, five workspace presets, command confirmation and LIVE activation UX |
+| `docs/frontend/UI-ARCHITECTURE.md` | `1fbf5dd2f21eb06e89c657e635a06b8ea04d4e40` | Concise 20-screen inventory and five preset summary; explicitly derivative of detailed workspace spec |
+| `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` | `a6a898cecec2ac1efa5deddc196a890b1c4ea097` | REST/gRPC/event/WebSocket protocol selection and command envelope |
+| `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md` | `97bc8d791e17577816130e50404369fb8a963f5a` | Read-only stream semantics, scope, replay/backpressure and event-state example |
+| `docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md` | `7a7144d010a7964950c1ed24506af303f91f06ee` | 24-service ownership catalogue and forbidden authority boundaries |
+| `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | `91f7a988e8d592927e3a88364f64a7d85ae73d35` | Derivative DDL, logical entity overview, store authority and migration status |
+| `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` | `db1153d86084c46ca568a24de3d70abbdeb9a99d` | Adapter-private BrokerPort, EMS mutation boundary, ambiguous outcomes and capability evidence |
+| `docs/backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md` | `4dce26d3d4b84162d858c9dcf53003856617d87a` | RBAC/ABAC, environment/account binding, immutable config, emergency suspension and no account lifecycle operations |
+
+### DOC-REG-020 — Frontend command and order-state projection
+
+**Re-review evidence:** The canonical OMS state machine defines the authoritative OMS labels and separately defines EMS diagnostic states. The State Management specification explicitly requires server-projected OMS state and separately authorized EMS diagnostics. The Command Center initially listed `PENDING`, `AUTHORIZED`, `DISPATCHED`, `BROKER_ACKNOWLEDGED`, fill and terminal labels in one sequence, which could be misread as one order state machine.
+
+**Correction applied:** Command Center v1.0.1-proposed now separates command-processing labels from canonical OMS state and EMS attempt diagnostics, and explicitly states that broker acknowledgement is not a working order or fill. State Management v1.0.1-proposed also aligns its illustrative `schemaVersion` to SemVer `1.0.0`.
+
+**Status:** PARTIAL — wording is clarified, but the full UI route/action/state mapping, generated client contract and consumer-driven tests remain pending. DOC-REG-020 remains open.
+
+### DOC-REG-059 — SemVer consistency scope extended
+
+The Frontend State Management illustrative envelope was also found to use `"schemaVersion": "1.0"`. It was corrected to `"schemaVersion": "1.0.0"` in v1.0.1-proposed. DOC-REG-059 now covers three examples: Capital Allocation, Capital.com API Endpoint Map and Frontend State Management. All three corrected files were re-fetched; no runtime contract was changed.
+
+**Pass 13 conclusion:** The reviewed UI/backend artifacts consistently preserve server-side authorization, broker-account lifecycle immutability, OMS/EMS separation and unknown-outcome handling. No new row-level finding was opened in this pass. The register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open.
