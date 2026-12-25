@@ -110,3 +110,5 @@ The [Performance and Reliability Reference-Engine Research Plan](research/PERFOR
 - [Per-document review register](governance/AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md)
 - [Canonical inventory manifest](governance/AIR-DOC-AUDIT-003-CANONICAL-INVENTORY-MANIFEST.md)
 - [Eight-document overlap reconciliation](governance/AIR-DOC-AUDIT-004-EIGHT-DOCUMENT-OVERLAP-RECONCILIATION.md)
+- [Canonical integration-branch snapshot](governance/AIR-DOC-AUDIT-005-INTEGRATION-BRANCH-SNAPSHOT.md)
+- [NautilusTrader v1.231.0 historical reverse-engineering record](research/AIR-NT-RE-003-NAUTILUSTRADER-V1-231-HISTORICAL-REVERSE-ENGINEERING.md)
