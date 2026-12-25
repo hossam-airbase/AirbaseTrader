@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-ENG-REF-001  
 **Version:** 1.2.0-proposed  
-**Status:** Candidate analysis plan; no third-party code is imported.
+**Status:** Candidate analysis plan; NautilusTrader RC11 source review recorded; no third-party code is imported.  
+**Owner:** Engineering Research / System Architecture  
+**Last reviewed:** 2026-12-24
 
 ## 1. Method
 Airbase is original software. Mature repositories are evidence sources for architecture, state machines, tests and failure handling—not templates to copy. For each candidate: pin commit/tag and license; inspect architecture, dependencies, execution lifecycle, data model, tests, issue/release maturity and security posture; identify the exact pattern; compare against Airbase requirements; record an ADR; implement independently behind Airbase contracts. Any code adoption requires license, attribution, security and supply-chain review.
@@ -18,7 +20,7 @@ Airbase is original software. Mature repositories are evidence sources for archi
 
 ## 2.1 Current repository-level license evidence (re-check at pinned revision)
 
-- NautilusTrader repository states LGPL-3.0; optional bundled features may include additional licenses.
+- NautilusTrader root project license at pinned v2.0.0rc11 commit `94490f6e9c61db83253c19a082f45c4ab1079772` is LGPL-3.0-only; optional features and transitive dependencies require separate review. Source-level evidence is in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md).
 - LEAN repository states Apache-2.0.
 - Freqtrade project metadata states GPL-3.0-only.
 - Hummingbot repository states Apache-2.0.

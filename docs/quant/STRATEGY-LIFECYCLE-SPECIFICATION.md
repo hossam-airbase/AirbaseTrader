@@ -3,8 +3,8 @@
 **Document ID:** AIRBASE-QUANT-LIFE-001  
 **Version:** 1.0.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
-**Owner:** Trading & Quantitative Engineering  
-**Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
+**Owner:** Strategy Runtime / Quantitative Engineering  
+**Last reviewed:** 2026-12-24  **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
 
 ## 1. Purpose and authority boundary
 

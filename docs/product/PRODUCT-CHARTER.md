@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-PROD-CHARTER-001  
 **Version:** 1.1.0-detailed-design  
-**Status:** Proposed product charter; corporate facts require owner approval.
+**Status:** Proposed product charter; corporate facts require owner approval.  
+**Owner:** Product Management / Executive Sponsor  
+**Last reviewed:** 2026-12-24
 
 ## Product purpose
 Airbase Trader Pro is intended to be an open, extensible operating system for quantitative trading research, strategy orchestration, risk-controlled execution and continuous operational analysis. Its purpose is not simply to submit orders; it coordinates the full lifecycle from market observation and opportunity evaluation through authorization, execution, active management, reconciliation and learning.

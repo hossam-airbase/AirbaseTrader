@@ -1,8 +1,10 @@
 # Market Data Catalog and Ingestion Specification
 
 **Document ID:** AIR-MKT-CATALOG-001  
-**Version:** 1.1.0-detailed-design  
-**Status:** Proposed data contract.
+**Version:** 1.2.0-detailed-design  
+**Status:** Proposed data contract.  
+**Owner:** Market Data / Data Platform Engineering  
+**Last reviewed:** 2026-12-24
 
 ## Catalog responsibilities
 Catalog stores immutable, versioned datasets and metadata for quotes, trades, bars, order-book snapshots/deltas where provided, instrument definitions, sessions, corporate actions where relevant, funding/financing and broker-specific observations. It supports replay, research, audit and backtesting.
@@ -24,3 +26,9 @@ Retention, redistribution and derived-data rights are provider-specific and requ
 
 ## Acceptance
 Golden fixture normalization; daylight-saving/session boundary; out-of-order and correction; gap detection; unit validation; dataset checksum and reproducible reload; source attribution; stale-feed quarantine.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-detailed-design | 2026-12-24 | Adds owner/review metadata and reinforces immutable dataset provenance and gap/correction evidence. |

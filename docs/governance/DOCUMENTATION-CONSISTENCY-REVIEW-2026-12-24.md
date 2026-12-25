@@ -1,7 +1,7 @@
 # Documentation Consistency Review — 2026-12-24
 
 **Document ID:** AIRBASE-GOV-AUDIT-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Review findings; remediation in progress  
 **Owner:** Engineering Governance / System Architecture  
 **Last reviewed:** 2026-12-24  
@@ -11,7 +11,7 @@
 
 ## 1. Executive assessment
 
-The repository contains a broad and generally coherent engineering specification baseline. It consistently establishes several critical safety principles: central deterministic risk authority, broker-neutral intents, OMS/EMS separation, broker-confirmed execution truth, reconciliation before retry after ambiguous submission, DEMO/LIVE isolation, least-privilege AI, append-only evidence, and preservation of broker account existence/configuration.
+The repository contains a broad and generally coherent engineering specification baseline. This review is a historical snapshot at `1100c8344f07bac5ce4cee179d200a242d692e7b`; its finding IDs DOC-001 through DOC-010 are reserved to this review and must not be reused by later audit registers. It consistently establishes several critical safety principles: central deterministic risk authority, broker-neutral intents, OMS/EMS separation, broker-confirmed execution truth, reconciliation before retry after ambiguous submission, DEMO/LIVE isolation, least-privilege AI, append-only evidence, and preservation of broker account existence/configuration.
 
 The repository is not an implemented or production-approved trading system. The review confirms that documents describe proposed behavior and logical target architecture; the repository completeness review also records that deployable engine, broker integration, database migrations, strategy fleet and workstation implementation/evidence are outstanding.
 
@@ -19,7 +19,7 @@ The repository is not an implemented or production-approved trading system. The 
 
 ## 2. Review method and coverage
 
-The review inventoried the recursive `main` tree (135 tracked files) and examined repository governance and automation, documentation index, completeness review, master mandate, SAD/C4/ADRs, component/service ownership, domain model, API and event contracts, backend protocol and persistence specifications, data architecture/schema, broker capability and execution specifications, OMS/EMS, risk, position management, UI/backend contracts and screen specifications, AI safety, traceability, validation, broker deployment tests, operations runbooks and LIVE gates.
+The review inventoried the recursive `main` tree at `1100c8344f07bac5ce4cee179d200a242d692e7b` (162 tree entries, 135 tracked blobs, 130 Markdown files) and examined repository governance and automation, documentation index, completeness review, master mandate, SAD/C4/ADRs, component/service ownership, domain model, API and event contracts, backend protocol and persistence specifications, data architecture/schema, broker capability and execution specifications, OMS/EMS, risk, position management, UI/backend contracts and screen specifications, AI safety, traceability, validation, broker deployment tests, operations runbooks and LIVE gates.
 
 This is a repository-wide structural inventory with targeted deep cross-document review of the highest-risk interfaces. It is not a claim that every line of all 135 files, every rendered drawing, or any unimplemented runtime behavior has been independently verified. The findings below identify concrete inconsistencies observed and the additional review required.
 
@@ -160,6 +160,38 @@ Capital.com DEMO and LIVE account existence/configuration must remain intact. Em
 
 ## 8. Phase C readiness finding
 
-**Disposition:** BLOCKED — no executable trading implementation or runtime test harness exists in the reviewed repository snapshot. The branch contains 143 tracked files: 130 docs, 4 scripts and 5 GitHub configuration/template files; no tracked runtime source, test suite, physical migration, OpenAPI or event JSON Schema directories.
+**Disposition:** BLOCKED — no executable trading implementation or runtime test harness exists in the reviewed repository snapshot. At this review's historical commit (`1100c8344f07bac5ce4cee179d200a242d692e7b`), the tree contains 135 tracked blobs: 130 Markdown files, 2 scripts and 3 GitHub workflow/template/configuration files. The later audit baseline and active documentation branch have different counts; see AIR-DOC-AUDIT-001 for exact tree snapshots. No tracked runtime source, test suite or physical migration implementation is established by this historical count.
 
 The validation strategy now defines SYS-FAIL-001..012 and the Phase C entry gate. These are acceptance specifications, not executed tests. No reproducible simulation, broker DEMO execution, paper-trading evidence, failure-recovery drill, security qualification or performance benchmark is claimed. Phase C requires implementation and the exact evidence bundle before it can proceed.
+
+## 9. Finding identifier and baseline governance
+
+Finding identifiers DOC-001 through DOC-010 in this document are stable identifiers for the findings defined in Section 3. They are not a repository-global namespace and must not be reused by another audit. The repository-wide inventory register uses AIR-AUD-001 through AIR-AUD-008 to avoid collision. In particular, this document's DOC-001 means "Competing order lifecycle definitions"; AIR-AUD-001 means "Repository inventory snapshot counts and finding-ID namespace". See [AIR-DOC-AUDIT-001](../audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md).
+
+The historical count in Section 8 is tied to the review baseline commit, not a statement about the current branch. The inventory register records three independently verified snapshots: 1100c834... (135 blobs / 130 Markdown), db7b5db... (143 blobs / 136 Markdown), and the current audit branch (149 blobs / 142 Markdown).
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarified immutable historical baseline counts and reserved DOC-001..010 finding identifiers; linked the repository-wide AIR-AUD namespace. |
+
+
+## 10. Current disposition after repository-wide and RC11 reconciliation
+
+The table below updates the status of the stable DOC finding IDs in this review. These IDs are distinct from the AIR-AUD finding namespace in AIR-DOC-AUDIT-001. "Documentation reconciled" does not imply implementation, runtime verification or owner approval.
+
+| Finding | Current status | Work now reflected in canonical documents | Remaining acceptance / evidence |
+|---|---|---|---|
+| DOC-001 | PARTIALLY RESOLVED | Canonical OMS Order and EMS ExecutionAttempt state machines remain authoritative; AIR-TRD-POSITION-STATE-001 adds separate netting/hedging position and protection state machines; frontend state projection now maps position states to user-visible labels and safe actions. | OMS/EMS/Risk/Position owner approval; machine-readable event payloads; physical migrations; runtime state-machine and UI tests. |
+| DOC-002 | PARTIALLY RESOLVED | EVENT-CONTRACTS registers position fact events AIR-EVT-POS-001..008 and scoped payload requirements; position state machine references registered event IDs. | JSON Schema/AsyncAPI payload definitions, producer/consumer inventory and compatibility CI; domain-owner approval. |
+| DOC-003 | PARTIALLY RESOLVED | SCHEMA-SPECIFICATION remains the sole field-level logical schema authority; AIR-DB-001 now aligns canonical entity names and key fields and adds ledger, allocation, protection and agent provenance entities. Schema version 2.4.0 reconciles broker account, instrument precision, risk evaluation sequence, position aggregate version, accounting evidence and audit/configuration attributes. | Full FK/cardinality/index/retention review; typed source-fact reference design; PostgreSQL DDL/migrations, clean-install/upgrade/restore tests and owner approval. |
+| DOC-004 | PARTIALLY RESOLVED | Interface boundary registry, public REST route authority, adapter-private BrokerPort and C4 trust-boundary diagram remain canonical. | IAM scope/route permission approval, workload identity and egress enforcement, and negative authorization tests. |
+| DOC-005 | PARTIALLY RESOLVED | TRACEABILITY.md now maps POS-001..018 to state/event/schema ownership and proposes REQ-POS-001..005 atomic requirement slices. | Approve proposed REQ-POS IDs and complete atomic requirement-to-package/UI/help/runbook/test/evidence mapping for every remaining requirement. |
+| DOC-006 | PARTIALLY RESOLVED | DOCUMENTATION-GOVERNANCE.md now separates artifact lifecycle status from capability maturity and defines evidence-based promotion gates. | Add/validate capability-maturity metadata across applicable artifacts; automate metadata validation and enforce owner evidence in CI. |
+| DOC-007 | PARTIALLY RESOLVED | Frontend state-management contract maps canonical position/protection states, freshness, safe actions, unknown and reconciliation-required states; OMS/EMS UI projection remains linked to canonical state machine. | Update screen-level wireframes/copy and accessibility details; implement and execute E2E/API tests proving no optimistic closed/flat/protected claims. |
+| DOC-008 | PARTIALLY RESOLVED | C4.md now assigns stable IDs, view types, owners and canonical sources to eight C4 diagrams and registers four position state diagrams. | Inventory and register all remaining normative diagrams; automate diagram/service/event/state label consistency and generated-image provenance. |
+
+**Cross-register rule:** DOC-001..010 belong to this consistency review; AIR-AUD-001..008 belong to AIR-DOC-AUDIT-001. References must use the full ID and owning register when ambiguity is possible.
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-24 | Updates DOC-001..008 dispositions after position, UI, event, schema, maturity and diagram reconciliation. |

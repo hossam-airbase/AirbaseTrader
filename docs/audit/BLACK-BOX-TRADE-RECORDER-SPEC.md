@@ -1,8 +1,10 @@
 # Black Box Trade Recorder and Mission Reconstruction Specification
 
 **Document ID:** AIRBASE-AUD-BBX-001  
-**Version:** 1.0.0-proposed  
-**Status:** Proposed engineering baseline
+**Version:** 1.1.0-proposed  
+**Status:** Proposed engineering baseline  
+**Owner:** Audit / Evidence Platform Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and authority
 
@@ -25,7 +27,7 @@ Canonical authority remains separated: Market Data owns observed market events; 
 
 ## 3. Trade and mission identity
 
-Use a stable trade_case_id to correlate a logical trade across strategy intent, multiple orders, partial fills, position changes, reductions and closing orders. A mission_id groups a strategy run, portfolio objective or autonomous operation. Support one-to-many mappings where broker netting/aggregation requires it (VERIFY_AGAINST_BROKER_SPEC); do not assume one order equals one position.
+Use a stable trade_case_id to correlate a logical trade across strategy intent, multiple orders, partial fills, position changes, reductions and closing orders. A mission_id groups a strategy run, portfolio objective or autonomous operation. Support one-to-many mappings where broker netting/aggregation requires it; Capital.com `GET /confirms/{dealReference}` returns `affectedDeals`, so persist every returned dealId and parent intent lineage. Netting/hedging allocation semantics still require selected-account DEMO verification; do not assume one order equals one position.
 
 Aggregates/projections: TradeCase, MissionCase, DecisionEpisode, ExecutionEpisode and EvidenceManifest. IDs are globally unique and non-reusable. Account/environment identifiers are scoped references, never secrets.
 
@@ -42,7 +44,7 @@ Event families:
 - **Human approval/intervention:** actor, authentication assurance, approved proposal hash, scope, reason, timestamp and outcome.
 - **Order lifecycle:** intent, idempotency key, submit/modify/cancel request, OMS state, broker acknowledgement/reference, rejects and unknown outcomes.
 - **Execution:** broker-confirmed fills, partial fills, price, quantity, fill time, fees/costs and source evidence.
-- **Position/protection:** reconciled position snapshots/deltas, SL/TP/trailing changes, reductions and broker-confirmed outcomes.
+- **Position/protection:** canonical AIR-EVT-POS-001..008 facts, reconciled position snapshots/deltas, broker dealId, source watermark, SL/TP/trailing changes, reductions and broker-confirmed outcomes. State semantics are owned by AIR-TRD-POSITION-STATE-001.
 - **Accounting:** P&L/ledger posting references, currency, FX and cost methodology. Accounting ledger remains authoritative.
 - **Operations:** warnings, errors, disconnect/reconnect, degraded state, risk intervention, strategy pause/quarantine and recovery.
 - **Outcome:** final close/reconciliation, costs, realized P&L, exit rationale and completeness status.
@@ -125,3 +127,10 @@ Pin source commit; record SPDX/license, advisories/dependency scan, data-model m
 ## 13. Traceability
 
 Canonical requirements: REQ-BBX-001 through REQ-BBX-014 in SRS. Related: REQ-AUD-*, REQ-EXE-*, REQ-REP-*, REQ-DEP-*, REQ-MOD-*, REQ-CHT-* and broker reconciliation, accounting, autonomous operations and incident-response specifications.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position event/identity mapping and Capital.com affectedDeals fan-out evidence. |

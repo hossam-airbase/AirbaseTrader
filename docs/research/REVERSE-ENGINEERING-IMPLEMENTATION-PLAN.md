@@ -1,13 +1,15 @@
 # Reference Engine Reverse-Engineering and Integration Plan
 
 **Document ID:** AIR-RE-PLAN-002  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed
 **Status:** Engineering work plan; no third-party source code imported  
+**Owner:** Engineering Research / Architecture  
+**Last reviewed:** 2026-12-24  
 **Owners:** Engine Architecture, Execution, Quant Research, Security and Release Engineering
 
 ## 1. Purpose and evidence boundary
 
-This plan converts comparative study of NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot into Airbase-owned implementation work. The repositories are reference implementations, not runtime dependencies. Airbase domain contracts, risk authority, account-preservation rules and broker adapter boundary remain authoritative.
+This plan converts comparative study of NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot into Airbase-owned implementation work. The repositories are reference implementations, not runtime dependencies. NautilusTrader v2.0.0rc11 has been pinned and source-inspected in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md); remaining source work focuses on final stable 2.0.x revalidation and LEAN/Freqtrade/Hummingbot. Airbase domain contracts, risk authority, account-preservation rules and broker adapter boundary remain authoritative.
 
 The supplied company biography, founder/team biographies, funding statements, founding date, test count, certification, performance superlatives and claimed asset-class coverage are **not accepted as Airbase facts**. Much of the supplied Rust-core/Python-edge, deterministic replay, message-bus, cache and testing narrative closely tracks public NautilusTrader product and documentation language. Treat it as a set of technical hypotheses and benchmark topics. Do not publish those corporate or product claims as Airbase statements without independent owner evidence, legal review and release-specific measurements.
 
@@ -133,3 +135,10 @@ The reverse-engineering phase is complete only when:
 - no third-party code or dependency has been introduced without explicit review;
 - all safety invariants and traceability links are updated;
 - broker capability claims remain marked `VERIFY_AGAINST_BROKER_SPEC` until validated against Capital.com and the selected account.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-24 | Links completed NautilusTrader RC11 source review and clarifies remaining stable-release/other-engine audit work. |

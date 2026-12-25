@@ -1,5 +1,7 @@
 # Broker Adapter Contracts and Internal Messaging
-**Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.1.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.
+**Document ID:** AIRBASE-BE-BROKER-001 | **Version:** 1.1.0-proposed | **Status:** Canonical broker-neutral port; Capital.com mapping VERIFY_AGAINST_BROKER_SPEC.  
+**Owner:** Broker Integration / EMS Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Adapter boundary
 
@@ -54,5 +56,20 @@ Event envelope and `schema_version` semantics are canonical in [EVENT-CONTRACTS.
 ## 8. Capability matrix
 For each broker/instrument/account record market data/history, order types, time-in-force, min/max quantity, increment, precision, stop/limit/guaranteed-stop rules, attached protection, amend/cancel semantics, hedging/netting, margin, financing, fees, trading hours, market status, quotas, idempotency, stream coverage and reconciliation endpoints. Each field is SUPPORTED/UNSUPPORTED/UNKNOWN with evidence URL/spec version/time/test. UNKNOWN blocks dependent action.
 
+## 8.1 Position-specific BrokerPort semantics
+
+`close_position(AuthorizedClose)` is an adapter-private EMS operation, not a public API or direct strategy/AI capability. The authorization envelope MUST bind broker/account/environment, instrument, Airbase position ID, broker position reference where available, verified account mode, side, exact quantity, risk decision/policy version, reservation, idempotency key, capability revision and expiry. The adapter MUST reject an unresolved `UNKNOWN` account mode or ambiguous hedging position identity. For Capital.com, the documented DELETE route is full-position close and exposes no partial-size field; a partial close request MUST be rejected rather than silently mapped to full close. The `dealReference` returned by DELETE/PUT MUST be confirmed and reconciled before the position projection changes.
+
+For HEDGING accounts, close/modify requests MUST target the verified broker position reference when the broker requires it. Instrument-only close is forbidden as a fallback when it could affect another same-instrument position. For NETTING accounts, zero-crossing semantics and close/open accounting legs must be explicit. Broker-specific reduce-only, close-by-ID and attached protection support remain `VERIFY_AGAINST_BROKER_SPEC` until official specification and controlled DEMO evidence exist.
+
+A close request, API acknowledgement or timeout does not close the Airbase position projection. Only broker-confirmed execution/position evidence followed by reconciliation may transition the canonical position to CLOSED. Unknown submission outcomes require query/reconciliation before retry. No BrokerPort method may disable, delete, deactivate or close the broker account itself.
+
 ## 9. Security and verification
 Adapter has least-privilege identity, secret references, egress allowlist, no general browsing, encrypted evidence and token redaction. DEMO/LIVE use separate deployments and secret namespaces. Test official schema fixtures, DEMO read-only discovery, auth expiry, 401/403/429, before/after-send timeout, duplicate/out-of-order stream, partial-fill/cancel race, reconnect/gap/backfill, quota exhaustion, malformed payload, unknown capability, account/environment mismatch and absence of account lifecycle methods. All unverified broker details remain VERIFY_AGAINST_BROKER_SPEC.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds position-scoped close authorization, netting/hedging restrictions and broker-confirmed close semantics. |

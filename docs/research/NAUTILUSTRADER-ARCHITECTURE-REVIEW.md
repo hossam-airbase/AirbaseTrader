@@ -1,9 +1,13 @@
+> **Supersession notice (2026-12-24):** This document remains a historical high-level architecture review and is not source-level evidence. Its original scope limitation remains valid for the review it records. The pinned source-level examination is now tracked in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md), and normative Airbase mappings and conformance requirements are owned by [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Do not use this historical document alone to declare compatibility or adoption.
+
 # NautilusTrader Architecture Reverse-Engineering Review
 
 **Document ID:** AIR-RE-NT-001  
 **Version:** 1.1.0-detailed-design  
 **Review date:** 2026-12-24  
-**Status:** Public-documentation analysis; no code copied or dependency adopted.
+**Status:** Historical public-documentation analysis; superseded for source-level claims by AIR-NT-RE-002; no code copied or dependency adopted.  
+**Owner:** Engineering Research / System Architecture  
+**Last reviewed:** 2026-12-24
 
 ## Scope and method
 This review examines the current official NautilusTrader documentation and public repository descriptions to extract architectural patterns relevant to Airbase. It is not a source-code audit, security assessment, license opinion or performance benchmark. Exact source revision should be pinned before any implementation-level code study. Airbase's implementation must remain original and preserve its own contracts and safety boundaries.

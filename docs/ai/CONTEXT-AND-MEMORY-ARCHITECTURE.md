@@ -1,8 +1,12 @@
 # Context and Memory Architecture
 
 **Document ID:** AIRBASE-AI-CONTEXT-001  
-**Version:** 1.0.0-proposed  
-**Status:** Privacy- and security-sensitive data architecture
+
+**Document ID:** AIRBASE-AI-CONTEXT-001  
+**Version:** 1.1.0-proposed  
+**Status:** Privacy- and security-sensitive data architecture  
+**Owner:** AI Platform / Data Governance / Security  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose
 
@@ -14,7 +18,7 @@ Provide bounded, provenance-aware context for agent tasks without treating model
 - Session context: short-lived conversation/task continuity, user- and purpose-bound.
 - Curated knowledge: approved documentation, policies, runbooks and model cards with version and ACL.
 - Operational memory: compact task outcomes, preferences and known constraints with provenance and expiry.
-- Domain evidence: references to authoritative market, broker, risk, OMS, position and accounting records; fetch through scoped read APIs at use time.
+- Domain evidence: references to authoritative market, broker, risk, OMS, canonical position and accounting records; fetch through scoped read APIs at use time. Position state is read from AIR-TRD-POSITION-STATE-001 projections and is never inferred from conversation memory.
 
 Do not persist hidden chain-of-thought. Persist concise rationale summaries, evidence references, decisions, tool calls and uncertainty.
 
@@ -71,3 +75,10 @@ Define purpose-specific TTL, legal hold, deletion workflow, backup expiry, provi
 ## 9. Acceptance
 
 Cross-tenant/environment retrieval tests; ACL-before-ranking; stale broker state rejection; injection fixtures; deletion propagation; retention expiry; source lineage; conflict display; embedding rebuild; and restore/recovery tests.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies canonical position evidence is fetched from scoped read APIs and never inferred from conversation memory. |

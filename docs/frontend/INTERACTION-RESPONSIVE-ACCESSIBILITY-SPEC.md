@@ -1,6 +1,10 @@
 # Interaction, Responsive Layout and Accessibility Specification
 
-**Document ID:** AIRBASE-UX-INT-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-INT-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed interaction/accessibility contract; implementation and assistive-technology tests pending  
+**Owner:** Frontend Interaction / Accessibility Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Interaction state machine
 
@@ -16,9 +20,9 @@ A client timeout is UNKNOWN unless the server proves the command was not receive
 - Show risk preview and reservation separately from order submission.
 - Confirmations bind to immutable payload digest and expire.
 - Cancel/amend/close are requests; UI waits for broker evidence and reconciliation.
-- Close requested is never shown as flat.
+- Close requested, API acknowledgement or dealReference is never shown as flat; CLOSED is shown only after broker-confirmed zero remaining quantity and current reconciliation.
 - A broker acknowledgement is not a fill.
-- Rejected/unknown protection is not displayed as active broker protection.
+- Rejected/unknown protection is not displayed as active broker protection; ACTIVE_CONFIRMED is rendered only from the canonical broker-reconciled position projection.
 - Emergency suspension is a clearly labelled Airbase permission action, not a broker-account action.
 
 ## 3. Responsive breakpoints and layout policy

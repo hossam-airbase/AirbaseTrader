@@ -1,6 +1,10 @@
 # Information Architecture and User Journey Specifications
 
-**Document ID:** AIRBASE-UX-IA-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-IA-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed information architecture and user journeys; E2E acceptance pending  
+**Owner:** Product Experience / Frontend Architecture  
+**Last reviewed:** 2026-12-24
 
 ## 1. Navigation hierarchy
 
@@ -71,6 +75,8 @@ Acceptance: changed, expired or revoked proposal cannot use the previous approva
 Acceptance: UI suspension does not close/disable broker account or discard open-position monitoring.
 
 ### J6 — Manage an existing position
+
+Use the canonical position ID/broker dealId, account mode, aggregate version and source watermark from AIR-TRD-POSITION-STATE-001. A close is a proposal/request until broker confirmation and reconciliation. Partial close is offered only when the selected broker/account/instrument capability explicitly supports it; Capital.com partial close is not documented and must not be assumed.
 1. Open position from broker-reconciled portfolio.
 2. Compare broker-confirmed quantity/protection with internal desired state and ITME recommendation.
 3. Review proposed amend/reduce/close action and incremental risk.

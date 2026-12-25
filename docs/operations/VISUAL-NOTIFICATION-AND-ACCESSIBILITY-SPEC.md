@@ -1,6 +1,10 @@
 # Visual Notification, Inbox and Accessibility Specification
 
-**Document ID:** AIRBASE-OPS-NOTIFY-005 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-005  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed visual/accessibility contract; user testing and E2E evidence pending  
+**Owner:** Product Experience / Accessibility Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Objectives
 
@@ -23,7 +27,7 @@ Dismissing a toast changes presentation only. It does not acknowledge or resolve
 
 Render, where applicable: semantic title; concise body; instrument/strategy; environment and masked account; priority and severity text; occurred and received timestamps; source authority and freshness; status; authorized deep link/actions; grouped count and first/last time; replay badge.
 
-Use truthful verbs: Signal detected; Order submitted; Broker acknowledged; Partially filled; Fill confirmed; Position closed — reconciled. Unknown or stale data is explicit. Estimated P&L is not realized P&L. A close request is not flatness. Internal stop logic is not broker-confirmed protection.
+Use truthful verbs: Signal detected; Order submitted; Broker acknowledged; Partially filled; Fill confirmed; Position closed — reconciled (AIR-EVT-POS-005 only, after broker-confirmed zero quantity). Unknown or stale data is explicit. Estimated P&L is not realized P&L. A close request is not flatness. Internal stop logic is not broker-confirmed protection.
 
 ## 4. Visual hierarchy and motion
 
@@ -62,3 +66,10 @@ Mask account identifiers. Never render secrets, full broker payloads, unnecessar
 - Responsive layout preserves critical status/controls.
 - Cross-account/environment deep links are denied after permission revocation.
 - XSS and unsafe external links are blocked.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds position event authority and explicit broker-confirmed closure wording. |

@@ -1,8 +1,12 @@
 # AI Decision Audit Specification
 
 **Document ID:** AIRBASE-AI-AUDIT-001  
-**Version:** 1.0.0-proposed  
-**Status:** Mandatory evidence contract
+
+**Document ID:** AIRBASE-AI-AUDIT-001  
+**Version:** 1.1.0-proposed  
+**Status:** Mandatory evidence contract  
+**Owner:** Audit Platform / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and authority
 
@@ -14,7 +18,7 @@ AI_TASK_ACCEPTED, CONTEXT_SNAPSHOT_CREATED, INFERENCE_REQUESTED, INFERENCE_COMPL
 
 ## 3. Event envelope
 
-Fields: event_id; schema_version; event_type; producer identity/version; task_id; agent_id/version/artifact digest; model/provider/revision/adapter; prompt bundle digest; context snapshot digest and source references; tool ID/version and argument/result digests; policy/grant IDs and decision; user/delegation reference; environment/scope; created_at and observed_at; correlation/causation IDs; status; uncertainty; retention class; integrity metadata.
+Fields: event_id; schema_version; event_type; producer identity/version; task_id; agent_id/version/artifact digest; model/provider/revision/adapter; prompt bundle digest; context snapshot digest and source references; for position proposals include canonical position ID, aggregate version, source watermark and broker fact references; tool ID/version and argument/result digests; policy/grant IDs and decision; user/delegation reference; environment/scope; created_at and observed_at; correlation/causation IDs; status; uncertainty; retention class; integrity metadata.
 
 Do not store hidden chain-of-thought, raw secrets, authentication headers or unnecessary personal data. Store concise rationale summary and evidence references. Raw prompt/response retention is disabled by default; enable only with approved purpose, classification, retention and redaction.
 
@@ -49,3 +53,10 @@ Retention is purpose- and jurisdiction-specific. Restrict raw payloads more tigh
 ## 8. Acceptance
 
 Crash/outbox consistency; duplicate event handling; hash verification; key rotation; access/export audit; redaction; retention/deletion propagation; cross-tenant isolation; timeline reconstruction; missing-evidence handling; and proof that model outputs cannot mutate audit history or accounting ledger.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds position ID/version/source watermark to proposal audit evidence and reinforces separation from broker/accounting facts. |

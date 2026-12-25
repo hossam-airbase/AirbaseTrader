@@ -1,9 +1,10 @@
 # Performance, Latency, Throughput and Reliability Specification
 
 **Document ID:** AIRBASE-PERF-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Proposed measurable engineering budgets; benchmark and approval evidence pending  
-**Owner:** Platform Architecture / Performance Engineering / SRE
+**Owner:** Platform Architecture / Performance Engineering / SRE  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and non-negotiable constraints
 
@@ -206,3 +207,10 @@ Baseline/peak workload and strategy classes; benchmark hardware/runtime/network 
 - [Broker integration](../broker/README.md)
 - [Reference-engine research](../research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md)
 - [Seven-domain traceability](../governance/SEVEN-DOMAIN-TRACEABILITY.md)
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds explicit review metadata; SLO targets remain provisional pending reproducible benchmarks. |

@@ -1,8 +1,10 @@
 # Seven-Domain Requirement Traceability Matrix
 
-**Document ID:** AIRBASE-GOV-TRACE-001  
-**Version:** 1.0.0-proposed  
-**Status:** Proposed; update as implementation evidence lands.
+**Document ID:** AIRBASE-GOV-TRACE-7DOM-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed seven-domain crosswalk; atomic requirement traceability is owned by TRACEABILITY.md.
+**Owner:** Engineering Governance / Domain Architecture  
+**Last reviewed:** 2026-12-24
 
 ## 1. Traceability rules
 

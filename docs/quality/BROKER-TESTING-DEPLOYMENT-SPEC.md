@@ -1,16 +1,20 @@
 # Broker Testing, Deployment and Operational Readiness Specification
 
 **Document ID:** AIRBASE-QA-BROKER-002  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed
 **Status:** Proposed; exact broker contracts and operational targets require verification  
+**Last reviewed:** 2026-12-24  
+**Last reviewed:** 2026-12-24  
 **Owners:** Domain IV — Execution & Engagement; Domain V — Defense & Risk; Domain VI — Base Operations  
+**Owner:** Broker Integration / Quality Engineering  
+**Last reviewed:** 2026-12-24  
 **Authority:** SRS, Validation Strategy, Deployment and Environments, Broker Abstraction and Capital.com Integration, OMS/EMS, Risk Authority and Release Governance.
 
 ## 1. Purpose
 
-Define the executable verification, test environments, deployment process, operational evidence and release controls required to take the Capital.com adapter from a protected read-only DEMO integration to separately approved DEMO execution and, eventually, LIVE operation.
+Define the executable verification, test environments, deployment process, operational evidence and release controls required to take the Capital.com adapter from a protected DEMO discovery integration with an Airbase-enforced read-only method/path allowlist to separately approved DEMO execution and, eventually, LIVE operation.
 
-This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
+Capital.com does not document a separate read-only API-key privilege class; the discovery profile is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. Capital.com does not document a separate read-only API-key privilege class; discovery is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. Capital.com does not document a separate read-only API-key privilege class; discovery is client-side method/path restriction and MUST have negative tests proving no mutation route is invoked. The API credential itself may be trading-capable. This specification is additive to `BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md`. It does not override the master authority model or authorize trading with real funds.
 
 ## 2. Mandatory invariants
 
@@ -467,3 +471,10 @@ A paper-trading run is accepted only when its evidence bundle records:
 - start/end timestamps, CI/test run IDs, metrics, incidents, failure injections, operator actions and reviewer sign-off.
 
 A run without these artifacts is exploratory, not acceptance evidence. Paper trading cannot authorize LIVE. The current repository has no executable simulator, broker adapter or paper-trading harness; this section defines a future gate and does not claim any paper-trading run has occurred.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Clarifies client-side read-only discovery profile and no broker read-only API-key assumption. |

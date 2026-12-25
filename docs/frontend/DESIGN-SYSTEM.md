@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-UX-DS-001  
 **Version:** 1.1.0-detailed-design  
-**Status:** Proposed design specification; validate tokens in implementation.
+**Status:** Proposed design specification; validate tokens in implementation.  
+**Owner:** Product Design / Frontend Architecture  
+**Last reviewed:** 2026-12-24
 
 ## 1. Principles
 Command clarity before decoration. The operator immediately sees environment, account, risk state, connectivity and permission to increase exposure. Use high information density with hierarchy, evidence provenance, explicit uncertainty, keyboard-first workflows and accessible pointer/touch equivalents. Never communicate state by color alone.

@@ -1,12 +1,14 @@
 # Frontend and UX Engineering Package
 
-**Document ID:** AIRBASE-UX-PKG-001 | **Version:** 1.0.0-proposed | **Status:** Proposed implementation baseline
+**Document ID:** AIRBASE-UX-PKG-001 | **Version:** 1.1.0-proposed | **Status:** Proposed implementation baseline  
+**Owner:** Frontend Architecture / Product Experience  
+**Last reviewed:** 2026-12-24
 
 ## 1. Scope and authority
 
 This package turns the existing [UI Architecture](UI-ARCHITECTURE.md), [Design System](DESIGN-SYSTEM.md) and [Command Center/Workspace Specification](COMMAND-CENTER-AND-WORKSPACE-SPEC.md) into implementable frontend contracts. It covers UI/UX architecture, information architecture, user journeys, screen specifications, component library, tokens, color, typography, iconography, interaction, responsive behavior, accessibility, state management and UI/backend integration.
 
-The frontend is an authenticated presentation and command client. It is never a financial authority, broker adapter, risk engine or source of truth for fills, positions, balances, permissions or LIVE activation.
+The frontend is an authenticated presentation and command client. It is never a financial authority, broker adapter, risk engine or source of truth for fills, positions, balances, permissions or LIVE activation. Canonical position states and source facts are owned by AIR-TRD-POSITION-STATE-001; the frontend renders its projection and submits Risk-gated proposals only.
 
 ## 2. Non-negotiable invariants
 

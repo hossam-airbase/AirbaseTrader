@@ -1,10 +1,14 @@
 # Airbase Trader Pro — Complete Visual Design & Architecture Package
 
-**Document ID:** AIRBASE-VIS-001 | **Version:** 1.0.0-proposed | **Status:** Engineering specification; Figma authoring pending access approval.
+**Document ID:** AIRBASE-VIS-001  
+**Version:** 1.1.0-proposed  
+**Status:** Engineering specification; Figma authoring pending access approval  
+**Owner:** Product Design / System Architecture  
+**Last reviewed:** 2026-12-24
 
 ## Purpose and authority
 
-This package turns the approved SRS, SAD/C4, domain model, backend contracts, trading/risk/AI/security/operations specifications and 20-screen frontend baseline into implementation-facing visual source. Diagrams are logical views, not claims that every bounded context must be a separately deployed microservice. API/event schemas, authorization policy and tested implementation remain authoritative.
+This package turns the approved SRS, SAD/C4, domain model, backend contracts, trading/risk/AI/security/operations specifications and 20-screen frontend baseline into implementation-facing visual source. Diagrams are logical views, not claims that every bounded context must be a separately deployed microservice. API/event schemas, authorization policy and tested implementation remain authoritative. Position state diagrams and NETTING/HEDGING semantics MUST match AIR-TRD-POSITION-STATE-001 and the stable C4/diagram registry; visual diagrams are not a competing state authority.
 
 Visual principles: operational clarity before decoration; evidence over implication; no color-only state encoding; financial precision and tabular numerals; progressive disclosure; digest-bound command confirmation; consistent Light/Dark semantics; operator control.
 
@@ -594,3 +598,10 @@ Continue pinned-source review of NautilusTrader, LEAN, Freqtrade and Hummingbot 
 Figma high-fidelity design authoring and component-library publication remain pending access approval. Product font, icon family, chart engine, desktop host and breakpoints require ADR/license/device review. Exact colors require contrast and color-vision QA. RTO/RPO and performance budgets require measurement.
 
 **Hard safety invariant:** Airbase must never disable, delete, deactivate, close or alter the existence/configuration of Capital.com DEMO or LIVE accounts. Emergency suspension restricts Airbase-originated exposure only and preserves existing-position visibility and reconciliation.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position state/diagram authority and review metadata. |

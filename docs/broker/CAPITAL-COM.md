@@ -1,5 +1,11 @@
 # Capital.com Broker Adapter Specification
 
+**Document ID:** AIRBASE-BRK-CAP-BASE-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed broker adapter baseline; all broker-specific claims require official-spec and DEMO verification  
+**Owner:** Broker Integration / Execution Engineering  
+**Last reviewed:** 2026-12-24
+
 **Status:** design baseline. Broker-specific facts are **VERIFY_AGAINST_BROKER_SPEC** until checked against current official documentation and exercised on the operator's demo account.
 
 ## Canonical broker port

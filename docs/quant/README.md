@@ -41,8 +41,9 @@ Emergency suspension blocks new Airbase-originated exposure and revokes grants. 
 | [Trade intent contracts](TRADE-INTENT-CONTRACTS.md) | Immutable proposal schema, evidence, expiry and digest |
 | [Order management](ORDER-MANAGEMENT-SPECIFICATION.md) | Order aggregate, state machine, amendments, cancellation and idempotency |
 | [Execution management](EXECUTION-MANAGEMENT-SPECIFICATION.md) | Broker dispatch, authorization, pacing and unknown outcomes |
-| [Position management](POSITION-MANAGEMENT-SPECIFICATION.md) | Broker-reconciled position projection and protection truth |
+| [Position management](POSITION-MANAGEMENT-SPECIFICATION.md) | Position domain behavior and portfolio-facing projection |
 | [Risk engine](RISK-ENGINE-SPECIFICATION.md) | Deterministic limits, sizing, atomic reservations and fail-closed |
+| [Canonical position lifecycle](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md) | NETTING/HEDGING/UNKNOWN, protection and broker-confirmed position state authority |
 | [Capital allocation](CAPITAL-ALLOCATION-SPECIFICATION.md) | Hierarchical budget and concurrency invariants |
 | [Intelligent trade management](INTELLIGENT-TRADE-MANAGEMENT-SPECIFICATION.md) | Thesis-aware, proposal-only position management |
 | [Backtesting architecture](BACKTESTING-ARCHITECTURE.md) | Event-time replay, datasets, cost/fill models and reproducibility |

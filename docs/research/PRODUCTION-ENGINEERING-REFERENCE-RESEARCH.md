@@ -2,12 +2,14 @@
 
 **Document ID:** AIRBASE-RE-ENG-001  
 **Version:** 1.0.0-proposed  
-**Status:** Research protocol and evidence map; not an adoption approval  
+**Status:** Research protocol and evidence map; NautilusTrader RC11 source review recorded; not an adoption approval  
+**Owner:** Production Engineering / Research  
+**Last reviewed:** 2026-12-24  
 **Related standard:** [Production Software Engineering Standards](../engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md)
 
 ## 1. Research objective
 
-Continue component-level reverse engineering of NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot to test whether their engineering patterns can inform Airbase implementation. The goal is not to select a fashionable stack or import a complete platform. Every candidate must be assessed against Airbase's bounded contexts, CFD semantics, account-safety invariants, execution authority, reliability needs and operating model.
+NautilusTrader v2.0.0rc11 source findings are recorded in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md). Continue component-level reverse engineering of QuantConnect LEAN, Freqtrade and Hummingbot to test whether their engineering patterns can inform Airbase implementation. The goal is not to select a fashionable stack or import a complete platform. Every candidate must be assessed against Airbase's bounded contexts, CFD semantics, account-safety invariants, execution authority, reliability needs and operating model.
 
 Existing repository reviews remain the historical evidence baseline:
 - [Reference-engine evaluation](REFERENCE-ENGINE-EVALUATION.md)

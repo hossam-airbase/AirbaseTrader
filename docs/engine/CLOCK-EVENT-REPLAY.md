@@ -43,3 +43,24 @@ Run ID, engine commit, Rust/Python versions, strategy artifact digest, config di
 
 ## Acceptance tests
 Same seed/input replay produces same digest; altered event order produces expected divergence; timer firing deterministic; restart cache restore equals uninterrupted state; duplicate/out-of-order event handling idempotent; replay cannot invoke broker credentials or network execution; event corrections preserve original lineage.
+
+## NautilusTrader RC11 replay compatibility and LIVE startup barrier
+
+NautilusTrader v2.0.0rc11 `NautilusKernel::start` restores parent cache and event-store state, but configured event-store replay deliberately skips engine/client/trader startup and live reconciliation. Airbase MUST treat this as state reconstruction only, never as broker-connected readiness or permission to release new exposure.
+
+Airbase startup readiness is a separate ordered barrier:
+1. Verify immutable event-ledger integrity and replay through the durable high watermark.
+2. Rebuild projections and validate aggregate/version invariants.
+3. Load immutable configuration and instrument metadata snapshots.
+4. Establish the selected broker environment/session and read account mode/preferences without mutating them.
+5. Reconcile open orders, executions and positions against broker facts; unresolved outcomes remain UNKNOWN.
+6. Rebuild risk reservations/exposure and prove Risk Authority healthy.
+7. Permit strategy activation only after operator-authorized environment readiness; LIVE activation remains a separate explicit operator decision.
+
+Replay MUST NOT send broker commands, mutate account preferences, create synthetic broker facts or bypass Risk Authority. RC11 `ReplayAnchor` and deferred netting-flip behavior motivate replay permutation tests around snapshots, fills and zero-crossings; they are reference semantics, not an Airbase implementation dependency.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds RC11 state-only replay distinction and explicit broker reconciliation/Risk Authority startup barrier. |

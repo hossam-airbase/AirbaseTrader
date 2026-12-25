@@ -1,13 +1,15 @@
 # Broker Adapter Reverse-Engineering Review — Trading Engine References
 
 **Document ID:** AIRBASE-RESEARCH-BRK-001  
-**Version:** 1.0.0-proposed  
-**Status:** Component map; exact source pin/test execution and adoption decisions remain OPEN  
+**Version:** 1.1.0-proposed
+**Status:** Component map; NautilusTrader source pin/component inspection completed at v2.0.0rc11; other engine source/test audits and adoption decisions remain OPEN  
+**Owner:** Broker Integration / Research Engineering  
+**Last reviewed:** 2026-12-24  
 **Decision:** Reference patterns only. No upstream dependency or source reuse approved.
 
 ## 1. Evaluation method
 
-For every candidate, record immutable repository URL, commit SHA, source path, test path, SPDX/license notices, dependency/SBOM, security advisories, mutation idempotency, unknown-outcome handling, stream recovery, reconciliation, test execution and representative operational benchmarks. A root license label is not a legal conclusion for every optional connector or transitive dependency.
+For NautilusTrader, see [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md) for the pinned RC11 source review. For every other candidate, record immutable repository URL, commit SHA, source path, test path, SPDX/license notices, dependency/SBOM, security advisories, mutation idempotency, unknown-outcome handling, stream recovery, reconciliation, test execution and representative operational benchmarks. A root license label is not a legal conclusion for every optional connector or transitive dependency.
 
 ## 2. Component map
 
@@ -60,3 +62,10 @@ For each component selected for deeper review:
 | Airbase implementation | Not implied |
 
 Capital.com wire facts remain governed by the official documentation and the `VERIFY_AGAINST_BROKER_SPEC` rule. Reverse-engineering outputs are engineering evidence, not authority to bypass Airbase's risk, execution or account-preservation invariants.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Links pinned NautilusTrader RC11 source review and keeps other engine audits open. |

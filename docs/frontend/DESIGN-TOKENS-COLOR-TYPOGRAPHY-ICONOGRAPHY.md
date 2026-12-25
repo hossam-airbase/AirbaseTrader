@@ -1,6 +1,10 @@
 # Design Tokens, Color, Typography and Iconography
 
-**Document ID:** AIRBASE-UX-VIS-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-VIS-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed token specification; implementation and contrast tests pending  
+**Owner:** Product Design / Design Systems  
+**Last reviewed:** 2026-12-24
 
 ## 1. Token architecture
 
@@ -19,6 +23,9 @@ Feature code may consume semantic/component tokens, never primitive palette valu
 - Status: neutral, info, success, warning, danger, critical.
 - Trading: bid, ask, positive movement, negative movement, volume.
 - Execution: proposed, authorized, pending, acknowledged, partial, confirmed, rejected, unknown.
+- Position: ABSENT, OPENING, OPEN, MODIFYING, PARTIALLY_CLOSING, CLOSING, CLOSED, RECONCILIATION_REQUIRED, UNKNOWN.
+- Position mode: NETTING, HEDGING, UNKNOWN.
+- Protection: NOT_REQUESTED, REQUESTED, SUBMISSION_UNKNOWN, ACTIVE_CONFIRMED, AMEND_PENDING, CANCEL_PENDING, REJECTED, TRIGGERED_CONFIRMED, CLOSED, RECONCILIATION_REQUIRED.
 - Risk: within-limit, near-limit, breached, reserved, suspended.
 - Data quality: realtime, delayed, stale, gap, unknown.
 - Interaction: hover, pressed, selected, disabled, focus-visible.
@@ -48,3 +55,10 @@ Use one consistent licensed icon family with a documented version and attributio
 ## 6. Asset governance
 
 Store token definitions as versioned JSON/CSS variables and generate typed exports. Validate schema, duplicate names, unresolved aliases, contrast, theme parity and unused tokens in CI. Font/icon license notices and asset provenance are retained. Theme customization is limited to approved semantic token overrides; users cannot recolor critical safety states to conceal them.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position, account-mode and protection semantic tokens. |

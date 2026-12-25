@@ -1,5 +1,11 @@
 # Domain and Service Responsibility Matrix
 
+**Document ID:** AIRBASE-ARCH-DOMAIN-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed domain ownership map; canonical entity and event contracts govern implementation  
+**Owner:** Domain Architecture / Engineering Governance  
+**Last reviewed:** 2026-12-24
+
 | Domain | Components | Owns canonical state | Publishes / consumes |
 |---|---|---|---|
 | Command & Control | Command Center, Mission Control, Fleet Orchestrator, Capital Allocation, Policy, IAM, Config | Missions, modes, permissions, deployment | MissionAuthorized, ModeChanged, StrategyLifecycleChanged |

@@ -1,7 +1,7 @@
 # Canonical Event Contracts and Event Type Catalogue
 
 **Document ID:** AIR-IF-EVENT-001  
-**Version:** 2.0.0-proposed  
+**Version:** 2.3.0-proposed  
 **Status:** Proposed canonical transport taxonomy; payload schemas and compatibility automation pending  
 **Owner:** Event Platform / Domain Architecture  
 **Last reviewed:** 2026-12-24  
@@ -95,6 +95,13 @@ The versions below are **proposed initial schema baselines**, not released contr
 | AIR-EVT-REC-001 | `broker.reconciliation.completed` | `1.0.0-proposed` | Reconciler | Position, Risk, OMS, Audit | Reconciliation |
 | AIR-EVT-REC-002 | `broker.reconciliation.exception` | `1.0.0-proposed` | Reconciler | Risk, Control, UI, Audit | Reconciliation |
 | AIR-EVT-POS-001 | `position.reconciled` | `1.0.0-proposed` | Position / Reconciler | ITME, Risk, UI, Accounting | Position projection |
+| AIR-EVT-POS-002 | `position.opened` | `1.0.0-proposed` | Position / Reconciliation | ITME, Risk, Portfolio, UI, Audit | Confirmed opening execution(s) and broker position projection |
+| AIR-EVT-POS-003 | `position.modified` | `1.0.0-proposed` | Position / Reconciliation | ITME, Risk, Portfolio, UI, Audit | Broker-confirmed position attribute/protection modification |
+| AIR-EVT-POS-004 | `position.partiallyclosed` | `1.0.0-proposed` | Position / Reconciliation | Risk, Portfolio, ITME, UI, Audit | Confirmed closing execution and residual quantity |
+| AIR-EVT-POS-005 | `position.closed` | `1.0.0-proposed` | Position / Reconciliation | Risk, Portfolio, ITME, UI, Audit | Broker-confirmed zero remaining quantity |
+| AIR-EVT-POS-006 | `position.reconciliationrequired` | `1.0.0-proposed` | Reconciler | Risk, Position, Control, UI, Audit | Position identity/quantity/source discrepancy |
+| AIR-EVT-POS-007 | `position.correction.applied` | `1.0.0-proposed` | Reconciler / Accounting | Position, Portfolio, Risk, Audit | Compensating correction referencing original broker fact |
+| AIR-EVT-POS-008 | `position.protectionstatechanged` | `1.0.0-proposed` | Position / Broker Adapter | Risk, ITME, UI, Audit | Broker-confirmed protection state transition |
 | AIR-EVT-ITM-001 | `management.proposal.created` | `1.0.0-proposed` | ITME | Risk, OMS, UI | ITME |
 | AIR-EVT-ITM-002 | `management.proposal.expired` | `1.0.0-proposed` | ITME | UI, Audit | ITME |
 | AIR-EVT-CTL-001 | `trading.suspension.activated` | `1.0.0-proposed` | Control / Risk | Fleet, OMS, UI, Audit | Control / Risk |
@@ -107,6 +114,8 @@ The versions below are **proposed initial schema baselines**, not released contr
 | AIR-EVT-ANA-001 | `analytics.updated` | `1.0.0-proposed` | Analytics | UI | Analytics |
 
 ## 4. State-transition event payload rules
+
+For position events (`AIR-EVT-POS-001..008`), payloads MUST include scoped account/environment, instrument ID, Airbase position ID, broker position reference when available, verified position mode or `UNKNOWN`, aggregate version, source watermark, relevant execution/fact references, source/record timestamps, quantity before/after where applicable, currency/precision metadata and correction lineage. `position.closed` requires authoritative zero remaining quantity; a close request or timeout is insufficient. `position.reconciliationrequired` must carry discrepancy reference and affected exposure scope.
 
 For `order.state.changed` and `execution.attempt.state.changed`, payload MUST include:
 - aggregate ID and version in envelope;
@@ -178,3 +187,6 @@ Required tests: duplicate/out-of-order delivery; missing aggregate sequence; inc
 | Version | Date | Change |
 |---|---|---|
 | 2.0.0-proposed | 2026-12-24 | Establish a breaking canonical transport taxonomy, stable event contract IDs, per-event schema version baselines and legacy label mapping. |
+| 2.1.0-proposed | 2026-12-24 | Registers position lifecycle fact event IDs AIR-EVT-POS-002..008 and adds scoped payload requirements for position event family AIR-EVT-POS-001..008. |
+| 2.2.0-proposed | 2026-12-24 | Normalizes proposed position event type names to canonical lowercase alphanumeric dotted segments. |
+| 2.3.0-proposed | 2026-12-24 | Aligns the event payload guidance prose with the canonical position.reconciliationrequired event type. |

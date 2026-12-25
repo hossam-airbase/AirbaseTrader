@@ -61,3 +61,10 @@ Suspend Airbase authorization, stop new exposure and pause strategy dispatch. Do
 
 ## 9. Verification
 Test token expiry/audience/issuer, MFA, role/attribute denial, cross-account/environment, worker boundary, AI prompt injection/tool scope, secret redaction/rotation, config tampering/rollback, emergency suspend/clear, absence of account lifecycle API and CI secret isolation. Penetration review precedes LIVE release.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds broker preference immutability and client-side read-only discovery constraints. |

@@ -1,6 +1,10 @@
 # Capital.com Order Execution and Position Synchronization Specification
 
-**Document ID:** AIRBASE-BRK-EXEC-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-BRK-EXEC-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed execution/position sync contract; official route semantics documented, DEMO behavior tests pending  
+**Owner:** EMS / Broker Integration  
+**Last reviewed:** 2026-12-24
 
 ## 1. Authority
 
@@ -57,7 +61,7 @@ No exactly-once claim is made across the broker boundary.
 
 ## 6. Position synchronization
 
-Position identity must preserve broker deal/position identifiers and canonical account/instrument. Reconciliation compares:
+Position identity MUST preserve broker `dealId`/position references, canonical account/environment/instrument and parent `dealReference` lineage. Official API documentation exposes `GET /positions/{dealId}`, `PUT /positions/{dealId}` (protection amendment), `DELETE /positions/{dealId}` (full close) and `GET /confirms/{dealReference}` with `affectedDeals`; the adapter MUST persist all affected deal IDs and MUST NOT assume one opening submit maps to one position. The DELETE route documents no partial-size parameter; Capital.com partial close is therefore NOT_SUPPORTED_BY_DOCUMENTED_API until the broker provides an explicit supported route and controlled DEMO evidence. Reconciliation compares:
 - open positions and quantities;
 - working orders and remaining quantity;
 - executions/affected deals;
@@ -68,7 +72,7 @@ Position identity must preserve broker deal/position identifiers and canonical a
 
 Position projection is rebuildable. Broker evidence wins over stale local projection, but contradictions are retained as discrepancies, not silently overwritten. External/manual broker activity is imported as externally-originated activity with unknown strategy attribution.
 
-A close request is not flatness. Partial close is represented as a separate execution/quantity change. Position becomes `FLAT_CONFIRMED` only after broker snapshot and relevant transaction evidence agree within the documented reconciliation policy.
+A close request is not flatness. Partial close is represented as a separate execution/quantity change. Position transitions to canonical `CLOSED` only after broker-confirmed zero remaining quantity and current reconciliation, as defined in [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). An ambiguous or multiple-match broker identity remains `UNKNOWN`/`RECONCILIATION_REQUIRED`; do not guess by epic/side/quantity/price-time alone.
 
 ## 7. Protection truth
 
@@ -89,4 +93,11 @@ Reservation is committed atomically with risk decision. Release/reduce reservati
 
 ## 9. Required tests
 
-Partial fills; multiple affected deals; duplicate confirmation; delayed confirmation; timeout before/after request write; fill-vs-cancel race; partial close; external broker order; stop amendment rejection; gap through stop; account switch attempt; duplicate transaction history; inconsistent position snapshot; and unknown outcome persisting across process restart.
+Partial fills; multiple affected deals; duplicate confirmation; delayed confirmation; timeout before/after request write; fill-vs-cancel race; reject unsupported partial-close request without issuing full close; external broker order; stop amendment rejection; gap through stop; account switch attempt; duplicate transaction history; inconsistent position snapshot; and unknown outcome persisting across process restart.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns position terminal state to canonical CLOSED; adds dealReference/affectedDeals fan-out and broker dealId close mapping. |

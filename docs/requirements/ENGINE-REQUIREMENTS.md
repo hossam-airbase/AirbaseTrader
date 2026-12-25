@@ -1,7 +1,7 @@
 # Engine, Research and Release Requirements Supplement
 
 **Document ID:** AIR-SRS-ENG-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Parent:** docs/requirements/SRS.md  
 **Status:** Proposed requirements; owners and tests to be assigned during implementation.
 
@@ -49,5 +49,18 @@
 - **REQ-QA-011:** Financial fault scenarios shall include ambiguous submit, partial fill/cancel race, crash recovery and concurrent risk reservation.
 - **REQ-QA-012:** Benchmark results shall record workload, hardware, commit, toolchain and distribution percentiles.
 
+## Position lifecycle and netting/hedging
+- **REQ-POS-001:** Position identity SHALL be scoped by broker, account, immutable environment, instrument, verified account position mode and broker position reference where available; ambiguous identity SHALL remain UNKNOWN and SHALL NOT be guessed.
+- **REQ-POS-002:** NETTING, HEDGING and UNKNOWN account modes SHALL have distinct aggregation and position-management semantics. UNKNOWN SHALL NOT be coerced to NETTING or HEDGING; exposure-increasing actions in an unresolved scope SHALL fail closed.
+- **REQ-POS-003:** Broker-confirmed execution facts SHALL be ingested idempotently and SHALL be the only evidence that changes confirmed position quantity; synthetic/inferred reconciliation adjustments SHALL remain separately typed and non-authoritative.
+- **REQ-POS-004:** A position SHALL become CLOSED only after authoritative broker evidence and current reconciliation establish zero remaining quantity. Protection SHALL be ACTIVE_CONFIRMED only after broker confirmation; local requests, acknowledgements or timeouts are insufficient.
+- **REQ-POS-005:** Financial corrections SHALL append compensating evidence and balanced double-entry postings; original broker facts and posted ledger entries SHALL remain immutable.
+
 ## Verification method
-Each requirement maps to a component owner, contract, schema, test ID, CI job, operational evidence and reviewer in the traceability matrix. Performance and availability targets remain provisional until measured. No requirement is considered verified solely because documentation or a diagram exists.
+Each requirement maps to a component owner, contract, schema, test ID, CI job, operational evidence and reviewer in the traceability matrix. Performance and availability targets remain provisional until measured. No requirement is considered verified solely because documentation or a diagram exists. REQ-POS-001..005 are proposed requirements linked to AIR-TRD-POSITION-STATE-001, EVENT-CONTRACTS and SCHEMA-SPECIFICATION; they require Position, Broker, Risk, OMS/EMS, Data and Accounting owner approval.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-24 | Adds atomic REQ-POS-001..005 for position identity, account modes, broker execution authority, close/protection confirmation and immutable financial corrections. |

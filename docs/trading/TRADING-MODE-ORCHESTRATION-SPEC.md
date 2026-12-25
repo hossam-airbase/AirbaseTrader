@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-TRD-MODE-001  
 **Version:** 1.0.0-proposed  
-**Status:** Proposed engineering baseline
+**Status:** Proposed engineering baseline  
+**Owner:** Trading Platform / Authorization Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and authority
 
@@ -15,7 +17,7 @@ Define implementable contracts for Manual, Assisted and Autonomous trading. Mode
 3. A UI click, agent output, strategy signal, mode flag or environment variable is never sufficient authorization.
 4. Operator suspension blocks new platform-originated autonomous exposure at the authorization boundary. It must never disable, delete, deactivate, close or alter the existence/configuration of a broker account.
 5. Suspension does not imply liquidation or bypass hard risk limits. Existing positions remain supervised under protective policy; close/reduce requests follow bounded emergency policy.
-6. Mode transitions do not change broker account identity, credentials, account status or DEMO/LIVE environment.
+6. Mode transitions do not change broker account identity, credentials, account status or DEMO/LIVE environment. Position supervision and lifecycle states remain governed by AIR-TRD-POSITION-STATE-001; changing MANUAL/ASSISTED/AUTONOMOUS mode never changes broker position identity or terminal state.
 7. Unknown, stale, unreconciled or conflicting state fails closed for new exposure. Bounded risk-reducing actions follow separately approved policy.
 8. Transitions, approvals, denials, overrides and actions are attributable, timestamped, correlated and durably recorded.
 
@@ -148,3 +150,8 @@ For each candidate record source commit, SPDX/license/notices, advisories/depend
 ## 12. Traceability
 
 Canonical requirements: REQ-MOD-001 through REQ-MOD-010 in SRS. Related: REQ-GOV-001/002/008, REQ-CMD-004, REQ-FLT-004, REQ-EXE-*, REQ-AI-*, REQ-DEP-* and Risk/OMS/Autonomous Operations specifications.
+
+
+## Canonical position state reference
+
+Trading mode controls decision origin and approval only. It does not redefine position states, broker position identity or close/protection behavior. All modes consume AIR-TRD-POSITION-STATE-001 and the registered AIR-EVT-POS-001..008 fact events.

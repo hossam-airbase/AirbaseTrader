@@ -5,7 +5,8 @@
 **Status:** Proposed engineering addendum; quantitative calibration and architecture acceptance required  
 **Authority:** Extends `POSITION-MANAGEMENT-ITME-SPEC.md` and `RISK-ITME.md`; does not supersede them  
 **Domains:** II Intelligence, III Fleet, IV Execution, V Defense & Risk, VII Mission Analysis  
-**Primary owner:** Domain V — Defense & Risk Management
+**Primary owner:** Domain V — Defense & Risk Management  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and scope
 
