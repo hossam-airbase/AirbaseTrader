@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 2 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 3 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -512,3 +512,17 @@ This is a real cross-document consistency defect discovered during deeper review
 
 This correction does not change accounting semantics, schema authority or financial behavior.
 
+
+
+## 23. Additional Markdown formatting discrepancy — operations documents
+
+**DOC-REG-045 — Literal escaped newline sequences in section headings**
+
+- **Affected files:** `docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md` and `docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md`.
+- **Baseline evidence:** The release-gates file contained literal `\\n\\n` between the “Release evidence package” heading and its paragraph; the runbooks file contained the same literal sequence between “Ambiguous order submission” and its cross-reference paragraph. Both caused heading/body concatenation in Markdown.
+- **Corrections:** Replaced literal escape sequences with actual line breaks.
+- **Correction commits:** `629a802f5257228d44d03bf1525628e64fed1401` (release gates); `d3d44782682eb2031018e0bce6f9b56b1fc6de22` (runbooks).
+- **Verification:** Updated branch files re-fetched; corrected section separators no longer contain literal escaped newline sequences.
+- **Disposition:** RESOLVED — formatting only. Release-control semantics and operational runbook correctness remain subject to the existing substantive audit gates.
+
+**Scope limitation:** This finding closes the two confirmed occurrences. A repository-wide escaped-newline scan has not yet been completed; do not infer that no other files contain this defect.
