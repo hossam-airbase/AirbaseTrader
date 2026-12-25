@@ -1,7 +1,7 @@
 # Portfolio Accounting, Valuation and Reconciliation
 
 **Document ID:** AIRBASE-TRD-PORTFOLIO-001  
-**Version:** 1.1.2-proposed  
+**Version:** 1.1.3-proposed  
 **Status:** Proposed accounting authority; Accounting/Risk/Data owner approval and golden fixture execution pending  
 **Owner:** Portfolio Accounting / Quantitative Engineering  
 **Last reviewed:** 2026-12-24
@@ -21,7 +21,9 @@ The broker is authoritative for broker-side cash, equity, margin, orders, execut
 
 Do not collapse these into one mutable balance field.
 
-## 3. Financial event fields\n\nPersist broker-confirmed executions using the canonical `broker_execution_fact` entity in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). This accounting specification owns ledger semantics and posting rules, not a competing execution-fact schema.
+## 3. Financial event fields
+
+Persist broker-confirmed executions using the canonical `broker_execution_fact` entity in [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). This accounting specification owns ledger semantics and posting rules, not a competing execution-fact schema.
 
 Each event includes internal ID, broker/account/environment reference, instrument, event type, signed amount/currency, quantity/price units, broker event or execution ID, broker event time, receive/effective time, source payload reference, adapter version, correction reference and correlation ID.
 
@@ -60,7 +62,7 @@ Test long/short linear positions, partial/multiple fills, fees, financing, FX co
 
 Position aggregate and position-state semantics are defined by [Active Position Management and ITME](POSITION-MANAGEMENT-ITME-SPEC.md); OMS order and EMS execution-attempt lifecycles are defined separately by [Canonical OMS and EMS State Machines](ORDER-LIFECYCLE-STATE-MACHINES.md). `position_projection` is a rebuildable projection; broker execution, financing and commission facts are immutable evidence. Synthetic reconciliation fills or inferred adjustments MUST NOT be represented as broker-confirmed execution facts. Corrections append linked compensating transactions and preserve original evidence.
 
-Posted financial transactions use `ledger_account`, `ledger_transaction` and `ledger_entry` from [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). For each posted transaction and currency, total debits MUST equal total credits; each entry has exactly one positive debit or credit side. Posted entries are immutable; corrections use compensating transactions. Broker-reported balances/margin remain external facts and are not overwritten by internal projections.
+Posted financial transactions require the logical entities `ledger_account`, `ledger_transaction` and `ledger_entry`. These entities are not yet present in the canonical [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md); their field definitions, keys, constraints and ownership must be added there through an owner-approved change before ledger implementation. Until then, this posting model remains proposed and non-deployable. For each posted transaction and currency, total debits MUST equal total credits; each entry has exactly one positive debit or credit side. Posted entries are immutable; corrections use compensating transactions. Broker-reported balances/margin remain external facts and are not overwritten by internal projections.
 
 ## Unified database and engine compatibility
 
@@ -74,3 +76,4 @@ This document owns ledger posting, valuation provenance and accounting invariant
 | 1.1.0-proposed | 2026-12-24 | Links position state authority and defines double-entry posting and non-authoritative synthetic reconciliation boundaries. |
 | 1.1.1-proposed | 2026-12-25 | Removes references to unintegrated AIR-TRD-POSITION-STATE-001 and AIR-DB-001 paths; links to the existing position-management, OMS/EMS and canonical schema authorities without claiming absent artifacts. |
 | 1.1.2-proposed | 2026-12-25 | Removes the remaining stale AIR-DB-001 reference and makes SCHEMA-SPECIFICATION the sole linked logical schema authority. |
+| 1.1.3-proposed | 2026-12-25 | Corrects the false assertion that ledger entities already exist in SCHEMA-SPECIFICATION and records their addition as an owner-approved schema dependency; fixes the escaped-newline section formatting. |
