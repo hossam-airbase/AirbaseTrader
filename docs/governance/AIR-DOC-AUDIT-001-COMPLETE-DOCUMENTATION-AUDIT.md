@@ -30,7 +30,7 @@ Rules:
 
 ## 2. Inventory summary
 
-The baseline figures below are historical and must not be presented as the current branch inventory. The branch-head snapshot is pinned to `56d54bc359a19d0882eb56676185daed81953ee7`.
+The baseline figures below are historical and must not be presented as the current branch inventory. The branch-head snapshot was re-read after the documentation updates and is pinned to `8f3ed86171e982f9df00296d9e4d6d31e415489e`.
 
 | Metric | Baseline result | Current branch head |
 |---|---:|
@@ -39,10 +39,7 @@ The baseline figures below are historical and must not be presented as the curre
 | Documentation/governance candidates | 139 | 142 |
 | Markdown files | 136 | 139 |
 | YAML files | 3 | 3 |
-| Tracked blobs | 143 |
-| Documentation/governance candidates | 139 |
-| Markdown files | 136 |
-| Other included formats (YAML/workflow governance) | 3 |
+| Other included formats (YAML/workflow governance) | 3 | 3 |
 | Baseline commit | `db7b5db9ba97fa6c8de99aeda71164d5af858e88` |
 
 Included areas: root documentation, GitHub governance/templates/workflows, agent instructions, and all documentation under `docs/`.
@@ -580,7 +577,8 @@ The remaining AI, frontend, market-data, notification, research, security, opera
 
 **Snapshot date:** 2026-12-25  
 **Branch:** `docs/nautilustrader-compatibility-audit`  
-**Head commit:** `56d54bc359a19d0882eb56676185daed81953ee7`
+**Head commit at initial audit correction:** `56d54bc359a19d0882eb56676185daed81953ee7`  
+**Latest branch head after the source-test addendum:** `8f3ed86171e982f9df00296d9e4d6d31e415489e`
 
 The branch-head recursive Git tree was independently re-read. It contains 173 tree entries, 146 tracked blobs and 142 documentation/governance candidates (139 Markdown and 3 YAML). The baseline inventory in Sections 1–2 remains useful as a historical comparison, but is not the current branch inventory.
 
