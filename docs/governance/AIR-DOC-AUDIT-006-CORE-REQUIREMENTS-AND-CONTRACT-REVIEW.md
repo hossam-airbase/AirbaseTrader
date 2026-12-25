@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-006 — Core Requirements and Contract Review
 
 **Document ID:** AIR-DOC-AUDIT-006  
-**Version:** 1.4.0-proposed  
+**Version:** 1.5.0-proposed  
 **Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057, 060 and 061 remain open; owner disposition, broader audit and runtime evidence pending  
 **Owner:** Engineering Governance / Requirements / Architecture / API / Event / Data owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -242,3 +242,10 @@ The notification taxonomy lists eight position event identifiers, but the canoni
 ## 16. Quality and operational review note
 
 The quality, market-data, instrument and operations review pass 14 found no new trading-authority or account-lifecycle contradiction in the scoped ten documents. Performance budgets remain provisional, broker capability evidence remains unverified pending exact official source pins and DEMO runs, and release/restore/fault-injection gates remain planned rather than executed. DOC-REG-062 was closed after correcting escaped-newline formatting in Validation Strategy and Deterministic Simulation. No runtime, broker, benchmark or release-gate test was run in this documentation pass.
+
+
+## 17. Architecture and governance review note
+
+Pass 15 rechecked the seven-domain authority flow, deployment/environment isolation, component event vocabulary, public route classification, canonical glossary and provenance rules. The 36 event names in COMPONENT-SPECS are present in EVENT-CONTRACTS, and all 19 public API route entries are present in INTERFACE-BOUNDARY-REGISTRY.
+
+C4 is target-state only. Its container diagram's combined “OMS and Position / ITME” box requires a clear label explaining distinct bounded-context ownership inside a modular core or an explicit deployment grouping; DOC-REG-006 remains open for that and related diagram identity/authority checks. The current AIR-NT-COMPAT-001 version header and history match at 0.4.0-rc11-source-verified; the older baseline register note was stale and corrected.
