@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.2-proposed  
+**Version:** 0.4.3-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -594,6 +594,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.0-proposed | 2026-12-25 | Added trading-contract/schema review pass 10, DOC-REG-057 and DOC-REG-058, and exact re-fetch verification of four formatting corrections. |
 | 0.4.1-proposed | 2026-12-25 | Corrected the Capital Allocation illustrative schema_version to SemVer 1.0.0 and recorded resolved DOC-REG-059. |
 | 0.4.2-proposed | 2026-12-25 | Extended DOC-REG-059 to the broker endpoint-map example and added DOC-REG-060 for missing pinned broker-source provenance. |
+| 0.4.3-proposed | 2026-12-25 | Added independent NautilusTrader v2 RC11 and v1.231.0 source/test-source re-fetch evidence; execution remains explicitly not performed. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -776,3 +777,13 @@ Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and 
 - **Status:** OPEN — HIGH broker contract provenance and operational safety.
 
 **Current register metric after DOC-REG-060:** 60 row-level records; seven limited-scope resolved; one partially resolved; 52 open.
+
+
+## 36. Pinned NautilusTrader source/test-source re-fetch — pass 11
+
+AIR-NT-RE-002 and AIR-NT-RE-003 were extended with independent pinned-source re-fetch records. The RC11 report now records exact blob SHA and inspected assertions for ten additional upstream source/test files, including execution-algorithm risk routing, TWAP precision/sizing, Python callback guards, event-store durability/backpressure, verifier corruption detection, sealed-run replay, backtest callback panic isolation, reconciliation and RiskEngine source. The v1.231.0 report records the exact enqueuer and live execution/risk test blobs, with the producer-task cancellation gap explicitly bounded to inspected source/test evidence.
+
+**Verification boundary:** Exact Git blob identities were re-fetched and selected test assertions were inspected. No NautilusTrader build, test, benchmark, runtime, or Airbase differential test was executed. Both tags remain unsigned/unverified; v2.0.0rc11 is a prerelease and v1.231.0 is a historical comparison. This pass does not establish compatibility certification or dependency approval.
+
+**Open source-review work remains:** Full coverage of every pinned subsystem/test, final stable release/provenance review, test execution in an authorized research environment, Airbase differential-test design/implementation, license/security review and owner disposition.
+
