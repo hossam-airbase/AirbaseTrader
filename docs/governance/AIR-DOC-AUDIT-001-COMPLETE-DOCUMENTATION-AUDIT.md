@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.22.0-proposed  
+**Version:** 0.23.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -621,14 +621,14 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **NautilusTrader source evidence:** AIR-NT-RE-002 v0.10.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.9.0-proposed includes NT-COMP-001 through NT-COMP-025. All 31 Airbase differential tests remain proposed; none is marked passed.
 
-**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 52 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 47 open) or authorize architecture changes.
+**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 53 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 48 open) or authorize architecture changes.
 
 
 ## 22. Discrepancy disposition snapshot
 
 AIR-DOC-AUDIT-002 section 17 records evidence-based disposition for the 42 cross-record findings: one limited-scope resolution (inventory/version control), one partial resolution (NautilusTrader compatibility metadata), and 40 open. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
 
-The earlier 15 audit-level discrepancy themes overlap with these 52 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
+The earlier 15 audit-level discrepancy themes overlap with these 53 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
 
 
 ## 23. Crosswalk — original audit themes to per-document discrepancy findings
@@ -642,11 +642,11 @@ The original 15 audit-level themes are mapped to the 42 row-level findings in AI
 | AUD-03 Risk Authority versus Capital Allocation | DOC-REG-033, 041, 042, 046 | OPEN | Canonical aggregate/command ownership, atomic reservation/consumption contract, cross-strategy concurrency tests and domain-owner approval. |
 | AUD-04 Position Management versus ITME hierarchy | DOC-REG-034, 041, 047 | OPEN | Single owner for position projection, ITME proposal, Risk authorization, OMS/EMS dispatch and reconciliation; state-machine and permission tests. |
 | AUD-05 Logical schema versus physical database | DOC-REG-009, 012, 017, 042 | OPEN | Complete logical-to-physical entity/field/FK/index/RLS/migration crosswalk, accounting journal constraints and migration/rollback tests. |
-| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
+| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051, 053 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
 | AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
 | AUD-08 Requirement atomization and traceability | DOC-REG-025, 036, 040, 048, 050 | OPEN | Every atomic requirement mapped to owner, contract/schema, test ID, exact run/artifact, metric/runbook and release gate; full reference validation. |
-| AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
-| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, state-machine and payload validation; exact-head CI evidence. |
+| AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043, 053 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
+| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 053 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, state-machine and payload validation; exact-head CI evidence. |
 | AUD-11 Rust/Python FFI and process isolation | DOC-REG-018, 037, 039 | OPEN | ABI/interpreter support matrix, GIL/callback ownership, panic/error/cancellation semantics, thread/process isolation, crash and memory-boundary tests. |
 | AUD-12 Status vocabulary and maturity | DOC-REG-002, 007, 024, 052 | PARTIAL | Audit snapshots and compatibility metadata corrected; normalize status definitions across all documents and ensure “approved”, “normative”, “baseline” and “implemented” are not conflated. |
 | AUD-13 Strategy SDK intent-only boundary | DOC-REG-018, 022, 033 | PARTIAL | NautilusTrader direct order API mismatch documented and compatibility metadata corrected; Airbase worker isolation, intent gateway, Risk Authority and negative tests remain required. |
@@ -724,3 +724,8 @@ These map to AUD-06 (event contract governance) and AUD-12 (status/maturity voca
 ## 34. Additional NautilusTrader queue lifecycle finding
 
 AIR-NT-RE-002 v0.10.0-proposed records that ThrottledEnqueuer has an explicit cancel_pending_tasks() method, but the inspected Live ExecutionEngine and RiskEngine kill paths cancel consumer tasks without visibly invoking that method. Existing upstream queue saturation/kill test sources do not establish pending producer-task cleanup. NT-COMP-031 requires explicit Airbase proof of bounded backlog and deterministic pending-task shutdown. This remains source evidence, not an upstream defect verdict, until all call sites and ownership are reviewed.
+
+
+## 35. Additional backend streaming discrepancy
+
+DOC-REG-053 records that the WebSocket example payload uses EXECUTION_PENDING, which is not a canonical OMS state in the state-machine/API vocabulary. The example must use a legal canonical transition or clearly separate a UI projection state from the domain state. This finding maps to AUD-06, AUD-09 and AUD-10. The row-level discrepancy total is now 53: four limited-scope resolved, one partially resolved and 48 open.
