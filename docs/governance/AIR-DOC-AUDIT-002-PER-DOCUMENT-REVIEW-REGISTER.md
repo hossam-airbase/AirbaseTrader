@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.0-proposed  
+**Version:** 0.4.1-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -592,6 +592,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.3.0-proposed | 2026-12-25 | Added substantive core requirements/contract review pass 9 and findings DOC-REG-055/056; recorded 99.16% grouped traceability coverage for the 237 unique SRS requirement/NFR identifiers. |
 | 0.3.1-proposed | 2026-12-25 | Re-reviewed DOC-REG-053 against exact OMS/API sources and closed it as a false positive; corrected the register's earlier incorrect assertion. |
 | 0.4.0-proposed | 2026-12-25 | Added trading-contract/schema review pass 10, DOC-REG-057 and DOC-REG-058, and exact re-fetch verification of four formatting corrections. |
+| 0.4.1-proposed | 2026-12-25 | Corrected the Capital Allocation illustrative schema_version to SemVer 1.0.0 and recorded resolved DOC-REG-059. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -748,3 +749,16 @@ Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and 
 | Partially resolved | 1 |
 | Open | 51 |
 
+
+
+## 34. Contract-example correction — Capital Allocation schema version
+
+### DOC-REG-059 — Illustrative command envelope used non-SemVer schema version
+
+- **Source:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
+- **Observed:** The illustrative command envelope used `"schema_version": "1.0"`, whereas the canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
+- **Correction:** Capital Allocation Specification v1.0.1-proposed now uses `"schema_version": "1.0.0"` and records the correction in its change history.
+- **Verification:** Corrected file re-fetched from canonical branch; exact value confirmed.
+- **Status:** RESOLVED — illustrative contract example only; no runtime schema or implementation changed.
+
+**Current register metric after DOC-REG-059:** 59 row-level records; seven limited-scope resolved; one partially resolved; 51 open. The open count is unchanged because DOC-REG-059 is a resolved correction.
