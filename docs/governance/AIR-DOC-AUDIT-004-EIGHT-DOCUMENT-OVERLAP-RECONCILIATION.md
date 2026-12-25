@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-004  
 **Version:** 1.0.0-proposed  
-**Status:** Comparative review recorded; proposed integration dispositions; owner approval and cross-contract validation pending  
+**Status:** Comparative review recorded; eight candidate versions integrated on the canonical branch; owner approval and cross-contract validation pending  
 **Owner:** Engineering Governance with Architecture, Engine, Operations and Accounting owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Compared branches:** PR #20 head `846408db0262547536662e44728411e518a14ffb`; PR #21 head `9f36ef9007db5f46f151c1f3de7c1a87ff43fffb`  
