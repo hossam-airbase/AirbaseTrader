@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.35.0-proposed  
+**Version:** 0.36.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -643,7 +643,7 @@ The original 15 audit-level themes are mapped to the 54 row-level findings in AI
 | AUD-03 Risk Authority versus Capital Allocation | DOC-REG-033, 041, 042, 046 | OPEN | Canonical aggregate/command ownership, atomic reservation/consumption contract, cross-strategy concurrency tests and domain-owner approval. |
 | AUD-04 Position Management versus ITME hierarchy | DOC-REG-034, 041, 047 | OPEN | Single owner for position projection, ITME proposal, Risk authorization, OMS/EMS dispatch and reconciliation; state-machine and permission tests. |
 | AUD-05 Logical schema versus physical database | DOC-REG-009, 012, 017, 042, 057 | OPEN | Complete logical-to-physical entity/field/FK/index/RLS/migration crosswalk, accounting journal constraints and migration/rollback tests. |
-| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051, 059 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
+| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051, 059, 061 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
 | AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016, 060 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
 | AUD-08 Requirement atomization and traceability | DOC-REG-025, 036, 040, 048, 050 | OPEN | Every atomic requirement mapped to owner, contract/schema, test ID, exact run/artifact, metric/runbook and release gate; full reference validation. |
 | AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
@@ -835,3 +835,10 @@ No new row-level discrepancy was opened. The register remains at 60 records: sev
 DOC-REG-059 was expanded after reviewing selected quant, strategy, frontend, broker and notification contract examples. Thirteen illustrative envelopes had used the non-SemVer string `1.0` in `schema_version` or `schemaVersion`. All thirteen were corrected to string `1.0.0`, their document versions advanced to 1.0.1-proposed, and each corrected file was re-fetched. The affected list is recorded in AIR-DOC-AUDIT-006 section 14.
 
 This closes DOC-REG-059 for the thirteen scoped examples only. It does not establish repository-wide schema-version consistency; a full scan and automated contract-version validation remain pending. No runtime schema or application code changed.
+
+
+## 48. Notification position-event registry reconciliation
+
+DOC-REG-061 identifies that Notification Architecture listed AIR-EVT-POS-001 through AIR-EVT-POS-008 while canonical EVENT-CONTRACTS contains only AIR-EVT-POS-001 / `position.reconciled`. Seven source-event IDs/types are therefore not registered in the canonical contract. Notification Architecture v1.1.2-proposed now labels POS-002..008 as proposed notification mappings only; it does not assert they are approved producer contracts or emitted events.
+
+Closure requires Position and Event Platform owners to approve stable IDs, schemas, producers/consumers, versioning and compatibility policy, register them in EVENT-CONTRACTS, and validate consumers against the registry. The discrepancy register now contains 61 records: seven limited-scope resolved, one partially resolved and 53 open.
