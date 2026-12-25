@@ -1,6 +1,8 @@
 # Capital.com Error Handling, Rate Limits and Connection Recovery
 
-**Document ID:** AIRBASE-BRK-OPS-001 | **Version:** 1.0.0-proposed
+**Status:** Proposed; numeric quotas, close codes and session behavior are unverified documentation snapshots (`VERIFY_AGAINST_BROKER_SPEC`); no production throttle configuration is authorized.
+
+**Document ID:** AIRBASE-BRK-OPS-001 | **Version:** 1.0.1-proposed
 
 ## 1. Error taxonomy
 
@@ -32,7 +34,7 @@ Retries use a monotonic clock, deadline, max-attempt budget, jitter and idempote
 
 ## 3. Documented rate-limit baseline
 
-The current official documentation describes:
+The 2026-12-24 documentation snapshot is reported to describe the following values. Each value remains `VERIFY_AGAINST_BROKER_SPEC` until recorded against an exact official document revision, endpoint/account scope and controlled DEMO throttle test:
 - up to 10 requests/second per user **for each endpoint**;
 - `POST /session`: 1 request/second and 20 requests/5 minutes per API key, plus 500 requests/5 minutes per client IP;
 - `GET /session/encryptionKey`: 1 request/second and 20 requests/5 minutes per API key;
@@ -88,3 +90,10 @@ Logs must redact tokens, API keys, passwords, full account identifiers and sensi
 ## 8. Fault-injection acceptance
 
 Kill network before/after request write; inject delayed 429/401/5xx; expire session during streaming; revoke session; close socket 4500/1008; reorder/duplicate stream messages; exhaust queue; restart adapter with in-flight command; make reconciliation endpoint unavailable; and restore with external/manual broker activity. Prove no duplicate order and no false fill/flat state.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| **Version:** 1.0.1-proposed | 2026-12-25 | Clarifies broker verification status; marks quota and session/stream limits as unverified snapshots requiring exact source revision and DEMO evidence. |
