@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.8.0-proposed  
+**Version:** 0.9.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -205,11 +205,12 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-028 | PyO3 callback across supported Python interpreters, worker threads, interpreter shutdown and bus disposal | Callback ownership, GIL attachment, thread affinity, exception propagation and teardown are deterministic; no stale thread-local bus or use-after-finalize |
 | NT-COMP-029 | Metrics exporter unavailable or runner metrics reset during active operation | Observability loss is surfaced; trading authorization follows explicit risk policy and cannot be inferred from metrics reset/success; critical audit evidence remains durable |
 | NT-COMP-030 | Clock object accessed from non-originating thread / wall-clock step | Thread-affinity violations are detected; wall-clock and monotonic time remain distinct; timers/replay do not create duplicate or reordered financial events |
+| NT-COMP-031 | Pending producer tasks during queue saturation, stop, kill and restart | Every producer task is drained/cancelled/durably handed off; task errors are observed; total queue plus pending work is bounded; no loss or duplicate effects |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-030 are all proposed and none is marked passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-031 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.8.0-proposed | 2026-12-25 | Added runtime metrics/readiness and clock/thread-affinity conformance requirements; aligned with AIR-NT-RE-002 v0.9.0. |
+| 0.9.0-proposed | 2026-12-25 | Added pending producer-task shutdown conformance requirement; aligned with AIR-NT-RE-002 v0.10.0. |
