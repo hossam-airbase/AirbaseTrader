@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.8.0-proposed  
+**Version:** 0.9.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 individual review records completed; discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -621,4 +621,11 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **NautilusTrader source evidence:** AIR-NT-RE-002 v0.7.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.6.0-proposed includes NT-COMP-001 through NT-COMP-025. All 27 Airbase differential tests remain proposed; none is marked passed.
 
-**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 42 provisional discrepancy findings or authorize architecture changes.
+**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 42 cross-record discrepancy findings (1 limited-scope resolved, 1 partially resolved, 40 open) or authorize architecture changes.
+
+
+## 22. Discrepancy disposition snapshot
+
+AIR-DOC-AUDIT-002 section 17 records evidence-based disposition for the 42 cross-record findings: one limited-scope resolution (inventory/version control), one partial resolution (NautilusTrader compatibility metadata), and 40 open. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
+
+The earlier 15 audit-level discrepancy themes overlap with these 42 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
