@@ -139,10 +139,28 @@ No overlapping file is marked APPROVED by this record. The decisions below are p
 
 ## 5. Review conclusion
 
-The eight comparisons are complete at the pinned file-version level and proposed dispositions are recorded. The integration itself is **not complete**: no merged canonical versions have yet been accepted, and the cross-document checks and owner approvals in Section 4 remain open. This record must not be cited as evidence that the full 142-document audit or NautilusTrader verification is complete.
+The eight comparisons are complete at the pinned file-version level and proposed dispositions are recorded. The eight selected PR #20 document versions have now been copied into the canonical integration branch as proposed candidates; this is a branch-level integration, not an approval or merge to `main`. NautilusTrader v2.0.0rc11 evidence remains in AIR-NT-RE-002, while the v1.231.0 record is preserved separately as AIR-NT-RE-003. The cross-document checks and owner approvals in Section 4 remain open. This record must not be cited as evidence that the full 142-document audit or NautilusTrader verification is complete.
 
 ## 6. Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-25 | Recorded exact-head comparison evidence and proposed integration disposition for all eight overlapping paths. |
+
+
+## 7. Canonical-branch integration evidence
+
+The proposed source versions listed below were integrated on `docs/airbase-canonical-integration-2026-12-25`. The imports preserve their source release pins and proposed status; they do not establish owner acceptance.
+
+| Path | Selected source | Source blob SHA | Integration disposition |
+|---|---|---|---|
+| `docs/README.md` | PR #20 head `846408db0262547536662e44728411e518a14ffb` | `c12f5a0881b8d1a1ffbfbabc9bff8ec1b8974257` | Integrated; audit index links appended |
+| `docs/architecture/ADRs.md` | PR #20 head | `5abd91c5baed885a71aff29fa052f34e986481d5` | Integrated; proposed ADRs remain unaccepted |
+| `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | PR #20 head | `7834698b6411538d57a984b2ddd3c5794d5de83b` | Integrated; v2.0.0rc11 prerelease only; conformance unexecuted |
+| `docs/operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md` | PR #20 head | `a10a883ce5e7a7022d8e743a127c1f371e3f8219` | Integrated; registry mapping pending |
+| `docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md` | PR #20 head | `f8c318166da82b1bf5f30515a23823661930127e` | Integrated; operationalization pending |
+| `docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md` | PR #20 head | `aa61e527383b3a0ff5bcc5cbcf3e0f3c6849e6e1` | Integrated; approval gates remain mandatory |
+| `docs/research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md` | PR #20 head | `acae4ec886ac4f4b6cc797e1158bb640088bdbcb` | Integrated as v2.0.0rc11 research record |
+| `docs/trading/PORTFOLIO-ACCOUNTING.md` | PR #20 head | `41e128fb2f095e477e2aaebf57e9637364f76d23` | Integrated; schema/event/golden-fixture checks pending |
+
+The separate v1.231.0 historical evidence was imported from PR #21 source blob `f9d11a8c2aa0063ac8cdcb034d55c2d69fa80ef6` and assigned the distinct record ID AIR-NT-RE-003. No claim is made that either upstream test suite or Airbase differential tests were executed.
