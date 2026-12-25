@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 48 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 49 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -663,4 +663,16 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 - **Observed:** WebSocket example uses from_state EXECUTION_PENDING and to_state WORKING, while the canonical OMS state machine and API vocabulary do not define EXECUTION_PENDING.
 - **Required correction:** Replace the example with an actual legal transition from the canonical OMS table, or explicitly label the field as a UI projection and use a separate presentation-state property. Add automated schema/example validation against canonical state enums.
 - **Status:** OPEN — HIGH event/state contract consistency.
+
+
+
+## 31. AI role-to-permission matrix coverage discrepancy
+
+**DOC-REG-054 — Agent inventory roles are not fully mapped to tool-permission matrix**
+
+- **Sources:** AI-AGENT-SPECIFICATIONS.md lines 36–49; AI-TOOL-PERMISSION-MATRIX.md lines 11–31; AI-GOVERNANCE.md lines 23–32.
+- **Observed:** Agent specification defines ten standard roles: Market Intelligence, Strategy Research, Strategy Assistant, Risk Explainer, Position Analyst, Portfolio Analyst, Execution Analyst, Operations Assistant, Engineering Agent and Supervisor/Orchestrator. The tool-permission matrix defines six columns: Market analyst, Strategy assistant, Risk explainer, Position analyst, Ops assistant and Engineering agent.
+- **Discrepancy:** Strategy Research, Portfolio Analyst, Execution Analyst and Supervisor/Orchestrator have no explicit matrix column or mapping to a permission class. Deny-by-default prevents implicit access, but the intended approved capabilities and tool denials for these roles are not explicit.
+- **Required correction:** Add a one-to-one role-ID mapping from immutable agent manifest to permission profile. For every omitted role, explicitly state either DENY_ALL/no tool access or its scoped capabilities and prohibited operations. Validate the mapping against the Tool Gateway's machine-readable policy registry.
+- **Status:** OPEN — HIGH security governance.
 
