@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.25.0-proposed  
+**Version:** 0.26.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -740,3 +740,14 @@ AIR-NT-RE-002 v0.11.0-proposed records that NautilusTrader ExecutionAlgorithm ha
 ## 37. Additional AI permission mapping discrepancy
 
 DOC-REG-054 identifies four agent roles in AI-AGENT-SPECIFICATIONS that are not explicitly represented or mapped in AI-TOOL-PERMISSION-MATRIX. Deny-by-default is a safe fallback but does not define intended capability profiles. Require a manifest-role to permission-profile mapping with explicit deny-all where appropriate and machine-readable Tool Gateway enforcement. This maps to AUD-13 (strategy/AI authority boundary) and AUD-11 (runtime permission enforcement). The row-level discrepancy total is now 54: four limited-scope resolved, one partially resolved and 49 open.
+
+
+## 38. Substantive core requirements and contract review
+
+AIR-DOC-AUDIT-002 v0.3.0-proposed and AIR-DOC-AUDIT-006 record deep-review pass 9 across the Product Charter, SRS, SAD, Domain Model, Technology Evaluation, Engine Architecture, API Contracts, Event Contracts, Schema Specification and Documentation Governance, with supporting registry/traceability checks.
+
+The static crosswalk found 237 unique requirement/NFR identifiers in the pinned SRS. After expanding explicit numeric ranges and abbreviated comma/range notation in TRACEABILITY and SEVEN-DOMAIN-TRACEABILITY, 235/237 (99.16%) are represented; REQ-UX-020 and REQ-UX-021 remain unmapped (DOC-REG-056). The review also found conflicting risk-decision p99 budgets: SRS NFR-LAT-001 and the architecture/performance baseline specify 20 ms, while SRS NFR-ARCH-009 specifies 50 ms (DOC-REG-055). Both findings remain open pending owner decisions.
+
+Static inventory checks in this pass found 19 public API routes with no duplicate method/path pairs and no missing corresponding interface-registry entries, 37 unique canonical event IDs and 19 unique logical schema entity names in the inspected tables. These are text-level checks, not execution of repository scripts or runtime contracts.
+
+The discrepancy register now contains 56 row-level findings: four limited-scope resolved, one partially resolved and 51 open. First-pass inventory coverage remains 142/142; this is not exhaustive semantic review of all 142 baseline documents. The broader audit, source verification, automated exact-head validation and owner approvals remain incomplete.
