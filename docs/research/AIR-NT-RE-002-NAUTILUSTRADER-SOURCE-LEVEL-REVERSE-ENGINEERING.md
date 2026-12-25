@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.8.0-proposed  
+**Version:** 0.9.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -734,3 +734,46 @@ The repository configuration does not by itself prove Airbase's intended Python 
 | Version | Date | Change |
 |---|---|---|
 | 0.8.0-proposed | 2026-12-25 | Corrected Redis test coverage statement with inline test-source evidence; added PyO3 0.29/Python 3.12–3.14 dependency and callback-boundary verification. |
+
+
+## 26. Runtime metrics, component readiness and clock/thread-affinity semantics
+
+**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source and inline test-source inspection only.
+
+| Source | Lines | Observed behavior | Airbase consequence |
+|---|---:|---|---|
+| `crates/live/src/node/metrics.rs` | 26–70, 195–273, 317–365 | Live runner exposes per-channel dispatch counters, queue depths, last-dispatch times, busy/elapsed time and deltas; snapshot values reset when LiveNode::run enters steady state | These are runner diagnostics, not full service health/readiness, broker reconciliation or durable audit telemetry. Airbase must not equate metrics availability with permission to trade. |
+| Same | 404–580 | Inline tests cover default snapshots, saturating deltas, zero-window utilization, channel counters, reset and queue depth from receiver lengths | Tests cover metric arithmetic; they do not prove metrics export/retention, alert delivery, telemetry loss handling or SLO compliance. |
+| `crates/common/src/component.rs` | 19–90, 108–235 | Generic component states distinguish ready, running, stopped, degraded, faulted and disposed; lifecycle hooks perform state transitions and log hook errors | Component state is not an application-wide safety decision. Airbase readiness must be an aggregate of broker truth, risk, audit, IAM and recovery barriers. |
+| Same | 744–807 | Inline tests cover borrow tracking, lifecycle borrow release and release on panic | These tests do not prove process-level isolation or financial safety under faults. |
+| `crates/common/src/live/clock.rs` | 35–50, 132–160, 202–255 | LiveClock uses real-time system clock, unique monotonically increasing timestamps, thread-local runtime state and must remain on originating thread | Airbase must explicitly model event time, wall clock and monotonic duration; do not move clock-bound objects across threads. |
+| Same | 369–540 | Inline tests cover timer replacement, callback persistence, reset cancellation, expiry and failed timer setup preserving existing timer | Timer unit tests do not establish cross-process deterministic replay or clock drift/step resilience. |
+| `crates/common/src/cache/database.rs` | 55–175 | CacheDatabaseAdapter offers flush/close/load APIs for cached currencies, instruments, accounts, orders, positions and component state | This is cache persistence, not authoritative financial ledger storage or broker truth. Rebuild/reconcile external state independently. |
+
+### 26.1 Monitoring and readiness boundary
+
+NautilusTrader's runner metrics provide useful low-level observability primitives, but the inspected sources do not establish a complete application readiness contract that combines:
+
+- Broker account/session health and authoritative account/order/execution/position/protection reconciliation.
+- Durable risk reservation and policy version health.
+- OMS/EMS queue/backlog and unknown-outcome resolution.
+- Audit/event-store durability and integrity.
+- Clock drift, market-data freshness and source sequence health.
+- IAM policy availability and operator activation state.
+
+Airbase should expose separate liveness, process readiness, domain readiness and trading authorization. A process can be alive and diagnostically ready while remaining prohibited from increasing exposure.
+
+### 26.2 New differential tests
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-029 | Metrics exporter unavailable or runner metrics reset during active operation | Observability loss is surfaced; trading authorization follows explicit risk policy and cannot be inferred from metrics reset/success. Critical audit evidence remains durable. |
+| NT-COMP-030 | Clock object accessed from non-originating thread / wall-clock step | Thread-affinity violations are detected; wall-clock and monotonic time remain distinct; timers/replay do not create duplicate or reordered financial events. |
+
+NT-COMP-029 and NT-COMP-030 are proposed, not passed. Full runtime monitoring, telemetry delivery, clock drift and process isolation verification remain open.
+
+## 27. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.9.0-proposed | 2026-12-25 | Added live runner metrics, component lifecycle, cache persistence and LiveClock thread-affinity source/test review; added NT-COMP-029/030. |
