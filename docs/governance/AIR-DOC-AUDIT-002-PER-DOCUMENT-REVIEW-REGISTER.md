@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.3-proposed  
+**Version:** 0.4.4-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -595,6 +595,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.1-proposed | 2026-12-25 | Corrected the Capital Allocation illustrative schema_version to SemVer 1.0.0 and recorded resolved DOC-REG-059. |
 | 0.4.2-proposed | 2026-12-25 | Extended DOC-REG-059 to the broker endpoint-map example and added DOC-REG-060 for missing pinned broker-source provenance. |
 | 0.4.3-proposed | 2026-12-25 | Added independent NautilusTrader v2 RC11 and v1.231.0 source/test-source re-fetch evidence; execution remains explicitly not performed. |
+| 0.4.4-proposed | 2026-12-25 | Added substantive AI/security review pass 12 and expanded DOC-REG-054 to cover role aliases as well as missing permission profiles. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -681,8 +682,8 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 
 - **Sources:** AI-AGENT-SPECIFICATIONS.md lines 36–49; AI-TOOL-PERMISSION-MATRIX.md lines 11–31; AI-GOVERNANCE.md lines 23–32.
 - **Observed:** Agent specification defines ten standard roles: Market Intelligence, Strategy Research, Strategy Assistant, Risk Explainer, Position Analyst, Portfolio Analyst, Execution Analyst, Operations Assistant, Engineering Agent and Supervisor/Orchestrator. The tool-permission matrix defines six columns: Market analyst, Strategy assistant, Risk explainer, Position analyst, Ops assistant and Engineering agent.
-- **Discrepancy:** Strategy Research, Portfolio Analyst, Execution Analyst and Supervisor/Orchestrator have no explicit matrix column or mapping to a permission class. Deny-by-default prevents implicit access, but the intended approved capabilities and tool denials for these roles are not explicit.
-- **Required correction:** Add a one-to-one role-ID mapping from immutable agent manifest to permission profile. For every omitted role, explicitly state either DENY_ALL/no tool access or its scoped capabilities and prohibited operations. Validate the mapping against the Tool Gateway's machine-readable policy registry.
+- **Discrepancy:** Strategy Research, Portfolio Analyst, Execution Analyst and Supervisor/Orchestrator have no explicit matrix column or mapping to a permission class. The near-name pairs Market Intelligence / Market analyst and Operations Assistant / Ops assistant also lack stable role IDs or an explicit alias mapping. Deny-by-default prevents implicit access, but the intended approved capabilities and tool denials for these roles are not explicit.
+- **Required correction:** Add a one-to-one immutable role-ID mapping from agent manifest to permission profile, including explicit aliases for the two near-name pairs. For every omitted role, explicitly state either DENY_ALL/no tool access or its scoped capabilities and prohibited operations. Validate the mapping against the Tool Gateway's machine-readable policy registry.
 - **Status:** OPEN — HIGH security governance.
 
 
@@ -787,3 +788,32 @@ AIR-NT-RE-002 and AIR-NT-RE-003 were extended with independent pinned-source re-
 
 **Open source-review work remains:** Full coverage of every pinned subsystem/test, final stable release/provenance review, test execution in an authorized research environment, Airbase differential-test design/implementation, license/security review and owner disposition.
 
+
+
+## 37. Deep-review pass 12 — AI governance, role permissions, audit and supply-chain controls
+
+Ten AI/security artifacts received substantive review. Exact current branch blob SHAs:
+
+| Artifact | Blob SHA | Review result |
+|---|---|---|
+| `docs/ai/AI-AGENT-SPECIFICATIONS.md` | `5fd320abcfd16fea8e011ef934bc0b30e23b9f4c` | Ten roles, immutable manifests, lifecycle, sandboxing and delegation; role-to-permission mapping gap remains DOC-REG-054 |
+| `docs/ai/AI-TOOL-PERMISSION-MATRIX.md` | `5fc72207eb94390e032c733407cbba558d9b65ae` | Tool Gateway is sole enforcement point; direct broker/order, account lifecycle, LIVE activation and audit rewrite are denied |
+| `docs/ai/AI-DECISION-AUDIT-SPECIFICATION.md` | `ad62e745aa0604e07f0e3868dde4b5639272b9c3` | Twenty named AI audit event types; registry/schema mapping remains DOC-REG-051 |
+| `docs/ai/AI-GOVERNANCE.md` | `4a68fa2019831d88ab966203f716f66c1e2bf29b` | Deterministic authority boundaries, capability classes, lifecycle and provider/privacy controls |
+| `docs/ai/AI-SAFETY-CONTROLS.md` | `9286d8122fd906933dae66503e5bf01df40af2e4` | Threat controls, prompt/tool safety, data and environment isolation |
+| `docs/ai/AI-SYSTEM-ARCHITECTURE.md` | `8c5b4046296e66ab6bc619230ecd89897b4cf37c` | Gateway/orchestrator/context/inference/tool/audit/evaluation separation and failure behavior |
+| `docs/ai/MODEL-INTEGRATION-SPECIFICATION.md` | `4b7e22bddd82502f07fc685f295a86a9aeb360d8` | Provider-neutral model registry, data classification, routing and reproducibility |
+| `docs/ai/MODEL-EVALUATION-PROCEDURES.md` | `bd15a27d483fc687184ac464e6a2b17827f4417b` | Offline/red-team/shadow/canary gates, holdout and trading-domain evaluation |
+| `docs/security/THREAT-MODEL.md` | `7a8b577b198255666d129a119aafeaaa9d815ef5` | Threat assets, trust boundaries, hostile input, egress and authorization tests |
+| `docs/security/SUPPLY-CHAIN-RELEASE.md` | `51912bec6cfcb133fe6ac779fb076c0715ed2d9c` | Build pinning, SBOM/provenance/signing and evidence maturity boundaries |
+
+**Cross-document conclusions:**
+- AI components are advisory/proposal-only. Risk Authority, OMS/EMS, broker adapter, reconciliation and accounting retain deterministic authority.
+- Agent prompts and model refusals are not security controls; tool authorization is enforced by the server-side Tool Gateway.
+- Agent workers have no broker credentials, broker network route or trading-aggregate write path.
+- Provider/model/prompt/tool/data changes trigger re-evaluation; model owners cannot self-approve promotion.
+- AI audit unavailability blocks consequential tool side effects; hidden chain-of-thought is not an audit requirement.
+- Model lifecycle and agent lifecycle are not yet mapped to one canonical state vocabulary (DOC-REG-052); AI audit event names are not yet mapped to canonical event IDs/schemas (DOC-REG-051).
+- Four agent roles lack permission-profile mapping, and two near-name pairs lack explicit stable alias mapping (expanded DOC-REG-054).
+
+No implementation, penetration test, prompt-injection test, provider review, supply-chain attestation, SBOM, signature verification or CI run was executed in this documentation pass. These controls remain proposed/unverified until exact implementation and evidence exist.
