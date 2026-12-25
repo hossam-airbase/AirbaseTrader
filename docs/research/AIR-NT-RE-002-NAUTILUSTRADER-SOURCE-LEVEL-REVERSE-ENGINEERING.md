@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.7.0-proposed  
+**Version:** 0.8.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -664,7 +664,7 @@ NT-COMP-024 and NT-COMP-025 are proposed, not passed. Source and test-source rev
 
 ## 23. External streaming and Redis transport — backpressure and replay caveats
 
-**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source inspection only; no dedicated Redis message-bus test module was found in the pinned repository tree.
+**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source and inline unit/integration test inspection only; no tests were executed.
 
 | Source | Lines | Observed behavior | Airbase consequence |
 |---|---:|---|---|
@@ -678,9 +678,19 @@ NT-COMP-024 and NT-COMP-025 are proposed, not passed. Source and test-source rev
 | `crates/common/src/msgbus/external/mod.rs` | 43–95 | External forwarding serializes allowed messages and publishes to backing; serialization failures are logged and dropped | External egress is an optional projection/transport, not a durable event ledger. Explicitly classify which message types may be dropped. |
 | Same | 98–110 | Inbound messages are decoded by payload type/encoding and republished under suppression guard to prevent echo loops | Ingress requires allowlisted type registration and schema compatibility; unsupported payloads are skipped. |
 
-### Evidence limitation
+### Upstream Redis test-source coverage
 
-The pinned tree contains Redis/cache integration tests, but no dedicated Redis MessageBus test file was found under `crates/infrastructure/tests/`. The Redis message bus implementation itself has no dedicated integration test module in the inspected tree. This is a test coverage gap, not proof that transport behavior is untested elsewhere in all CI environments.
+The Redis message bus implementation contains inline tests in the same pinned source file, `crates/infrastructure/src/redis/msgbus.rs`:
+
+| Test | Lines | Coverage inspected | Limit |
+|---|---:|---|---|
+| `test_stream_messages_skips_preexisting_entries` | 1462–1517 | Explicitly seeds an old entry and asserts the reader receives only a later live entry | Confirms current-start/no-backlog behavior; does not establish durable consumer replay. |
+| `test_two_live_nodes_publish_and_ingest_external_redis_stream` | 1748–1912 | Two live nodes publish and ingest registered external types; unregistered type is not republished internally | Does not prove lossless delivery during process restart or queue overload. |
+| `test_stream_messages_multiple_streams` | 1913–1973 | Independent cursor behavior for multiple streams | No durable cross-restart cursor evidence. |
+| `test_stream_messages_interleaved_at_different_rates` | 1974–2050 | Interleaved stream IDs across streams | Does not prove durable exactly-once processing. |
+| `test_close` / `test_heartbeat_task` | 2051–2100 | Shutdown completion and heartbeat publication | Does not prove outbound unbounded queue memory limits. |
+
+These test declarations and assertions were inspected; they were not executed. The source test explicitly validates that pre-existing messages are skipped on startup, so Airbase must not adopt this as the recovery behavior for state-affecting events.
 
 ### Airbase implications
 
@@ -705,3 +715,22 @@ NT-COMP-026 and NT-COMP-027 are proposed, not passed. This source review materia
 | Version | Date | Change |
 |---|---|---|
 | 0.7.0-proposed | 2026-12-25 | Added pinned Redis external streaming/backpressure/reconnect analysis, noted dedicated test coverage gap and added NT-COMP-026/027. |
+
+
+## 24. PyO3 / Python runtime boundary — pinned dependency evidence
+
+| Source | Lines | Observed behavior | Remaining verification |
+|---|---:|---|---|
+| `Cargo.toml` | 202–211 | Workspace uses PyO3 0.29.0 with chrono/hashbrown/indexmap/macros/multiple-pymethods/rust_decimal/serde features | Confirm extension build matrix and interpreter ABI compatibility for supported deployment targets. |
+| `crates/common/Cargo.toml` | 25–39, 109–111 | Python and extension-module features are optional and activate PyO3, async runtime and stub generation | Feature combinations and build artifacts require reproducible CI matrix. |
+| `pyproject.toml` | 10–25 | Python classifiers include 3.12, 3.13, 3.14; requires Python >=3.12,<3.15 | Verify wheels/interpreter combinations and runtime test matrix, not just metadata. |
+| `crates/common/src/python/msgbus.rs` | 221–275 | `PyCallableHandler` owns `Py<PyAny>`, uses `Python::attach` to invoke callback, and logs callback exceptions | Verify GIL/interpreter attachment, object finalization, reentrancy and callback shutdown under multithreaded runtime. |
+| Same | 310–370, 650–670 | PyMessageBus registers a thread-local Rust bus; dispose clears bus state and closes optional backing | Verify no stale thread-local state, interpreter teardown hazards or close deadlocks. |
+
+The repository configuration does not by itself prove Airbase's intended Python runtime architecture. Keep FFI/process isolation OPEN until ABI, callback, cancellation, thread-affinity, memory ownership and crash-isolation behavior are validated against Airbase's selected stack.
+
+## 25. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.8.0-proposed | 2026-12-25 | Corrected Redis test coverage statement with inline test-source evidence; added PyO3 0.29/Python 3.12–3.14 dependency and callback-boundary verification. |
