@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 40 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 50 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -62,7 +62,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 2 | 11–20 | 10 | Inspected |
 | 3 | 21–30 | 10 | Inspected |
 | 4 | 31–40 | 10 | Inspected |
-| Remaining | 41–142 | 102 | Pending |
+| 5 | 41–50 | 10 | Inspected |
+| Remaining | 51–142 | 92 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -121,4 +122,30 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-010 | High | 33, 34, 32 | Resolve technology and target topology wording through accepted ADRs; current stack remains unselected. |
 | DOC-REG-011 | Critical | 37, 39 | Prove broker adapter and IAM controls cannot perform broker account lifecycle operations; trading permission is an independent Airbase control. |
 | DOC-REG-012 | High | 36, 38 | Resolve API/protocol and logical/physical schema authority; define generated field-level compatibility checks. |
+
+
+
+## 5. Individual review records — batch 5 (candidates 41–50)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 41 | `docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md` | ID AIRBASE-BE-SVC-001; version 1.1.0-proposed; status proposed canonical service ownership baseline; owner Backend Platform/System Architecture; last reviewed 2026-12-24 | Service/module ownership and extraction policy. | Component specs, domain model, service registry, API/event contracts, IAM, SLOs and runbooks. | Clarify logical service catalogue versus deployed services; ensure each service has unique stable ID and single aggregate authority; property/fault/security tests are planned, not evidence of implementation. | Content inspected; registry parity and architectural tests not run. **PARTIAL** |
+| 42 | `docs/backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md` | ID AIRBASE-BE-WS-001; version 1.1.0-proposed; status proposed contract; broker stream details unverified; owner missing | Operator-facing WebSocket and stream protocol; not a command authorization channel. | API contracts, event contracts, IAM, broker adapter streaming, notification architecture, observability. | Separate UI stream, broker stream and durable event transport. Define sequence/cursor authority, replay retention, slow-consumer behavior and reconnect semantics. Client disconnect must not mutate order/position/risk state. | Acceptance list present; protocol implementation and broker stream details not verified. **PARTIAL** |
+| 43 | `docs/broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md` | ID AIRBASE-BROKER-002; version 1.0.0-proposed; status proposed, broker verification/architecture acceptance required; authority/owner/initial adapter/implementation posture stated | Main broker abstraction and Capital.com adapter specification; all wire/capability details remain VERIFY_AGAINST_BROKER_SPEC. | BrokerPort, Capital.com API docs, capability matrix, endpoint map, EMS, reconciliation, IAM, release gates. | Dated documentation review is not current broker evidence. Re-verify endpoint, quotas, session, precision, order/protection semantics against official spec revision and controlled DEMO fixtures. Maintain read-only discovery as distinct from order mutations. | No DEMO evidence established by this document. **PARTIAL / BROKER BLOCKED** |
+| 44 | `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` | ID AIRBASE-BRK-API-001; version 1.0.0-proposed; status documentation-derived map, fixture verification required; owner missing | Broker wire-schema mapping and normalization boundary. | Official Capital.com spec, broker adapter, canonical API/events, instrument model, test fixtures. | Preserve three-layer distinction (wire, adapter, domain). Pin official API revision and schema fixture digest per endpoint; mark all inferred fields/status semantics unverified. | Acceptance tests listed; golden fixture execution absent. **PARTIAL** |
+| 45 | `docs/broker/CAPITAL-COM-AUTHENTICATION-SESSION-SPEC.md` | ID AIRBASE-BRK-AUTH-001; version 1.0.0-proposed; status proposed, broker contract tests required; owner missing | Broker credential/session handling inside adapter workload. | IAM, secret provider, deployment environments, official auth docs, adapter observability. | Session encryption/auth details and header behavior must be pinned to current official spec; define token rotation/revocation and concurrent session limits from verified evidence. Never expose credentials to agents/UI/strategies. | Wire details explicitly unverified; no broker contract tests evidenced. **PARTIAL / SECURITY-CRITICAL** |
+| 46 | `docs/broker/CAPITAL-COM-CAPABILITY-MATRIX.md` | ID AIR-BROKER-CAP-001; version 1.1.0-detailed-design; status unverified integration checklist; mandatory VERIFY label; owner missing | Authoritative checklist for broker capability verification. | Official API spec, account region/type, target instrument, adapter, test fixtures, DEMO evidence. | Capability statuses must include source revision/date, account type/region, instrument, environment, fixture/test run and reviewer; avoid generic support claims. | Exit criteria explicit; no capability promoted to verified in current evidence. **PARTIAL / EXECUTION BLOCKER** |
+| 47 | `docs/broker/CAPITAL-COM-ERROR-RATE-LIMIT-RECOVERY-SPEC.md` | ID AIRBASE-BRK-OPS-001; version 1.0.0-proposed; status missing; owner missing | Broker error taxonomy, throttling and reconnect/recovery behavior. | Official rate-limit docs, session spec, adapter, EMS unknown-outcome state, reconciliation, runbooks. | Add explicit metadata and source evidence for quotas/retry-after/session limits. Distinguish not-sent, unknown outcome and broker-rejected; never blind retry ambiguous submissions. | Fault-injection cases listed; no executed evidence. **PARTIAL** |
+| 48 | `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md` | ID AIRBASE-BRK-EXEC-001; version 1.0.0-proposed; status/owner missing | Broker order/position synchronization; delineates OMS, EMS, broker facts, reconciliation and accounting. | Order lifecycle, EMS, broker adapter, reconciliation, Portfolio Accounting, risk reservations. | Verify all Capital.com order/deal/position semantics, partial close, protection amend and race behavior. Keep raw broker facts separate from inferred events and position projections; specify exact unknown-outcome recovery. | Test scenarios listed; no DEMO fixture evidence. **PARTIAL / HIGH RISK** |
+| 49 | `docs/broker/CAPITAL-COM-INSTRUMENT-AND-MARKET-DATA-SPEC.md` | ID AIRBASE-BRK-MKT-001; version 1.0.0-proposed; status/owner missing | Broker instrument mapping, market-data normalization and feed quality. | Instrument model, data catalog, broker endpoints, event contracts, precision policy, market-data quality controls. | Mapping needs effective-dated revisions, account eligibility and source provenance. Verify bid/ask, tick/step, contract multiplier, timezone, market sessions and subscription limits with fixtures. | Test vectors listed; no feed fixture execution evidence. **PARTIAL** |
+| 50 | `docs/broker/CAPITAL-COM-INTEGRATION-PACKAGE.md` | ID AIRBASE-BRK-MASTER-001; version 1.0.0-proposed; status proposed baseline/no trading authorization; owner Domain IV with Risk/Security; review date 2026-12-24 | Integration package index and release/test scope overview. | Broker abstraction, auth, endpoint/schema, instrument/data, execution sync, error recovery, test and LIVE gates. | Ensure package status never implies broker verification or trading authorization; re-check official links and pin source snapshots/digests before implementation. | Content inspected; external-source freshness and all referenced test evidence pending. **PARTIAL** |
+
+### Batch 5 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-013 | Critical | 43–50 | Capital.com claims remain unverified. No adapter execution approval until official spec revision, account scope, instrument fixtures and controlled DEMO evidence are recorded. |
+| DOC-REG-014 | Critical | 45, 47, 48 | Auth/session expiry and ambiguous order submission must converge through explicit EMS state and broker reconciliation; no blind retry. |
+| DOC-REG-015 | High | 42, 44, 48, 49 | Establish common sequence, provenance, time, precision and raw-fact schemas across stream, REST reports and canonical projections. |
+| DOC-REG-016 | High | 43, 46, 50 | Separate adapter readiness, capability verification, trading permission and operator LIVE approval; none implies another. |
 
