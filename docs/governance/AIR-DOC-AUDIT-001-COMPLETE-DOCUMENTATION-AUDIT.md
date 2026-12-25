@@ -10,7 +10,7 @@
 **Baseline commit:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
 **Baseline tree:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
 **Inventory method:** Git tree API, recursive; baseline and branch-head inventories recorded separately  
-**Baseline inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files. **Branch-head inventory:** 173 tree entries; 146 tracked blobs; 142 candidates; 139 Markdown files; 3 YAML files.  
+**Baseline inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files. **Branch-head inventory at latest snapshot:** 174 tree entries; 147 tracked blobs; 143 candidates; 140 Markdown files; 3 YAML files.  
 **Important limitation:** The baseline tree has 142 candidate paths and AIR-DOC-AUDIT-002 now records an individual content review for every path. This is review coverage, not approval or discrepancy closure; semantic cross-reference, contract, diagram and runtime validation remain incomplete.
 
 ## 1. Purpose and audit rules
@@ -30,7 +30,7 @@ Rules:
 
 ## 2. Inventory summary
 
-The baseline figures below are historical and must not be presented as the current branch inventory. The original audit baseline snapshot is pinned to `842da3333ec5d3618e89fb57b01bc10d49d0d744` (142 candidates). The latest branch-head snapshot is pinned to `9cad578cf24367757862ba719d1e39942a33f9fc` (143 candidates, including the post-snapshot AIR-DOC-AUDIT-002 register).
+The baseline figures below are historical and must not be presented as the current branch inventory. The original audit baseline snapshot is pinned to `842da3333ec5d3618e89fb57b01bc10d49d0d744` (142 candidates). The latest branch-head snapshot is pinned to `98a7b8bdabe93c78cbf2c679e50b4e9245308f0c` (143 candidates, including the post-snapshot AIR-DOC-AUDIT-002 register).
 
 | Metric | Baseline result | Original audit snapshot | Latest branch head |
 |---|---:|
@@ -604,7 +604,7 @@ The row-level register is maintained in [AIR-DOC-AUDIT-002 — Per-Document Revi
 
 The register identifies provisional cross-record findings DOC-REG-001 through DOC-REG-042. These are not closed discrepancy dispositions: closure requires inspecting all affected documents, updating canonical authority mapping, validating dependent references and obtaining owner acceptance where required.
 
-**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. New NT-COMP-011 through NT-COMP-017 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
+**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. NT-COMP-011 through NT-COMP-023 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
 
 **Current phase gate:** No architecture reconciliation begins until all 142 individual records are complete, discrepancy closure is evidenced, remaining source verification is complete, and exact-head documentation CI is reviewed.
 
@@ -613,12 +613,12 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **Baseline per-document coverage:** AIR-DOC-AUDIT-002 maps 142 unique review-record IDs to all 142 paths in the original pinned baseline inventory. Path parity was programmatically compared against the recursive Git tree at `842da3333ec5d3618e89fb57b01bc10d49d0d744`: 142 candidates, 142 unique records, zero missing paths, zero extra paths.
 
-**Latest branch inventory:** The latest recursive tree at `9cad578cf24367757862ba719d1e39942a33f9fc` contains 174 tree entries, 147 tracked blobs and 143 documentation/governance candidates (140 Markdown, 3 YAML). The additional candidate is AIR-DOC-AUDIT-002 itself, created after the original baseline inventory; it is explicitly recorded as a post-snapshot artifact.
+**Latest branch inventory:** The latest recursive tree at `98a7b8bdabe93c78cbf2c679e50b4e9245308f0c` contains 174 tree entries, 147 tracked blobs and 143 documentation/governance candidates (140 Markdown, 3 YAML). The additional candidate is AIR-DOC-AUDIT-002 itself, created after the original baseline inventory; it is explicitly recorded as a post-snapshot artifact.
 
 **What is complete:** individual content-review record coverage for the 142 baseline candidates.
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
-**NautilusTrader source evidence:** AIR-NT-RE-002 v0.4.0-proposed now has five additional differential tests NT-COMP-018 through NT-COMP-022 covering MessageBus typed/Any mismatch, Python callback lifecycle, event-store durability failures, snapshot-tail replay and live restart reconciliation. NT-COMP-001 through NT-COMP-022 remain proposed Airbase tests; none is marked passed.
+**NautilusTrader source evidence:** AIR-NT-RE-002 v0.5.0-proposed now includes source-level financial type and CFD validation findings, and AIR-NT-COMP-001 v0.4.0-proposed includes NT-COMP-001 through NT-COMP-023. All 23 Airbase differential tests remain proposed; none is marked passed.
 
 **Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 42 provisional discrepancy findings or authorize architecture changes.
