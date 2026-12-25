@@ -1,8 +1,8 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.4.0-source-rc11  
-**Status:** Source inspection recorded; component-by-component verification and owner approval pending  
+**Version:** 0.5.0-source-rc11  
+**Status:** Pinned source/test-source inspection and exact-commit upstream CI verification recorded; component-level conformance, license/provenance and owner approval pending  
 **Owner:** Engine Architecture / Rust Systems Engineering  
 **Primary reference release:** `v2.0.0rc11`  
 **Resolved source commit:** `94490f6e9c61db83253c19a082f45c4ab1079772`  
@@ -441,3 +441,10 @@ GitHub Actions history was independently queried for the exact RC11 commit `9449
 The build workflow's 38 jobs include successful Rust test and Python test steps. Some optional publishing/nightly jobs were skipped as configured. This is upstream CI evidence for the upstream repository at this exact commit, not a test execution by Airbase and not a compatibility certification.
 
 **Limits:** GitHub job-level success does not identify the result of each individual test declaration inspected in Sections 17–19. No Airbase differential test, Airbase adapter test, Capital.com DEMO test, benchmark or production runtime was executed. The upstream tag remains unsigned/unverified and v2.0.0rc11 remains a prerelease.
+
+
+## 21. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.5.0-source-rc11 | 2026-12-25 | Adds exact-commit upstream GitHub Actions evidence: Rust and Python test jobs, build, Docker, docs and supply-chain checks succeeded; explicitly distinguishes upstream CI from Airbase/local test execution. |
