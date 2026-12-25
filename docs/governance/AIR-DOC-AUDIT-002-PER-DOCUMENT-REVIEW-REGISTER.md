@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 120 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 130 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -70,7 +70,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 10 | 91–100 | 10 | Inspected |
 | 11 | 101–110 | 10 | Inspected |
 | 12 | 111–120 | 10 | Inspected |
-| Remaining | 121–142 | 22 | Pending |
+| 13 | 121–130 | 10 | Inspected |
+| Remaining | 131–142 | 12 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -332,4 +333,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-037 | High | 111–120 | Consolidate overlapping research plans and historical reviews into one provenance index with exact revision, source, test, execution, license and security evidence status. |
 | DOC-REG-038 | High | 112, 114, 118, 119 | Distinguish documentation review, source inspection, test-source inspection, executed tests and benchmark evidence; never promote one evidence class into another. |
 | DOC-REG-039 | Critical | 115–120 | No upstream code/dependency adoption until mapped ownership, compatibility, tests, license, security/SBOM and approved ADR are complete. |
+
+
+
+## 13. Individual review records — batch 13 (candidates 121–130)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 121 | `docs/roadmap/ENGINEERING-EPICS-AND-ACCEPTANCE.md` | ID AIRBASE-DELIVERY-001; version 1.0.0-proposed; status proposed delivery baseline; purpose stated; owner missing | Ordered implementation epics, dependencies and acceptance gates. | SRS, seven-domain architecture, contracts, validation strategy, release gates, engineering standards. | Validate each epic's requirement links, dependency graph, owner, acceptance evidence and gate status; avoid using backlog definition as evidence of implementation. E29 clarifies no account lifecycle operations or LIVE authorization. | Backlog inspected; epic execution/evidence not proven. **PARTIAL** |
+| 122 | `docs/roadmap/ROADMAP.md` | Document ID/version/status/owner missing | High-level dependency-driven implementation roadmap and LIVE gates. | Epics, architecture foundation, engineering substrate, broker DEMO, release/security/risk evidence. | Add metadata and stable milestone IDs; keep dates subordinate to evidence gates; explicitly preserve DEMO/LIVE separation and operator activation authority. | Content inspected; roadmap completion not evidenced. **PARTIAL** |
+| 123 | `docs/security/SUPPLY-CHAIN-RELEASE.md` | ID AIR-SEC-SUPPLY-001; version 1.1.0-detailed-design; status proposed controls/certification not achieved; owner missing | Build integrity, dependency/license/SBOM, signing and release assurance. | CI/CD, production standards, dependency manifests, threat model, release gates, vulnerability disclosure. | Define control owners and tooling; generate actual SBOM/signature/provenance and vulnerability scan artifacts before claiming controls achieved. Certification explicitly not achieved. | Controls described; no SBOM/signing/scan drill evidence. **PARTIAL / SECURITY GATE** |
+| 124 | `docs/security/THREAT-MODEL.md` | Document ID/version/owner missing; status initial threat model, update against actual implementation/deployment | Security threat model for assets, boundaries, attack paths and incident severity. | IAM, deployment, broker adapter, AI safety, supply chain, operations, account-preservation invariant. | Add metadata, stable threat/control IDs, trust-boundary diagrams and owner/test mapping; update from actual deployment only after implementation exists. Verify account existence independent of Airbase suspension. | Initial model inspected; no penetration/red-team execution evidence. **PARTIAL / SECURITY-CRITICAL** |
+| 125 | `docs/trading/EXECUTION.md` | Document ID/version/status/owner missing | Concise OMS/EMS/broker adapter/position/risk responsibility split and execution/reconciliation overview. | OMS/EMS detailed specs, canonical state machines, broker adapter, Risk Authority, Position Management, reconciliation. | Add metadata and state clearly as overview/derivative; ensure no competing state transitions and all unknown outcomes remain unresolved until broker reconciliation. Never fabricate missing fills. | Content inspected; full state-machine crosswalk pending. **PARTIAL / AUTHORITY OVERLAP** |
+| 126 | `docs/trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md` | ID AIRBASE-TRD-ITME-002; version 1.0.0-proposed; status proposed addendum/calibration and architecture acceptance required; authority extends ITME-001/RISK-ITME; owner Domain V; domains II/III/IV/V/VII | Pre-trade assessment, active position management, exit proposals and opportunity reallocation. | Position Management ITME, Risk Authority, Capital Allocation, OMS/EMS, market intelligence, portfolio. | Must not supersede referenced authority; resolve overlaps and ensure ITME only proposes, Risk authorizes, OMS/EMS dispatch. Quantitative calibration requires independent validation. | Content inspected; calibration and owner approval pending. **PARTIAL / AUTHORITY OVERLAP** |
+| 127 | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md` | ID AIRBASE-TRD-STATE-001; version 1.0.0-proposed; status proposed canonical design/approval and tests pending; owner OMS and EMS; last reviewed 2026-12-24; authority explicitly canonical | Canonical separate OMS Order and EMS ExecutionAttempt state machines. | OMS/EMS specs, API/events, broker mapping, UI state, schema and reconciliation. | Treat as sole lifecycle transition authority. Validate every event, command, timeout, partial fill, correction, cancellation and unknown outcome against schema and tests. Versioned projections must not redefine state. | State-machine source inspected; domain-owner approval/contract generation/tests pending. **PARTIAL / CRITICAL CONTRACT** |
+| 128 | `docs/trading/PORTFOLIO-ACCOUNTING.md` | Document ID/version/owner missing; status proposed financial-domain spec; broker semantics/accounting policy need independent review | Internal ledger, valuation, broker reconciliation and P&L/accounting boundary. | SCHEMA-SPECIFICATION, broker executions/transactions, position management, risk ledger, performance attribution. | Add metadata and define posting/correction immutability, journal balancing, source fact linkage, FX/financing/fees, precision and reconciliation. Broker facts remain external truth; internal ledger records Airbase accounting treatment, not substitute facts. | Golden fixtures listed; no independent accounting-policy approval or calculation evidence. **PARTIAL / CRITICAL FINANCIAL** |
+| 129 | `docs/trading/POSITION-MANAGEMENT-ITME-SPEC.md` | ID AIRBASE-TRD-ITME-001; version 1.0.0-proposed; status proposed/quantitative validation and architecture review required; owner Domain V; collaborators II/III/IV/VII | Position aggregate, thesis/protection and ITME management proposal semantics; companion extends this baseline. | Position Management spec, ITME addendum, broker reconciliation, Risk Authority, OMS/EMS, accounting. | Distinguish aggregate ownership from decision logic; position closure requires broker confirmation; strategy quarantine must not stop position management/reconciliation. ITME cannot route orders or replace risk. | Checklist inspected; quantitative validation/architecture review pending. **PARTIAL** |
+| 130 | `docs/trading/RISK-ITME.md` | Document ID/version/status/owner missing | Concise financial risk authority and ITME overview with sizing formula and safety checks. | Risk Engine, Capital Allocation, Position Management ITME, broker capability/precision, accounting. | Add metadata and declare overview/derivative role. Formula only valid for verified linear instruments; CFD financing, spread, margin, FX and gap risk require instrument-specific model. Risk Authority remains sole decision/reservation owner. | Formula/validation plan inspected; broker limits/precision and sizing tests not verified. **PARTIAL / AUTHORITY OVERLAP** |
+
+### Batch 13 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-040 | High | 121–124 | Convert roadmap/security controls into owner-bound, artifact-backed gates; do not infer achieved status from specification. |
+| DOC-REG-041 | Critical | 125–130 | Reconcile OMS/EMS lifecycle, ITME proposal, position authority, risk reservations and portfolio ledger into one non-overlapping authority map. |
+| DOC-REG-042 | Critical | 127–130 | Financial state, broker-confirmed executions, accounting postings and risk reservations require canonical field-level schema and independent domain approval. |
 
