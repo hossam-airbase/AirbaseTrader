@@ -394,3 +394,18 @@ These files were present in the pinned 142-candidate inventory but were not incl
 
 The register now has 142 unique record IDs mapped to the 142 paths in the pinned baseline inventory. This completes **individual content-review record coverage**, not discrepancy closure or approval. The reviews are source-based and provisional; each correction remains pending until the affected canonical documents and dependent artifacts are reconciled, validated and accepted by accountable owners.
 
+
+
+## 17. Discrepancy disposition update
+
+This section records only closure supported by changes already present on the branch. It does not infer closure from a proposed recommendation.
+
+| Finding ID | Current disposition | Evidence / reason | Residual work |
+|---|---|---|---|
+| DOC-REG-018 | PARTIALLY RESOLVED | AIR-NT-COMPAT-001 header/revision history metadata has been reconciled to v0.6.0-proposed; AIR-NT-RE-002 now records source/test evidence at v0.7.0-proposed. | Direct Strategy/ExecutionAlgorithm order-submission capability remains a compatibility mismatch. Airbase intent-only strategy boundary and adapter enforcement still require approved architecture and differential tests. |
+| DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
+| DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
+
+**Disposition totals:** 1 resolved (limited scope), 1 partially resolved, 40 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+
+**Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
