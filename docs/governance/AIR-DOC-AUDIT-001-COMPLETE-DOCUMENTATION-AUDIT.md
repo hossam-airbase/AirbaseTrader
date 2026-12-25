@@ -1,16 +1,16 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.1.0-proposed  
-**Status:** Baseline inventory established; substantive review in progress  
+**Version:** 0.4.0-proposed  
+**Status:** Inventory reconciled at branch head; per-document audit and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/nautilustrader-compatibility-audit`  
 **Baseline branch:** `main`  
 **Baseline commit:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
 **Baseline tree:** `db7b5db9ba97fa6c8de99aeda71164d5af858e88`  
-**Inventory method:** Git tree API, recursive, pinned to the baseline commit  
-**Inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files  
+**Inventory method:** Git tree API, recursive; baseline and branch-head inventories recorded separately  
+**Baseline inventory counts:** 170 tree entries; 143 tracked blobs; 139 documentation/governance candidates; 136 Markdown files. **Branch-head inventory:** 173 tree entries; 146 tracked blobs; 142 candidates; 139 Markdown files; 3 YAML files.  
 **Important limitation:** This version establishes the exhaustive path inventory from the baseline tree. It does not claim that every file's complete contents have been substantively reviewed. Version, dependencies, authority and defects remain explicitly pending until each file is inspected.
 
 ## 1. Purpose and audit rules
@@ -30,9 +30,15 @@ Rules:
 
 ## 2. Inventory summary
 
-| Metric | Baseline result |
+The baseline figures below are historical and must not be presented as the current branch inventory. The branch-head snapshot is pinned to `56d54bc359a19d0882eb56676185daed81953ee7`.
+
+| Metric | Baseline result | Current branch head |
 |---|---:|
-| Git tree entries (directories and files) | 170 |
+| Git tree entries (directories and files) | 170 | 173 |
+| Tracked blobs | 143 | 146 |
+| Documentation/governance candidates | 139 | 142 |
+| Markdown files | 136 | 139 |
+| YAML files | 3 | 3 |
 | Tracked blobs | 143 |
 | Documentation/governance candidates | 139 |
 | Markdown files | 136 |
@@ -568,3 +574,25 @@ The remaining AI, frontend, market-data, notification, research, security, opera
 | Version | Date | Change |
 |---|---|---|
 | 0.3.0-proposed | 2026-12-25 | Added automation scope review and first-pass per-file authority/dependency map; no validation run or owner approval claimed. |
+
+
+## 19. Audit integrity correction and current verification snapshot
+
+**Snapshot date:** 2026-12-25  
+**Branch:** `docs/nautilustrader-compatibility-audit`  
+**Head commit:** `56d54bc359a19d0882eb56676185daed81953ee7`
+
+The branch-head recursive Git tree was independently re-read. It contains 173 tree entries, 146 tracked blobs and 142 documentation/governance candidates (139 Markdown and 3 YAML). The baseline inventory in Sections 1–2 remains useful as a historical comparison, but is not the current branch inventory.
+
+**Document-control defect found:** the prior revision history recorded 0.2.0-proposed and 0.3.0-proposed while the document header and inventory summary still identified 0.1.0-proposed and baseline-only counts. This revision corrects the header and explicitly separates baseline from branch-head counts. The audit is not complete merely because these figures now reconcile.
+
+**CI evidence:** GitHub Actions for this exact head reported Documentation integrity = completed/success and Airbase CI = completed/success. These results establish that the configured workflows passed for this commit; they do not establish semantic correctness, completeness of the per-document audit, NautilusTrader test execution, broker compatibility or runtime safety.
+
+**Remaining hard gates:**
+- Complete the row-by-row metadata, authority, dependency, discrepancy, correction and test-evidence extraction for all 142 candidates. The existing inventory-only rows and first-pass family map are not accepted as satisfying this gate.
+- Reconcile the discrepancy register against actual source text and identify affected dependent documents for every finding.
+- Complete source/test review of the pinned NautilusTrader revision, with source paths and test declarations recorded; distinguish inspected test cases from executed tests.
+- Validate Markdown links and anchors, Mermaid references, requirement/contract identifiers, state-machine cross-references, event payload schemas and diagram source authority.
+- Obtain named domain-owner and legal review dispositions where required.
+
+**Phase gate:** Architecture reconciliation remains blocked until the preceding gates have evidence and explicit disposition. No implementation or trading behavior is in scope.
