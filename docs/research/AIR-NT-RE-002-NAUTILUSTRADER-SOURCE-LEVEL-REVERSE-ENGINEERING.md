@@ -1,8 +1,8 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.1.0-proposed  
-**Status:** Source snapshot pinned; targeted source examination in progress  
+**Version:** 0.2.0-proposed  
+**Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
 **Release tag:** `v1.231.0`  
@@ -382,3 +382,51 @@ This provides strong reference material for deterministic orchestration and stra
 | Version | Date | Change |
 |---|---|---|
 | 0.2.0-proposed | 2026-12-25 | Added second-pass source inspection for runtime queues, replay semantics, reconciliation, actor lifecycle, financial types and test-source coverage; no upstream tests executed. |
+
+
+## 14. Additional source and upstream test-source verification
+
+**Evidence boundary:** The following test files were fetched from the same pinned commit. Their declarations and assertions were inspected as source. No Rust/Python test command was executed; therefore this section records upstream test coverage intent, not passing test results.
+
+| Pinned test source | Inspected coverage | Airbase relevance / limitation |
+|---|---|---|
+| `python/tests/unit/test_live_node.py` | Importable actor/strategy/controller/execution-algorithm configuration; cache/portfolio inspection; poll lifecycle; start/stop/dispose; invalid lifecycle operations; cleanup after strategy-start failure; registration validation | Supports review of node composition, lifecycle and partial-start cleanup. Does not prove Airbase DEMO/LIVE isolation or broker safety. |
+| `tests/unit_tests/live/test_execution_engine.py` | Queue saturation/blocking behavior; order/fill/position reports; mass status; inflight order resolution; graceful-shutdown versus process-exit exception policies; reconciliation; position discrepancy tolerance; overfill handling | Confirms these behaviors have explicit upstream unit-test cases. Queue test names alone do not quantify total pending producer-task memory. |
+| `tests/unit_tests/live/test_risk_engine.py` | Queue saturation; command/event exception policies; lifecycle; trailing-stop risk handling and supported offset validation | Confirms selected live risk-engine failure and order validation paths are represented in upstream tests. Does not provide Airbase's account-wide durable reservation semantics. |
+| `crates/live/tests/node.rs` | Environment validation; client connect/readiness timeouts; start/stop/dispose; resource cleanup; startup reconciliation; mass-status failure; continuous report reconciliation; concurrent instrument updates; strategy-start failure | Strong source evidence for lifecycle and startup reconciliation behavior. Tests are upstream design evidence only; Airbase must implement independent broker recovery and reconciliation barriers. |
+| `crates/risk/tests/risk_engine.rs` | Price/quantity precision; notional and balance limits; reduce-only constraints; rate limits; halted/reducing states; invalid instrument/order conditions; order modify/list validation | Shows broad upstream risk validation coverage. It does not establish equivalence to Airbase policy, cross-strategy reservations or CFD broker-specific margin/protection rules. |
+
+### 14.1 Source/test evidence interpretation
+
+1. The Python live-node tests explicitly cover start/stop/dispose and resource cleanup after selected failures. This supports lifecycle adaptation, not a claim that every startup failure path is safe.
+2. The live ExecutionEngine and RiskEngine tests explicitly exercise queue saturation and configurable exception handling. Their test names and source assertions must be read with the corresponding queue implementation; they do not imply a hard bound on queued plus pending producer tasks.
+3. The Rust live-node tests explicitly exercise connection/readiness timeouts, partial startup cleanup, mass-status failure and report reconciliation scheduling. Airbase still requires its own broker-state barrier before enabling exposure.
+4. The Rust RiskEngine tests cover numerous per-order validation conditions. Airbase's centralized Risk Authority has additional durable reservation, account-wide aggregation, policy-versioning and authorization-token requirements.
+5. An upstream test passing would prove only the tested upstream revision and fixture. It would not prove Airbase conformance. No upstream test was run in this review.
+
+### 14.2 Remaining source verification
+
+| Area | Current evidence | Remaining work | Status |
+|---|---|---|---|
+| TradingNode / builder | Python source and Python/Rust live-node tests inspected | Complete factory failure and all lifecycle paths; verify config secret/environment handling | PARTIAL |
+| Trader / Strategy / Actor | Rust Trader source and Python strategy binding source inspected | Complete ownership, thread/task affinity, fault/degrade semantics and permission boundary mapping | PARTIAL |
+| OrderFactory | Rust source inspected | Complete order-type coverage, precision and broker capability validation mapping | PARTIAL |
+| Execution algorithms | Python Cython source inspected | Verify child-order lifecycle, parent authorization inheritance, restart/cancel and aggregate exposure semantics | PARTIAL |
+| MessageBus | Prior source inspection recorded | Re-open pinned Rust/Python implementations and exact tests for typed/Any routing, topic matching, handler errors and ordering | PARTIAL |
+| Queue/backpressure | Live queue source and live engine tests inspected | Quantify queued plus pending producer task behavior; cancellation, shutdown and memory bounds | PARTIAL |
+| Persistence/event store | Prior source inspection recorded | Verify transaction boundaries, event ordering, replay cursor semantics, corruption and restore failures | PARTIAL |
+| Rust/Python bindings | Source paths identified | Verify GIL, ownership, thread affinity, panic/error translation, callback cancellation and object lifetime | INVESTIGATE |
+| Streaming/transport | Source paths identified | Verify framing, auth, schema evolution, reconnect, duplicate delivery and backpressure | INVESTIGATE |
+| Runtime monitoring | Source paths identified | Verify health/readiness semantics, failure escalation and telemetry loss behavior | INVESTIGATE |
+| Instrument/financial objects | Prior source inspection recorded | Complete exact Decimal conversion/rounding tests and CFD instrument edge cases | PARTIAL |
+| Reconciliation | Rust live-node tests and Python execution tests inspected | Inspect complete report aggregation, synthetic event provenance, duplicate/late/corrected facts | PARTIAL |
+
+### 14.3 Required Airbase differential tests
+
+The compatibility document's NT-COMP-001 through NT-COMP-010 remain proposed Airbase test requirements. None is marked passed. The upstream test-source review informs test design but cannot substitute for Airbase implementation-level tests.
+
+## 15. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.2.0-proposed | 2026-12-25 | Corrected document metadata and added pinned upstream test-source inspection evidence, explicit non-execution boundary and remaining verification matrix. |
