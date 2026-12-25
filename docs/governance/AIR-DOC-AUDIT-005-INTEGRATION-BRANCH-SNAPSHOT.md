@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-005  
 **Version:** 1.0.0-proposed  
-**Status:** Exact branch snapshot recorded; expanded semantic audit, link validation, owner approval and CI evidence pending  
+**Status:** Inventory refreshed at pinned snapshot; expanded semantic audit, discrepancy closure, owner approval and exact-head CI evidence pending  
 **Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/airbase-canonical-integration-2026-12-25`  
@@ -80,3 +80,21 @@ A later exact recursive-tree snapshot was taken at canonical branch commit `b8eb
 Relative to the original 142-candidate pinned baseline, the current branch has five added paths and zero removed paths. The fifth addition is this AIR-DOC-AUDIT-005 snapshot document itself. Since the earlier `4ae0642...` snapshot, all remaining commits through `b8eb11f...` changed file contents only; no further paths were added or removed.
 
 The scoped relative-link target check covered 15 files (the eight selected documents, five audit records and two NautilusTrader research records) and found zero missing path targets after correcting four stale references. Heading-anchor validation, external-link reachability and repository-wide link validation remain pending. This refresh is an inventory and scoped-link result, not a full semantic audit or CI result.
+
+
+## 8. Latest inventory refresh after core audit pass 9
+
+A complete recursive Git tree snapshot was fetched at commit `1fd17223858ca1c5e65546d5acc25d0a4cab65b4`, tree SHA `a1f9b95a653e83dde00e86cdcee60db121449248`. The response was complete (`truncated=false`).
+
+| Measure | Latest pinned refresh |
+|---|---:|
+| Tree entries | 179 |
+| Tracked blobs | 152 |
+| Markdown files | 145 |
+| YAML files | 3 |
+| Markdown + YAML candidates | 148 |
+| Other tracked blob formats | 4 |
+
+Relative to the original 142-candidate baseline, this snapshot has six added paths and zero removed paths. The additions are AIR-DOC-AUDIT-002, AIR-DOC-AUDIT-003, AIR-DOC-AUDIT-004, AIR-DOC-AUDIT-005, AIR-DOC-AUDIT-006 and the separate NautilusTrader v1.231.0 historical record AIR-NT-RE-003. AIR-DOC-AUDIT-001 was already present in the baseline. This is a snapshot-specific inventory; later content-only commits do not change these counts.
+
+The new AIR-DOC-AUDIT-006 records substantive review of ten core documents and supporting contract/traceability artifacts. It identifies DOC-REG-055 (risk-latency requirement conflict) and DOC-REG-056 (two untraced UX requirements). The per-document register records 237 unique SRS requirement/NFR identifiers and 235 mapped after grouped range expansion (99.16%); REQ-UX-020/021 remain open. These findings are not resolved by the addition of the audit record.
