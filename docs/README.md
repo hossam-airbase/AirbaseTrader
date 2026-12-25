@@ -1,5 +1,11 @@
 # Engineering Documentation Index
 
+**Document ID:** AIRBASE-DOC-INDEX-001  
+**Version:** 1.5.0-proposed  
+**Status:** Canonical documentation index; review and link validation continuous  
+**Owner:** Engineering Governance / Documentation Maintainers  
+**Last reviewed:** 2026-12-24
+
 **Baseline:** 1.4.0-proposed | **Status:** comprehensive engineering specification baseline; implementation and independent architecture acceptance remain pending.
 
 | Area | Document | Authority |
@@ -7,16 +13,18 @@
 | AI/governance | [Agent operating contract](../agent.md) | Repository-wide AI/human engineering rules and definition of done |
 | Governance | [Master engineering mandate](MASTER-ENGINEERING-MANDATE.md) | Mission, domain ownership, invariants and lifecycle |
 | Governance | [Completeness review](PROJECT-COMPLETENESS-REVIEW.md) | Whole-project coverage, gaps and implementation work packages |
+| Documentation audit | [Complete Documentation Audit](audit/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md) | Recursive 136-Markdown-file baseline (142 current Markdown files), canonical authority map and discrepancy register; full per-document content review remains in progress |
+| NautilusTrader compatibility | [Source-Level Reverse Engineering](research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md) · [Engineering Compatibility Specification](engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md) · [Historical architecture review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) | Pinned source revision, component mappings, licensing boundary, adaptations and differential conformance requirements |
 | Documentation governance | [Governance standard](engineering/DOCUMENTATION-GOVERNANCE.md) · [Canonical glossary](governance/GLOSSARY.md) · [Contract registry](governance/CONTRACT-REGISTRY.md) · [Interface boundary registry](governance/INTERFACE-BOUNDARY-REGISTRY.md) · [Consistency review 2026-12-24](governance/DOCUMENTATION-CONSISTENCY-REVIEW-2026-12-24.md) | Authority, naming, independent versioning, compatibility, impact analysis, diagrams and prioritized cross-document findings |
 | Product/requirements | [Product charter](product/PRODUCT-CHARTER.md) · [SRS](requirements/SRS.md) · [Engine requirements](requirements/ENGINE-REQUIREMENTS.md) | Scope, functional and non-functional requirements |
 | Architecture | [SAD](architecture/SAD.md) · [C4](architecture/C4.md) · [Architecture implementation baseline](architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md) · [Domain model](architecture/DOMAIN-MODEL.md) · [Components](architecture/COMPONENT-SPECS.md) · [Autonomous operations](architecture/AUTONOMOUS-OPERATIONS-SPEC.md) · [ADRs](architecture/ADRs.md) | System boundaries, implementation constraints, C4 views, NFRs, authority and decisions |
 | Deployment | [Deployment and environments](architecture/DEPLOYMENT-AND-ENVIRONMENTS.md) | Runtime topology, trust domains, promotion and recovery |
 | Engineering standards | [Production Software Engineering Standards](engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md) | Mandatory implementation, testing, security, observability, delivery and technology-selection requirements |
 | Technology | [Technology evaluation](architecture/TECHNOLOGY.md) · [Repository structure](architecture/REPOSITORY-STRUCTURE.md) | Candidate stack, package layout and dependencies |
-| Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) · [Clock/replay](engine/CLOCK-EVENT-REPLAY.md) · [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Engine, time and strategy runtime |
+| Engine | [Engine architecture](engine/ENGINE-ARCHITECTURE.md) · [NautilusTrader compatibility](engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md) · [Clock/replay](engine/CLOCK-EVENT-REPLAY.md) · [Strategy SDK parity](engine/STRATEGY-SDK-PARITY.md) | Engine, time and strategy runtime |
 | Markets/data | [Advanced charting and analytics](markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md) · [Instrument model](markets/INSTRUMENT-MODEL.md) · [Data catalog](markets/DATA-CATALOG.md) · [Data architecture](data/DATA-ARCHITECTURE.md) · [Schema](data/SCHEMA-SPECIFICATION.md) | Instrument, lineage, persistence and data quality |
 | Interfaces | [API contracts](interfaces/API-CONTRACTS.md) · [Event contracts](interfaces/EVENT-CONTRACTS.md) | Commands, queries, events and compatibility |
-| Broker/execution | [Broker abstraction and Capital.com integration](broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md) · [Capital.com adapter baseline](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [Canonical OMS/EMS state machines](trading/ORDER-LIFECYCLE-STATE-MACHINES.md) · [OMS/EMS execution overview](trading/EXECUTION.md) | Broker-neutral port, Capital.com REST/WebSocket integration, capability verification and order lifecycle |
+| Broker/execution | [Broker abstraction and Capital.com integration](broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md) · [Capital.com adapter baseline](broker/CAPITAL-COM.md) · [Capability matrix](broker/CAPITAL-COM-CAPABILITY-MATRIX.md) · [Canonical OMS/EMS state machines](trading/ORDER-LIFECYCLE-STATE-MACHINES.md) · [Position lifecycle and netting/hedging state machines](trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md) · [OMS/EMS execution overview](trading/EXECUTION.md) | Broker-neutral port, Capital.com REST/WebSocket integration, capability verification and order lifecycle |
 | Risk/portfolio | [Risk and ITME](trading/RISK-ITME.md) · [Active position management](trading/POSITION-MANAGEMENT-ITME-SPEC.md) · [ITME pre-trade, exits and reallocation](trading/ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md) · [Portfolio accounting](trading/PORTFOLIO-ACCOUNTING.md) | Risk authority, pre-trade intelligence, thesis-aware position management, multi-factor exits, opportunity reallocation, protection and financial records |
 | Fleet/governance | [Seven-domain traceability](governance/SEVEN-DOMAIN-TRACEABILITY.md) | Requirement-to-domain/component/contract/test/evidence mapping |
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) · [Design system](frontend/DESIGN-SYSTEM.md) · [Command Center and workspace specification](frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md) | 20-module trading workstation, customizable layouts, safety semantics and accessibility |
@@ -24,7 +32,7 @@
 | AI engineering | [AI engineering package](ai/README.md) · [System architecture](ai/AI-SYSTEM-ARCHITECTURE.md) · [Agent specifications](ai/AI-AGENT-SPECIFICATIONS.md) · [Agent communication](ai/AGENT-COMMUNICATION-CONTRACTS.md) · [Model integration](ai/MODEL-INTEGRATION-SPECIFICATION.md) · [Inference APIs](ai/INFERENCE-API-CONTRACTS.md) · [Tool permissions](ai/AI-TOOL-PERMISSION-MATRIX.md) · [Context and memory](ai/CONTEXT-AND-MEMORY-ARCHITECTURE.md) · [Safety controls](ai/AI-SAFETY-CONTROLS.md) · [Model evaluation](ai/MODEL-EVALUATION-PROCEDURES.md) · [Decision audit](ai/AI-DECISION-AUDIT-SPECIFICATION.md) · [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model/provider lifecycle, tool authorization, context isolation, evaluation and audit |
 | Research | [AI integration reference review](research/AI-INTEGRATION-REFERENCE-REVIEW.md) · [Frontend trading workstation reference review](research/FRONTEND-TRADING-WORKSTATION-REFERENCE-REVIEW.md) · [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [Component evaluation](research/REFERENCE-ENGINE-EVALUATION.md) · [Source review 2026-12-24](research/REFERENCE-ENGINE-SOURCE-REVIEW-2026-12-24.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) · [Quantitative reference component mapping](research/QUANT-REFERENCE-COMPONENT-MAPPING.md) | Component mapping, source/license snapshots, security, test evidence and independent adaptation |
 | Performance/reliability | [Performance, Latency, Throughput and Reliability](quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md) | Stage-level SLOs, benchmark workloads, backpressure, broker-aware latency, degradation and recovery |
-| Quality | [Validation](quality/VALIDATION-STRATEGY.md) · [Broker testing and deployment](quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) · [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | API contracts, paper trading, broker integration/reconciliation tests, fault simulation and controlled deployment |
+| Quality | [Validation](quality/VALIDATION-STRATEGY.md) · [Engine conformance and differential testing](quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md) · [Broker testing and deployment](quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) · [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | API contracts, paper trading, broker integration/reconciliation tests, fault simulation and controlled deployment |
 | Security | [Threat model](security/THREAT-MODEL.md) · [Supply-chain assurance](security/SUPPLY-CHAIN-RELEASE.md) | Assets, threats, controls, SBOM and provenance |
 | Operations/release | [Runbooks](operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md) · [Real-capital gates](operations/RELEASE-AND-REAL-CAPITAL-GATES.md) | Monitoring, incidents, recovery and LIVE authorization |
 | Governance/delivery | [Claims and provenance](governance/CLAIMS-AND-PROVENANCE.md) · [Traceability](governance/TRACEABILITY.md) · [Roadmap](roadmap/ROADMAP.md) · [Engineering epics](roadmap/ENGINEERING-EPICS-AND-ACCEPTANCE.md) | Evidence, traceability, implementation dependencies and acceptance gates |
@@ -39,6 +47,7 @@ Status vocabulary is governed by [Documentation Governance](engineering/DOCUMENT
 | Notifications and audio | [Intelligent Notifications and Audio](operations/INTELLIGENT-NOTIFICATION-AUDIO-SPEC.md) | Event semantics, audio profiles, critical routing, persistent inbox and escalation |
 
 | Backend services | [Service and module specifications](backend/SERVICE-AND-MODULE-SPECIFICATIONS.md) | Service ownership, module boundaries, command contracts, lifecycle and extraction gates |
+| Canonical trading database and ledger | [Unified Trading Database and Financial Ledger](data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md) | Integrated entity model, financial ledger invariants, transaction boundaries, reconciliation and recovery |
 | Backend data | [Database and data models](backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md) | Storage authority, relational model, reference PostgreSQL DDL, consistency and migration controls |
 | Backend APIs | [API and internal protocols](backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md) | REST endpoint inventory, idempotency, gRPC rules, errors and authorization tests |
 | Streaming | [WebSocket and streaming](backend/WEBSOCKET-AND-STREAMING-SPECIFICATION.md) | Authenticated topics, event frames, sequence/replay, backpressure and semantic labels |
@@ -86,3 +95,18 @@ The [Production Software Engineering Standards](engineering/PRODUCTION-SOFTWARE-
 
 
 The [Performance and Reliability Reference-Engine Research Plan](research/PERFORMANCE-REFERENCE-ENGINE-RESEARCH.md) extends component-level reverse engineering across NautilusTrader, LEAN, Freqtrade and Hummingbot. It requires comparable workloads, pinned source, executed test evidence and license/security review; it does not authorize dependency adoption.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.5.0-proposed | 2026-12-24 | Updates current Markdown count, canonical position/event/database links and audit status. |
+
+
+## Audit and governance records
+
+- [Complete documentation audit](governance/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md)
+- [Per-document review register](governance/AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md)
+- [Canonical inventory manifest](governance/AIR-DOC-AUDIT-003-CANONICAL-INVENTORY-MANIFEST.md)
+- [Eight-document overlap reconciliation](governance/AIR-DOC-AUDIT-004-EIGHT-DOCUMENT-OVERLAP-RECONCILIATION.md)
