@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 60 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 70 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -64,7 +64,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 4 | 31–40 | 10 | Inspected |
 | 5 | 41–50 | 10 | Inspected |
 | 6 | 51–60 | 10 | Inspected |
-| Remaining | 61–142 | 82 | Pending |
+| 7 | 61–70 | 10 | Inspected |
+| Remaining | 71–142 | 72 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -174,4 +175,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-017 | Critical | 55, 57, 58 | Reconcile canonical logical schema, immutable financial postings, replay/correction and live recovery semantics before architecture sign-off. |
 | DOC-REG-018 | High | 56, 58, 59 | Resolve NautilusTrader compatibility metadata and direct strategy order API parity; adapter must preserve intent-only strategy boundary. |
 | DOC-REG-019 | High | 54, 55, 60 | Documentation governance and schema authority are not yet fully machine-enforced; close with registry-driven checks and migration crosswalk. |
+
+
+
+## 7. Individual review records — batch 7 (candidates 61–70)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 61 | `docs/engineering/PRODUCTION-SOFTWARE-ENGINEERING-STANDARDS.md` | ID AIRBASE-ENG-STD-001; version 1.0.0-proposed; status proposed standard, adoption/implementation evidence pending; owner Platform Architecture/Engineering Governance | Cross-cutting engineering, security, testing, delivery and third-party component standard. | Documentation governance, ADRs, CI, supply-chain release, quality strategy, all service specs. | Map each normative “MUST” to stable control ID, owner, CI or review evidence and exception process; ensure reference-engine/license assessment is mandatory. | Content inspected; adoption and enforcement not established. **PARTIAL / GOVERNANCE GATE** |
+| 62 | `docs/frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md` | ID AIRBASE-UX-002; version 1.0.0-proposed; status proposed; owner Domain I with VI/VII; authority listed | Detailed operator workstation and command UX specification. | SRS, UI architecture, design system, API/event contracts, Risk Authority, OMS/EMS, AI governance, release gates. | Validate every command against server-side authorization and command lifecycle; ensure stale/unknown state never implies success. Preserve environment/account identity and clear distinction between Airbase permission and broker account lifecycle. | Content inspected; UI implementation/usability evidence absent. **PARTIAL** |
+| 63 | `docs/frontend/COMPONENT-LIBRARY-SPECIFICATION.md` | ID AIRBASE-UX-COMP-001; version 1.0.0-proposed; status/owner missing | Component tiers and reusable UI component contracts. | Design system, design tokens, screen specs, accessibility and UI architecture. | Add status/owner metadata; define API/variant/accessibility contract and semantic-state mapping; avoid component names that obscure domain authority (e.g., TradingPermission versus AccountIdentity). | Content inspected; no component package/visual/accessibility evidence. **PARTIAL** |
+| 64 | `docs/frontend/DESIGN-SYSTEM.md` | ID AIR-UX-DS-001; version 1.1.0-detailed-design; status proposed, validate tokens in implementation; owner missing | Semantic design-system and operator safety visual language. | Token spec, component library, workspace, interaction/accessibility, environment/risk status semantics. | Ensure safety states cannot be hidden through theme overrides; version token semantics and verify contrast/accessibility. Keep broker account state distinct from Airbase trading permission. | Content inspected; token implementation and visual test evidence absent. **PARTIAL** |
+| 65 | `docs/frontend/DESIGN-TOKENS-COLOR-TYPOGRAPHY-ICONOGRAPHY.md` | ID AIRBASE-UX-VIS-001; version 1.0.0-proposed; status/owner missing | Token layering and visual asset provenance. | Design system, component library, build pipeline, accessibility and asset licenses. | Add metadata; validate token schema, alias cycles, contrast, theme parity, font/icon licenses and provenance through CI. Critical status must not rely on color alone. | CI validation described, not evidenced. **PARTIAL** |
+| 66 | `docs/frontend/FRONTEND-IMPLEMENTATION-AND-ACCEPTANCE.md` | ID AIRBASE-UX-PLAN-001; version 1.0.0-proposed; status/owner missing | Frontend delivery sequence and evidence acceptance plan. | SRS, epics, API/event contracts, UI specs, quality/security/accessibility gates. | Require acceptance to include exact requirement IDs, tested commit, automation/manual evidence and risk-critical journey results; prevent command UI rollout before server enforcement. | Specified sequence only; no implementation evidence. **PARTIAL** |
+| 67 | `docs/frontend/FRONTEND-UX-ENGINEERING-PACKAGE.md` | ID AIRBASE-UX-PKG-001; version 1.0.0-proposed; status proposed implementation baseline; owner missing | Consolidated frontend package authority/overview; explicitly non-financial authority. | UI architecture, design system, workspace, IA, screens, components, tokens, interactions, state/backend contracts. | Validate that it remains an index/derivative and does not redefine detailed UX contracts; ensure read models are source-labeled and all command actions use server-side controls. | Content inspected; implementation/usability/accessibility evidence absent. **PARTIAL** |
+| 68 | `docs/frontend/INFORMATION-ARCHITECTURE-AND-USER-JOURNEYS.md` | ID AIRBASE-UX-IA-001; version 1.0.0-proposed; status/owner missing | Navigation hierarchy and operator journeys, including safety-critical interpretation. | Workspace, screen specs, API contracts, IAM, command state machine, notification and risk specs. | Add metadata and map journeys to requirement IDs and acceptance tests; include environment mismatch, stale data, unknown command outcome, emergency suspension and account preservation. | Task test plan listed; no usability/task evidence. **PARTIAL** |
+| 69 | `docs/frontend/INTERACTION-RESPONSIVE-ACCESSIBILITY-SPEC.md` | ID AIRBASE-UX-INT-001; version 1.0.0-proposed; status/owner missing | UI asynchronous command state machine, responsive and accessibility rules. | API idempotency, OMS/EMS lifecycle, error envelope, design tokens, WCAG testing. | Reconcile IDLE/VALIDATING/SUBMITTING/PENDING/UNKNOWN with canonical server command states; client timeout must remain UNKNOWN and retry preserve same idempotency key/payload digest. | Automated/manual tests described; no executed evidence. **PARTIAL / HIGH RISK UX** |
+| 70 | `docs/frontend/INTERACTIVE-TOOL-GUIDANCE-AND-CONTEXTUAL-HELP-SPEC.md` | ID AIRBASE-HELP-001; version 1.0.0-proposed; status engineering spec/implementation pending; domains listed; owner missing | Contextual help and operational guidance; explicitly not authorization, risk or execution control. | IAM, UI specs, command safety, observability, release gates, account preservation. | Strong account lifecycle invariant is explicit. Ensure help content is versioned against actual UI/control contracts and does not imply account closure is an Airbase emergency action. | Content inspected; help registry/runtime validation absent. **PARTIAL** |
+
+### Batch 7 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-020 | High | 62–69 | Reconcile client-side command states with canonical OMS/EMS and API idempotency/unknown-outcome contracts. |
+| DOC-REG-021 | High | 63–65, 68–70 | Establish a single semantic token and accessibility authority for critical environment, account, permission and risk states. |
+| DOC-REG-022 | Critical | 62, 68–70 | UI and help content must preserve operator LIVE activation authority and broker-account lifecycle independence; test as safety-critical journey. |
 
