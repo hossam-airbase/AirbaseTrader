@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.1-proposed  
+**Version:** 0.4.2-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -593,6 +593,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.3.1-proposed | 2026-12-25 | Re-reviewed DOC-REG-053 against exact OMS/API sources and closed it as a false positive; corrected the register's earlier incorrect assertion. |
 | 0.4.0-proposed | 2026-12-25 | Added trading-contract/schema review pass 10, DOC-REG-057 and DOC-REG-058, and exact re-fetch verification of four formatting corrections. |
 | 0.4.1-proposed | 2026-12-25 | Corrected the Capital Allocation illustrative schema_version to SemVer 1.0.0 and recorded resolved DOC-REG-059. |
+| 0.4.2-proposed | 2026-12-25 | Extended DOC-REG-059 to the broker endpoint-map example and added DOC-REG-060 for missing pinned broker-source provenance. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -755,10 +756,23 @@ Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and 
 
 ### DOC-REG-059 — Illustrative command envelope used non-SemVer schema version
 
-- **Source:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
-- **Observed:** The illustrative command envelope used `"schema_version": "1.0"`, whereas the canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
-- **Correction:** Capital Allocation Specification v1.0.1-proposed now uses `"schema_version": "1.0.0"` and records the correction in its change history.
+- **Sources:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43 and `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` line 58; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
+- **Observed:** Both illustrative Airbase envelopes used `"schema_version": "1.0"`, whereas the canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
+- **Correction:** Capital Allocation Specification and Capital.com API Endpoint Map are both v1.0.1-proposed and now use `"schema_version": "1.0.0"`; both record the correction in change history.
 - **Verification:** Corrected file re-fetched from canonical branch; exact value confirmed.
 - **Status:** RESOLVED — illustrative contract example only; no runtime schema or implementation changed.
 
 **Current register metric after DOC-REG-059:** 59 row-level records; seven limited-scope resolved; one partially resolved; 51 open. The open count is unchanged because DOC-REG-059 is a resolved correction.
+
+
+## 35. Broker specification provenance and verification gap
+
+### DOC-REG-060 — Broker-specific endpoint, quota and session facts lack exact pinned source evidence
+
+- **Sources:** CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md; CAPITAL-COM-AUTHENTICATION-SESSION-SPEC.md; CAPITAL-COM-ERROR-RATE-LIMIT-RECOVERY-SPEC.md; BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md; CAPITAL-COM-CAPABILITY-MATRIX.md.
+- **Observed:** Endpoint/mutation mappings, the 10-minute idle-session statement, endpoint quotas, WebSocket/OHLC subscription limits and session/close-code behavior are presented as documentation snapshots. The source register provides public documentation URLs and a review date, but not an exact official API revision/retrieval fingerprint and per-claim endpoint/account/environment evidence.
+- **Correction applied:** The endpoint map, authentication and error/rate-limit documents now explicitly label broker-specific facts `VERIFY_AGAINST_BROKER_SPEC`. They state that snapshots do not authorize production throttle settings or broker mutations.
+- **Required closure:** Pin source URL and exact revision/retrieval fingerprint/date; map every claim to endpoint and account/environment/instrument scope; retain sanitized fixture digests, reviewer and controlled DEMO test run; verify account/region eligibility.
+- **Status:** OPEN — HIGH broker contract provenance and operational safety.
+
+**Current register metric after DOC-REG-060:** 60 row-level records; seven limited-scope resolved; one partially resolved; 52 open.
