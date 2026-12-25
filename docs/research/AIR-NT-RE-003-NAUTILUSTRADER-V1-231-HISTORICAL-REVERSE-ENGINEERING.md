@@ -1,7 +1,7 @@
 # AIR-NT-RE-003 — NautilusTrader v1.231.0 Historical Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-003  
-**Version:** 0.11.0-proposed  
+**Version:** 0.12.0-proposed  
 **Status:** Historical pinned v1.231.0 source review; selected test sources inspected and exact-commit upstream CI success verified; no Airbase differential test; retained for release-scoped comparison  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -892,3 +892,10 @@ GitHub Actions history was independently queried for the exact v1.231.0 commit `
 | `build-docs` | `30745762725` | SUCCESS | Run is attached to the pinned v1.231.0 commit. |
 
 **Limits:** These are upstream CI results from 2026-08-02, not tests run by Airbase. They demonstrate that NautilusTrader's own pinned revision passed the listed upstream build/test/security workflows. They do not establish Airbase compatibility, do not prove the specific pending-producer-task scenario is tested, and do not replace Airbase differential tests. No targeted queue-saturation stress test, broker DEMO test or Airbase test was executed in this audit.
+
+
+## 33. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.12.0-proposed | 2026-12-25 | Adds exact-commit upstream build, Rust-test and security-audit workflow results; distinguishes upstream CI from local/targeted/Airbase test execution. |
