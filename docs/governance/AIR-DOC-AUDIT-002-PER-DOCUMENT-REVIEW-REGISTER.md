@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.6-proposed  
+**Version:** 0.4.7-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -598,6 +598,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.4-proposed | 2026-12-25 | Added substantive AI/security review pass 12 and expanded DOC-REG-054 to cover role aliases as well as missing permission profiles. |
 | 0.4.5-proposed | 2026-12-25 | Added frontend/backend review pass 13, clarified DOC-REG-020 UI state projection, and extended DOC-REG-059 to the UI command schema example. |
 | 0.4.6-proposed | 2026-12-25 | Expanded DOC-REG-059 to 13 selected illustrative contract envelopes and corrected each to SemVer 1.0.0. |
+| 0.4.7-proposed | 2026-12-25 | Added DOC-REG-061 for seven unregistered position-event mappings and clarified their proposed-only status in Notification Architecture. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -856,3 +857,16 @@ The Frontend State Management illustrative envelope was also found to use `"sche
 ## 39. DOC-REG-059 scope expansion — 13 illustrative contract examples
 
 The SemVer example correction was extended after scanning the selected quant, frontend, broker and notification contracts. Thirteen illustrative envelopes now use `1.0.0` rather than `1.0`: Capital Allocation; Capital.com API Endpoint Map; Frontend State Management; Backtesting Architecture; Execution Analytics; Intelligent Trade Management; Performance Attribution; Signal Processing; Simulation; Strategy Validation; Trade Intent; Strategy SDK; and Notification API/Preference contracts. Each affected document was advanced to v1.0.1-proposed, corrected, and re-fetched. This is a scoped set of examples, not a claim that every repository document has been scanned. DOC-REG-059 remains RESOLVED for these examples; repository-wide schema-version validation remains pending.
+
+
+## 40. Notification position-event registry gap
+
+### DOC-REG-061 — Seven position event mappings are absent from canonical EVENT-CONTRACTS
+
+- **Sources:** NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md lines 14, 160–167; EVENT-CONTRACTS.md complete catalogue.
+- **Observed:** Notification Architecture states that source event type and schema version MUST be registered in EVENT-CONTRACTS and that it does not define a competing domain event catalogue. Its table lists AIR-EVT-POS-001 through AIR-EVT-POS-008. The canonical event contract contains AIR-EVT-POS-001 / `position.reconciled`, but does not contain AIR-EVT-POS-002 through AIR-EVT-POS-008 or their seven source event types.
+- **Correction applied:** Notification Architecture v1.1.2-proposed now explicitly labels POS-002..008 as proposed notification mappings only, not approved source contracts or assumed emitted events. Only POS-001 is identified as currently registered.
+- **Required closure:** Position and Event Platform owners define/approve stable IDs, event schemas, producer/consumer ownership, payload/version policy and compatibility tests; register all approved source contracts in EVENT-CONTRACTS; verify notification consumers only accept registered types.
+- **Status:** OPEN — HIGH event contract consistency.
+
+**Current register metric after DOC-REG-061:** 61 row-level records; seven limited-scope resolved; one partially resolved; 53 open.
