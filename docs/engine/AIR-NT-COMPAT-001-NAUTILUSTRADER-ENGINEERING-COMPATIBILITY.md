@@ -1,7 +1,7 @@
 # AIR-NT-COMPAT-001 — NautilusTrader Engineering Compatibility Specification
 
 **Document ID:** AIR-NT-COMPAT-001  
-**Version:** 0.5.0-proposed  
+**Version:** 0.6.0-proposed  
 **Status:** Proposed compatibility baseline; conformance not yet established  
 **Owner:** Engine Architecture / Trading Systems Engineering  
 **NautilusTrader tag:** v1.231.0  
@@ -200,11 +200,13 @@ The following tests are required before any relevant matrix row can move from PA
 | NT-COMP-023 | CFD price/quantity/money Decimal conversion at tick, step, half-even and range boundaries | Exact decimal ingress, explicit field-specific rounding, post-rounding broker min/max/step validation and broker raw-value provenance; no binary float changes financial intent |
 | NT-COMP-024 | Configured replay followed by live startup | Replay never starts broker execution clients or grants trading readiness; explicit broker reconciliation barrier is mandatory before exposure |
 | NT-COMP-025 | Event-store corruption, sequence gap, invalid snapshot anchor and retention planning | Integrity verifier reports corruption/gaps; Airbase blocks exposure and preserves evidence; retention cannot reclaim the only valid restore point or protected financial/audit records |
+| NT-COMP-026 | External publisher backlog under Redis outage/slow consumer | Outbound transport backlog is bounded by count and bytes; overload is explicit; durable outbox retains required events |
+| NT-COMP-027 | Redis stream reader restart/crash between cursor advancement and downstream commit | Consumer resumes from durable cursor with idempotent replay; no silent event loss or unbounded duplicate effects |
 
-These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-025 are all proposed and none is marked passed.
+These are Airbase test requirements, not claims that the corresponding upstream tests or Airbase tests have passed. NT-COMP-001 through NT-COMP-027 are all proposed and none is marked passed.
 
 ## 13. Revision history
 
 | Version | Date | Change |
 |---|---|---|
-| 0.5.0-proposed | 2026-12-25 | Added replay/live-start separation and event-store integrity/retention differential tests; aligned with AIR-NT-RE-002 v0.6.0. |
+| 0.6.0-proposed | 2026-12-25 | Added Redis transport backlog and durable cursor/replay conformance tests; aligned with AIR-NT-RE-002 v0.7.0. |
