@@ -1,6 +1,6 @@
 # Notification API, Event and Preference Contracts
 
-**Document ID:** AIRBASE-OPS-NOTIFY-006 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-006 | **Version:** 1.0.1-proposed
 
 ## 1. Contract rules
 
@@ -66,7 +66,7 @@ Snooze body: {"until":"RFC3339 UTC timestamp","reason":"Operator focus"}. Server
 ## 5. Preference schema
 
     {
-      "schemaVersion": "1.0",
+      "schemaVersion": "1.0.0",
       "revision": 12,
       "scope": {"type": "USER_DEVICE", "id": "scope_opaque"},
       "channels": {
@@ -132,3 +132,10 @@ Events: NotificationCreated, NotificationGrouped, NotificationDeliveryUpdated, N
 Publish OpenAPI and JSON Schema artifacts; generate clients only from reviewed contracts. CI gates: schema validation/backward-compatibility diff; consumer-driven contracts; authorization matrix and cross-scope negative tests; idempotency/concurrency; cursor gap/replay/backpressure; preference precedence/timezone/critical override; fuzzing IDs/URLs/markup/payload; rate-limit/provider failure.
 
 Breaking API changes require versioned route/schema and deprecation plan. Event evolution is additive-first; breaking change requires new major schema and migration plan. Record contract version and generated artifact digest in release evidence.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Aligns the illustrative schema version with the canonical SemVer 1.0.0 contract convention; no runtime contract or implementation changed. |
