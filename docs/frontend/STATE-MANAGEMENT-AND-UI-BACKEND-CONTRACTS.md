@@ -1,6 +1,6 @@
 # Frontend State Management and UI-to-Backend Integration Contracts
 
-**Document ID:** AIRBASE-UX-STATE-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-STATE-001 | **Version:** 1.0.1-proposed
 
 ## 1. State ownership
 
@@ -39,7 +39,7 @@ Example command envelope:
 {
   "commandId": "uuid",
   "idempotencyKey": "stable-unique-key",
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.0.0",
   "environment": "DEMO",
   "accountRef": "opaque-reference",
   "payloadDigest": "sha256:...",
@@ -108,3 +108,10 @@ Map typed backend errors to UI outcomes: validation, unauthenticated, forbidden,
 ## 8. Canonical OMS/EMS lifecycle projection
 
 Order and execution UI projections MUST conform to [Canonical OMS Order and EMS Execution-Attempt State Machines](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). The client stores OMS state as a server projection only. EMS attempt diagnostics are separately authorized. In particular, `HTTP 202 ACCEPTED` is not broker acknowledgement; broker acknowledgement is not a fill; cancellation request is not cancellation; timeout is unknown and cannot trigger a resend. See the canonical UI label/action table for safe copy, retry restrictions and operator evidence links.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Aligns the illustrative UI command schemaVersion with canonical SemVer 1.0.0. |
