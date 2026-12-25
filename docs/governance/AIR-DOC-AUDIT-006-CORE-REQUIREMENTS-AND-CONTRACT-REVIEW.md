@@ -185,8 +185,26 @@ This pass is source-document review only. No broker endpoint, Capital.com CFD be
 **Severity:** Low — illustrative contract consistency  
 **Status:** RESOLVED — example corrected
 
-**Evidence:** Capital Allocation Specification v1.0.0-proposed used `"schema_version": "1.0"` in its illustrative command envelope (line 43), while the canonical event/data contract policy requires a string semantic version and the Risk Engine, OMS, EMS and backend protocol examples use `1.0.0`.
+**Evidence:** Capital Allocation Specification v1.0.0-proposed and Capital.com API Endpoint Map v1.0.0-proposed each used `"schema_version": "1.0"` in an illustrative Airbase envelope, while canonical contract policy and peer Risk/OMS/EMS examples use `1.0.0`.
 
-**Correction:** Capital Allocation Specification is now v1.0.1-proposed and the example uses `"schema_version": "1.0.0"`. No runtime contract or implementation was changed.
+**Correction:** Capital Allocation Specification v1.0.1-proposed and Capital.com API Endpoint Map v1.0.1-proposed now use `"schema_version": "1.0.0"` in their illustrative Airbase envelopes. No runtime contract or implementation was changed.
 
 **Verification:** The corrected file was re-fetched from the canonical branch; the schema_version example is exactly `1.0.0`.
+
+
+## 12. Broker specification provenance gap
+
+### DOC-REG-060 — Broker-specific endpoint, quota and session facts lack exact pinned source evidence
+
+**Severity:** High — external contract provenance / broker safety  
+**Status:** OPEN — Broker Integration owner verification required
+
+**Evidence:**
+- `CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` lists broker endpoint paths and mutation semantics but does not bind the table to an exact official OpenAPI revision or retained fixture digest.
+- `CAPITAL-COM-AUTHENTICATION-SESSION-SPEC.md` includes a 10-minute idle-session statement without an exact official document revision or account/session applicability record.
+- `CAPITAL-COM-ERROR-RATE-LIMIT-RECOVERY-SPEC.md` lists endpoint quotas, 40-instrument WebSocket/OHLC limits, keepalive/session behavior and close-code claims, but its source provenance is a documentation snapshot rather than a pinned revision and per-claim evidence record.
+- The broker abstraction source register links to the public API documentation and Postman collection and records a review date, but does not provide the exact API revision/date/ETag or per-endpoint source mapping required by the broker verification procedure.
+
+**Correction applied:** The endpoint map, authentication specification and error/rate-limit specification now explicitly label their broker-specific statements `VERIFY_AGAINST_BROKER_SPEC` and state that no production throttle configuration or integration authorization follows from these snapshots.
+
+**Required closure evidence:** For each endpoint/field/quota/session/stream behavior, record official source URL, exact revision or retrieval fingerprint/date, endpoint and account/environment scope, instrument/epic where relevant, sanitized fixture digest, reviewer and controlled DEMO test run. Confirm that broker account selection and current regional/account eligibility apply. Do not configure production limits or enable broker mutations from documentation snapshots alone.
