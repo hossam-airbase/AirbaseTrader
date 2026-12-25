@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-001  
 **Version:** 0.25.0-proposed  
-**Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
+**Status:** Baseline inventory reconciled; 142/142 first-pass register records populated in AIR-DOC-AUDIT-002; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/nautilustrader-compatibility-audit`  
@@ -69,7 +69,7 @@ Authority candidates do not override accepted ADRs or owner-approved decisions. 
 
 ## 4. Document inventory and discrepancy register
 
-**Column semantics:** Version and status are intentionally "Not yet extracted" / "Inventory-only" where a complete metadata/content review has not yet been performed. The area column is a candidate authority grouping only. Required corrections and dependencies are not guessed; they are recorded as pending review.
+**Column semantics and reconciliation note:** This table preserves the original inventory-screening snapshot. Its "Not yet extracted" / "Inventory-only" values describe what was known at initial inventory capture; they are not the current first-pass review status. AIR-DOC-AUDIT-002 is the authoritative row-level first-pass register for the 142 baseline candidates and records observed metadata, purpose/authority, dependencies, initial findings and verification gaps. A first-pass record does not imply exhaustive content review, approval or semantic validation. The area column remains a candidate authority grouping only. Required corrections and dependencies are not guessed; they are recorded as pending review.
 
 | Audit ID | Filename | Version | Current status | Authority candidate | Dependencies | Problems | Required corrections | Missing information | Required tests |
 |---|---|---|---|---|---|---|---|---|---|
@@ -621,19 +621,19 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **NautilusTrader source evidence:** AIR-NT-RE-002 v0.11.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.10.0-proposed includes NT-COMP-001 through NT-COMP-025. All 33 Airbase differential tests remain proposed; none is marked passed.
 
-**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 54 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 49 open) or authorize architecture changes.
+**Gate:** The architecture reconciliation phase remains blocked. The 142/142 first-pass-register milestone does not mean exhaustive content review is complete. It does not close the 54 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 49 open) or authorize architecture changes.
 
 
 ## 22. Discrepancy disposition snapshot
 
-AIR-DOC-AUDIT-002 section 17 records evidence-based disposition for the 42 cross-record findings: one limited-scope resolution (inventory/version control), one partial resolution (NautilusTrader compatibility metadata), and 40 open. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
+AIR-DOC-AUDIT-002 section 17 records the disposition of all 54 numbered cross-record findings: four limited-scope resolutions (DOC-REG-024, DOC-REG-044, DOC-REG-045 and DOC-REG-049), one partial resolution (DOC-REG-018), and 49 open findings. The four resolved items are limited to inventory/version control or confirmed Markdown formatting defects; they do not close substantive semantic, architecture, broker or implementation gaps. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
 
 The earlier 15 audit-level discrepancy themes overlap with these 54 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
 
 
 ## 23. Crosswalk — original audit themes to per-document discrepancy findings
 
-The original 15 audit-level themes are mapped to the 42 row-level findings in AIR-DOC-AUDIT-002. This crosswalk prevents a theme from being considered resolved merely because one affected document was corrected.
+The original 15 audit-level themes are mapped to the 54 row-level findings in AIR-DOC-AUDIT-002. This crosswalk prevents a theme from being considered resolved merely because one affected document was corrected.
 
 | Original theme | Primary row-level findings | Current status | Required closure evidence |
 |---|---|---|---|
