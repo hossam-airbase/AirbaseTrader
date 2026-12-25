@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.34.0-proposed  
+**Version:** 0.35.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -828,3 +828,10 @@ The review confirmed that the 20-screen inventory in UI Architecture matches the
 DOC-REG-020 remains open but is partially clarified: Command Center v1.0.1-proposed now distinguishes command-processing labels from canonical OMS states and EMS attempt diagnostics; full route/action/state mapping and consumer-driven contract tests remain pending. DOC-REG-059 was extended to correct the Frontend State Management illustrative schemaVersion from `1.0` to `1.0.0`.
 
 No new row-level discrepancy was opened. The register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. The full audit, owner approvals, exact-head CI and runtime verification remain incomplete.
+
+
+## 47. SemVer consistency review across selected contract examples
+
+DOC-REG-059 was expanded after reviewing selected quant, strategy, frontend, broker and notification contract examples. Thirteen illustrative envelopes had used the non-SemVer string `1.0` in `schema_version` or `schemaVersion`. All thirteen were corrected to string `1.0.0`, their document versions advanced to 1.0.1-proposed, and each corrected file was re-fetched. The affected list is recorded in AIR-DOC-AUDIT-006 section 14.
+
+This closes DOC-REG-059 for the thirteen scoped examples only. It does not establish repository-wide schema-version consistency; a full scan and automated contract-version validation remain pending. No runtime schema or application code changed.
