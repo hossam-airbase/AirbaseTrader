@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.5-proposed  
+**Version:** 0.4.6-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -597,6 +597,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.3-proposed | 2026-12-25 | Added independent NautilusTrader v2 RC11 and v1.231.0 source/test-source re-fetch evidence; execution remains explicitly not performed. |
 | 0.4.4-proposed | 2026-12-25 | Added substantive AI/security review pass 12 and expanded DOC-REG-054 to cover role aliases as well as missing permission profiles. |
 | 0.4.5-proposed | 2026-12-25 | Added frontend/backend review pass 13, clarified DOC-REG-020 UI state projection, and extended DOC-REG-059 to the UI command schema example. |
+| 0.4.6-proposed | 2026-12-25 | Expanded DOC-REG-059 to 13 selected illustrative contract envelopes and corrected each to SemVer 1.0.0. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -759,9 +760,9 @@ Re-verification confirmed that `EXECUTION_PENDING` is a canonical OMS state and 
 
 ### DOC-REG-059 — Illustrative command envelope used non-SemVer schema version
 
-- **Sources:** `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` line 43, `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` line 58 and `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md` line 42; canonical version policy in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
-- **Observed:** Capital Allocation and the Capital.com API Endpoint Map used `"schema_version": "1.0"`; Frontend State Management used `"schemaVersion": "1.0"`. Canonical contract convention is a string semantic version and peer Risk/OMS/EMS examples use `1.0.0`.
-- **Correction:** Capital Allocation Specification and Capital.com API Endpoint Map are v1.0.1-proposed and use `"schema_version": "1.0.0"`; Frontend State Management v1.0.1-proposed uses `"schemaVersion": "1.0.0"`. All three record the correction in change history.
+- **Sources:** Capital Allocation; Capital.com API Endpoint Map; Frontend State Management; Backtesting Architecture; Execution Analytics; Intelligent Trade Management; Performance Attribution; Signal Processing; Simulation; Strategy Validation; Trade Intent; Strategy SDK; and Notification API/Preference contracts. Canonical version policy is in DOCUMENTATION-GOVERNANCE and EVENT-CONTRACTS.
+- **Observed:** Thirteen selected illustrative contract envelopes used the non-SemVer string `"1.0"` in `schema_version` or `schemaVersion`; peer Risk/OMS/EMS contracts and the canonical versioning policy use `1.0.0`.
+- **Correction:** All thirteen affected documents were advanced to v1.0.1-proposed and their illustrative fields now use the string `1.0.0`; each records the correction in change history. The full list is recorded in AIR-DOC-AUDIT-006 section 14.
 - **Verification:** Corrected file re-fetched from canonical branch; exact value confirmed.
 - **Status:** RESOLVED — illustrative contract example only; no runtime schema or implementation changed.
 
@@ -850,3 +851,8 @@ Ten UI/backend artifacts received substantive review. The current branch version
 The Frontend State Management illustrative envelope was also found to use `"schemaVersion": "1.0"`. It was corrected to `"schemaVersion": "1.0.0"` in v1.0.1-proposed. DOC-REG-059 now covers three examples: Capital Allocation, Capital.com API Endpoint Map and Frontend State Management. All three corrected files were re-fetched; no runtime contract was changed.
 
 **Pass 13 conclusion:** The reviewed UI/backend artifacts consistently preserve server-side authorization, broker-account lifecycle immutability, OMS/EMS separation and unknown-outcome handling. No new row-level finding was opened in this pass. The register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open.
+
+
+## 39. DOC-REG-059 scope expansion — 13 illustrative contract examples
+
+The SemVer example correction was extended after scanning the selected quant, frontend, broker and notification contracts. Thirteen illustrative envelopes now use `1.0.0` rather than `1.0`: Capital Allocation; Capital.com API Endpoint Map; Frontend State Management; Backtesting Architecture; Execution Analytics; Intelligent Trade Management; Performance Attribution; Signal Processing; Simulation; Strategy Validation; Trade Intent; Strategy SDK; and Notification API/Preference contracts. Each affected document was advanced to v1.0.1-proposed, corrected, and re-fetched. This is a scoped set of examples, not a claim that every repository document has been scanned. DOC-REG-059 remains RESOLVED for these examples; repository-wide schema-version validation remains pending.
