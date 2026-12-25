@@ -381,3 +381,20 @@ Primary reference: `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab107977
 | `crates/backtest/tests/integration/backtest_engine.rs` | `test_startup_panic_discards_callbacks_until_reset`, `test_panic_discards_callbacks_during_replay_or_end`, buffered callback ordering/failure cases | Backtest callback failure isolation |
 
 **RC11 execution status:** source paths, blob SHAs, interfaces and test names were inspected. No NautilusTrader tests, builds, benchmarks or runtime scenarios were executed. RC11 remains a prerelease and its tag is unsigned. The next review gate is the final stable 2.0.x release and independent tag/provenance verification.
+
+
+## 18. Independent pinned-source re-fetch — 2026-12-25
+
+The following upstream files were independently re-fetched from the exact RC11 commit `94490f6e9c61db83253c19a082f45c4ab1079772`. Returned blob SHAs match the source identifiers recorded in this report.
+
+| Path | Re-fetched blob SHA | Verification result |
+|---|---|---|
+| `Cargo.toml` | `46909622f88752183f5b1fb54f2d1a4911f62321` | PyO3 workspace dependency is `0.30.1` |
+| `python/pyproject.toml` | `b3ac7ada7fa387a112227c2c3fe519e8480d076a` | Python requirement is `>=3.13,<3.16`; maturin pin is `1.16.0` |
+| `crates/system/src/kernel.rs` | `1f166ffaa872b0bf609fe8b67588886e433dbdaa` | Pinned kernel source retrieved; selected lifecycle tests are present |
+| `crates/risk/tests/risk_engine.rs` | `24b5f91e4eae784d5c1fc11f422c576bdf5a78f1` | Deferred risk command/approval tests are present |
+| `crates/execution/src/reconciliation/tests.rs` | `d0affd050265d2fcf8566993941a756403bac874` | Position accumulation, partial-close and close/flip test cases are present |
+
+The Git tag reference `v2.0.0rc11` resolves to annotated tag object `b08b0dfd2c65425fa321dbcc562b812864cddfcc`, whose target is the pinned commit above. GitHub reports the tag signature as unsigned/unverified. The commit pin is exact; tag authenticity is not cryptographically established.
+
+Selected test declarations were inspected, including `test_deferred_risk_command_is_checked_before_execution`, `test_deferred_risk_approval_preserves_command_order`, `test_simulate_position_partial_close` and `test_simulate_position_close_and_flip`. **No upstream tests, build, benchmark or Airbase differential tests were executed.** This re-fetch verifies source identity and test-source presence only; it is not runtime or compatibility evidence.
