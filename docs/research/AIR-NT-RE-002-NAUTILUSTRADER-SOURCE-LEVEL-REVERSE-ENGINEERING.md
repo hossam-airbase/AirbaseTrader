@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.10.0-proposed  
+**Version:** 0.11.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -806,3 +806,41 @@ NT-COMP-029 and NT-COMP-030 are proposed, not passed. Full runtime monitoring, t
 **NT-COMP-031 — pending queue producer lifecycle:** Saturate command/event queues, create multiple pending enqueue tasks, then stop, kill, cancel and restart the engine. Assert all producer tasks are accounted for (drained, cancelled or durably handed off), task exceptions are observed, queue and pending-task memory remain bounded, and no command/event is silently lost or duplicated.
 
 NT-COMP-031 is proposed, not passed. Airbase must not copy the queue design without an explicit bounded backlog and shutdown ownership contract.
+
+
+## 29. ExecutionAlgorithm command authority and child-order lifecycle
+
+**Pinned source:** NautilusTrader v1.231.0 commit 27a8e54e7ac3c57d6cbf8891f0283dfbaee97317.
+
+### 29.1 Source behavior inspected
+
+- `nautilus_trader/execution/algorithm.pyx` lines 150–200: registration binds an execution algorithm to a Trader, registers a MessageBus endpoint named by algorithm ID and resets spawn tracking.
+- Same, lines 300–360: execute() receives TradingCommand and handles SubmitOrder, SubmitOrderList and CancelOrder. This is a command-capable API, not an intent-only proposal API.
+- Same, lines 206–300: spawned order IDs are derived from primary order IDs; primary leaves quantity may be reduced; denied/rejected child orders can restore primary quantity based on tracked pending reductions.
+- Same, lines 853–935 and 934–1040: spawn_market/spawn_limit build child orders carrying parent/order-list/contingency/execution-spawn relationships and may alter primary leaves quantity.
+- `tests/unit_tests/execution/test_algorithm.py` lines 217–450: tests validate spawned order quantity, generated ID, inherited parameters/tags, and order-type behavior.
+- Same, lines 1195–1513: tests cover primary quantity restoration on child denial/rejection, multiple spawns with one denied, and no restoration after child acceptance.
+- Same, lines 1590–1716: tests cover excessive spawn quantity and missing primary order.
+- `python/tests/unit/backtest/test_backtest_engine_exec_algorithms.py` lines 210–648: tests cover authoring surface, routed order methods, lifecycle preconditions, algorithm registration/configuration and duplicate/invalid registrations.
+
+### 29.2 Airbase compatibility boundary
+
+NautilusTrader ExecutionAlgorithm is not equivalent to Airbase's strategy worker contract. Its command endpoint can submit, modify or cancel orders and its child-order mechanism changes primary leaves quantity. Airbase strategy and AI workers must remain intent/proposal-only. If NautilusTrader ExecutionAlgorithm patterns are reused, they must be hosted behind the Airbase Intent Gateway, Risk Authority, OMS and EMS, with every child order bound to an immutable parent intent and an explicit aggregate risk reservation. No child may inherit authority merely by inheriting parent metadata.
+
+### 29.3 Evidence gaps
+
+The inspected upstream tests cover child-order quantity restoration and lifecycle registration, but do not prove:
+- Atomic account-wide risk reservation across parent and child orders.
+- Parent-child authorization expiry, revocation or policy-version change.
+- Aggregate exposure during concurrent child spawn, partial fill and cancel/replace races.
+- Recovery of parent/child linkage and spawn sequence after process restart.
+- Broker-specific CFD protection, margin and partial-close semantics.
+
+### 29.4 New differential tests
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-032 | Parent intent spawns multiple child orders under partial fill/cancel/deny/reject | Every child is bound to parent intent and a single aggregate risk budget; denied/rejected children release only their own unconsumed reservation; no temporary exposure overrun. |
+| NT-COMP-033 | Child order spawn after policy/grant expiry or parent authorization revocation | Dispatch is denied unless a fresh Risk Authority decision and reservation cover the child; inherited metadata cannot bypass current authorization. |
+
+NT-COMP-032 and NT-COMP-033 are proposed, not passed. This source confirms why execution-algorithm parity must not grant direct order authority to Airbase strategy workers.
