@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 130 of 142 candidates individually inspected  
+**Status:** 142/142 baseline candidates have individual content-review records; closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -17,7 +17,7 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 - **Proposed** means a reviewer recommendation, not an accepted decision.
 - **Not verified** means a dependency or behavior requires source, owner, broker, legal or runtime evidence.
 - No test is marked passed unless an execution record identifies the exact test, revision, command, environment and result.
-- The complete inventory remains 142 candidates. This revision contains 20 individual reviews; the remaining 122 are pending.
+- The pinned baseline inventory contains 142 candidates. Record numbers are unique review-record identifiers, not a claim about lexicographic path order. The per-document register itself was created after the baseline snapshot and is therefore tracked as a post-snapshot governance artifact, not counted among the original 142.
 
 ## 2. Individual review records
 
@@ -56,7 +56,7 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 
 ## 4. Batch coverage and outstanding work
 
-| Batch | Candidate range | Individual records | Status |
+| Batch | Review record IDs | Individual records | Status |
 |---|---:|---:|---|
 | 1 | 1–10 | 10 | Inspected |
 | 2 | 11–20 | 10 | Inspected |
@@ -71,7 +71,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 11 | 101–110 | 10 | Inspected |
 | 12 | 111–120 | 10 | Inspected |
 | 13 | 121–130 | 10 | Inspected |
-| Remaining | 131–142 | 12 | Pending |
+| 14 | 131–140 | 10 | Inspected |
+| 15 | 141–142 | 2 | Inspected |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -358,4 +359,38 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-040 | High | 121–124 | Convert roadmap/security controls into owner-bound, artifact-backed gates; do not infer achieved status from specification. |
 | DOC-REG-041 | Critical | 125–130 | Reconcile OMS/EMS lifecycle, ITME proposal, position authority, risk reservations and portfolio ledger into one non-overlapping authority map. |
 | DOC-REG-042 | Critical | 127–130 | Financial state, broker-confirmed executions, accounting postings and risk reservations require canonical field-level schema and independent domain approval. |
+
+
+
+## 14. Additional per-document records — deferred inventory paths (review records 131–140)
+
+These files were present in the pinned 142-candidate inventory but were not included in the earlier batches because the review sequence followed thematic groups rather than strict tree order. They are now individually recorded; their record IDs continue the register sequence.
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 131 | `docs/quant/SIMULATION-SPECIFICATION.md` | ID AIRBASE-QUANT-SIM-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Simulation environments for unit/scenario, replay, paper, fault injection and DEMO with explicit fidelity labels. | Deterministic simulation, backtest, Strategy SDK, broker testing, risk, OMS/EMS. | Define simulator interfaces, fidelity taxonomy and side-effect barriers; simulated/paper fills must never become broker-confirmed facts or authorize LIVE. | Specification only; no simulator harness/run evidence. **PARTIAL** |
+| 132 | `docs/quant/STRATEGY-LIFECYCLE-SPECIFICATION.md` | ID AIRBASE-QUANT-LIFE-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Strategy artifact and runtime lifecycle from authoring/deploy through pause, quarantine, recovery and retirement. | Strategy SDK, artifact registry, IAM, fleet orchestration, risk, audit, release gates. | Define immutable artifact attestation, transition guards and restart/rollback; worker quarantine must not stop independent risk, position supervision or broker reconciliation. | Specification only; no runtime lifecycle tests. **PARTIAL** |
+| 133 | `docs/quant/STRATEGY-SDK-SPECIFICATION.md` | ID AIRBASE-QUANT-SDK-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Broker-neutral strategy authoring/runtime API; strategies emit typed proposals only. | Trade Intent, engine runtime, sandbox, market data, position view, Risk Authority, OMS/EMS. | Enforce no broker credentials/network/order endpoints; align StrategyContext and output schemas with canonical intent contract; do not copy upstream order-submission authority. | Contract only; no SDK implementation/sandbox evidence. **PARTIAL / SECURITY-CRITICAL** |
+| 134 | `docs/quant/STRATEGY-VALIDATION-PROCEDURES.md` | ID AIRBASE-QUANT-VAL-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Strategy validation stages and promotion criteria. | Backtesting, simulation, data catalog, risk, model evaluation, release/strategy lifecycle. | Require holdout/walk-forward/robustness evidence, dataset lineage, leakage controls, independent reviewer and rollback; validation approval must not grant trading or LIVE permission. | Procedures only; no executed validation artifact. **PARTIAL** |
+| 135 | `docs/quant/TRADE-INTENT-CONTRACTS.md` | ID AIRBASE-QUANT-INTENT-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Immutable proposal contract from strategy/AI to deterministic domain authorities. | Strategy SDK, AI proposals, Risk Authority, OMS, event/schema, evidence references. | Maintain strict distinction intent/order/approval/reservation/fill; version fields and expiry/revision semantics; reject untrusted sizing/protection hints unless validated. | Contract only; schema and compatibility tests absent. **PARTIAL / CRITICAL CONTRACT** |
+| 136 | `docs/requirements/ENGINE-REQUIREMENTS.md` | ID AIR-SRS-ENG-001; version 1.2.0-proposed; parent SRS; status proposed, owners/tests to be assigned | Engine/research/release requirements supplement. | SRS, engine architecture, clock/replay, FFI, test strategy, traceability. | Add owner and requirement-level acceptance/test IDs; ensure Rust/Python implementation language is not treated as approved while technology ADR remains open. | Requirements specified; tests not assigned/executed. **PARTIAL** |
+| 137 | `docs/requirements/SRS.md` | Version 1.3.0-proposed; status proposed baseline; document ID/owner missing | Primary system requirements specification. | Product charter, mandate, architecture, domain contracts, traceability, epics and validation strategy. | Add stable document ID/owner/review date; atomize all requirements with owner, rationale, shall statement, acceptance, canonical contract, test ID, evidence and release gate. Verify every requirement reference. | SRS content inspected; requirement atomization and end-to-end traceability incomplete. **PARTIAL / PRIMARY REQUIREMENTS GAP** |
+| 138 | `docs/research/AI-INTEGRATION-REFERENCE-REVIEW.md` | ID AIRBASE-RESEARCH-AI-001; version 1.0.0-proposed; status architecture mapping, upstream source/test audit open; pattern references only/no dependency adoption; owner missing | Safe AI integration pattern review across trading engine references. | AI governance, tool permission matrix, strategy interfaces, event/context, simulation, execution boundary. | Pin exact source/test evidence per candidate; distinguish source/test inspection from execution and don't attribute Airbase AI governance capabilities to upstream projects. | Preliminary review; immutable source/test audit open. **PARTIAL / NO ADOPTION** |
+| 139 | `docs/research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md` | Inventory snapshot blob at baseline commit shows ID AIR-NT-RE-002, version 0.2.0-proposed, pinned v1.231.0 commit 27a8e54…; owner Engine Architecture/Rust Engineering; selected tests inspected/not executed | Pinned source-level NautilusTrader reverse engineering. | Compatibility spec, engine architecture, queue/node/trader, financial objects, persistence, FFI, tests and legal. | The baseline snapshot header/version is superseded by later branch edits; latest revision must be reconciled by fetching current file. Continue unresolved FFI, persistence, streaming/transport, monitoring and financial precision review. Source inspection is not test execution. | Baseline content inspected; later v0.3 addendum exists in branch; final source audit still partial. **PARTIAL / SELF-REFERENCE** |
+| 140 | `docs/research/BROKER-ADAPTER-REFERENCE-COMPONENT-REVIEW.md` | ID AIRBASE-RESEARCH-BRK-001; version 1.0.0-proposed; status component map/source pins/test execution/adoption open; pattern-only/no source reuse; owner missing | Broker adapter reference-component reverse-engineering review. | BrokerPort, adapter spec, Capital.com capability verification, upstream test/license/security reviews. | Add exact upstream commit and test path for each candidate; execute tests/benchmarks before adoption; root license label is not sufficient. Capital.com official spec remains authoritative for broker wire facts. | Preliminary component map; no dependency adoption. **PARTIAL / NO ADOPTION** |
+
+## 15. Final two baseline inventory records (review records 141–142)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 141 | `docs/trading/TRADING-MODE-ORCHESTRATION-SPEC.md` | ID AIRBASE-TRD-MODE-001; version 1.0.0-proposed; status proposed engineering baseline; owner missing | Manual/Assisted/Autonomous mode and command authority contract. | Risk Authority, OMS/EMS, AI governance, IAM, autonomous operations, release gates, account boundary. | Strongly preserves broker account lifecycle and operator suspension semantics. Add owner and machine-readable mode-transition schema; prove every exposure-increasing action uses the same Risk/OMS/EMS path in all modes. | Requirements REQ-MOD-001–010 referenced; no mode transition tests. **PARTIAL / SAFETY-CRITICAL** |
+| 142 | `docs/visual/COMPLETE-VISUAL-DESIGN-AND-ARCHITECTURE.md` | ID AIRBASE-VIS-001; version 1.0.0-proposed; status engineering specification/Figma authoring pending access approval; owner missing | Visual source package and logical architecture diagrams; not authority for contracts/deployment. | C4, design system, frontend specs, API/events, risk, OMS/EMS, IAM and Figma assets. | 13 TODO markers were previously observed; re-count and close every TODO. Assign stable diagram IDs, canonical source per view, owner/revision and render checks; ensure no visual contradicts account-preservation or authority boundaries. | Figma authoring and QA pending; diagrams not fully validated. **PARTIAL / VISUAL GOVERNANCE** |
+
+### Post-snapshot register artifact
+
+`docs/governance/AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md` was created after the pinned 142-candidate baseline snapshot. It is an audit artifact and not one of the original 142 candidates. It must be included in future recursive inventory snapshots and governed by the same metadata, review and validation standard. Its own current metadata is ID AIR-DOC-AUDIT-002, version 0.1.0-proposed; status partial evidence register; owner Engineering Governance (proposed).
+
+## 16. Register completion boundary
+
+The register now has 142 unique record IDs mapped to the 142 paths in the pinned baseline inventory. This completes **individual content-review record coverage**, not discrepancy closure or approval. The reviews are source-based and provisional; each correction remains pending until the affected canonical documents and dependent artifacts are reconciled, validated and accepted by accountable owners.
 
