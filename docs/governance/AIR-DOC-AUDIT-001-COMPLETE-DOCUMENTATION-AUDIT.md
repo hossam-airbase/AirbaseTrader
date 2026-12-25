@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.39.0-proposed  
+**Version:** 0.40.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -868,3 +868,16 @@ The review reconfirmed that performance targets remain provisional until benchma
 DOC-REG-062 records two escaped-newline defects in Validation Strategy and Deterministic Simulation. Both were corrected, versioned and re-fetched; zero literal backslash-n sequences remain in those two files. A repository-wide formatting scan remains pending.
 
 The discrepancy register now contains 62 records: eight limited-scope resolved, one partially resolved and 53 open.
+
+
+## 52. Architecture and governance review pass 15
+
+AIR-DOC-AUDIT-002 v0.5.0-proposed records substantive review of Autonomous Operations, C4, Component Specifications, Deployment/Environments, Repository Structure, Claims/Provenance, Contract Registry, the historical consistency review, Glossary and Interface Boundary Registry.
+
+Static checks found that all 36 component event names are present in EVENT-CONTRACTS and all 19 public API route entries are present in INTERFACE-BOUNDARY-REGISTRY. Architecture and deployment specifications preserve the intended authority boundaries and broker-account lifecycle invariant.
+
+Two audit corrections were made:
+- The earlier inventory row claiming AIR-NT-COMPAT-001 had a header/revision mismatch was stale. The current header and revision history both record 0.4.0-rc11-source-verified; the row was corrected.
+- The C4 container view groups OMS and Position/ITME in one box, while Component Specs defines separate ownership. DOC-REG-006 now requires the diagram to label these as distinct bounded-context modules within the modular core or explain a deliberate deployment grouping.
+
+No new row-level discrepancy was opened. The discrepancy register remains at 62 records: eight limited-scope resolved, one partially resolved and 53 open.
