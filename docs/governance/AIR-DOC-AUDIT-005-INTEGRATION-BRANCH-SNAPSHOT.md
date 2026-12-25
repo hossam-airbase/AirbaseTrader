@@ -1,13 +1,13 @@
 # AIR-DOC-AUDIT-005 — Canonical Integration Branch Inventory Snapshot
 
 **Document ID:** AIR-DOC-AUDIT-005  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Status:** Inventory refreshed at pinned snapshot; expanded semantic audit, discrepancy closure, owner approval and exact-head CI evidence pending  
 **Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/airbase-canonical-integration-2026-12-25`  
-**Latest inventory snapshot commit:** `8a6b347311483af11ec6e1c7ed6f5551f2b58107`  
-**Latest tree SHA:** `349a1e424d5c196a553d2d3e918902f92e34920c`  
+**Latest inventory snapshot commit:** `e3f622f72c58d28e129251cbee28f9e3981ad556`  
+**Latest tree SHA:** `2ec4bf110355bc455c915f656aed9d2ae45c7af1`  
 **Inventory method:** Git recursive tree API; response complete and not truncated  
 **Scope:** Tracked Markdown and YAML blobs
 
@@ -136,3 +136,21 @@ Pinned NautilusTrader v2.0.0rc11 and v1.231.0 source/test-source re-fetches and 
 | Version | Date | Change |
 |---|---|---|
 | 1.2.0-proposed | 2026-12-25 | Refreshed exact tree identity and review status after passes 12–13; inventory cardinality unchanged. |
+
+
+## 11. Latest branch and pull-request status refresh
+
+A complete recursive tree snapshot at `e3f622f72c58d28e129251cbee28f9e3981ad556` (tree `2ec4bf110355bc455c915f656aed9d2ae45c7af1`) returned `truncated=false` and confirms unchanged inventory cardinality: 179 tree entries, 152 blobs, 145 Markdown files, 3 YAML files and 148 Markdown/YAML candidates.
+
+GitHub Actions returned no workflow runs for the canonical integration branch push at this exact head. CI status is therefore **UNVERIFIED**, not passed.
+
+The repository currently has exactly two open pull requests: PR #20 and PR #21. Both remain draft/open and unmerged. No final integration PR has been opened. The source PRs have different NautilusTrader release baselines and no submitted owner reviews; neither is eligible for merge while the audit and approvals remain incomplete.
+
+The discrepancy register contains 61 records: seven limited-scope resolved, one partially resolved and 53 open. This snapshot remains documentation-only; no broker account lifecycle or trading behavior was changed.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0-proposed | 2026-12-25 | Refreshed exact canonical branch head/tree, exact-head CI status and open pull-request inventory. |
