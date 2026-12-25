@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.9.0-proposed  
+**Version:** 0.10.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -777,3 +777,32 @@ NT-COMP-029 and NT-COMP-030 are proposed, not passed. Full runtime monitoring, t
 | Version | Date | Change |
 |---|---|---|
 | 0.9.0-proposed | 2026-12-25 | Added live runner metrics, component lifecycle, cache persistence and LiveClock thread-affinity source/test review; added NT-COMP-029/030. |
+
+
+## 28. Live queue shutdown verification — pending enqueuer tasks
+
+**Pinned source:** NautilusTrader v1.231.0 commit 27a8e54e7ac3c57d6cbf8891f0283dfbaee97317.
+
+### 28.1 Observed implementation
+
+- `nautilus_trader/live/enqueue.py` lines 24–57: ThrottledEnqueuer stores pending asyncio put tasks in a WeakSet.
+- Same, lines 100–125: when queue reaches maxsize, enqueue creates a task for queue.put(msg), adds a completion callback and records the task.
+- Same, lines 128–143: cancel_pending_tasks() exists and its docstring says it should be called during shutdown to prevent pending-task destruction warnings.
+- `nautilus_trader/live/execution_engine.py` lines 436–455: kill() calls stop(), then cancels the command/event queue consumer tasks. The inspected ExecutionEngine file has no call to cancel_pending_tasks().
+- `nautilus_trader/live/risk_engine.py` lines 159–175: kill() follows the same consumer-task cancellation pattern. The inspected RiskEngine file has no call to cancel_pending_tasks().
+- Same engine files, lines 162–175 (ExecutionEngine) and 86–99 (RiskEngine): each engine owns separate command/event ThrottledEnqueuer instances.
+
+**Interpretation boundary:** This is a source-level observation in the two engine files, not proof that no external owner ever invokes the method. However, the engine-local shutdown path does not visibly drain/cancel the pending producer tasks even though the enqueuer exposes a shutdown cancellation method. This must be resolved by complete call-site review and an explicit test.
+
+### 28.2 Upstream queue tests inspected
+
+- `tests/unit_tests/live/test_execution_engine.py` lines 205–270 and 271–338 test bounded queue saturation and asynchronous blocking for command/event queues.
+- `tests/unit_tests/live/test_risk_engine.py` lines 153–199 and 200–248 test the corresponding risk queue saturation paths.
+- `tests/unit_tests/live/test_execution_engine.py` lines 350–368 and `tests/unit_tests/live/test_risk_engine.py` lines 257–275 test kill with empty queues and kill with messages already on queues.
+- These tests do not establish that a large number of pending producer tasks are cancelled/drained when the consumer is killed. Test source inspected; no execution claimed.
+
+### 28.3 Airbase requirement
+
+**NT-COMP-031 — pending queue producer lifecycle:** Saturate command/event queues, create multiple pending enqueue tasks, then stop, kill, cancel and restart the engine. Assert all producer tasks are accounted for (drained, cancelled or durably handed off), task exceptions are observed, queue and pending-task memory remain bounded, and no command/event is silently lost or duplicated.
+
+NT-COMP-031 is proposed, not passed. Airbase must not copy the queue design without an explicit bounded backlog and shutdown ownership contract.
