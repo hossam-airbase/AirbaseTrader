@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 50 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 60 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -63,7 +63,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 3 | 21–30 | 10 | Inspected |
 | 4 | 31–40 | 10 | Inspected |
 | 5 | 41–50 | 10 | Inspected |
-| Remaining | 51–142 | 92 | Pending |
+| 6 | 51–60 | 10 | Inspected |
+| Remaining | 61–142 | 82 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -148,4 +149,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-014 | Critical | 45, 47, 48 | Auth/session expiry and ambiguous order submission must converge through explicit EMS state and broker reconciliation; no blind retry. |
 | DOC-REG-015 | High | 42, 44, 48, 49 | Establish common sequence, provenance, time, precision and raw-fact schemas across stream, REST reports and canonical projections. |
 | DOC-REG-016 | High | 43, 46, 50 | Separate adapter readiness, capability verification, trading permission and operator LIVE approval; none implies another. |
+
+
+
+## 6. Individual review records — batch 6 (candidates 51–60)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 51 | `docs/broker/CAPITAL-COM-INTEGRATION-TEST-AND-LIVE-GATES.md` | ID AIRBASE-BRK-QUAL-001; version 1.0.0-proposed; status normative release gate/no LIVE activation; owner missing | Broker integration test ladder and LIVE release prerequisites. | Capability matrix, broker contracts, IAM, risk, reconciliation, operations, release gates. | Add explicit accountable signatories and evidence artifact schema; ensure gate decisions cannot disable/delete/deactivate/close broker accounts. LIVE remains operator-authorized only. | Gate/test plan inspected; no evidence of actual tests or approvals. **PARTIAL / RELEASE BLOCKER** |
+| 52 | `docs/broker/CAPITAL-COM.md` | Document ID/version/owner missing; status design baseline; broker-specific facts unverified | Concise Capital.com adapter overview and environment/account preservation rules. | Broker master package, BrokerPort, official API, capability matrix, EMS/reconciliation. | Proposed operation list includes close_position but not account lifecycle operations; validate every operation and distinguish close-position (trading action) from account lifecycle. Ensure no fallback between DEMO/LIVE. | Summary inspected; details must be verified against canonical broker docs and adapter interface. **PARTIAL** |
+| 53 | `docs/broker/README.md` | ID AIRBASE-BRK-PKG-001; version 1.0.0-proposed; status missing; owner missing | Broker package index and maturity disclaimer. | All broker specs and capability registry. | Add status/owner/last-reviewed metadata; validate index parity and explicitly state all specs proposed and broker facts unverified. | Links/content inspected; link checks pending. **PARTIAL** |
+| 54 | `docs/data/DATA-ARCHITECTURE.md` | Document ID/version/status/owner missing | Storage responsibility overview; explicitly derivative of SCHEMA-SPECIFICATION. | Canonical schema, broker facts, event/outbox, audit, analytics, object store, cache. | Add metadata and stable store/authority IDs; maintain derivative status and do not redefine entities or migration semantics. Clarify financial facts and cache/rebuild authority. | Content inspected; schema crosswalk pending. **PARTIAL** |
+| 55 | `docs/data/SCHEMA-SPECIFICATION.md` | ID AIR-DATA-SCHEMA-001; version 2.0.0-proposed; status proposed canonical logical schema/migration authority; physical migrations absent; owner Data Platform/Domain Architecture; last reviewed 2026-12-24 | Canonical logical schema and migration policy. | Domain model, backend DB guide, OMS/EMS, risk reservation, broker fact, portfolio ledger, event/outbox, IAM/RLS. | Physical migration implementation absent. Build entity/field/FK/index/constraint/RLS crosswalk; resolve accounting ledger and immutable correction/replay model; exact NUMERIC/decimal policy. | Canonical logical authority stated; no deployable migrations or migration tests. **PARTIAL / CRITICAL DATA GAP** |
+| 56 | `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | ID AIR-NT-COMPAT-001; header version 0.1.0-proposed; status proposed, conformance not established; owner Engine Architecture/Trading Systems; pinned tag/commit and Airbase baseline stated; revision history records 0.2.0 | Compatibility matrix and proposed differential conformance tests. | AIR-NT-RE-002, engine architecture, risk, OMS/EMS, data/precision, lifecycle and test strategy. | Header/revision mismatch: header says 0.1.0 while history records 0.2.0. Correct version and verify test IDs, source citations and status against expanded NT-RE-002; ensure none marked passed. | Content inspected; no Airbase conformance tests executed. **PARTIAL / METADATA DEFECT** |
+| 57 | `docs/engine/CLOCK-EVENT-REPLAY.md` | ID AIR-ENG-REPLAY-001; version 1.1.0-detailed-design; status proposed normative semantics; owner missing | Time ordering, deterministic replay, clock domains and correction semantics. | Event contracts, persistence/event store, engine architecture, cache, broker reconciliation and audit. | Separate event replay, cache rebuild and live broker recovery explicitly; ensure replay has no broker side effects and correction events preserve immutable source lineage. | Acceptance scenarios listed; deterministic replay tests not evidenced. **PARTIAL** |
+| 58 | `docs/engine/ENGINE-ARCHITECTURE.md` | ID AIR-ENG-CORE-001; version 1.1.0-detailed-design; status proposed target, benchmark/implementation spike required; owner missing | Engine runtime target architecture; Rust preferred core/Python quant/control edge is proposed. | Technology ADR, NautilusTrader compatibility, clock/replay, strategy SDK, risk, OMS/EMS, deployment. | Technology proposal conflicts with TECHNOLOGY matrix's Go-or-Rust candidate and SAD generic modular core; resolve only via approved ADR and benchmark. No latency/throughput claim without reproducible evidence. | Content inspected; implementation and benchmark evidence absent. **PARTIAL / DECISION OPEN** |
+| 59 | `docs/engine/STRATEGY-SDK-PARITY.md` | ID AIR-ENG-SDK-001; version 1.1.0-detailed-design; status proposed SDK contract; owner missing | Research/backtest/DEMO/LIVE strategy contract and parity constraints. | Strategy SDK spec, strategy lifecycle, intent contracts, Risk Authority, sandbox, engine adapter. | Ensure API parity does not import NautilusTrader direct order-submission authority into strategy worker. Define deterministic data/time semantics and test no credential/network access. | Acceptance list present; no parity/sandbox tests executed. **PARTIAL** |
+| 60 | `docs/engineering/DOCUMENTATION-GOVERNANCE.md` | ID AIRBASE-GOV-DOC-001; version 1.0.0-proposed; status proposed standard/adoption evidence pending; owner Engineering Governance/System Architecture; last reviewed 2026-12-24 | Governance standard for canonical authority, metadata, references, change impact and cross-artifact consistency. | AIR-DOC-AUDIT-001/002, contract registry, claims/provenance, traceability, CI validators. | Governance rules are proposed but checker only enforces curated subsets. Expand validation to inventory/registry-driven coverage and report metadata/link/anchor/ID/schema/state/diagram checks separately. | Content inspected; enforcement incomplete. **PARTIAL / GOVERNANCE GAP** |
+
+### Batch 6 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-017 | Critical | 55, 57, 58 | Reconcile canonical logical schema, immutable financial postings, replay/correction and live recovery semantics before architecture sign-off. |
+| DOC-REG-018 | High | 56, 58, 59 | Resolve NautilusTrader compatibility metadata and direct strategy order API parity; adapter must preserve intent-only strategy boundary. |
+| DOC-REG-019 | High | 54, 55, 60 | Documentation governance and schema authority are not yet fully machine-enforced; close with registry-driven checks and migration crosswalk. |
 
