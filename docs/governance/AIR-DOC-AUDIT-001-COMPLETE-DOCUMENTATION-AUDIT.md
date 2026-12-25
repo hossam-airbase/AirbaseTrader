@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.37.0-proposed  
+**Version:** 0.38.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -852,3 +852,8 @@ The audit independently queried GitHub Actions for both pinned upstream commits 
 - **NautilusTrader v1.231.0** commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`: build run `30745762719` succeeded (31 jobs; Rust tests and build matrix succeeded); security audit `30745762716` succeeded (7 jobs, including OSV, pip-audit, cargo-audit, cargo-deny and cargo-vet); Docker `30745762756` and docs `30745762725` succeeded.
 
 These are upstream CI results, not tests run by Airbase. The earlier “not executed” statements in source-review sections refer to direct execution by this audit; Section 49 records the later verification of upstream CI. The job summaries do not identify the result of each individual inspected test name. No Airbase differential test, targeted queue-saturation stress test, broker DEMO test, benchmark or Airbase runtime was executed. Neither CI success nor source review establishes compatibility certification or dependency approval.
+
+
+## 50. Latest scoped link validation
+
+At canonical branch head `5021e0edc6e5528e40d3710f1c8c17f55c4a7e9f`, a refreshed relative-path check covered 20 documents and 142 Markdown links. It found zero missing relative path targets, including all 127 links in `docs/README.md`. This does not establish heading-anchor validity, external URL reachability, rendered Markdown correctness or repository-wide link closure.
