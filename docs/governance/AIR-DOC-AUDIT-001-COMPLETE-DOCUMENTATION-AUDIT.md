@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.23.0-proposed  
+**Version:** 0.24.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -619,7 +619,7 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
-**NautilusTrader source evidence:** AIR-NT-RE-002 v0.10.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.9.0-proposed includes NT-COMP-001 through NT-COMP-025. All 31 Airbase differential tests remain proposed; none is marked passed.
+**NautilusTrader source evidence:** AIR-NT-RE-002 v0.11.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.10.0-proposed includes NT-COMP-001 through NT-COMP-025. All 33 Airbase differential tests remain proposed; none is marked passed.
 
 **Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 53 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 48 open) or authorize architecture changes.
 
@@ -729,3 +729,8 @@ AIR-NT-RE-002 v0.10.0-proposed records that ThrottledEnqueuer has an explicit ca
 ## 35. Additional backend streaming discrepancy
 
 DOC-REG-053 records that the WebSocket example payload uses EXECUTION_PENDING, which is not a canonical OMS state in the state-machine/API vocabulary. The example must use a legal canonical transition or clearly separate a UI projection state from the domain state. This finding maps to AUD-06, AUD-09 and AUD-10. The row-level discrepancy total is now 53: four limited-scope resolved, one partially resolved and 48 open.
+
+
+## 36. Additional execution-algorithm compatibility evidence
+
+AIR-NT-RE-002 v0.11.0-proposed records that NautilusTrader ExecutionAlgorithm has a command-capable endpoint and child-order spawning semantics that can modify primary leaves quantity. Upstream tests cover child-order quantity restoration on deny/reject and algorithm lifecycle/registration, but not Airbase account-wide risk reservation, policy revocation, concurrent parent/child exposure or restart recovery. NT-COMP-032/033 require those Airbase-specific guarantees. Strategy workers remain intent-only; any execution-algorithm adaptation must sit behind Risk Authority and OMS/EMS.
