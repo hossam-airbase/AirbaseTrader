@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.11.0-proposed  
+**Version:** 0.12.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 individual review records completed; discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -604,7 +604,7 @@ The row-level register is maintained in [AIR-DOC-AUDIT-002 — Per-Document Revi
 
 The register identifies provisional cross-record findings DOC-REG-001 through DOC-REG-042. These are not closed discrepancy dispositions: closure requires inspecting all affected documents, updating canonical authority mapping, validating dependent references and obtaining owner acceptance where required.
 
-**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. NT-COMP-011 through NT-COMP-028 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
+**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. NT-COMP-011 through NT-COMP-030 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
 
 **Current phase gate:** No architecture reconciliation begins until all 142 individual records are complete, discrepancy closure is evidenced, remaining source verification is complete, and exact-head documentation CI is reviewed.
 
@@ -619,7 +619,7 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
-**NautilusTrader source evidence:** AIR-NT-RE-002 v0.8.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.7.0-proposed includes NT-COMP-001 through NT-COMP-025. All 28 Airbase differential tests remain proposed; none is marked passed.
+**NautilusTrader source evidence:** AIR-NT-RE-002 v0.9.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.8.0-proposed includes NT-COMP-001 through NT-COMP-025. All 30 Airbase differential tests remain proposed; none is marked passed.
 
 **Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 42 cross-record discrepancy findings (1 limited-scope resolved, 1 partially resolved, 40 open) or authorize architecture changes.
 
