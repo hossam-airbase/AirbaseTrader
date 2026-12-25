@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-006  
 **Version:** 1.3.0-proposed  
-**Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057 and 060 remain open; owner disposition, broader audit and runtime evidence pending  
+**Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057, 060 and 061 remain open; owner disposition, broader audit and runtime evidence pending  
 **Owner:** Engineering Governance / Requirements / Architecture / API / Event / Data owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Baseline snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -134,6 +134,7 @@ This audit pass changes documentation only. It does not authorize implementation
 | 1.0.0-proposed | 2026-12-25 | Recorded substantive review of core requirements, architecture, API, event, schema and governance artifacts; identified two cross-document findings. |
 | 1.1.0-proposed | 2026-12-25 | Added trading/accounting schema, broker source-provenance and NautilusTrader source/test-source verification findings; corrected false-positive and formatting/contract examples. |
 | 1.2.0-proposed | 2026-12-25 | Expanded DOC-REG-059 to 13 selected contract examples and recorded re-fetch verification. |
+| 1.3.0-proposed | 2026-12-25 | Added DOC-REG-061 for seven unregistered position-event mappings and recorded the notification taxonomy correction. |
 
 
 ## 9. Additional findings from trading-contract and imported-document review
