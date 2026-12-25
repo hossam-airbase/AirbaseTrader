@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 3 resolved (limited scope), 1 partially resolved, 44 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 44 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -586,3 +586,16 @@ The following discrepancies were identified by comparing complete sections of th
 |---|---|---|
 | 0.1.0-proposed | 2026-12-25 | Created 142 first-pass records for the pinned baseline inventory and recorded initial discrepancy findings. |
 | 0.2.0-proposed | 2026-12-25 | Clarified first-pass versus exhaustive review; added deep reviews for primary contracts, broker integration, security/operations and cross-domain state/authority discrepancies; recorded formatting fixes and evidence-based dispositions. |
+
+
+## 27. Additional Markdown formatting discrepancy — notification architecture
+
+**DOC-REG-049 — Literal escaped newline in notification architecture**
+
+- **Affected file:** docs/operations/NOTIFICATION-ARCHITECTURE-AND-EVENT-TAXONOMY.md.
+- **Baseline evidence:** Section 3 heading and its explanatory paragraph were joined by literal backslash-n characters rather than actual Markdown line breaks.
+- **Correction commit:** 6106a35fff5f522f6d7cf9fa37d794226fb9adb6.
+- **Verification:** Updated file was re-fetched from the PR branch; the section heading and paragraph now have actual line separation.
+- **Disposition:** RESOLVED — formatting only. Notification event authority, taxonomy and generated schema remain under the substantive contract audit.
+
+This is a fourth confirmed formatting correction. A complete repository-wide scan for additional escaped-newline defects remains pending.
