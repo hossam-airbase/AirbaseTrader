@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.8-proposed  
+**Version:** 0.4.9-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -600,6 +600,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.6-proposed | 2026-12-25 | Expanded DOC-REG-059 to 13 selected illustrative contract envelopes and corrected each to SemVer 1.0.0. |
 | 0.4.7-proposed | 2026-12-25 | Added DOC-REG-061 for seven unregistered position-event mappings and clarified their proposed-only status in Notification Architecture. |
 | 0.4.8-proposed | 2026-12-25 | Added exact-commit upstream NautilusTrader CI results and corrected the current AIR-NT-RE-002 register metadata to v2.0.0rc11. |
+| 0.4.9-proposed | 2026-12-25 | Added quality/market/data/operations review pass 14 and resolved DOC-REG-062 formatting defects in two quality specifications. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -871,3 +872,33 @@ The SemVer example correction was extended after scanning the selected quant, fr
 - **Status:** OPEN — HIGH event contract consistency.
 
 **Current register metric after DOC-REG-061:** 61 row-level records; seven limited-scope resolved; one partially resolved; 53 open.
+
+
+## 41. Deep-review pass 14 — quality, market-data, instrument and operations contracts
+
+Ten quality/data/market/operations artifacts received substantive review. Exact source blob SHAs:
+
+| Artifact | Blob SHA | Review result |
+|---|---|---|
+| `docs/quality/VALIDATION-STRATEGY.md` | `8bfa0680105daf26fa1305fc3fc2b978468eb094` | Verification layers, financial safety, broker DEMO, quantitative validation, release gates and failure-injection matrix; no executed evidence inferred |
+| `docs/quality/BROKER-TESTING-DEPLOYMENT-SPEC.md` | `372db30e96baf6d6291302f3b0453653cf51cf12` | DEMO/LIVE isolation, immutable environment, BrokerPort/OMS/EMS, test ladder, operator authorization and evidence dossier; broker claims remain source-bound |
+| `docs/quality/DETERMINISTIC-SIMULATION.md` | `7b724f97f63a034465bc92aeb1d15a65326caadf` | Deterministic seed/scheduler/clock, financial race/failure scenarios and CI tiers |
+| `docs/quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md` | `ef5fea59a369d92083ea86897d83fc951ed7009c` | Stage measurement boundaries, provisional SLOs, workload methodology, backpressure, degradation and broker-aware limits |
+| `docs/markets/ADVANCED-CHARTING-ANALYTICS-SPEC.md` | `4cca3e6f98387999bb01d3d74865062fa75e9a46` | Analytics/read-model boundary, provenance, freshness and display semantics |
+| `docs/markets/DATA-CATALOG.md` | `ec390915f7dac6e0eb526f520612fa5b17a3e963` | Dataset lineage, units, quote/volume semantics, corrections, completeness and licensing |
+| `docs/markets/INSTRUMENT-MODEL.md` | `8625d3844777ba0e0216d385d6c41bed8937a608` | Canonical identity vs broker mapping; unknown economics/capabilities are unsupported, not guessed |
+| `docs/data/DATA-ARCHITECTURE.md` | `9751a7718d23e66c22e1efc33f9679b140461458` | Broker facts vs projections, event/outbox, ledger and cache authority; explicitly derivative of SCHEMA-SPECIFICATION |
+| `docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md` | `9a3283de4102058f66c8c53b64bbcfcdfca2e5eb` | Independent G0–G11 gates, operator-only LIVE activation, account preservation and rollback boundaries |
+| `docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md` | `e4aa2564a10e26751d574bf00d99a1f4ce4cc8ad` | Broker outage, ambiguous submit, risk suspension, stale data, credential compromise, DB/audit failure and rollback runbooks |
+
+**Positive consistency:** These documents consistently preserve broker-account existence/configuration, separate Airbase trading authorization from broker account lifecycle, prohibit blind retry after ambiguous submit, require broker-confirmed facts for fills/positions, distinguish analytical projections from financial truth, and require explicit operator LIVE authorization after independent approvals.
+
+### DOC-REG-062 — Escaped-newline formatting defects in quality specifications
+
+- **Sources:** VALIDATION-STRATEGY.md section 4 heading and DETERMINISTIC-SIMULATION.md Financial Scenarios heading.
+- **Observed:** Each file contained a literal `\\n\\n` sequence inside a Markdown heading line; the section title and body were not separated by actual Markdown newlines.
+- **Correction:** Validation Strategy advanced to v1.2.1-proposed and Deterministic Simulation to v1.1.1-detailed-design; both sequences were replaced with actual blank lines and change history was added.
+- **Verification:** Both corrected files were re-fetched; each contained zero literal backslash-n sequences.
+- **Status:** RESOLVED — formatting only. Repository-wide escaped-newline scan remains pending.
+
+**Pass 14 conclusion:** No new trading-authority or broker-account lifecycle contradiction was found in this scoped set. Numeric performance targets remain provisional; no benchmark, broker DEMO, restore drill, fault-injection test, or production release gate was executed. Current register: 62 records; eight limited-scope resolved; one partial; 53 open.
