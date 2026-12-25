@@ -1,7 +1,7 @@
 # Capital.com Authentication and Session Specification
 
-**Document ID:** AIRBASE-BRK-AUTH-001 | **Version:** 1.0.0-proposed  
-**Status:** Proposed; broker contract tests required
+**Document ID:** AIRBASE-BRK-AUTH-001 | **Version:** 1.0.1-proposed  
+**Status:** Proposed; broker contract tests required; broker-specific claims `VERIFY_AGAINST_BROKER_SPEC`
 
 ## 1. Security boundary
 
@@ -15,7 +15,7 @@ The current public API documents:
 - The documented basic flow sends the API-key custom password with `encryptedPassword=false`.
 - The encrypted flow encrypts the password using the returned key/timestamp and sets `encryptedPassword=true`.
 - Successful session creation returns `CST` and `X-SECURITY-TOKEN` response headers. Subsequent authenticated requests include both headers.
-- The current documentation describes a 10-minute idle session lifetime.
+- The current documentation snapshot describes a 10-minute idle session lifetime (`VERIFY_AGAINST_BROKER_SPEC`; exact official revision and account/session applicability are not yet recorded).
 
 Every cryptographic encoding, key format, algorithm, timestamp unit, request schema, token expiry and response status MUST be confirmed against the exact official spec revision and test vectors. Do not invent an encryption algorithm or implement custom cryptography; use a vetted library and independently reviewed implementation.
 
@@ -101,3 +101,10 @@ A broker credential's privileges must never be confused with Airbase's effective
 - No account lifecycle API exists in the adapter interface.
 
 All wire details remain `VERIFY_AGAINST_BROKER_SPEC`.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| **Version:** 1.0.1-proposed | 2026-12-25 | Clarifies broker verification status; marks session lifetime as an unverified documentation snapshot. |
