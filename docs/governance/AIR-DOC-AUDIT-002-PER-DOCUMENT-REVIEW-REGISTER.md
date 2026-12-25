@@ -405,19 +405,22 @@ This section records only closure supported by changes already present on the br
 |---|---|---|---|
 | DOC-REG-018 | PARTIALLY RESOLVED | AIR-NT-COMPAT-001 header/revision history metadata has been reconciled to v0.6.0-proposed; AIR-NT-RE-002 now records source/test evidence at v0.7.0-proposed. | Direct Strategy/ExecutionAlgorithm order-submission capability remains a compatibility mismatch. Airbase intent-only strategy boundary and adapter enforcement still require approved architecture and differential tests. |
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
-| DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
+| DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–043, DOC-REG-046–048, DOC-REG-050–054 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
+| DOC-REG-044, DOC-REG-045, DOC-REG-049 | RESOLVED — formatting only | Corrected source files were re-fetched from the PR branch; the documented literal escaped-newline defects are absent at the corrected locations. | These dispositions close only the named formatting defects. Complete semantic review of affected documents and repository-wide escaped-newline scanning remain open. |
 
-**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 49 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 49 open. The 54 findings are DOC-REG-001 through DOC-REG-054. Resolved findings are DOC-REG-024 (inventory/version control only), DOC-REG-044 (Portfolio Accounting formatting), DOC-REG-045 (operations-document formatting), and DOC-REG-049 (notification-document formatting); DOC-REG-018 is partially resolved. The remaining 49 findings are open. These row-level findings overlap the 15 earlier audit-level discrepancy themes and must remain cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
 
 ## 18. Mandatory scope clarification — first-pass screening is not full audit completion
 
+**Disposition register coverage:** Section 17 enumerates DOC-REG-001 through DOC-REG-054. The 54-row total is reconciled as 4 limited-scope resolved, 1 partially resolved and 49 open. A resolved formatting finding closes only the exact formatting defect described; it does not approve the affected document or close its substantive review.
+
 The 142 records were populated from the pinned source files, but the review workflow in this revision primarily screened document metadata, purpose/authority, selected representative sections and visible dependencies. It did not perform a line-by-line semantic review of every file or exhaustively validate every embedded table, code block, diagram, reference, requirement and contract.
 
 Accordingly:
-- **Complete:** 142/142 baseline paths have a unique first-pass register record; path parity is exact.
+- **Complete:** 142/142 baseline paths have a unique first-pass register record; path parity is exact. This is first-pass screening coverage only.
 - **Incomplete:** exhaustive per-document content review; full dependency/cross-reference validation; complete discrepancy correction; contract/schema/state-machine/diagram semantic checks; independent owner review.
 - **Not claimed:** document approval, implementation correctness, broker verification, passing tests or architecture sign-off.
 
