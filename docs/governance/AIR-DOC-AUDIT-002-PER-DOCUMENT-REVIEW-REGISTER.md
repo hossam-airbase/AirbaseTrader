@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.2.0-proposed  
+**Version:** 0.3.0-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -589,6 +589,7 @@ The following discrepancies were identified by comparing complete sections of th
 |---|---|---|
 | 0.1.0-proposed | 2026-12-25 | Created 142 first-pass records for the pinned baseline inventory and recorded initial discrepancy findings. |
 | 0.2.0-proposed | 2026-12-25 | Clarified first-pass versus exhaustive review; added deep reviews for primary contracts, broker integration, security/operations and cross-domain state/authority discrepancies; recorded formatting fixes and evidence-based dispositions. |
+| 0.3.0-proposed | 2026-12-25 | Added substantive core requirements/contract review pass 9 and findings DOC-REG-055/056; recorded 99.16% grouped traceability coverage for the 237 unique SRS requirement/NFR identifiers. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
