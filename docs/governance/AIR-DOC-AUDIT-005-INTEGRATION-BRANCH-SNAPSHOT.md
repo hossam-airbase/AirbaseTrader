@@ -1,0 +1,64 @@
+# AIR-DOC-AUDIT-005 — Canonical Integration Branch Inventory Snapshot
+
+**Document ID:** AIR-DOC-AUDIT-005  
+**Version:** 1.0.0-proposed  
+**Status:** Exact branch snapshot recorded; expanded semantic audit, link validation, owner approval and CI evidence pending  
+**Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
+**Repository:** `hossam-airbase/AirbaseTrader`  
+**Branch:** `docs/airbase-canonical-integration-2026-12-25`  
+**Snapshot commit:** `4ae064289303f8bf74ddd45d16ca34b0a4fd0ada`  
+**Tree SHA:** `52fadf75ce88a8ebf0e42d185c1c96bdf9bc4fa4`  
+**Inventory method:** Git recursive tree API; response complete and not truncated  
+**Scope:** Tracked Markdown and YAML blobs
+
+## 1. Exact snapshot counts
+
+| Measure | Pinned baseline `842da3333ec5d3618e89fb57b01bc10d49d0d744` | Integration snapshot `4ae064289303f8bf74ddd45d16ca34b0a4fd0ada` |
+|---|---:|---:|
+| Recursive tree entries | 173 | 177 |
+| Tracked blobs | 146 | 150 |
+| Markdown files | 139 | 143 |
+| YAML files | 3 | 3 |
+| Markdown + YAML candidates | 142 | 146 |
+| Other tracked blob formats | 4 | 4 |
+
+Both recursive tree responses were complete (`truncated=false`). Comparing the complete path sets produced **four added paths and zero removed paths**. Existing documents were updated in place without changing inventory cardinality.
+
+## 2. Added paths relative to the pinned baseline
+
+| Added path | Purpose |
+|---|---|
+| `docs/governance/AIR-DOC-AUDIT-002-PER-DOCUMENT-REVIEW-REGISTER.md` | Row-level review register; coverage is not approval or full semantic closure |
+| `docs/governance/AIR-DOC-AUDIT-003-CANONICAL-INVENTORY-MANIFEST.md` | Exact 142-path baseline manifest |
+| `docs/governance/AIR-DOC-AUDIT-004-EIGHT-DOCUMENT-OVERLAP-RECONCILIATION.md` | Exact-head comparison and proposed dispositions for eight overlapping documents |
+| `docs/research/AIR-NT-RE-003-NAUTILUSTRADER-V1-231-HISTORICAL-REVERSE-ENGINEERING.md` | Separate historical v1.231.0 evidence record |
+
+AIR-DOC-AUDIT-001 was already present in the baseline snapshot. AIR-DOC-AUDIT-005 itself is created after the pinned snapshot and is therefore not counted in the 146-candidate total above.
+
+## 3. Integration state
+
+The canonical branch contains proposed candidate versions of the eight overlapping documents recorded in AIR-DOC-AUDIT-004. NautilusTrader evidence remains release-scoped:
+
+- AIR-NT-RE-002: NautilusTrader `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772` — current investigation candidate, unsigned prerelease.
+- AIR-NT-RE-003: NautilusTrader `v1.231.0`, commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317` — historical comparison record.
+
+Neither record authorizes dependency adoption, source reuse or compatibility certification. Upstream test source inspection is not test execution. No NautilusTrader test suite, Airbase differential test suite or broker DEMO test is claimed as executed by this snapshot.
+
+## 4. Required next verification
+
+1. Refresh this inventory against the final integration PR head; this snapshot is not a perpetual inventory.
+2. Complete semantic review and discrepancy disposition for every controlled document, including the 142 baseline records and four added paths.
+3. Validate local links, anchors, document IDs, metadata, requirement/event/API/schema references and diagram source integrity.
+4. Verify NautilusTrader source blobs and test declarations against both exact commits; record test execution separately and only when run.
+5. Obtain domain-owner approvals and complete required CI on the exact proposed merge head.
+6. Keep source PRs #20 and #21 open/unmerged until the final integration PR passes all required gates.
+
+## 5. Safety and scope
+
+This is documentation governance only. It does not authorize application code changes, trading behavior changes, broker integration changes, DEMO/LIVE account lifecycle changes, production configuration changes or LIVE trading. Capital.com DEMO and LIVE account existence/configuration must remain untouched; emergency controls may only restrict Airbase trading authorization and exposure while preserving safe visibility and management of existing positions.
+
+## 6. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0-proposed | 2026-12-25 | Recorded complete recursive-tree inventory and exact path delta for the canonical integration branch snapshot. |
