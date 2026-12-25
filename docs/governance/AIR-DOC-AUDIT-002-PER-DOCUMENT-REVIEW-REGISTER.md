@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 30 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 40 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -61,7 +61,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 1 | 1–10 | 10 | Inspected |
 | 2 | 11–20 | 10 | Inspected |
 | 3 | 21–30 | 10 | Inspected |
-| Remaining | 31–142 | 112 | Pending |
+| 4 | 31–40 | 10 | Inspected |
+| Remaining | 41–142 | 102 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -94,4 +95,30 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-006 | High | 21, 24, 25, 28, 29 | Add stable API/ADR/diagram/component identities and machine-checked cross-reference integrity. |
 | DOC-REG-007 | High | 25–30 | Architecture documents are proposed but are sometimes titled or described as baselines/normative specifications. Clarify status vocabulary and ensure no proposal is mistaken for an accepted decision. |
 | DOC-REG-008 | Critical | 27, 29, 30 | Reconcile autonomous command authority, component ownership and environment teardown against the non-negotiable broker-account lifecycle invariant and separate trading authorization. |
+
+
+
+## 4. Individual review records — batch 4 (candidates 31–40)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 31 | `docs/architecture/DOMAIN-MODEL.md` | Document ID/version/status/owner missing | Domain and service responsibility matrix; aggregate ownership overview. | Component specs, SAD, service registry, API/event contracts, lifecycle state machines, schema. | Add metadata and stable bounded-context/aggregate IDs. Clarify Capital Allocation versus Risk Authority; Position Management projection versus ITME proposal; reconciliation versus broker raw facts; Portfolio Accounting ledger authority. | Content inspected; compare all aggregate claims with canonical specs/registry. **PARTIAL / HIGH IMPACT** |
+| 32 | `docs/architecture/REPOSITORY-STRUCTURE.md` | ID AIR-ARCH-REPO-001; version 1.1.0-detailed-design; status proposed target layout; owner missing | Proposed monorepo/package layout; not a current file-tree or deployed topology. | Technology ADRs, component ownership, build/dependency policy, security boundaries. | Explicitly label target-only and keep directories subordinate to accepted domain ownership; resolve Rust/Python selection only after ADR approval. | Content inspected; no implementation layout verified. **PARTIAL** |
+| 33 | `docs/architecture/SAD.md` | Baseline 1.1.0-detailed-design; status proposed; ID/owner missing | System architecture description and logical planes. | Master mandate, C4, component/domain model, deployment, ADRs, threat model, requirements. | Add document ID/owner and explicit version semantics; reconcile planes and ownership with domain model; keep Capital.com facts VERIFY_AGAINST_BROKER_SPEC and avoid implied stack approval. | Content inspected; architecture approval and C4 consistency pending. **PARTIAL / HIGH IMPACT** |
+| 34 | `docs/architecture/TECHNOLOGY.md` | Status candidate stack, not locked; ID/version/owner missing | Technology evaluation matrix; candidate list, not bill of materials. | ADRs, engineering standards, reference-engine research, benchmarks, supply-chain policy. | Add metadata; maintain candidate-only state; require reproducible workload benchmarks, license/security/operational assessment and approved ADR before adoption. Reconcile Rust/Go/Python wording with SAD and repository structure. | Content inspected; no technology decision approved. **PARTIAL / DECISION OPEN** |
+| 35 | `docs/audit/BLACK-BOX-TRADE-RECORDER-SPEC.md` | ID AIRBASE-AUD-BBX-001; version 1.0.0-proposed; status proposed engineering baseline; owner missing | Trade lifecycle evidence and reconstruction subsystem; not execution authority or financial ledger. | Market data, Strategy/AI proposals, Risk decisions, OMS/EMS, broker reconciliation, Portfolio Accounting, event contracts. | Define event provenance, append-only integrity, retention, ordering, correction references and source-authority labels; prevent synthetic/inferred events from masquerading as broker facts. | Requirements REQ-BBX-001–014 referenced; no storage/integrity runtime evidence. **PARTIAL** |
+| 36 | `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` | ID AIRBASE-BE-API-001; version 1.0.0-proposed; status contract baseline; owner missing | Protocol selection and internal communication rules; potential cross-cutting API authority. | API-CONTRACTS, EVENT-CONTRACTS, IAM, WebSocket spec, broker adapter, schema registry. | Establish precedence versus canonical API/EVENT contracts; avoid duplicate route/envelope authority. OpenAPI 3.1 and protobuf/event schemas need generated validation and compatibility policy. | Security/test cases listed; generated schemas not evidenced. **PARTIAL / AUTHORITY OVERLAP** |
+| 37 | `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` | ID AIRBASE-BE-BROKER-001; version 1.1.0-proposed; status canonical broker-neutral port; Capital.com mapping unverified; owner missing | BrokerPort and adapter-private messaging boundary; EMS mutation, scoped reconciliation reads. | Capital.com specs/capability matrix, EMS, reconciliation, interface-boundary registry, event contracts, IAM. | Verify broker port signatures against canonical EMS/reconciliation contracts; keep vendor DTOs private and capability claims VERIFY_AGAINST_BROKER_SPEC. Explicitly prohibit account lifecycle methods and preserve separate DEMO/LIVE credentials/deployments. | Contract/test list present; no broker fixture/DEMO evidence. **PARTIAL / BROKER VERIFICATION BLOCKED** |
+| 38 | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | ID AIRBASE-BE-DATA-001; version 1.1.0-proposed; status derivative implementation guide; canonical logical schema is SCHEMA-SPECIFICATION; owner missing | Physical database guidance; explicitly non-canonical derivative. | SCHEMA-SPECIFICATION, portfolio accounting, event store, IAM/RLS, migrations, backup/recovery. | DDL explicitly incomplete/non-deployable. Add full entity/field/FK/index/RLS crosswalk and migration ownership; ensure exact numeric/decimal semantics and immutable financial postings. | DDL not deployable; production migrations and tests absent. **PARTIAL / SCHEMA GAP** |
+| 39 | `docs/backend/IAM-AUTHORIZATION-AND-CONFIGURATION-SPECIFICATION.md` | ID AIRBASE-BE-SEC-001; version 1.0.0-proposed; status security baseline, threat-model/penetration review required; owner missing | Identity, RBAC+ABAC, environment/account/resource scope and privileged action control. | Threat model, AI permission matrix, service identity, deployment, emergency control, release gates. | Formalize policy decision/obligation schema, grant revocation races and separation of duties; ensure LIVE approval is operator-controlled and emergency suspend never modifies broker account lifecycle. | Verification matrix listed; IAM implementation/penetration evidence absent. **PARTIAL / SECURITY-CRITICAL** |
+| 40 | `docs/backend/OBSERVABILITY-LOGGING-AND-RECOVERY-SPECIFICATION.md` | ID AIRBASE-BE-OPS-001; version 1.0.0-proposed; status operational design baseline; RPO/RTO/retention open; owner missing | Observability, audit separation, health/readiness, backup and recovery design. | Operations runbooks, threat model, Black Box, database, event transport, reconciliation, SLO spec. | Set measurable RPO/RTO and retention only after business impact analysis; define readiness semantics tied to reconciliation/risk/audit safety; prevent telemetry loss from implying financial audit loss. | Runbook/test concepts present; no backup restore/DR or monitoring evidence. **PARTIAL** |
+
+### Batch 4 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-009 | Critical | 31, 33, 35, 37, 38 | Establish canonical authority for aggregates, external facts, evidence and accounting; preserve broker-confirmed facts as distinct from inferred events. |
+| DOC-REG-010 | High | 33, 34, 32 | Resolve technology and target topology wording through accepted ADRs; current stack remains unselected. |
+| DOC-REG-011 | Critical | 37, 39 | Prove broker adapter and IAM controls cannot perform broker account lifecycle operations; trading permission is an independent Airbase control. |
+| DOC-REG-012 | High | 36, 38 | Resolve API/protocol and logical/physical schema authority; define generated field-level compatibility checks. |
 
