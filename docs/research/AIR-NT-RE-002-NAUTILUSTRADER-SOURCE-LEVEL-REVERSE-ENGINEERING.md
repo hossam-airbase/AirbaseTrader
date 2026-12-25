@@ -1,7 +1,7 @@
 # AIR-NT-RE-002 — NautilusTrader Source-Level Reverse Engineering
 
 **Document ID:** AIR-NT-RE-002  
-**Version:** 0.5.0-proposed  
+**Version:** 0.6.0-proposed  
 **Status:** Pinned source review expanded; selected upstream test sources inspected but not executed  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
@@ -603,3 +603,60 @@ NT-COMP-018 through NT-COMP-022 are proposed, not passed. The upstream source an
 | NT-COMP-023 | CFD price/quantity/money decimal conversion at tick, step, half-even and range boundaries | Airbase uses exact decimal ingress, explicit field-specific rounding, post-rounding min/max/step validation and preserves broker raw-value provenance; no binary float changes financial intent. |
 
 NT-COMP-023 is proposed, not passed. NautilusTrader source and test inspection does not prove Capital.com CFD compatibility.
+
+
+## 21. Additional verification — kernel state persistence, replay lifecycle and event-store integrity
+
+**Pinned source:** `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. The following source and test declarations/assertions were inspected; no tests were run.
+
+### 21.1 Kernel lifecycle and state persistence
+
+- `crates/system/src/kernel.rs` lines 565–626: kernel startup handles event-store configuration/snapshot anchoring and collects registered components before starting.
+- Same, lines 654–775: async start, trader start, stop, stop-after-start-failure, final stop and state save are distinct operations.
+- Same, lines 830–929: dispose, engine start/stop, and data/execution client connect/disconnect are separate lifecycle methods.
+- `crates/system/src/kernel.rs` tests lines 1185–1468 cover persistence ordering, load/save callback failures, partial startup stop/save behavior and persistence error aggregation.
+- `crates/event_store/tests/lifecycle.rs` lines 434–522 cover restoring a parent cache snapshot and replaying a tail, including replay without a recovered parent.
+- Same, lines 628–700: configured replay does not start execution clients and requires cache state loading.
+- Same, lines 754–929: configured replay overrides recovered parent, missing/quarantined run and restore failure do not open a new run.
+- Same, lines 1021–1129: injected cache database restoration and database-load error paths are covered.
+
+**Interpretation:** NautilusTrader explicitly separates configured event-store replay from live execution client startup. This is strong evidence for keeping replay and live runtime startup separate; it is not evidence that replay itself performs current broker reconciliation.
+
+### 21.2 Event-store writer, verifier and retention
+
+| Source/test | Lines | Inspected behavior | Airbase consequence |
+|---|---:|---|---|
+| `crates/event_store/tests/writer.rs` | 202–385 | Durable file append, high-watermark only after backend acknowledgement, halt rather than drop when backend stalls past channel capacity | Define durable acknowledgement and explicit fail-stop behavior for Airbase financial/audit evidence. |
+| Same | 438–603 | Committed entries remain scannable after close; batch flush/high-watermark; payload/hash round-trip; drop without close does not seal | Writer close/seal lifecycle is part of evidence completeness; unsealed runs require explicit recovery handling. |
+| `crates/event_store/src/verifier/mod.rs` | 120–221, 289–395 | Verifier scans sequence range, validates hashes/sequence/index/snapshot anchors and returns structured findings; corruption is not treated as clean | Airbase needs explicit audit-store integrity verification and a fail-closed policy on missing/corrupt financial evidence. |
+| `crates/event_store/tests/verifier.rs` | 232–820 | Clean run, hash mismatch, truncated/corrupt entry, sequence swap, invalid snapshot anchor, gaps and verifier binary outcomes | Test sources cover corruption detection; they do not prove external backup immutability or restore to a separate site. |
+| `crates/event_store/src/retention.rs` | 16–25, 89–162, 191–221 | Non-destructive retention planning for sealed runs; snapshot anchor validity influences reclaim candidates | Retention planning is not deletion authorization; Airbase retention must include regulatory/business holds and immutable financial/audit evidence. |
+| `crates/event_store/tests/retention.rs` | 33–195 | Full/bounded/snapshot-anchored retention modes, running-run exclusion, corrupt anchor handling and known-good restore point preservation | Airbase must define retention policy, approval and restore drills independently. |
+
+### 21.3 Source review status after this pass
+
+| Area | Status | Remaining evidence |
+|---|---|---|
+| MessageBus typed/Any routing | SOURCE REVIEWED | Full publisher/subscriber registration inventory and runtime conformance tests |
+| Python callback boundary | PARTIAL SOURCE REVIEWED | PyO3 version/ABI matrix, interpreter/GIL behavior, reentrancy, object lifetime, thread affinity and shutdown tests |
+| Event-store writer/replay/verifier | SOURCE AND TEST SOURCES REVIEWED | Execute upstream tests; verify external backup/restore, corruption recovery and Airbase transactional integration |
+| Kernel lifecycle | SOURCE AND TEST SOURCES REVIEWED | Complete lifecycle path review, async cancellation, client connect/disconnect fault injection |
+| Streaming/transport | PARTIAL | External message bus codec, transport framing/auth, heartbeat, reconnect, duplicate delivery and slow-consumer handling |
+| Runtime monitoring | OPEN | Health/readiness, telemetry backpressure/loss, metrics cardinality and alert failure paths |
+| Persistence adapters | PARTIAL | Cache DB adapters, transaction boundaries, migration, backup and restore semantics |
+| Legal/license | OPEN | Independent LGPL and transitive dependency/license review |
+
+### 21.4 New differential tests
+
+| Test ID | Required scenario | Required assertion |
+|---|---|---|
+| NT-COMP-024 | Configured replay followed by live startup | Replay never starts broker execution clients or grants trading readiness; explicit broker reconciliation barrier is mandatory before exposure. |
+| NT-COMP-025 | Event-store corruption, sequence gap, invalid snapshot anchor and retention planning | Integrity verifier reports corruption/gaps; Airbase blocks exposure and preserves evidence; retention cannot reclaim the only valid restore point or protected financial/audit records. |
+
+NT-COMP-024 and NT-COMP-025 are proposed, not passed. Source and test-source review is materially expanded but not complete: streaming/transport, runtime monitoring, persistence adapter semantics, FFI and legal review remain open.
+
+## 22. Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.6.0-proposed | 2026-12-25 | Added kernel state persistence/replay lifecycle, event-store writer/verifier/retention and lifecycle/corruption test-source analysis; added NT-COMP-024 and NT-COMP-025. |
