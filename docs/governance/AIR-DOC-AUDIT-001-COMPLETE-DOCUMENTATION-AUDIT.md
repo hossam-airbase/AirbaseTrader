@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.29.0-proposed  
+**Version:** 0.30.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -643,8 +643,8 @@ The original 15 audit-level themes are mapped to the 54 row-level findings in AI
 | AUD-03 Risk Authority versus Capital Allocation | DOC-REG-033, 041, 042, 046 | OPEN | Canonical aggregate/command ownership, atomic reservation/consumption contract, cross-strategy concurrency tests and domain-owner approval. |
 | AUD-04 Position Management versus ITME hierarchy | DOC-REG-034, 041, 047 | OPEN | Single owner for position projection, ITME proposal, Risk authorization, OMS/EMS dispatch and reconciliation; state-machine and permission tests. |
 | AUD-05 Logical schema versus physical database | DOC-REG-009, 012, 017, 042, 057 | OPEN | Complete logical-to-physical entity/field/FK/index/RLS/migration crosswalk, accounting journal constraints and migration/rollback tests. |
-| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
-| AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
+| AUD-06 Event contracts and event consumers | DOC-REG-003, 006, 015, 027, 029, 048, 050, 051, 059 | OPEN | Canonical payload schemas, producer/consumer registry, outbox/inbox guarantees, event state-transition mapping and compatibility tests. |
+| AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016, 060 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
 | AUD-08 Requirement atomization and traceability | DOC-REG-025, 036, 040, 048, 050 | OPEN | Every atomic requirement mapped to owner, contract/schema, test ID, exact run/artifact, metric/runbook and release gate; full reference validation. |
 | AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
 | AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 058 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, escaped-newline/formatting, state-machine and payload validation; exact-head CI evidence. |
@@ -777,4 +777,13 @@ The discrepancy register now contains 58 row-level records: six limited-scope re
 
 DOC-REG-059 identified a non-SemVer `schema_version: "1.0"` in the Capital Allocation illustrative command envelope. The example was corrected to `"1.0.0"`, the document version was advanced to 1.0.1-proposed, and the corrected source was re-fetched. This is a limited-scope documentation correction only; no runtime schema or implementation is claimed.
 
-The discrepancy register now contains 59 row-level records: seven limited-scope resolved, one partially resolved and 51 open. The full audit and merge gates remain incomplete.
+The discrepancy register now contains 60 row-level records: seven limited-scope resolved, one partially resolved and 52 open. The full audit and merge gates remain incomplete.
+
+
+## 42. Broker source provenance review
+
+DOC-REG-060 records that the Capital.com endpoint map, authentication/session statements and numeric rate-limit/streaming claims remain documentation snapshots without exact pinned official API revision/retrieval fingerprints and per-claim account/environment evidence. These claims have been explicitly labelled `VERIFY_AGAINST_BROKER_SPEC`; no production throttles or broker mutations are authorized by the snapshots. Closure requires exact source provenance, sanitized fixtures and controlled DEMO evidence.
+
+DOC-REG-059 was extended to correct the illustrative `schema_version` from `1.0` to `1.0.0` in both Capital Allocation and the Capital.com API Endpoint Map. Both examples were re-fetched after correction.
+
+The discrepancy register now contains 60 row-level records: seven limited-scope resolved, one partially resolved and 52 open. Broker capability verification, all 142-document substantive audit, exact-head CI and owner approvals remain incomplete.
