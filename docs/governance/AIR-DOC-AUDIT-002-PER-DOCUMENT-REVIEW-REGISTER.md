@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 20 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 30 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -60,7 +60,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 |---|---:|---:|---|
 | 1 | 1–10 | 10 | Inspected |
 | 2 | 11–20 | 10 | Inspected |
-| Remaining | 21–142 | 122 | Pending |
+| 3 | 21–30 | 10 | Inspected |
+| Remaining | 31–142 | 112 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -69,3 +70,28 @@ This register is not a sign-off. The remaining candidates require the same evide
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0-proposed | 2026-12-25 | Created first 20 evidence-backed per-document records from the pinned branch-head inventory. |
+
+
+## 3. Individual review records — batch 3 (candidates 21–30)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 21 | `docs/ai/INFERENCE-API-CONTRACTS.md` | ID AIRBASE-AI-API-001; version 1.0.0-proposed; status internal/external API contract; owner missing | AI task/inference API surface; proposals only, no execution endpoint. | API-CONTRACTS, IAM, AI agent specs, Tool Gateway, audit events, OpenAPI. | Proposed routes require generated OpenAPI and field-level request/response schemas; align error envelope, auth scopes, idempotency, cancellation and task state with canonical API contract. | Acceptance cases listed; OpenAPI and auth tests not evidenced. **PARTIAL** |
+| 22 | `docs/ai/MODEL-EVALUATION-PROCEDURES.md` | ID AIRBASE-AI-EVAL-001; version 1.0.0-proposed; status model/agent promotion gate; owner missing | Evaluation and promotion gate for models/agents; does not grant trading authority. | Model registry, dataset governance, threat model, AI safety, monitoring, release gates. | Define reproducibility manifest, metric thresholds, evaluator independence, dataset license evidence and rollback criteria; avoid vague stage transition without state owner. | Procedure described; evaluation artifacts/threshold approvals absent. **PARTIAL** |
+| 23 | `docs/ai/MODEL-INTEGRATION-SPECIFICATION.md` | ID AIRBASE-AI-MODEL-001; version 1.0.0-proposed; status provider-neutral integration contract; owner missing | Provider/model adapter and registry contract. | Inference API, model evaluation, AI governance, data classification, security and legal review. | Provider terms, data residency, retention/training, revision pinning and fallback equivalence remain provider-specific and unverified. Add adapter conformance schema and explicit allowed data classes. | Test plan listed; provider selection/legal approval absent. **PARTIAL** |
+| 24 | `docs/ai/README.md` | ID AIRBASE-AI-MASTER-001; version 1.0.0-proposed; status normative design package, implementation/independent acceptance pending; owner missing | AI documentation package index and mission/authority overview. | All AI specifications, SRS REQ-AI-010–025, Epic E23, IAM, risk and ledger services. | Verify links and requirement/Epic references against canonical registry; avoid describing package as normative where individual specs remain proposed. | Content inspected; link/traceability checks pending. **PARTIAL** |
+| 25 | `docs/architecture/ADRs.md` | Document-level ID/version/status/owner missing; entries individually labelled Proposed in opening statement | Collection of architecture decisions; no decision is accepted until explicit review. | SAD, implementation baseline, technology matrix, component specs, C4, domain/API/event contracts. | Add document metadata and ADR template with status, context, decision, alternatives, consequences, owner, approvers, date, supersedes/superseded-by and evidence. Confirm each decision's status is consistent with prose elsewhere. | ADR content inspected; no owner acceptance record established. **PARTIAL / APPROVAL BLOCKER** |
+| 26 | `docs/architecture/ARCHITECTURE-IMPLEMENTATION-BASELINE.md` | ID AIRBASE-ARCH-BASE-002; version 1.0.0-proposed; status proposed, architecture-owner/security review required; authority and scope present; owner missing | Consolidated architecture implementation constraints; derivative of canonical architecture and contracts. | Master mandate, SRS, SAD, C4, domain model, component specs, deployment, threat model, event/data contracts, ADRs. | Large cross-reference surface needs per-section traceability to canonical authority; ensure proposal status is not contradicted by “baseline” wording; all referenced contracts/diagrams need owner and stable IDs. | Content inspected; semantic links and owner review pending. **PARTIAL** |
+| 27 | `docs/architecture/AUTONOMOUS-OPERATIONS-SPEC.md` | ID AIRBASE-ARCH-OPS-001; version 1.0.0-proposed; status proposed, architecture-owner review required; authority/scope present; owner missing | Command authority and autonomous operations overview. | Master mandate, component/domain model, API/event contracts, Risk/ITME, execution, AI governance, release gates. | Translate metaphorical roles into stable component/service/aggregate IDs and ensure no overlap with detailed domain contracts; verify emergency actions preserve broker account lifecycle. | Invariants present; authority mapping and failure-state tests pending. **PARTIAL** |
+| 28 | `docs/architecture/C4.md` | Document-level ID/version/owner missing; opening statement says logical target diagrams only, not deployment evidence | C4 architecture view source; diagram authority candidate. | SAD, deployment topology, component registry, interface-boundary registry, Mermaid renderer. | Add stable diagram IDs, scope, owner, revision and canonical-view mapping; validate Mermaid syntax, links and trust-boundary consistency. Diagrams must remain explicitly target-state, not deployed topology. | Diagram source inspected; renderer/anchor/semantic checks not executed. **PARTIAL** |
+| 29 | `docs/architecture/COMPONENT-SPECS.md` | ID AIR-ARCH-COMP-001; version 1.2.0-proposed; status proposed for architecture review; owner missing | Component responsibility/authority matrix. | SAD, domain model, service/module specs, API/event contracts, IAM, deployment and state machines. | Validate unique component IDs and exactly one write authority per aggregate; reconcile Risk, OMS, EMS, Position Management, ITME, Reconciliation and Portfolio Accounting boundaries against detailed specs. | Acceptance requirements listed; registry parity and architecture approval pending. **PARTIAL / HIGH IMPACT** |
+| 30 | `docs/architecture/DEPLOYMENT-AND-ENVIRONMENTS.md` | Status proposed; hosting provider/physical topology unselected; ID/version/owner missing | Logical deployment and environment isolation design. | C4, threat model, IAM, broker adapter, quality deployment spec, operations and release gates. | Add metadata and deployment trust-boundary IDs; test effective permission conjunction and fail-closed startup. Explicitly preserve broker-account existence across environment teardown; separate Airbase authorization from broker account lifecycle. | Logical content inspected; no physical deployment or network policy evidence. **PARTIAL / SAFETY-CRITICAL** |
+
+### Batch 3 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-006 | High | 21, 24, 25, 28, 29 | Add stable API/ADR/diagram/component identities and machine-checked cross-reference integrity. |
+| DOC-REG-007 | High | 25–30 | Architecture documents are proposed but are sometimes titled or described as baselines/normative specifications. Clarify status vocabulary and ensure no proposal is mistaken for an accepted decision. |
+| DOC-REG-008 | Critical | 27, 29, 30 | Reconcile autonomous command authority, component ownership and environment teardown against the non-negotiable broker-account lifecycle invariant and separate trading authorization. |
+
