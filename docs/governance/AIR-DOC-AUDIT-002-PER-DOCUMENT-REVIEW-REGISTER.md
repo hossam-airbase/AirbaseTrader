@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 44 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 4 resolved (limited scope), 1 partially resolved, 45 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -599,3 +599,22 @@ The following discrepancies were identified by comparing complete sections of th
 - **Disposition:** RESOLVED — formatting only. Notification event authority, taxonomy and generated schema remain under the substantive contract audit.
 
 This is a fourth confirmed formatting correction. A complete repository-wide scan for additional escaped-newline defects remains pending.
+
+
+## 28. Deep-review pass 6 — frontend command projection and notification API authority
+
+### DOC-REG-050 — Notification API routes are absent from canonical public API inventory
+
+- **Sources:** NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md lines 1–34; API-CONTRACTS.md lines 15–41 and 75–101.
+- **Observed:** Notification API proposes public GET/POST/PUT routes for inbox listing/detail, acknowledgement, snooze, preferences, sound catalog/preview, streaming and deep-link resolution. API-CONTRACTS declares itself the sole public client REST inventory and does not list these routes.
+- **Discrepancy:** The notification contract calls its paths “logical contracts” and defers deployment prefix/auth to an API gateway ADR, but does not explicitly classify every route as public, internal-only or future/proposed in the canonical API registry.
+- **Required correction:** Reconcile every route with API-CONTRACTS and INTERFACE-BOUNDARY-REGISTRY. Add stable operation IDs, auth scopes, schemas, idempotency/concurrency semantics, versioning and generated OpenAPI; alternatively mark routes not exposed and remove any public-route implication.
+- **Status:** OPEN — HIGH contract governance.
+
+### Additional evidence for DOC-REG-020 — UI command state projection
+
+- **Sources:** INTERACTION-RESPONSIVE-ACCESSIBILITY-SPEC.md lines 5–22; COMMAND-CENTER-AND-WORKSPACE-SPEC.md lines 161–178; API-CONTRACTS.md lines 75–101; ORDER-LIFECYCLE-STATE-MACHINES.md lines 50–146.
+- **Observed:** Frontend interaction states use IDLE/VALIDATING/SUBMITTING/ACCEPTED/PENDING/CONFIRMED/REJECTED/UNKNOWN; the command-center spec also lists AUTHORIZED/DISPATCHED/BROKER_ACKNOWLEDGED/PARTIALLY_FILLED/FILLED/REJECTED/CANCELLED/UNKNOWN. The canonical API separates OMS Order state from EMS ExecutionAttempt diagnostics.
+- **Disposition:** The frontend docs correctly state that 202 is not broker acknowledgement and acknowledgement is not fill, but no explicit total mapping from local command lifecycle to OMS and EMS aggregates is present. Extend DOC-REG-020; do not merge these vocabularies into a single order state machine.
+- **Status:** OPEN — HIGH UX/contract consistency.
+
