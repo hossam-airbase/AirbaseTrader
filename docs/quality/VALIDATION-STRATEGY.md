@@ -1,7 +1,7 @@
 # Verification, Validation and Release Strategy
 
 **Document ID:** AIR-QA-001  
-**Version:** 1.2.0-proposed  
+**Version:** 1.2.1-proposed  
 **Status:** Proposed quality baseline.
 
 ## 1. Verification layers
@@ -40,7 +40,9 @@
 ## 3. Quantitative validation
 Backtests include point-in-time data, survivorship controls, bid/ask spread, fees, financing, slippage, latency, rejection, instrument contract multipliers/currencies, sessions, gaps, partial fills, stop gaps, liquidity constraints, train/validation/test separation, walk-forward, parameter sensitivity and multiple-testing controls. Never use tuning data as final performance evidence. A backtest is not proof of live performance.
 
-## 4. Release gates\n\nOrder/attempt state-machine acceptance MUST use the canonical transition tables and test IDs in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); broker-specific mappings are verified against the official broker contract and DEMO evidence.
+## 4. Release gates
+
+Order/attempt state-machine acceptance MUST use the canonical transition tables and test IDs in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md); broker-specific mappings are verified against the official broker contract and DEMO evidence.
 - G0 Architecture: owners, contracts, ADRs and traceability reviewed.
 - G1 Foundation: reproducible build, identity, config, audit/outbox, migrations and security baseline.
 - G2 Demo discovery: verified selected account, read-only market/account access, capability registry and stream health.
@@ -100,3 +102,10 @@ Phase C may begin only when:
 7. Independent engineering, risk, security and operations reviewers approve the applicable gates.
 
 No paper-trading or DEMO success may be represented as LIVE proof. No real-capital autonomous deployment is authorized by documentation or CI success.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| **Version:** 1.2.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in a section heading; no validation or simulation semantics changed. |

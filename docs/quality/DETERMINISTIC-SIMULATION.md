@@ -1,7 +1,7 @@
 # Deterministic Simulation and Concurrency Verification
 
 **Document ID:** AIR-QA-DST-001  
-**Version:** 1.1.0-detailed-design  
+**Version:** 1.1.1-detailed-design  
 **Status:** Proposed quality capability.
 
 ## Objectives
@@ -20,7 +20,9 @@ Candidate Rust tools include proptest for property testing, Criterion for benchm
 ## Seed corpus
 Persist every failing seed with minimized input, engine commit, dependency/toolchain lock, scheduler config, event trace and expected/actual digest. Regression corpus runs on every relevant PR. Random tests use recorded seeds; CI can add new seeds while retaining prior failures.
 
-## Financial scenarios\n\nThe canonical OMS/EMS transition and acceptance suite is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). Each failing schedule is persisted with the canonical event types and aggregate versions; a replay must not issue external broker side effects.
+## Financial scenarios
+
+The canonical OMS/EMS transition and acceptance suite is [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). Each failing schedule is persisted with the canonical event types and aggregate versions; a replay must not issue external broker side effects.
 - Broker receives order but client times out.
 - Ack arrives after reconnect; fill precedes ack.
 - Partial fill followed by cancel race.
@@ -44,3 +46,9 @@ PR: unit, property, contract, lint, schema, selected seeded scenarios. Nightly: 
 
 ## Acceptance
 A failure is reproducible from artifact alone; replay reproduces divergence; no lost acknowledged event; no duplicate exposure under retries; no race over-reserves risk; no silent position loss after restart; bounded resource growth under soak.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| **Version:** 1.1.1-detailed-design | 2026-12-25 | Corrects a literal escaped-newline defect in a section heading; no validation or simulation semantics changed. |

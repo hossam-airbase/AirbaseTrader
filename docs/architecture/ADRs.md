@@ -1,5 +1,11 @@
 # Architecture Decision Records
 
+**Document ID:** AIRBASE-ARCH-ADR-REG-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed decision register; individual ADRs require owner approval before acceptance  
+**Owner:** System Architecture / Architecture Review Board  
+**Last reviewed:** 2026-12-24
+
 All decisions below are **Proposed** until reviewed and accepted by maintainers.
 
 ## ADR-001 — Modular domain architecture
@@ -79,6 +85,7 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 
 **Status:** Proposed; OMS, EMS, Risk, Data and Frontend owner approval pending.  
 **Date:** 2026-12-24  
+**Evidence revision:** 0.2 (RC11 revalidation)  
 **Context:** API, execution, quantitative OMS and Capital.com broker specifications used overlapping state names for the logical Airbase order and an individual external broker submission. This obscured ownership, acknowledgement semantics, retry safety and reconciliation behavior.  
 **Decision:** Define two distinct aggregates and state machines. OMS owns the broker-neutral logical Order lifecycle and aggregate fill/cancel status. EMS owns immutable per-dispatch ExecutionAttempt state, transport uncertainty, broker references and reconciliation. The broker is authoritative for external acceptance, execution, cancellation and position facts. Public order APIs expose OMS state; EMS state is privileged operational diagnostic data.  
 **Consequences:** A logical order may have sequential attempts. Ambiguous attempt outcome blocks retry. Proven absence transitions the order to REQUIRES_REAUTHORIZATION; a new attempt requires a new identity and fresh risk authorization/reservation. Acknowledgement is not fill; cancellation request is not cancellation. Separate persistence, event, UI and test mappings are required.  
@@ -118,3 +125,16 @@ All decisions below are **Proposed** until reviewed and accepted by maintainers.
 **Consequences:** Public routes require explicit permissions; risk reservation, OMS order creation, EMS dispatch and BrokerPort mutation remain internal. Strategy workers submit TradeIntent only; AI uses scoped non-execution tools; only EMS invokes broker mutation methods. Negative network/IAM tests must prove forbidden callers and routes cannot bypass boundaries.  
 **Alternatives rejected:** Treating all backend paths as public endpoints; allowing clients/workers to call BrokerPort; using WebSocket as a command channel; exposing internal reservation/dispatch operations directly.  
 **Safety:** No broker account lifecycle operations or direct LIVE activation endpoint are introduced. Capital.com DEMO/LIVE account existence/configuration remains outside Airbase lifecycle authority.
+
+
+## ADR-020 — NautilusTrader v2 semantic compatibility boundary
+
+**Status:** Proposed; Architecture, Engine, Risk, OMS/EMS and Security owner approval pending.  
+**Date:** 2026-12-24  
+**Context:** Airbase already proposes a Rust-native engine with a Python quantitative interface. Existing NautilusTrader research was documentation-level only and did not pin or inspect source. The source-level review was first performed against v2.0.0rc9, then revalidated against the latest published v2.0.0rc11 at commit `94490f6e9c61db83253c19a082f45c4ab1079772` (tag object `b08b0dfd2c65425fa321dbcc562b812864cddfcc`, reported unsigned/unverified). The 2.0.0rc11 release remains a prerelease.  
+**Decision:** Define compatibility at explicit domain and behavioral boundaries using AIR-NT-COMPAT-001. Do not adopt NautilusTrader as a runtime dependency or copy source code as a consequence of this review. Use its Rust kernel, typed message routing, cache, clock, data/execution separation, component lifecycle, order construction, portfolio projection, reconciliation and backtest semantics as reference designs. Airbase retains its own product identity and authoritative domain contracts.  
+**Airbase-specific boundaries:** (1) Risk Authority owns durable portfolio-wide atomic reservations; (2) OMS and EMS remain separately owned; (3) broker facts and accounting postings are immutable evidence; (4) broker account lifecycle remains outside Airbase control; (5) DEMO/LIVE permissions are independent; (6) strategies and AI agents cannot invoke unrestricted broker mutation.  
+**Consequences:** Every subsystem mapping must be classified ADOPT, ADAPT, REJECT or INVESTIGATE and verified through differential tests. No component is called compatible until conformance evidence is attached. Rust/Python ABI, threading, async handoff, process isolation and serialization require measured tests. The reference must be re-evaluated against final stable NautilusTrader 2.0.x and independently verified provenance before any technology lock.  
+**Alternatives rejected:** (a) declare compatibility from naming/documentation alone; (b) embed the complete reference engine without workload, license and operational review; (c) collapse Airbase OMS/EMS and risk authority to match the reference implementation.  
+**Safety:** This ADR does not authorize code changes, broker capability claims, DEMO mutations, LIVE activation, or any broker account lifecycle operation.  
+**Evidence:** [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md); [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md).

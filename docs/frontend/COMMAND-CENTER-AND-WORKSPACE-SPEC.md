@@ -1,7 +1,7 @@
 # Airbase Command Center and Customizable Trading Workstation Specification
 
 **Document ID:** AIRBASE-UX-002  
-**Version:** 1.0.0-proposed  
+**Version:** 1.0.1-proposed  
 **Status:** Proposed interaction and implementation specification  
 **Owner:** Domain I — Command & Control, with Domain VI — Base Operations and Domain VII — Mission Analysis  
 **Authority:** SRS, UI Architecture, Design System, API/Event Contracts, Risk Authority, OMS/EMS, AI Governance and Release Governance.
@@ -173,7 +173,7 @@ Every financial mutation must show:
 - authorization status and expiry;
 - expected consequence and reversibility.
 
-The UI submits a command proposal and displays `PENDING`, `AUTHORIZED`, `DISPATCHED`, `BROKER_ACKNOWLEDGED`, `PARTIALLY_FILLED`, `FILLED`, `REJECTED`, `CANCELLED` or `UNKNOWN` as distinct states. It must never optimistically show a fill or confirmed stop.
+The UI may display command-processing labels `PENDING`, `AUTHORIZED`, `DISPATCHED` and `UNKNOWN` for the command workflow only; these are not OMS order states. The Orders screen MUST separately render the canonical OMS state and permitted actions from [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). Privileged EMS diagnostics MUST appear in a separate attempt timeline; `BROKER_ACKNOWLEDGED` means acknowledgement pending confirmation, not a broker-confirmed working order or fill. `PARTIALLY_FILLED`, `FILLED`, `REJECTED` and `CANCELLED` may be shown as order states only after the corresponding broker-evidence-backed OMS transition. The UI must never optimistically show a fill or confirmed stop.
 
 Critical actions require explicit confirmation and, where policy demands, step-up authentication or dual approval. A stale/unknown state blocks the action and explains the blocker. AI suggestions never become commands without authorized user/system workflow.
 
@@ -296,3 +296,10 @@ A module is complete only when its screen, API/read model, command authorization
 - [Release and real-capital gates](../operations/RELEASE-AND-REAL-CAPITAL-GATES.md)
 - [API contracts](../interfaces/API-CONTRACTS.md)
 - [Event contracts](../interfaces/EVENT-CONTRACTS.md)
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Separates command-processing labels, canonical OMS order states and privileged EMS attempt diagnostics; no trading behavior or authorization changed. |

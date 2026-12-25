@@ -1,6 +1,10 @@
 # Notification Architecture and Canonical Event Taxonomy
 
-**Document ID:** AIRBASE-OPS-NOTIFY-002 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-002  
+**Version:** 1.1.2-proposed  
+**Status:** Proposed notification architecture; payload schemas and delivery tests pending  
+**Owner:** Notifications / Event Platform  
+**Last reviewed:** 2026-12-24
 
 ## 1. Scope and invariants
 
@@ -41,7 +45,9 @@ Normative terms MUST, MUST NOT and SHOULD are requirements.
 
 A modular monolith is acceptable initially if module boundaries and data ownership are enforced. Extract services only when measured throughput, isolation or operational requirements justify it. No microservice mandate is implied.
 
-## 3. Canonical event envelope\n\nThe source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
+## 3. Canonical event envelope
+
+The source event type and schema version MUST be registered in [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). This document owns notification classification, routing and delivery semantics only; it does not define a competing domain event catalogue.
 
 | Field | Type | Required | Rule |
 |---|---|---:|---|
@@ -63,6 +69,10 @@ A modular monolith is acceptable initially if module boundaries and data ownersh
 | replay | boolean | yes | Replay is explicitly marked |
 
 Unknown event types are quarantined or shown as unclassified generic information. They MUST NOT inherit privileged routing or a misleading sound. Invalid source authority is quarantined with an operational diagnostic, not presented as a trade fact.
+
+## 3.1 Source-event registration status
+
+The position-event rows in Section 4 are notification mappings, not a competing source-event registry. At this revision, only `AIR-EVT-POS-001` / `position.reconciled` is present in the canonical [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). `AIR-EVT-POS-002` through `AIR-EVT-POS-008` and their listed source event types are proposed mappings pending registration and approval by the Event Platform and Position domain owners. They MUST NOT be treated as approved producer contracts or assumed to be emitted until the canonical event registry defines their stable IDs, schemas, owners, producers, versioning and compatibility policy. Unknown/unregistered source types remain quarantined under Section 3.
 
 ## 4. Event taxonomy and wording
 
@@ -143,3 +153,42 @@ For every candidate record repository URL, immutable commit SHA, exact paths, SP
 ## 11. Traceability
 
 Implements REQ-NOT-001–026, REQ-GOV-003, REQ-GOV-006–007, REQ-AUD-001–004 and applicable REQ-UX requirements. Acceptance requires exact code commit, schema version, automated test run and retained operational evidence.
+
+
+## 12. Canonical position event mapping
+
+Position notifications consume the source event catalogue; this document owns only classification and delivery. The mapping is:
+
+| Source event ID | Source event type | Notification meaning | Required evidence / rule |
+|---|---|---|---|
+| AIR-EVT-POS-001 | `position.reconciled` | Position snapshot refreshed | Notify only when a meaningful state/projection change occurred; retain source watermark. |
+| AIR-EVT-POS-002 | `position.opened` | Position opened | Broker-confirmed opening fact and reconciled position identity. |
+| AIR-EVT-POS-003 | `position.modified` | Position/protection modified | Broker-confirmed attribute change; requested value alone is not active. |
+| AIR-EVT-POS-004 | `position.partiallyclosed` | Position partially closed | Confirmed closing execution and residual quantity. |
+| AIR-EVT-POS-005 | `position.closed` | Position closed — reconciled | Broker-confirmed zero remaining quantity and current reconciliation only. |
+| AIR-EVT-POS-006 | `position.reconciliationrequired` | Position state requires reconciliation | Preserve discrepancy scope; escalate by risk/exposure policy. |
+| AIR-EVT-POS-007 | `position.correction.applied` | Position/ledger correction applied | Show correction lineage and original broker fact reference. |
+| AIR-EVT-POS-008 | `position.protectionstatechanged` | Protection state changed | Distinguish requested, unknown, rejected and ACTIVE_CONFIRMED. |
+
+AI/strategy proposals and OMS/EMS acknowledgements are separate semantic sources and MUST NOT be mapped to broker-confirmed position notifications.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Maps canonical AIR-EVT-POS-001..008 to notification semantics without duplicating domain event ownership. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Maps canonical position event family to notification semantics. |
+| 1.1.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in the canonical event envelope section; no event semantics changed. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.2-proposed | 2026-12-25 | Clarifies that AIR-EVT-POS-002..008 are proposed notification mappings, not registered source-event contracts; only AIR-EVT-POS-001 is currently in EVENT-CONTRACTS. |

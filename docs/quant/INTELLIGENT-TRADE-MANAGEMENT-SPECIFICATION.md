@@ -1,7 +1,7 @@
 # Intelligent Trade Management Specification
 
 **Document ID:** AIRBASE-QUANT-ITM-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.0.1-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
 **Owner:** Trading & Quantitative Engineering  
 **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
@@ -40,7 +40,7 @@ Minimum command envelope:
 ```json
 {
   "command_id": "uuid",
-  "schema_version": "1.0",
+  "schema_version": "1.0.0",
   "idempotency_key": "opaque-client-key",
   "actor": {"type": "service", "id": "principal-id"},
   "scope": {"environment": "DEMO", "account_ref": "opaque-account-ref"},
@@ -97,3 +97,10 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Aligns the illustrative schema version with the canonical SemVer 1.0.0 contract convention; no runtime contract or implementation changed. |

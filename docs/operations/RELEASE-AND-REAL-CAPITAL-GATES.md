@@ -1,5 +1,11 @@
 # Release Governance and Real-Capital Authorization
 
+**Document ID:** AIRBASE-OPS-RELEASE-001  
+**Version:** 1.0.1-proposed  
+**Status:** Mandatory proposed release-control specification; does not authorize LIVE trading  
+**Owner:** Release Engineering / Risk / Security / Operations  
+**Last reviewed:** 2026-12-24
+
 **Status:** Mandatory release-control specification. This document does not authorize LIVE trading.
 
 ## 1. Release state model
@@ -18,7 +24,9 @@ Each transition requires immutable evidence for exact artifact digest, source co
 - Rollback cannot destroy broker accounts, financial history or audit evidence.
 - Emergency suspension and broker-account lifecycle are separate control planes.
 
-## 3. Release evidence package\n\nThe OMS/EMS lifecycle evidence must reference [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md) and its mandatory transition/failure test IDs. Broker-specific state claims must carry official specification revision and controlled DEMO evidence.
+## 3. Release evidence package
+
+The OMS/EMS lifecycle evidence must reference [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md) and its mandatory transition/failure test IDs. Broker-specific state claims must carry official specification revision and controlled DEMO evidence.
 
 1. Source commit, signed artifact digest and reproducible build provenance.
 2. SBOM, dependency/license inventory, vulnerability disposition and secret-scan report.
@@ -70,3 +78,10 @@ CFD eligibility, leverage, margin, investor classification, marketing, tax, repo
 ## Operator-facing LIVE activation workflow
 
 The workstation may expose a prominent **Request LIVE Activation** action, but it starts the preflight/approval workflow and does not directly enable trading. The complete workflow is specified in [Broker Testing, Deployment and Operational Readiness](../quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) and [Command Center and Customizable Trading Workstation](../frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md). A signed, expiring activation record must bind exact account, environment, artifact/configuration digest, risk policy, instrument/strategy scope, limits and approving identities. The account remains intact and accessible when Airbase permission is denied, suspended or expired.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in the release-evidence section; no release gate or LIVE authorization semantics changed. |
