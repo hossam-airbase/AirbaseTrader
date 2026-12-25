@@ -2,17 +2,18 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** 142/142 baseline candidates have individual content-review records; closure and independent semantic validation remain pending  
+**Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
-**Review method:** Direct source-content inspection by pinned blob SHA. Metadata values are transcribed only when present; absent fields are recorded as missing, not inferred.
+**Review method:** Direct source-file retrieval by pinned blob SHA, with metadata/header and representative-section inspection. This is first-pass screening, not a claim that every line, cross-reference, diagram or embedded contract in every file has received deep review. Metadata values are transcribed only when present; absent fields are recorded as missing, not inferred.
 
 ## 1. Purpose and evidence rules
 
 This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual source metadata, document purpose/authority, dependencies, findings, required corrections, and verification evidence. A document is not considered approved merely because it has been read.
 
-- **Observed** means directly present in the file.
+- **Observed** means directly present in the fetched source or the inspected representative sections.
+- **First-pass record** means inventory path, metadata screening, intended role, apparent dependencies and initial findings are recorded. It does not mean full semantic review is complete.
 - **Missing** means no explicit value was found in the inspected content.
 - **Proposed** means a reviewer recommendation, not an accepted decision.
 - **Not verified** means a dependency or behavior requires source, owner, broker, legal or runtime evidence.
@@ -392,7 +393,7 @@ These files were present in the pinned 142-candidate inventory but were not incl
 
 ## 16. Register completion boundary
 
-The register now has 142 unique record IDs mapped to the 142 paths in the pinned baseline inventory. This completes **individual content-review record coverage**, not discrepancy closure or approval. The reviews are source-based and provisional; each correction remains pending until the affected canonical documents and dependent artifacts are reconciled, validated and accepted by accountable owners.
+The register now has 142 unique record IDs mapped to the 142 paths in the pinned baseline inventory. This completes **inventory and first-pass record coverage only**. It does not complete the full substantive audit of all 142 documents. Deep review of complete content, all references/diagrams/contracts and dependency impacts remains required, alongside discrepancy closure and owner approval. Any row status such as PARTIAL or INSPECTED records the first-pass evidence available and must not be interpreted as full-document sign-off.
 
 
 
@@ -409,3 +410,16 @@ This section records only closure supported by changes already present on the br
 **Disposition totals:** 1 resolved (limited scope), 1 partially resolved, 40 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
+
+
+## 18. Mandatory scope clarification — first-pass screening is not full audit completion
+
+The 142 records were populated from the pinned source files, but the review workflow in this revision primarily screened document metadata, purpose/authority, selected representative sections and visible dependencies. It did not perform a line-by-line semantic review of every file or exhaustively validate every embedded table, code block, diagram, reference, requirement and contract.
+
+Accordingly:
+- **Complete:** 142/142 baseline paths have a unique first-pass register record; path parity is exact.
+- **Incomplete:** exhaustive per-document content review; full dependency/cross-reference validation; complete discrepancy correction; contract/schema/state-machine/diagram semantic checks; independent owner review.
+- **Not claimed:** document approval, implementation correctness, broker verification, passing tests or architecture sign-off.
+
+The next audit pass must deepen each record using complete file content and record exact source ranges or section identifiers supporting each material finding. Where the file is too large for a single pass, use bounded sections and preserve continuation tracking. Do not convert first-pass status to APPROVED without owner evidence.
+
