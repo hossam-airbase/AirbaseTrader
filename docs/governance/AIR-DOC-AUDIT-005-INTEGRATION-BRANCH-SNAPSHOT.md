@@ -42,7 +42,7 @@ The canonical branch contains proposed candidate versions of the eight overlappi
 - AIR-NT-RE-002: NautilusTrader `v2.0.0rc11`, commit `94490f6e9c61db83253c19a082f45c4ab1079772` — current investigation candidate, unsigned prerelease.
 - AIR-NT-RE-003: NautilusTrader `v1.231.0`, commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317` — historical comparison record.
 
-Neither record authorizes dependency adoption, source reuse or compatibility certification. Upstream test source inspection is not test execution. No NautilusTrader test suite, Airbase differential test suite or broker DEMO test is claimed as executed by this snapshot.
+Neither record authorizes dependency adoption, source reuse or compatibility certification. Exact-commit upstream CI test/build/security workflows reported success for both pinned revisions (see AIR-NT-RE-002 section 20 and AIR-NT-RE-003 section 32). No Airbase differential test suite, targeted queue-saturation test or broker DEMO test was executed by this audit.
 
 ## 4. Required next verification
 
@@ -128,7 +128,7 @@ A complete recursive tree snapshot was re-fetched at commit `8a6b347311483af11ec
 
 Path cardinality is unchanged from the prior refresh: six additions relative to the 142-candidate baseline and zero removals. Recent work changed document contents only. The discrepancy register now contains 61 records (7 limited-scope resolved, 1 partial, 53 open). Substantive review has advanced through core contracts, trading/broker, AI/security, frontend/backend and selected notification/quant examples, but the full 142-document audit is not complete.
 
-Pinned NautilusTrader v2.0.0rc11 and v1.231.0 source/test-source re-fetches are recorded separately; neither test suite or Airbase differential tests have been executed. Broker endpoint/session/quota claims remain `VERIFY_AGAINST_BROKER_SPEC` pending exact source provenance and DEMO evidence. Latest canonical branch CI remains unverified; no workflow runs were returned for the latest checked head.
+Pinned NautilusTrader v2.0.0rc11 and v1.231.0 source/test-source re-fetches and exact-commit upstream CI success are recorded separately. No Airbase differential tests or targeted queue-saturation stress test have been executed. Broker endpoint/session/quota claims remain `VERIFY_AGAINST_BROKER_SPEC` pending exact source provenance and DEMO evidence. Latest canonical branch CI remains unverified; no workflow runs were returned for the latest checked head.
 
 
 ## Change history
