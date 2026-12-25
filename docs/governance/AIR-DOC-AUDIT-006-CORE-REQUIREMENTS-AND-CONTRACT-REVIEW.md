@@ -1,8 +1,8 @@
 # AIR-DOC-AUDIT-006 — Core Requirements and Contract Review
 
 **Document ID:** AIR-DOC-AUDIT-006  
-**Version:** 1.0.0-proposed  
-**Status:** Substantive review recorded for the scoped core artifacts; two findings remain open; owner disposition, broader audit and runtime evidence pending  
+**Version:** 1.1.0-proposed  
+**Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057 and 060 remain open; owner disposition, broader audit and runtime evidence pending  
 **Owner:** Engineering Governance / Requirements / Architecture / API / Event / Data owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Baseline snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -132,6 +132,7 @@ This audit pass changes documentation only. It does not authorize implementation
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-25 | Recorded substantive review of core requirements, architecture, API, event, schema and governance artifacts; identified two cross-document findings. |
+| 1.1.0-proposed | 2026-12-25 | Added trading/accounting schema, broker source-provenance and NautilusTrader source/test-source verification findings; corrected false-positive and formatting/contract examples. |
 
 
 ## 9. Additional findings from trading-contract and imported-document review
