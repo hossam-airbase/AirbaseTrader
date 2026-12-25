@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.24.0-proposed  
+**Version:** 0.25.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -621,14 +621,14 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **NautilusTrader source evidence:** AIR-NT-RE-002 v0.11.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.10.0-proposed includes NT-COMP-001 through NT-COMP-025. All 33 Airbase differential tests remain proposed; none is marked passed.
 
-**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 53 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 48 open) or authorize architecture changes.
+**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 54 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 49 open) or authorize architecture changes.
 
 
 ## 22. Discrepancy disposition snapshot
 
 AIR-DOC-AUDIT-002 section 17 records evidence-based disposition for the 42 cross-record findings: one limited-scope resolution (inventory/version control), one partial resolution (NautilusTrader compatibility metadata), and 40 open. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
 
-The earlier 15 audit-level discrepancy themes overlap with these 53 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
+The earlier 15 audit-level discrepancy themes overlap with these 54 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
 
 
 ## 23. Crosswalk — original audit themes to per-document discrepancy findings
@@ -649,7 +649,7 @@ The original 15 audit-level themes are mapped to the 42 row-level findings in AI
 | AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 053 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, state-machine and payload validation; exact-head CI evidence. |
 | AUD-11 Rust/Python FFI and process isolation | DOC-REG-018, 037, 039 | OPEN | ABI/interpreter support matrix, GIL/callback ownership, panic/error/cancellation semantics, thread/process isolation, crash and memory-boundary tests. |
 | AUD-12 Status vocabulary and maturity | DOC-REG-002, 007, 024, 052 | PARTIAL | Audit snapshots and compatibility metadata corrected; normalize status definitions across all documents and ensure “approved”, “normative”, “baseline” and “implemented” are not conflated. |
-| AUD-13 Strategy SDK intent-only boundary | DOC-REG-018, 022, 033 | PARTIAL | NautilusTrader direct order API mismatch documented and compatibility metadata corrected; Airbase worker isolation, intent gateway, Risk Authority and negative tests remain required. |
+| AUD-13 Strategy SDK intent-only boundary | DOC-REG-018, 022, 033, 054 | PARTIAL | NautilusTrader direct order API mismatch documented and compatibility metadata corrected; Airbase worker isolation, intent gateway, Risk Authority and negative tests remain required. |
 | AUD-14 Replay, cache rebuild and live broker recovery | DOC-REG-017, 030, 035, 038, 042 | OPEN | Three distinct recovery procedures, immutable broker fact lineage, restart reconciliation barrier and deterministic fault/recovery tests. |
 | AUD-15 Financial precision and rounding | DOC-REG-015, 028, 036, 042 | PARTIAL | NautilusTrader Decimal/half-even behavior inspected; Airbase field-specific conservative rounding policy, broker increment validation and accounting policy approval remain open. |
 
@@ -734,3 +734,8 @@ DOC-REG-053 records that the WebSocket example payload uses EXECUTION_PENDING, w
 ## 36. Additional execution-algorithm compatibility evidence
 
 AIR-NT-RE-002 v0.11.0-proposed records that NautilusTrader ExecutionAlgorithm has a command-capable endpoint and child-order spawning semantics that can modify primary leaves quantity. Upstream tests cover child-order quantity restoration on deny/reject and algorithm lifecycle/registration, but not Airbase account-wide risk reservation, policy revocation, concurrent parent/child exposure or restart recovery. NT-COMP-032/033 require those Airbase-specific guarantees. Strategy workers remain intent-only; any execution-algorithm adaptation must sit behind Risk Authority and OMS/EMS.
+
+
+## 37. Additional AI permission mapping discrepancy
+
+DOC-REG-054 identifies four agent roles in AI-AGENT-SPECIFICATIONS that are not explicitly represented or mapped in AI-TOOL-PERMISSION-MATRIX. Deny-by-default is a safe fallback but does not define intended capability profiles. Require a manifest-role to permission-profile mapping with explicit deny-all where appropriate and machine-readable Tool Gateway enforcement. This maps to AUD-13 (strategy/AI authority boundary) and AUD-11 (runtime permission enforcement). The row-level discrepancy total is now 54: four limited-scope resolved, one partially resolved and 49 open.
