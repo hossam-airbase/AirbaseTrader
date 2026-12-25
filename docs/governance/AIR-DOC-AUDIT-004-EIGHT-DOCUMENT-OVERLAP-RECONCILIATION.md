@@ -169,3 +169,15 @@ The separate v1.231.0 historical evidence was imported from PR #21 source blob `
 ## 8. Scoped link validation evidence
 
 At canonical integration branch commit `b8eb11f455a0794b597e22fdaf50ecec6d0e3d5e`, the Markdown relative-link target check covered the eight selected overlapping documents, AIR-DOC-AUDIT-001 through AIR-DOC-AUDIT-005, and the two release-pinned NautilusTrader research records (15 files total). Four stale target paths were identified in the imported README/accounting content and corrected to existing canonical authorities. The final scoped pass reported zero missing relative-path targets. This check did not validate heading anchors, external URL reachability, rendered Markdown, or links in the remaining repository documents; those remain open.
+
+
+## 9. Expanded scoped relative-link validation — 2026-12-25
+
+At canonical branch commit `7b266c7e66699f26301fc33af3881d54c0672954`, the path-target checker was expanded to 20 documents: the eight selected overlapping documents, AIR-DOC-AUDIT-001 through AIR-DOC-AUDIT-006, both pinned NautilusTrader research records, the canonical OMS state-machine document, Capital Allocation and three Capital.com endpoint/authentication/rate-limit documents.
+
+- Relative Markdown links inspected: 145.
+- Missing relative path targets: 0.
+- Literal escaped-newline defects in the operational documents corrected in pass 10: 0 remaining in the four corrected files.
+- Eight literal backslash-n sequences in the two audit records are intentional quoted examples describing the formatting defect; they are not malformed headings.
+
+This check resolves path existence only. It does not validate heading anchors, external URL reachability, rendered Markdown, reference correctness, or links in the rest of the repository.
