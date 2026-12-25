@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 70 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 80 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -65,7 +65,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 5 | 41–50 | 10 | Inspected |
 | 6 | 51–60 | 10 | Inspected |
 | 7 | 61–70 | 10 | Inspected |
-| Remaining | 71–142 | 72 | Pending |
+| 8 | 71–80 | 10 | Inspected |
+| Remaining | 81–142 | 62 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -200,4 +201,30 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-020 | High | 62–69 | Reconcile client-side command states with canonical OMS/EMS and API idempotency/unknown-outcome contracts. |
 | DOC-REG-021 | High | 63–65, 68–70 | Establish a single semantic token and accessibility authority for critical environment, account, permission and risk states. |
 | DOC-REG-022 | Critical | 62, 68–70 | UI and help content must preserve operator LIVE activation authority and broker-account lifecycle independence; test as safety-critical journey. |
+
+
+
+## 8. Individual review records — batch 8 (candidates 71–80)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 71 | `docs/frontend/SCREEN-SPECIFICATIONS.md` | ID AIRBASE-UX-SCR-001; version 1.0.0-proposed; status/owner missing | Screen-level requirements and shared screen state contract. | Workspace, UI architecture, IAM, API contracts, OMS/EMS lifecycle, event streams. | Add metadata and map every screen route to domain owner, scopes, queries, actions, freshness, evidence and telemetry. Orders screen explicitly references canonical OMS/EMS state; ensure unresolved attempt has no retry action. | Content inspected; route registry parity and E2E evidence pending. **PARTIAL** |
+| 72 | `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md` | ID AIRBASE-UX-STATE-001; version 1.0.0-proposed; status/owner missing | Frontend state ownership and backend integration contract. | IAM, Account Boundary, Risk Authority, OMS/EMS, broker reconciliation, portfolio, API/events. | Align state source/freshness and client projection with canonical contracts; 202 ACCEPTED is not broker acknowledgement, acknowledgement is not fill, timeout is UNKNOWN and cannot resend. | Content inspected; generated client/schema and state contract tests absent. **PARTIAL / HIGH RISK** |
+| 73 | `docs/frontend/UI-ARCHITECTURE.md` | Document ID/version/status/owner missing; describes concise screen inventory | Frontend screen inventory and high-level navigation; derivative of detailed workspace spec. | Command center, screen specs, design system, IA, API/event contracts. | Add metadata and stable screen IDs; keep as inventory only and prevent duplicate detailed behavior/permissions definitions. | Content inspected; link/route parity pending. **PARTIAL** |
+| 74 | `docs/governance/AIR-DOC-AUDIT-001-COMPLETE-DOCUMENTATION-AUDIT.md` | Snapshot blob at inventory commit showed ID AIR-DOC-AUDIT-001, version 0.4.0-proposed and incomplete audit status; owner Engineering Governance/System Architecture | Repository-wide inventory and discrepancy register; audit authority for coverage and findings, not architecture decision authority. | AIR-DOC-AUDIT-002, repository Git tree, governance standard, contract registry, source research, CI. | This record is pinned to inventory snapshot commit 842da…; subsequent commits update the audit. Reconcile latest header/revision/head SHA before sign-off. Audit itself must not declare complete while per-file records and semantic validation are open. | Snapshot content inspected; latest revision reconciliation required. **PARTIAL / SELF-AUDIT** |
+| 75 | `docs/governance/CLAIMS-AND-PROVENANCE.md` | ID AIR-GOV-CLAIMS-001; version 1.2.0-proposed; status proposed governance control; owner missing | Technical/product claims provenance and third-party attribution policy. | NautilusTrader source research, product charter, README, legal review, benchmark and performance evidence. | Attribute third-party architecture descriptions and avoid copying unsupported certification/performance claims; link every public technical claim to Airbase source/test/measurement evidence. Legal/product identity approval remains separate. | Content inspected; claim-by-claim external provenance review and legal approval pending. **PARTIAL** |
+| 76 | `docs/governance/CONTRACT-REGISTRY.md` | ID AIRBASE-GOV-REG-001; version 1.1.0-proposed; status proposed, machine-readable artifacts/automated gates pending; owner Engineering Governance with domain owners; last reviewed 2026-12-24 | Canonical contract family registry; index, not payload definition. | API/EVENT contracts, schema, OMS/EMS state machines, interface registry, ADRs, CI. | Populate each entry with canonical path, stable contract ID/version, owner, lifecycle, compatibility rule, consumers and validation artifact; machine-readable registry is not yet implemented. | Registry content inspected; automated registry parity/compatibility pending. **PARTIAL / GOVERNANCE BLOCKER** |
+| 77 | `docs/governance/DOCUMENTATION-CONSISTENCY-REVIEW-2026-12-24.md` | ID AIRBASE-GOV-AUDIT-001; version 1.0.0-proposed; status remediation in progress; owner Engineering Governance/System Architecture; baseline main SHA 1100c834… | Historical cross-domain consistency review and remediation record. | Repository baseline, requirements, architecture, broker, AI, quality, operations and CI. | Findings and inventory are tied to older main SHA and counts (143 tracked files); preserve as historical snapshot and link superseding current audit. Avoid treating old inventory as current. | Content inspected; no current-head revalidation of every historical claim. **PARTIAL / HISTORICAL** |
+| 78 | `docs/governance/GLOSSARY.md` | ID AIRBASE-GOV-TERM-001; version 1.0.0-proposed; status proposed terminology baseline; owner Engineering Governance/Domain Architecture; last reviewed 2026-12-24; authority claims canonical terminology | Canonical terminology and lifecycle vocabulary. | All domain specs, UI, API/events, state machines, broker wire terms. | Add term IDs and cross-links to canonical state enums; resolve synonyms and ambiguous uses of account, permission, status, fill, position, reconciliation and ITME. Ensure broker terms remain distinct from Airbase concepts. | Glossary content inspected; repository-wide term consistency scan pending. **PARTIAL** |
+| 79 | `docs/governance/INTERFACE-BOUNDARY-REGISTRY.md` | ID AIRBASE-GOV-IFACE-001; version 1.0.0-proposed; status proposed canonical classification, implementation route inventory/IAM enforcement pending; owner API Platform/System Architecture/Security; last reviewed 2026-12-24 | Trust-boundary and interface surface classification registry. | API/internal protocol, broker port, agent tools, WebSocket, IAM, service catalogue. | Every operation needs stable ID, caller/provider identity, resource scope, authority, data class, auth, rate limit and schema. Verify actual route inventory and ensure no broker account lifecycle endpoint exists. | Classification inspected; route/IAM parity and negative tests pending. **PARTIAL / SECURITY-CRITICAL** |
+| 80 | `docs/governance/SEVEN-DOMAIN-TRACEABILITY.md` | ID AIRBASE-GOV-TRACE-001; version 1.0.0-proposed; status proposed, update as implementation evidence lands; owner missing | Domain-level requirement-to-contract/test/operations traceability matrix. | SRS, components, APIs/events, schema, implementation packages, tests, metrics/runbooks, release gates. | Traceability rules are strong, but all 142 docs and requirements need atomic links with exact test run/commit/artifact. Explicitly distinguish specified from executed evidence; do not equate test names with pass results. | Content inspected; full requirement atomization and evidence links incomplete. **PARTIAL / TRACEABILITY BLOCKER** |
+
+### Batch 8 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-023 | High | 71–73 | Establish canonical screen/route/action IDs and align all UI projections with server-owned state machines. |
+| DOC-REG-024 | High | 74, 77 | Maintain audit version and inventory snapshots accurately; historical reviews must not be represented as current. |
+| DOC-REG-025 | Critical | 76, 79, 80 | Contract, interface and requirement traceability registries must become machine-readable/validated before claiming repository-wide governance. |
+| DOC-REG-026 | High | 75, 78 | Public claims and domain terminology require provenance and canonical vocabulary enforcement. |
 
