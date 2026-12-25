@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-006 — Core Requirements and Contract Review
 
 **Document ID:** AIR-DOC-AUDIT-006  
-**Version:** 1.2.0-proposed  
+**Version:** 1.3.0-proposed  
 **Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057 and 060 remain open; owner disposition, broader audit and runtime evidence pending  
 **Owner:** Engineering Governance / Requirements / Architecture / API / Event / Data owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -231,3 +231,8 @@ The following documents were re-fetched after correction; each illustrative enve
 13. `docs/operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md`
 
 Each affected document's version was advanced to `1.0.1-proposed` and its change history records the example-only correction. No implementation contract or runtime schema was changed. This is a scoped scan of selected contract examples; repository-wide automated SemVer validation remains pending.
+
+
+## 15. Notification position-event registration finding
+
+The notification taxonomy lists eight position event identifiers, but the canonical EVENT-CONTRACTS catalogue contains only `AIR-EVT-POS-001` / `position.reconciled`. Seven listed mappings are absent. Notification Architecture v1.1.2-proposed was corrected to mark POS-002..008 as proposed mappings only, pending Position and Event Platform owner approval and canonical event registration. This does not authorize producers or consumers to emit/accept the unregistered event types. DOC-REG-061 remains open.
