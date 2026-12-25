@@ -679,3 +679,34 @@ This is a fourth confirmed formatting correction. A complete repository-wide sca
 - **Required correction:** Add a one-to-one role-ID mapping from immutable agent manifest to permission profile. For every omitted role, explicitly state either DENY_ALL/no tool access or its scoped capabilities and prohibited operations. Validate the mapping against the Tool Gateway's machine-readable policy registry.
 - **Status:** OPEN — HIGH security governance.
 
+
+
+## 32. Deep-review pass 9 — core requirements, architecture, API, event, schema and governance
+
+**Pinned baseline:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`. Ten core artifacts and seven supporting control artifacts received substantive content review. Exact source SHAs, static checks and scope limitations are recorded in [AIR-DOC-AUDIT-006](AIR-DOC-AUDIT-006-CORE-REQUIREMENTS-AND-CONTRACT-REVIEW.md).
+
+### DOC-REG-055 — Conflicting risk authorization latency budgets
+
+- **Sources:** SRS lines 97 and 218; ARCHITECTURE-IMPLEMENTATION-BASELINE.md line 293; PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md lines 58 and 70.
+- **Observed:** SRS NFR-LAT-001 and the architecture implementation baseline / PERF-SLO-005 specify risk decision p99 ≤20 ms. SRS NFR-ARCH-009 instead specifies p99 ≤50 ms. Performance specification explicitly instructs reconciliation.
+- **Required correction:** Requirements, Architecture and Performance owners must determine whether these are the same boundary. If identical, normalize NFR-ARCH-009 to ≤20 ms and reference NFR-LAT-001/PERF-SLO-005. If distinct, define separate start/end events and rationale. All values remain provisional until benchmarked.
+- **Status:** OPEN — HIGH requirement consistency; owner decision and benchmark evidence pending.
+
+### DOC-REG-056 — UX workstation requirements absent from traceability matrices
+
+- **Sources:** SRS lines 114–115; COMMAND-CENTER-AND-WORKSPACE-SPEC.md Section 4; TRACEABILITY.md; SEVEN-DOMAIN-TRACEABILITY.md.
+- **Observed:** REQ-UX-020 defines 20 workstation modules and REQ-UX-021 defines validated trading/monitoring presets. The Command Center specification enumerates the 20 modules. Neither inspected traceability matrix contains an explicit mapping for REQ-UX-020 or REQ-UX-021.
+- **Required correction:** Add individual mappings for module registry/navigation/read-model/accessibility/E2E coverage and for preset ownership, validation, and negative tests proving presets cannot mutate permissions, risk policy, account/environment scope or LIVE authorization.
+- **Status:** OPEN — MEDIUM traceability; Frontend, Command & Control and Risk owner mapping pending.
+
+### Static review summary
+
+- 237 unique requirement/NFR identifiers were found in the pinned SRS.
+- After expanding explicit numeric ranges and abbreviated comma/range notation, 235/237 (99.16%) are represented in the two traceability matrices; the only uncovered identifiers are REQ-UX-020 and REQ-UX-021.
+- API-CONTRACTS contains 19 public route rows; no duplicate method/path pairs or missing corresponding entries in INTERFACE-BOUNDARY-REGISTRY were detected.
+- EVENT-CONTRACTS contains 37 unique catalogue IDs; no duplicate contract IDs were detected.
+- SCHEMA-SPECIFICATION contains 19 unique logical entity rows in the inspected table.
+- The canonical physical migration root is absent and is correctly declared pending.
+- No test, build, benchmark, broker DEMO run or repository validation script execution is claimed.
+
+**Deep-review status:** This pass is substantive content review for the scoped artifacts only. It does not complete the remaining baseline-document audit or close either finding.
