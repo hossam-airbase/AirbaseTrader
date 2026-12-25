@@ -1,7 +1,7 @@
 # Notification Architecture and Canonical Event Taxonomy
 
 **Document ID:** AIRBASE-OPS-NOTIFY-002  
-**Version:** 1.1.1-proposed  
+**Version:** 1.1.2-proposed  
 **Status:** Proposed notification architecture; payload schemas and delivery tests pending  
 **Owner:** Notifications / Event Platform  
 **Last reviewed:** 2026-12-24
@@ -69,6 +69,10 @@ The source event type and schema version MUST be registered in [EVENT-CONTRACTS.
 | replay | boolean | yes | Replay is explicitly marked |
 
 Unknown event types are quarantined or shown as unclassified generic information. They MUST NOT inherit privileged routing or a misleading sound. Invalid source authority is quarantined with an operational diagnostic, not presented as a trade fact.
+
+## 3.1 Source-event registration status
+
+The position-event rows in Section 4 are notification mappings, not a competing source-event registry. At this revision, only `AIR-EVT-POS-001` / `position.reconciled` is present in the canonical [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md). `AIR-EVT-POS-002` through `AIR-EVT-POS-008` and their listed source event types are proposed mappings pending registration and approval by the Event Platform and Position domain owners. They MUST NOT be treated as approved producer contracts or assumed to be emitted until the canonical event registry defines their stable IDs, schemas, owners, producers, versioning and compatibility policy. Unknown/unregistered source types remain quarantined under Section 3.
 
 ## 4. Event taxonomy and wording
 
@@ -181,3 +185,10 @@ AI/strategy proposals and OMS/EMS acknowledgements are separate semantic sources
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Maps canonical position event family to notification semantics. |
 | 1.1.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in the canonical event envelope section; no event semantics changed. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.2-proposed | 2026-12-25 | Clarifies that AIR-EVT-POS-002..008 are proposed notification mappings, not registered source-event contracts; only AIR-EVT-POS-001 is currently in EVENT-CONTRACTS. |
