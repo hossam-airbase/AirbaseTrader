@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.13.0-proposed  
+**Version:** 0.14.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -621,14 +621,14 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **NautilusTrader source evidence:** AIR-NT-RE-002 v0.9.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.8.0-proposed includes NT-COMP-001 through NT-COMP-025. All 30 Airbase differential tests remain proposed; none is marked passed.
 
-**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 43 cross-record discrepancy findings (1 limited-scope resolved, 1 partially resolved, 41 open) or authorize architecture changes.
+**Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 44 cross-record discrepancy findings (2 limited-scope resolved, 1 partially resolved, 41 open) or authorize architecture changes.
 
 
 ## 22. Discrepancy disposition snapshot
 
 AIR-DOC-AUDIT-002 section 17 records evidence-based disposition for the 42 cross-record findings: one limited-scope resolution (inventory/version control), one partial resolution (NautilusTrader compatibility metadata), and 40 open. The direct Strategy/ExecutionAlgorithm order-authority mismatch remains open within DOC-REG-018. No architecture-level discrepancy is considered closed by metadata cleanup alone.
 
-The earlier 15 audit-level discrepancy themes overlap with these 43 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
+The earlier 15 audit-level discrepancy themes overlap with these 44 row-level findings; a final one-to-many crosswalk is still required to demonstrate that every original theme is either resolved or explicitly accepted as an open decision.
 
 
 ## 23. Crosswalk — original audit themes to per-document discrepancy findings
@@ -637,7 +637,7 @@ The original 15 audit-level themes are mapped to the 42 row-level findings in AI
 
 | Original theme | Primary row-level findings | Current status | Required closure evidence |
 |---|---|---|---|
-| AUD-01 Metadata and document governance | DOC-REG-001, 006, 024, 037 | PARTIAL | 142 records complete and snapshot control corrected; remaining metadata omissions require source updates, governance schema adoption and registry-driven CI across all controlled documents. |
+| AUD-01 Metadata and document governance | DOC-REG-001, 006, 024, 037, 044 | PARTIAL | 142 records complete and snapshot control corrected; remaining metadata omissions require source updates, governance schema adoption and registry-driven CI across all controlled documents. |
 | AUD-02 Technology decision state | DOC-REG-007, 010, 018 | OPEN | Approved ADR with alternatives, benchmark/license/security evidence; reconcile SAD, TECHNOLOGY, ENGINE-ARCHITECTURE and repository structure. |
 | AUD-03 Risk Authority versus Capital Allocation | DOC-REG-033, 041, 042 | OPEN | Canonical aggregate/command ownership, atomic reservation/consumption contract, cross-strategy concurrency tests and domain-owner approval. |
 | AUD-04 Position Management versus ITME hierarchy | DOC-REG-034, 041 | OPEN | Single owner for position projection, ITME proposal, Risk authorization, OMS/EMS dispatch and reconciliation; state-machine and permission tests. |
@@ -666,3 +666,10 @@ AIR-DOC-AUDIT-002 establishes exact 142-path inventory coverage and first-pass r
 ## 25. Additional deep-review finding
 
 Deep-review pass 3 identified DOC-REG-043: the OMS allowed-transition table omits `REQUIRES_REAUTHORIZATION -> RISK_PENDING`, while the Mermaid state diagram includes it. The state-machine owner must confirm the intended guarded transition and reconcile the canonical table/diagram. This increases the row-level discrepancy count to 43 (1 limited-scope resolved, 1 partially resolved, 41 open). The original 15 audit themes remain mapped, with DOC-REG-043 assigned to AUD-09 (diagram/state-machine authority) and AUD-10 (semantic validation automation).
+
+
+## 26. Additional documentation-quality disposition
+
+DOC-REG-044 identified and corrected a literal escaped-newline sequence in `docs/trading/PORTFOLIO-ACCOUNTING.md` that collapsed a section heading and paragraph into one Markdown line. The correction is recorded in AIR-DOC-AUDIT-002 section 22 and committed at `a790c215c46983668f5546dee55c7e1674543653`. This closes only the formatting defect; accounting authority and metadata review remain open.
+
+The row-level discrepancy total is now 44: two limited-scope resolved, one partially resolved and 41 open. No original audit-level theme is fully closed.
