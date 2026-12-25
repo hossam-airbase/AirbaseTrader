@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-NT-RE-003  
 **Version:** 0.11.0-proposed  
-**Status:** Historical pinned v1.231.0 source review; selected upstream test sources inspected but not executed; retained for release-scoped comparison  
+**Status:** Historical pinned v1.231.0 source review; selected test sources inspected and exact-commit upstream CI success verified; no Airbase differential test; retained for release-scoped comparison  
 **Owner:** Engine Architecture / Rust Engineering  
 **Reference repository:** https://github.com/nautechsystems/nautilus_trader  
 **Release tag:** `v1.231.0`  
@@ -13,7 +13,7 @@
 
 ## 1. Scope and evidence discipline
 
-This report is a pinned source inspection, not a claim that NautilusTrader has been built or its test suite executed in this environment. Source paths below are pinned to the exact commit above. The tree at that commit contains 6,927 entries and is not truncated.
+This report is a pinned source inspection; the audit did not directly build or execute the test suite. Exact-commit upstream CI history was later verified and is recorded in Section 32. Source paths below are pinned to the exact commit above. The tree at that commit contains 6,927 entries and is not truncated.
 
 Source-level claims are based on the actual source files and public test paths. Any behavior not inspected in source is marked **INVESTIGATE**. Performance characteristics are not inferred from architecture or benchmarks that were not executed.
 
@@ -230,7 +230,7 @@ This is a targeted source-level examination, not yet a complete reverse-engineer
 
 ## 8. Second-pass source verification — runtime semantics and test inspection
 
-**Review status:** Expanded source inspection completed for the paths listed below. This remains a source review, not a build or execution of NautilusTrader tests. All findings are pinned to commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
+**Review status:** Expanded source inspection completed for the paths listed below. This audit did not directly build or execute NautilusTrader tests; exact-commit upstream CI results are recorded in Section 32. All findings are pinned to commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
 
 ### 8.1 Kernel composition, lifecycle and replay mode
 
@@ -386,7 +386,7 @@ This provides strong reference material for deterministic orchestration and stra
 
 ## 14. Additional source and upstream test-source verification
 
-**Evidence boundary:** The following test files were fetched from the same pinned commit. Their declarations and assertions were inspected as source. No Rust/Python test command was executed; therefore this section records upstream test coverage intent, not passing test results.
+**Evidence boundary:** The following test files were fetched from the same pinned commit. Their declarations and assertions were inspected as source. This audit did not directly run Rust/Python test commands; exact-commit upstream CI results are recorded in Section 32. Individual test assertions are not independently certified by this source review.
 
 | Pinned test source | Inspected coverage | Airbase relevance / limitation |
 |---|---|---|
@@ -402,7 +402,7 @@ This provides strong reference material for deterministic orchestration and stra
 2. The live ExecutionEngine and RiskEngine tests explicitly exercise queue saturation and configurable exception handling. Their test names and source assertions must be read with the corresponding queue implementation; they do not imply a hard bound on queued plus pending producer tasks.
 3. The Rust live-node tests explicitly exercise connection/readiness timeouts, partial startup cleanup, mass-status failure and report reconciliation scheduling. Airbase still requires its own broker-state barrier before enabling exposure.
 4. The Rust RiskEngine tests cover numerous per-order validation conditions. Airbase's centralized Risk Authority has additional durable reservation, account-wide aggregation, policy-versioning and authorization-token requirements.
-5. An upstream test passing would prove only the tested upstream revision and fixture. It would not prove Airbase conformance. No upstream test was run in this review.
+5. An upstream test passing would prove only the tested upstream revision and fixture. It would not prove Airbase conformance. No upstream test command was run directly by this review; exact-commit upstream CI is recorded in Section 32.
 
 ### 14.2 Remaining source verification
 
@@ -522,7 +522,7 @@ All NT-COMP-011 through NT-COMP-017 are **proposed, not passed**. Existing NT-CO
 
 ## 18. Deep verification addendum — message bus, Python callbacks and event-store replay
 
-**Pinned source:** `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Line numbers refer to this exact revision. Tests were inspected as source; no test suite was executed.
+**Pinned source:** `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Line numbers refer to this exact revision. Tests were inspected as source; the audit did not run a test suite directly. Exact-commit upstream CI is recorded in Section 32.
 
 ### 18.1 MessageBus routing contract and silent mismatch risk
 
@@ -664,7 +664,7 @@ NT-COMP-024 and NT-COMP-025 are proposed, not passed. Source and test-source rev
 
 ## 23. External streaming and Redis transport — backpressure and replay caveats
 
-**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source and inline unit/integration test inspection only; no tests were executed.
+**Pinned source:** NautilusTrader v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`. Source and inline unit/integration test inspection by this audit; exact-commit upstream CI results are recorded in Section 32.
 
 | Source | Lines | Observed behavior | Airbase consequence |
 |---|---:|---|---|
@@ -860,7 +860,7 @@ The following v1.231.0 files were independently re-fetched from commit `27a8e54e
 
 The `v1.231.0` tag reference resolves to annotated tag object `d3e1685e979925d7b0ffacd1b3f442547686e18f`, targeting the pinned commit above. GitHub reports the tag signature as unsigned/unverified.
 
-**Interpretation boundary:** The absence of `cancel_pending_tasks` from the two complete engine files and their `kill()` methods is directly observed at this commit. The inspected unit tests do not create a backlog of pending producer `put()` tasks and assert their cancellation/drain behavior. The finding remains a source-level verification gap and proposed differential-test requirement, not proof of a runtime defect. Test source was inspected; no upstream tests or Airbase differential tests were executed.
+**Interpretation boundary:** The absence of `cancel_pending_tasks` from the two complete engine files and their `kill()` methods is directly observed at this commit. The inspected unit tests do not create a backlog of pending producer `put()` tasks and assert their cancellation/drain behavior. The finding remains a source-level verification gap and proposed differential-test requirement, not proof of a runtime defect. Upstream CI passed at the exact commit (Section 32), but the available job summary does not establish that a targeted producer-task saturation assertion exists or passed; no Airbase differential test was executed.
 
 
 ## 31. Additional independent v1.231.0 queue source/test re-fetch — 2026-12-25
@@ -877,4 +877,18 @@ The complete pinned `execution_engine.py` and `risk_engine.py` files were also i
 
 **Interpretation:** This establishes a narrow source/test coverage gap at this commit: the helper has pending-producer cancellation support, but the inspected engine shutdown paths and selected kill tests do not demonstrate that it is invoked or that pending producer tasks are drained/cancelled. It is not a runtime defect verdict; full call-site ownership, task lifecycle and runtime behavior would require execution and broader context.
 
-**Execution boundary:** The three files and two engine files were source-inspected only. No Python test, runtime, queue-saturation stress test or Airbase differential test was executed. The finding remains a proposed Airbase test requirement, not proof that upstream tests fail.
+**Execution boundary:** The three files and two engine files were source-inspected by this audit. Upstream CI at the exact commit reports successful build/Rust test matrix and security checks (Section 32); no targeted queue-saturation stress test or Airbase differential test was executed. The finding remains a proposed Airbase test requirement, not proof that upstream tests fail.
+
+
+## 32. Exact-commit upstream CI evidence — 2026-12-25
+
+GitHub Actions history was independently queried for the exact v1.231.0 commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
+
+| Workflow | Run ID | Result | Exact-head evidence |
+|---|---:|---|---|
+| `build` | `30745762719` | SUCCESS; completed; 31 jobs | Returned jobs identify the exact pinned head SHA. The `rust tests (ubuntu-22.04)` job succeeded; the Python build matrix jobs for Python 3.12/3.13/3.14 across Ubuntu, Windows, macOS and ARM completed successfully; cargo-vet, cargo-deny and pre-commit jobs succeeded. |
+| `security-audit` | `30745762716` | SUCCESS; 7 jobs | Exact pinned head SHA; OSV scanner, zizmor, cargo-vet, pip-audit, cargo-audit and cargo-deny jobs succeeded. |
+| `docker` | `30745762756` | SUCCESS | Run is attached to the pinned v1.231.0 commit. |
+| `build-docs` | `30745762725` | SUCCESS | Run is attached to the pinned v1.231.0 commit. |
+
+**Limits:** These are upstream CI results from 2026-08-02, not tests run by Airbase. They demonstrate that NautilusTrader's own pinned revision passed the listed upstream build/test/security workflows. They do not establish Airbase compatibility, do not prove the specific pending-producer-task scenario is tested, and do not replace Airbase differential tests. No targeted queue-saturation stress test, broker DEMO test or Airbase test was executed in this audit.
