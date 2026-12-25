@@ -1,13 +1,13 @@
 # AIR-DOC-AUDIT-005 — Canonical Integration Branch Inventory Snapshot
 
 **Document ID:** AIR-DOC-AUDIT-005  
-**Version:** 1.1.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Inventory refreshed at pinned snapshot; expanded semantic audit, discrepancy closure, owner approval and exact-head CI evidence pending  
 **Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
 **Branch:** `docs/airbase-canonical-integration-2026-12-25`  
-**Latest inventory snapshot commit:** `e314b27039b71dfbc717023ef515d0fd2ceff9ad`  
-**Latest tree SHA:** `ecb32efa97520b306a5d6e56510487fd5aafe284`  
+**Latest inventory snapshot commit:** `8a6b347311483af11ec6e1c7ed6f5551f2b58107`  
+**Latest tree SHA:** `349a1e424d5c196a553d2d3e918902f92e34920c`  
 **Inventory method:** Git recursive tree API; response complete and not truncated  
 **Scope:** Tracked Markdown and YAML blobs
 
@@ -112,3 +112,27 @@ This remains a scoped check. Heading-anchor validation, external URL reachabilit
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-25 | Refreshed snapshot identity to the current complete tree and recorded expanded 20-document link validation. |
+
+
+## 10. Inventory refresh after review passes 12–13
+
+A complete recursive tree snapshot was re-fetched at commit `8a6b347311483af11ec6e1c7ed6f5551f2b58107`, tree SHA `349a1e424d5c196a553d2d3e918902f92e34920c`; response was not truncated.
+
+| Measure | Current snapshot |
+|---|---:|
+| Tree entries | 179 |
+| Tracked blobs | 152 |
+| Markdown files | 145 |
+| YAML files | 3 |
+| Markdown/YAML candidates | 148 |
+
+Path cardinality is unchanged from the prior refresh: six additions relative to the 142-candidate baseline and zero removals. Recent work changed document contents only. The discrepancy register now contains 61 records (7 limited-scope resolved, 1 partial, 53 open). Substantive review has advanced through core contracts, trading/broker, AI/security, frontend/backend and selected notification/quant examples, but the full 142-document audit is not complete.
+
+Pinned NautilusTrader v2.0.0rc11 and v1.231.0 source/test-source re-fetches are recorded separately; neither test suite or Airbase differential tests have been executed. Broker endpoint/session/quota claims remain `VERIFY_AGAINST_BROKER_SPEC` pending exact source provenance and DEMO evidence. Latest canonical branch CI remains unverified; no workflow runs were returned for the latest checked head.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-proposed | 2026-12-25 | Refreshed exact tree identity and review status after passes 12–13; inventory cardinality unchanged. |
