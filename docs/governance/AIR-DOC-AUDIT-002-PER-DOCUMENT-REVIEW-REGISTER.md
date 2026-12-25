@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-002 — Per-Document Review Register
 
 **Document ID:** AIR-DOC-AUDIT-002  
-**Version:** 0.4.9-proposed  
+**Version:** 0.5.0-proposed  
 **Status:** 142/142 baseline candidates have individual first-pass inventory/review records; full substantive content review, discrepancy closure and independent semantic validation remain pending  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
@@ -103,7 +103,7 @@ This register is not a sign-off. All 142 baseline candidates have individual con
 
 | Finding ID | Severity | Affected records | Required disposition |
 |---|---|---|---|
-| DOC-REG-006 | High | 21, 24, 25, 28, 29 | Add stable API/ADR/diagram/component identities and machine-checked cross-reference integrity. |
+| DOC-REG-006 | High | 21, 24, 25, 28, 29 | Add stable API/ADR/diagram/component identities and machine-checked cross-reference integrity. Clarify C4 container view's `OMS and Position / ITME` grouping as distinct bounded-context modules within the proposed modular core, or document a deliberate deployment grouping; do not imply shared authority. |
 | DOC-REG-007 | High | 25–30 | Architecture documents are proposed but are sometimes titled or described as baselines/normative specifications. Clarify status vocabulary and ensure no proposal is mistaken for an accepted decision. |
 | DOC-REG-008 | Critical | 27, 29, 30 | Reconcile autonomous command authority, component ownership and environment teardown against the non-negotiable broker-account lifecycle invariant and separate trading authorization. |
 
@@ -170,7 +170,7 @@ This register is not a sign-off. All 142 baseline candidates have individual con
 | 53 | `docs/broker/README.md` | ID AIRBASE-BRK-PKG-001; version 1.0.0-proposed; status missing; owner missing | Broker package index and maturity disclaimer. | All broker specs and capability registry. | Add status/owner/last-reviewed metadata; validate index parity and explicitly state all specs proposed and broker facts unverified. | Links/content inspected; link checks pending. **PARTIAL** |
 | 54 | `docs/data/DATA-ARCHITECTURE.md` | Document ID/version/status/owner missing | Storage responsibility overview; explicitly derivative of SCHEMA-SPECIFICATION. | Canonical schema, broker facts, event/outbox, audit, analytics, object store, cache. | Add metadata and stable store/authority IDs; maintain derivative status and do not redefine entities or migration semantics. Clarify financial facts and cache/rebuild authority. | Content inspected; schema crosswalk pending. **PARTIAL** |
 | 55 | `docs/data/SCHEMA-SPECIFICATION.md` | ID AIR-DATA-SCHEMA-001; version 2.0.0-proposed; status proposed canonical logical schema/migration authority; physical migrations absent; owner Data Platform/Domain Architecture; last reviewed 2026-12-24 | Canonical logical schema and migration policy. | Domain model, backend DB guide, OMS/EMS, risk reservation, broker fact, portfolio ledger, event/outbox, IAM/RLS. | Physical migration implementation absent. Build entity/field/FK/index/constraint/RLS crosswalk; resolve accounting ledger and immutable correction/replay model; exact NUMERIC/decimal policy. | Canonical logical authority stated; no deployable migrations or migration tests. **PARTIAL / CRITICAL DATA GAP** |
-| 56 | `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | ID AIR-NT-COMPAT-001; header version 0.1.0-proposed; status proposed, conformance not established; owner Engine Architecture/Trading Systems; pinned tag/commit and Airbase baseline stated; revision history records 0.2.0 | Compatibility matrix and proposed differential conformance tests. | AIR-NT-RE-002, engine architecture, risk, OMS/EMS, data/precision, lifecycle and test strategy. | Header/revision mismatch: header says 0.1.0 while history records 0.2.0. Correct version and verify test IDs, source citations and status against expanded NT-RE-002; ensure none marked passed. | Content inspected; no Airbase conformance tests executed. **PARTIAL / METADATA DEFECT** |
+| 56 | `docs/engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md` | ID AIR-NT-COMPAT-001; current header 0.4.0-rc11-source-verified; status proposed normative compatibility target, conformance not established; owner Engine Architecture/System Architecture; pinned v2.0.0rc11 commit stated | Airbase compatibility requirements and proposed differential conformance tests. | AIR-NT-RE-002, engine architecture, risk, OMS/EMS, data/precision, lifecycle and test strategy. | Reconcile compatibility matrix and test IDs against current AIR-NT-RE-002 v0.5.0-source-rc11; ensure no test is marked passed without Airbase execution and owner approval. | Header and revision history both record 0.4.0; upstream CI evidence is recorded separately; no Airbase conformance tests executed. **PARTIAL** |
 | 57 | `docs/engine/CLOCK-EVENT-REPLAY.md` | ID AIR-ENG-REPLAY-001; version 1.1.0-detailed-design; status proposed normative semantics; owner missing | Time ordering, deterministic replay, clock domains and correction semantics. | Event contracts, persistence/event store, engine architecture, cache, broker reconciliation and audit. | Separate event replay, cache rebuild and live broker recovery explicitly; ensure replay has no broker side effects and correction events preserve immutable source lineage. | Acceptance scenarios listed; deterministic replay tests not evidenced. **PARTIAL** |
 | 58 | `docs/engine/ENGINE-ARCHITECTURE.md` | ID AIR-ENG-CORE-001; version 1.1.0-detailed-design; status proposed target, benchmark/implementation spike required; owner missing | Engine runtime target architecture; Rust preferred core/Python quant/control edge is proposed. | Technology ADR, NautilusTrader compatibility, clock/replay, strategy SDK, risk, OMS/EMS, deployment. | Technology proposal conflicts with TECHNOLOGY matrix's Go-or-Rust candidate and SAD generic modular core; resolve only via approved ADR and benchmark. No latency/throughput claim without reproducible evidence. | Content inspected; implementation and benchmark evidence absent. **PARTIAL / DECISION OPEN** |
 | 59 | `docs/engine/STRATEGY-SDK-PARITY.md` | ID AIR-ENG-SDK-001; version 1.1.0-detailed-design; status proposed SDK contract; owner missing | Research/backtest/DEMO/LIVE strategy contract and parity constraints. | Strategy SDK spec, strategy lifecycle, intent contracts, Risk Authority, sandbox, engine adapter. | Ensure API parity does not import NautilusTrader direct order-submission authority into strategy worker. Define deterministic data/time semantics and test no credential/network access. | Acceptance list present; no parity/sandbox tests executed. **PARTIAL** |
@@ -601,6 +601,7 @@ The following discrepancies were identified by comparing complete sections of th
 | 0.4.7-proposed | 2026-12-25 | Added DOC-REG-061 for seven unregistered position-event mappings and clarified their proposed-only status in Notification Architecture. |
 | 0.4.8-proposed | 2026-12-25 | Added exact-commit upstream NautilusTrader CI results and corrected the current AIR-NT-RE-002 register metadata to v2.0.0rc11. |
 | 0.4.9-proposed | 2026-12-25 | Added quality/market/data/operations review pass 14 and resolved DOC-REG-062 formatting defects in two quality specifications. |
+| 0.5.0-proposed | 2026-12-25 | Added architecture/governance review pass 15, corrected stale AIR-NT-COMPAT version metadata and expanded DOC-REG-006 with C4 boundary clarification. |
 
 
 ## 27. Additional Markdown formatting discrepancy — notification architecture
@@ -902,3 +903,31 @@ Ten quality/data/market/operations artifacts received substantive review. Exact 
 - **Status:** RESOLVED — formatting only. Repository-wide escaped-newline scan remains pending.
 
 **Pass 14 conclusion:** No new trading-authority or broker-account lifecycle contradiction was found in this scoped set. Numeric performance targets remain provisional; no benchmark, broker DEMO, restore drill, fault-injection test, or production release gate was executed. Current register: 62 records; eight limited-scope resolved; one partial; 53 open.
+
+
+## 42. Deep-review pass 15 — architecture, governance and registry consistency
+
+Ten architecture/governance artifacts received substantive review. Exact source blob SHAs:
+
+| Artifact | Blob SHA | Review result |
+|---|---|---|
+| `docs/architecture/AUTONOMOUS-OPERATIONS-SPEC.md` | `71d372991bd5bb400ee367b88345b8dda483dc75` | Seven-domain authority flow, mission lifecycle, fleet, intent gateway, capital allocation and failure behavior |
+| `docs/architecture/C4.md` | `8687328717bc2aaba9f60417c604f9d3146f8dda` | Context/container/sequence/deployment/trust-boundary target diagrams; explicitly not deployment evidence |
+| `docs/architecture/COMPONENT-SPECS.md` | `cb68b3665ee5893bf43ba270fe30ccd6a1745aec` | Single write-owner rules and 36 event names across component responsibilities |
+| `docs/architecture/DEPLOYMENT-AND-ENVIRONMENTS.md` | `6a6e157482a03bbe9282fdcff2f94777fc5f91e8` | Research/replay/simulation/DEMO/LIVE trust domains, immutable environment and operator-gated promotion |
+| `docs/architecture/REPOSITORY-STRUCTURE.md` | `496d0597a164f44e601b44b18eacc459fbd9d500` | Proposed monorepo package boundaries and incremental modular-core layout |
+| `docs/governance/CLAIMS-AND-PROVENANCE.md` | `c6162c377d054c61351a350e35d778501ecc70ce` | Product claims, source provenance, evidence classes and release/publication boundary |
+| `docs/governance/CONTRACT-REGISTRY.md` | `c91f07248ecebc4bc28db5e5830e978926cd2031` | Canonical API/event/schema/state-machine authorities and machine-readable registry requirements |
+| `docs/governance/DOCUMENTATION-CONSISTENCY-REVIEW-2026-12-24.md` | `fb813dab9371bed877d6bb1971174912df56039f` | Historical discrepancy baseline; superseded only where later pinned audit evidence explicitly corrects it |
+| `docs/governance/GLOSSARY.md` | `64d204d483ba03de01a8b7720ad1d425f870557f` | Canonical terms for risk, broker facts, order, fill, position projection and emergency suspension |
+| `docs/governance/INTERFACE-BOUNDARY-REGISTRY.md` | `49efd14005b9a6836e14a9e1e7e18dc104f83a44` | Eight surface classifications, 19 public route families/operations and trust boundaries |
+
+### Static cross-checks
+
+- The 36 event names listed in COMPONENT-SPECS all appear in EVENT-CONTRACTS.
+- The 19 public API route entries remain present in INTERFACE-BOUNDARY-REGISTRY.
+- Autonomous Operations and Deployment specifications consistently preserve Risk Authority, OMS/EMS, adapter-private BrokerPort, separate DEMO/LIVE identities and broker-account lifecycle immutability.
+- C4 is explicitly target-state, not deployed topology. Its container view groups “OMS and Position / ITME” in one box, while Component Specs defines separate OMS, Position Management and ITME ownership. This is recorded under DOC-REG-006 as a diagram-boundary clarification: identify them as separate modules within the modular core or explain the deliberate deployment grouping; do not imply a shared authority.
+- The current AIR-NT-COMPAT-001 header and revision history both record `0.4.0-rc11-source-verified`; the earlier inventory row describing a 0.1.0/0.2.0 mismatch was stale and has been corrected. No Airbase conformance test is claimed as passed.
+
+**Pass 15 conclusion:** No new row-level discrepancy was opened. Current discrepancy register remains 62 records: eight limited-scope resolved, one partially resolved and 53 open. Owner review, C4 clarification, full traceability, implementation and exact-head CI remain pending.
