@@ -1,7 +1,7 @@
 # Operations, Monitoring and Incident Runbooks
 
 **Document ID:** AIRBASE-OPS-RUNBOOK-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.0.1-proposed  
 **Status:** Proposed procedures; release-specific commands, thresholds and owners must be bound before operational use  
 **Owner:** Site Reliability Engineering / Operations  
 **Last reviewed:** 2026-12-24
@@ -46,7 +46,9 @@ Incident commander coordinates; risk owner controls Airbase trading restrictions
 7. Resolve duplicates, gaps and external/manual activity without rewriting history.
 8. Resume only after completeness/freshness criteria pass and policy/operator permits.
 
-## 5. Ambiguous order submission\n\nFollow the canonical OMS/EMS lifecycle and evidence requirements in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
+## 5. Ambiguous order submission
+
+Follow the canonical OMS/EMS lifecycle and evidence requirements in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
 1. Set SUBMISSION_UNKNOWN; retain reservation and block duplicate dispatch.
 2. Record request digest, attempt ID, timestamps and transport outcome.
@@ -85,3 +87,10 @@ Stop promotion; preserve artifacts/logs; assess schema compatibility; roll back 
 ## 11. Recovery exercises
 
 Before production, test broker disconnect, ambiguous submit, partial fill/cancel race, risk service loss, database outage, audit restore, stale market data, secret compromise, strategy sandbox escape and failed deployment. Record injected fault, expected invariant, recovery evidence, residual risk and approver. Repeat after material architecture changes and on approved cadence.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Corrects a literal escaped-newline defect in the ambiguous-submission section; no operational procedure or command authority changed. |
