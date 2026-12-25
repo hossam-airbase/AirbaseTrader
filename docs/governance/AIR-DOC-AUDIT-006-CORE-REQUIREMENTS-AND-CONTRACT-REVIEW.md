@@ -186,9 +186,9 @@ This pass is source-document review only. No broker endpoint, Capital.com CFD be
 **Severity:** Low — illustrative contract consistency  
 **Status:** RESOLVED — example corrected
 
-**Evidence:** Capital Allocation Specification v1.0.0-proposed and Capital.com API Endpoint Map v1.0.0-proposed each used `"schema_version": "1.0"` in an illustrative Airbase envelope, while canonical contract policy and peer Risk/OMS/EMS examples use `1.0.0`.
+**Evidence:** Thirteen selected illustrative contract envelopes across Capital Allocation, broker API mapping, Frontend State Management, quant, strategy and notification specifications used the non-SemVer string `"1.0"` in `schema_version` or `schemaVersion`, while canonical contract policy and peer Risk/OMS/EMS examples use `1.0.0`.
 
-**Correction:** Capital Allocation Specification v1.0.1-proposed and Capital.com API Endpoint Map v1.0.1-proposed now use `"schema_version": "1.0.0"` in their illustrative Airbase envelopes. No runtime contract or implementation was changed.
+**Correction:** All thirteen affected documents are now v1.0.1-proposed and use the string `1.0.0` in the illustrative schema-version field. No runtime contract or implementation was changed.
 
 **Verification:** The corrected file was re-fetched from the canonical branch; the schema_version example is exactly `1.0.0`.
 
@@ -209,3 +209,24 @@ This pass is source-document review only. No broker endpoint, Capital.com CFD be
 **Correction applied:** The endpoint map, authentication specification and error/rate-limit specification now explicitly label their broker-specific statements `VERIFY_AGAINST_BROKER_SPEC` and state that no production throttle configuration or integration authorization follows from these snapshots.
 
 **Required closure evidence:** For each endpoint/field/quota/session/stream behavior, record official source URL, exact revision or retrieval fingerprint/date, endpoint and account/environment scope, instrument/epic where relevant, sanitized fixture digest, reviewer and controlled DEMO test run. Confirm that broker account selection and current regional/account eligibility apply. Do not configure production limits or enable broker mutations from documentation snapshots alone.
+
+
+## 14. DOC-REG-059 expanded verification — 13 selected contract envelopes
+
+The following documents were re-fetched after correction; each illustrative envelope now uses string SemVer `1.0.0`:
+
+1. `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md`
+2. `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md`
+3. `docs/frontend/STATE-MANAGEMENT-AND-UI-BACKEND-CONTRACTS.md`
+4. `docs/quant/BACKTESTING-ARCHITECTURE.md`
+5. `docs/quant/EXECUTION-ANALYTICS-SPECIFICATION.md`
+6. `docs/quant/INTELLIGENT-TRADE-MANAGEMENT-SPECIFICATION.md`
+7. `docs/quant/PERFORMANCE-ATTRIBUTION-MODELS.md`
+8. `docs/quant/SIGNAL-PROCESSING-ARCHITECTURE.md`
+9. `docs/quant/SIMULATION-SPECIFICATION.md`
+10. `docs/quant/STRATEGY-VALIDATION-PROCEDURES.md`
+11. `docs/quant/TRADE-INTENT-CONTRACTS.md`
+12. `docs/quant/STRATEGY-SDK-SPECIFICATION.md`
+13. `docs/operations/NOTIFICATION-API-AND-PREFERENCE-CONTRACTS.md`
+
+Each affected document's version was advanced to `1.0.1-proposed` and its change history records the example-only correction. No implementation contract or runtime schema was changed. This is a scoped scan of selected contract examples; repository-wide automated SemVer validation remains pending.
