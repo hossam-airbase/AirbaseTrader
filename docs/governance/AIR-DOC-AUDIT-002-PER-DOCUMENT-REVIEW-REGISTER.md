@@ -407,7 +407,7 @@ This section records only closure supported by changes already present on the br
 | DOC-REG-024 | RESOLVED — inventory/version control only | AIR-DOC-AUDIT-001 v0.8.0-proposed distinguishes the original 142-candidate baseline from the 143-candidate current branch inventory; AIR-DOC-AUDIT-002 maps all 142 original paths with zero omissions/extras. Historical reviews are explicitly identified as historical. | Semantic discrepancies and content corrections in other findings remain separate and open. |
 | DOC-REG-001–017, DOC-REG-019–023, DOC-REG-025–042 | OPEN | No complete correction/evidence/owner-acceptance bundle has been recorded for these findings. | Resolve affected source documents and dependents, validate machine-readable contracts/diagrams/state transitions, and record accountable owner acceptance. |
 
-**Disposition totals:** 3 resolved (limited scope), 1 partially resolved, 41 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
+**Disposition totals:** 3 resolved (limited scope), 1 partially resolved, 44 open. These counts describe the 42 cross-record findings DOC-REG-001 through DOC-REG-042, not the 15 earlier audit-level discrepancy themes, which overlap and must be cross-mapped before final sign-off.
 
 **Closure rule:** A finding may move to RESOLVED only when (a) canonical source is corrected, (b) all dependent documents are updated or explicitly declared derivative, (c) automated/static/contract tests appropriate to the finding pass on the exact commit, (d) evidence is linked, and (e) the accountable owner accepts the disposition. Findings that require architecture decisions remain blocked until source verification is complete and the ADR is approved.
 
@@ -548,3 +548,33 @@ The inspected IAM, AI permission, threat-model, release-gate and runbook documen
 This is specification-level consistency only. The policy engine, gateway, network egress, secrets provider, account boundary and emergency controls have not been demonstrated by implementation/test evidence.
 
 **Deep-review status:** Six security/operations documents reviewed in depth. Implementation, penetration, supply-chain and operational drill evidence remain pending.
+
+
+## 25. Deep-review pass 5 — additional cross-domain authority discrepancies
+
+The following discrepancies were identified by comparing complete sections of the Capital Allocation, Risk Engine, Position Management, ITME, API and event contracts. No architecture correction is made here; each requires an explicit owner decision before reconciliation.
+
+### DOC-REG-046 — Capital Allocation reservation versus Risk Authority reservation
+
+- **Sources:** CAPITAL-ALLOCATION-SPECIFICATION.md lines 9–23; RISK-ENGINE-SPECIFICATION.md lines 9–23.
+- **Observed:** Capital Allocation declares AllocationReservation as one of its domain contracts and describes allocation lifecycle buckets/reservation transfers. The same document explicitly says Risk Authority owns authorization and capacity reservation. Risk Engine separately declares RiskReservation and owns its lifecycle.
+- **Discrepancy:** The documents do not explicitly define whether AllocationReservation represents a budget earmark/capacity envelope distinct from an exposure authorization reservation, or whether the two terms overlap.
+- **Required owner decision:** Define distinct aggregate identity, lifecycle, ledger and invariant for allocation-budget commitment versus risk exposure reservation. Only Risk Authority may authorize exposure and reserve risk capacity. Allocation may allocate budget ceilings but must not independently grant order capacity.
+- **Status:** OPEN — HIGH severity.
+
+### DOC-REG-047 — Position lifecycle versus ITME position-state vocabulary
+
+- **Sources:** POSITION-MANAGEMENT-SPECIFICATION.md lines 15–23; POSITION-MANAGEMENT-ITME-SPEC.md lines 145–167.
+- **Observed:** Position Management defines PENDING_OPEN, OPEN_PARTIAL, OPEN, REDUCTION_PENDING, CLOSE_PENDING, FLAT_PENDING_CONFIRMATION and CLOSED_CONFIRMED. The ITME baseline defines OPEN_UNPROTECTED, OPEN_PROTECTED, PROTECTION_PENDING, PROTECTION_REJECTED, MANAGEMENT_PENDING, PARTIALLY_REDUCED, EXIT_PENDING, CLOSED and RECONCILIATION_REQUIRED as “Position states”.
+- **Discrepancy:** Both documents appear to define state for the same position aggregate, but no explicit mapping or dimension split is provided. Some ITME states represent protection/management overlays rather than position lifecycle.
+- **Required owner decision:** Decide one canonical Position lifecycle state machine and model protection/management as independent orthogonal state dimensions or explicitly mapped overlays. Define a single generated state vocabulary and event contract.
+- **Status:** OPEN — CRITICAL state/aggregate authority.
+
+### DOC-REG-048 — ITME API/event additions absent from canonical public API/event registries
+
+- **Sources:** ITME-PRETRADE-EXIT-REALLOCATION-SPEC.md lines 325–350; API-CONTRACTS.md lines 15–41 and 75–101; EVENT-CONTRACTS.md lines 65–109.
+- **Observed:** ITME addendum proposes portfolio reallocation and capacity API routes and additional ITME event names (including position evaluation/protection changes). The canonical public API inventory does not list all proposed routes, and the canonical event catalogue does not list all proposed ITME event types.
+- **Discrepancy:** An additive domain specification introduces interface/event candidates without a traceable canonical registry change or an explicit “proposal only/not exposed” status.
+- **Required owner decision:** Reconcile every ITME route and event with API-CONTRACTS, EVENT-CONTRACTS and INTERFACE-BOUNDARY-REGISTRY. Decide public versus internal-only; assign IDs, schemas, producers/consumers, authorization and versioning. Do not treat addendum examples as enabled endpoints.
+- **Status:** OPEN — HIGH contract governance.
+
