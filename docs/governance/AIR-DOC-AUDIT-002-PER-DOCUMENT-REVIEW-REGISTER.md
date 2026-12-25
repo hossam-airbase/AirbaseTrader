@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 90 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 100 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -67,7 +67,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 7 | 61–70 | 10 | Inspected |
 | 8 | 71–80 | 10 | Inspected |
 | 9 | 81–90 | 10 | Inspected |
-| Remaining | 91–142 | 52 | Pending |
+| 10 | 91–100 | 10 | Inspected |
+| Remaining | 101–142 | 42 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -253,4 +254,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-027 | Critical | 82, 83, 89, 90 | Canonical API/event contracts need field-level schemas and generated validation; notification-specific routes/events must be subordinate and traceable. |
 | DOC-REG-028 | High | 84–86 | Instrument, dataset and analytics provenance must share stable schema/time/precision and source-authority semantics. |
 | DOC-REG-029 | Medium | 87–90 | Consolidate notification taxonomy, priority, preferences and channel delivery ownership; keep all notification effects advisory. |
+
+
+
+## 10. Individual review records — batch 10 (candidates 91–100)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 91 | `docs/operations/NOTIFICATION-PRIORITY-ESCALATION-AND-DELIVERY.md` | ID AIRBASE-OPS-NOTIFY-003; version 1.0.0-proposed; status/owner missing | Deterministic priority/severity policy, escalation and channel delivery. | Notification event taxonomy, API/preferences, audio, visual inbox, IAM and incident operations. | Define one owner for severity and priority; ensure P0/P1 delivery cannot be disabled by ordinary preference, bounded queues and no loss for critical events; provider acceptance is not human receipt. | Burst/acknowledgement tests described; no delivery evidence. **PARTIAL** |
+| 92 | `docs/operations/OPERATIONS-AND-INCIDENT-RUNBOOKS.md` | Status proposed procedures; commands/thresholds/owners must bind to deployed release; ID/version/owner missing | Operations, monitoring, incident and recovery runbooks. | Observability/recovery spec, broker adapter, risk, OMS/EMS, audit, backup/DR and release gates. | Add stable runbook IDs, service owners, tested commands, environment guards and approval roles. Preserve local position/order visibility during broker outage; include emergency exposure block without broker account lifecycle actions. | Fault drills required but no executed drills claimed. **PARTIAL / OPERATIONAL BLOCKER** |
+| 93 | `docs/operations/RELEASE-AND-REAL-CAPITAL-GATES.md` | ID/version/owner missing; status mandatory release-control specification; explicitly does not authorize LIVE | Release state machine and real-capital authorization control. | Broker testing/deployment spec, IAM, risk approval, security, operations, artifact/config/schema digests. | Add metadata and immutable evidence schema; distinguish PRODUCTION_APPROVED from OPERATOR_ACTIVATED. Ensure operator retains final LIVE activation authority and account remains intact when permission denied/suspended/expired. | Workflow specified; no production approval/activation evidence. **PARTIAL / CRITICAL GATE** |
+| 94 | `docs/operations/VISUAL-NOTIFICATION-AND-ACCESSIBILITY-SPEC.md` | ID AIRBASE-OPS-NOTIFY-005; version 1.0.0-proposed; status/owner missing | Visual notification, durable inbox and accessibility semantics. | Notification event/priority, API, UI state, IAM, source authority/freshness. | Add owner/status; ensure toast does not replace inbox and unconfirmed financial transition is not presented as fact. Deep links must reauthorize after revocation. | Accessibility/security requirements present; no implementation or test artifacts. **PARTIAL** |
+| 95 | `docs/product/PRODUCT-CHARTER.md` | ID AIR-PROD-CHARTER-001; version 1.1.0-detailed-design; status proposed product charter, corporate facts need approval; owner missing | Product mission, scope, vision and success measures. | Master mandate, SRS, roadmap, claims/provenance, public README and architecture. | Distinguish aspiration from implemented capability; approve corporate/public claims and measurable success methodology. Ensure charter describes broker-connected automated CFD platform without implying implementation/live status. | Content inspected; product-owner/legal approval and measurements absent. **PARTIAL** |
+| 96 | `docs/quality/BROKER-TESTING-DEPLOYMENT-SPEC.md` | ID AIRBASE-QA-BROKER-002; version 1.0.0-proposed; status proposed, broker contracts/targets require verification; owners Domain IV/V/VI; authority listed | Executable broker verification ladder and DEMO/LIVE release evidence. | Broker adapter/capability, IAM, risk, deployment, reconciliation, release gates and runbooks. | Strong explicit account-preservation emergency drill. Convert every gate to artifact-backed evidence and require exact instrument/account/region/spec revision; no paper/DEMO result is LIVE proof. | Document states no executable simulator/adapter/paper harness exists in current baseline. **PARTIAL / RELEASE BLOCKER** |
+| 97 | `docs/quality/DETERMINISTIC-SIMULATION.md` | ID AIR-QA-DST-001; version 1.1.0-detailed-design; status proposed quality capability; owner missing | Deterministic scheduler/fault simulation and concurrency verification. | Clock/replay, state machines, broker adapters, risk reservations, execution, data and test harness. | Define executable simulator interfaces, seed/scheduler manifest, fault models and invariant oracles; require soak tests for total queue/pending work and no duplicate exposure. | Acceptance criteria specified; no simulator or run evidence. **PARTIAL** |
+| 98 | `docs/quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md` | ID AIRBASE-PERF-001; version 1.0.0-proposed; status provisional budgets, benchmark/approval pending; owner Platform Architecture/Performance Engineering/SRE | Performance, latency, throughput, reliability and recovery measurement specification. | Engine architecture, workload definitions, SLO registry, observability, reference research and ADRs. | Numeric values are hypotheses, not guarantees. Pin workloads, hardware, data, exact commit, raw histograms, tail percentiles and benchmark repeatability; require approval before accepting SLOs. | No benchmark result is established by this document. **PARTIAL** |
+| 99 | `docs/quality/VALIDATION-STRATEGY.md` | ID AIR-QA-001; version 1.2.0-proposed; status proposed quality baseline; owner missing | Verification/validation layers, release evidence and safety gates. | All requirements/contracts, CI workflows, broker testing, simulation, security, performance, operations. | Separate test specification, test source, executed run and approved release evidence; tie critical acceptance to exact SHA/environment/artifact and owner. | No paper/DEMO success or CI success authorizes LIVE; no full test harness evidenced. **PARTIAL / QUALITY GATE** |
+| 100 | `docs/quant/BACKTESTING-ARCHITECTURE.md` | ID AIRBASE-QUANT-BT-001; version 1.0.0-proposed; status proposed engineering baseline/implementation and independent acceptance pending; owner Trading & Quantitative Engineering | Backtesting experiment, dataset, replay and execution/cost/fill model authority. | Strategy SDK, market data catalog, replay clock, risk, OMS/EMS, portfolio accounting and performance attribution. | Strong authority separation. Define model calibration/provenance and prevent simulated fills from becoming broker facts or ledger postings; require reproducible data/config/seed manifests. | Content states status remains Specified until code/evidence exists. **PARTIAL** |
+
+### Batch 10 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-030 | Critical | 92, 93, 96, 99 | Release and incident procedures need executable, owner-bound evidence and account-preserving emergency tests. |
+| DOC-REG-031 | High | 91, 94 | Notification channel priority, acknowledgement, source authority and UI presentation need one consistent state model. |
+| DOC-REG-032 | High | 97–100 | Simulation, benchmark and backtest results must remain reproducible, evidence-bound and explicitly distinct from broker execution facts. |
 
