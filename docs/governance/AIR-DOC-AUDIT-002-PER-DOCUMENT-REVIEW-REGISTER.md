@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 100 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 110 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -68,7 +68,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 8 | 71–80 | 10 | Inspected |
 | 9 | 81–90 | 10 | Inspected |
 | 10 | 91–100 | 10 | Inspected |
-| Remaining | 101–142 | 42 | Pending |
+| 11 | 101–110 | 10 | Inspected |
+| Remaining | 111–142 | 32 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -279,4 +280,30 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-030 | Critical | 92, 93, 96, 99 | Release and incident procedures need executable, owner-bound evidence and account-preserving emergency tests. |
 | DOC-REG-031 | High | 91, 94 | Notification channel priority, acknowledgement, source authority and UI presentation need one consistent state model. |
 | DOC-REG-032 | High | 97–100 | Simulation, benchmark and backtest results must remain reproducible, evidence-bound and explicitly distinct from broker execution facts. |
+
+
+
+## 11. Individual review records — batch 11 (candidates 101–110)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 101 | `docs/quant/CAPITAL-ALLOCATION-SPECIFICATION.md` | ID AIRBASE-QUANT-ALLOC-001; version 1.0.0-proposed; status proposed/implementation and acceptance pending; owner Trading & Quantitative Engineering | Hierarchical capital/risk budget allocation and capacity transfers; not final exposure authorization. | Risk Engine, account budgets, mission/strategy, OMS, reservation ledger, Portfolio Accounting. | Explicit authority text says Risk Authority owns authorization/reservation; reconcile transfer/reservation semantics with Risk Engine so Capital Allocation cannot independently grant exposure or double-count reservations. | Contract source inspected; concurrency/reservation tests not present as executed evidence. **PARTIAL / AUTHORITY OVERLAP** |
+| 102 | `docs/quant/EXECUTION-ANALYTICS-SPECIFICATION.md` | ID AIRBASE-QUANT-EXAN-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Execution quality, slippage and latency analytics; modeled estimates distinct from confirmed facts. | OMS/EMS, broker facts, quotes, market data, Portfolio Accounting, analytics. | Define observation source and clock/sequence; ensure estimates cannot overwrite broker facts or financial postings. Include sample bias, benchmark and missing-data handling. | Specification only; no analytics pipeline or metric validation evidence. **PARTIAL** |
+| 103 | `docs/quant/EXECUTION-MANAGEMENT-SPECIFICATION.md` | ID AIRBASE-QUANT-EMS-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | EMS owns dispatch attempts, routing, pacing, broker mutation boundary and execution reports. | OMS, Risk Authority, BrokerPort, reconciliation, capability registry, event contracts. | Verify pre-dispatch reservation consumption and authorization envelope; define idempotency/unknown outcome/retry state; ensure EMS cannot alter OMS intent or risk policy. | Contract only; no executable adapter/dispatch tests. **PARTIAL / HIGH RISK** |
+| 104 | `docs/quant/INTELLIGENT-TRADE-MANAGEMENT-SPECIFICATION.md` | ID AIRBASE-QUANT-ITM-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | ITM assessment and management proposals for hold/protect/tighten/reduce/close/reallocation; advisory only. | Position Management, Risk Authority, OMS/EMS, portfolio, evidence and AI governance. | Overlaps with trading/RISK-ITME and position-management ITME specs. Define ITM as assessment/proposal owner only; position projection belongs to Position Management, authorization to Risk Authority, dispatch to OMS/EMS. | Source inspected; quantitative calibration/owner decisions pending. **PARTIAL / AUTHORITY OVERLAP** |
+| 105 | `docs/quant/ORDER-MANAGEMENT-SPECIFICATION.md` | ID AIRBASE-QUANT-OMS-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | OMS order aggregate, idempotency, command validation and canonical order lifecycle. | ORDER-LIFECYCLE-STATE-MACHINES, EMS, Risk Authority, broker reconciliation, event/API/schema. | State-machine document must be sole transition authority; reconcile any duplicate lifecycle definitions. Specify authorization reference and atomic outbox boundary; no broker-side state inferred from local command alone. | Contract only; state-machine tests not executed. **PARTIAL / CRITICAL CONTRACT** |
+| 106 | `docs/quant/PERFORMANCE-ATTRIBUTION-MODELS.md` | ID AIRBASE-QUANT-ATTR-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Performance and risk attribution from accounting ledger and broker-confirmed execution. | Portfolio Accounting, broker facts, market valuation, execution analytics, benchmark/dataset lineage. | Attribution must consume immutable ledger snapshots and reconciled facts; distinguish fees, financing, spread, slippage, valuation and model estimates. No analytics projection becomes ledger authority. | No attribution engine or validated calculation evidence. **PARTIAL** |
+| 107 | `docs/quant/POSITION-MANAGEMENT-SPECIFICATION.md` | ID AIRBASE-QUANT-POS-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Canonical position projection and protection state from confirmed execution facts, separate from order lifecycle. | Broker reconciliation, OMS/EMS, Portfolio Accounting, risk exposure, ITM. | Position state must derive from broker-confirmed/reconciled execution evidence; clarify ownership of adjustments/manual external changes and protection reconciliation. ITM may propose but cannot mutate position authority. | Contract only; reconciliation/projection tests absent. **PARTIAL / CRITICAL AUTHORITY** |
+| 108 | `docs/quant/README.md` | ID AIRBASE-QUANT-MASTER-001; version 1.0.0-proposed; status proposed package/acceptance pending; owner missing | Quant engineering package overview, index and authority summary. | All quant specs, SRS REQ-QUANT-001–019, traceability, Epic E22. | Verify package index parity and avoid duplication; maintain single authority split between Risk, Capital Allocation, OMS, EMS, Position Management, ITM and accounting. | Content inspected; index/traceability parity pending. **PARTIAL** |
+| 109 | `docs/quant/RISK-ENGINE-SPECIFICATION.md` | ID AIRBASE-QUANT-RISK-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Sole deterministic exposure-increasing decision and reservation authority. | Capital Allocation, OMS/EMS, portfolio exposure, IAM, policy version, broker account state. | Reconcile policy, reservation, override and allocation interfaces; enforce atomic reservation and account-wide concurrency; AI/strategy cannot override. Owner/approval separation and hard-stop semantics require tests. | Contract only; no runtime/atomicity tests. **PARTIAL / CRITICAL AUTHORITY** |
+| 110 | `docs/quant/SIGNAL-PROCESSING-ARCHITECTURE.md` | ID AIRBASE-QUANT-SIGNAL-001; version 1.0.0-proposed; status proposed/acceptance pending; owner Trading & Quantitative Engineering | Raw market observation to normalized feature/regime/signal pipeline with lineage and no-lookahead. | Market data, instrument model, data catalog, event/time model, Strategy SDK, backtest/simulation. | Define feature versioning, event-time cutoff, lookahead prevention, late/corrected data semantics and reproducible manifests; signals are not trade authorization. | Contract only; deterministic data/feature tests absent. **PARTIAL** |
+
+### Batch 11 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-033 | Critical | 101, 103, 109 | Capital Allocation, Risk Authority and EMS must have non-overlapping authority; risk reservation/consumption is a single atomic control. |
+| DOC-REG-034 | Critical | 104, 107, 109 | ITM/Position Management/Risk responsibilities require canonical split; ITM remains proposal-only. |
+| DOC-REG-035 | Critical | 105, 107, 106 | Order lifecycle, position projection and accounting postings must remain separate aggregates with traceable broker facts. |
+| DOC-REG-036 | High | 102, 106, 110 | Analytics/attribution/signal data must preserve source, event-time, model and ledger provenance. |
 
