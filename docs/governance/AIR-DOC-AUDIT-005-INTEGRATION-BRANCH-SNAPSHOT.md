@@ -98,3 +98,10 @@ A complete recursive Git tree snapshot was fetched at commit `1fd17223858ca1c5e6
 Relative to the original 142-candidate baseline, this snapshot has six added paths and zero removed paths. The additions are AIR-DOC-AUDIT-002, AIR-DOC-AUDIT-003, AIR-DOC-AUDIT-004, AIR-DOC-AUDIT-005, AIR-DOC-AUDIT-006 and the separate NautilusTrader v1.231.0 historical record AIR-NT-RE-003. AIR-DOC-AUDIT-001 was already present in the baseline. This is a snapshot-specific inventory; later content-only commits do not change these counts.
 
 The new AIR-DOC-AUDIT-006 records substantive review of ten core documents and supporting contract/traceability artifacts. It identifies DOC-REG-055 (risk-latency requirement conflict) and DOC-REG-056 (two untraced UX requirements). The per-document register records 237 unique SRS requirement/NFR identifiers and 235 mapped after grouped range expansion (99.16%); REQ-UX-020/021 remain open. These findings are not resolved by the addition of the audit record.
+
+
+## 9. Expanded scoped link-check snapshot
+
+At pinned commit `7b266c7e66699f26301fc33af3881d54c0672954`, a 20-document scoped relative-link pass inspected 145 Markdown links and found zero missing relative path targets. The four imported operational-document escaped-newline defects were corrected and re-fetched; no such defect remained in those four files. Audit records intentionally quote the literal escape sequence as evidence.
+
+This remains a scoped check. Heading-anchor validation, external URL reachability and repository-wide link validation remain pending. The pinned inventory counts remain unchanged: 179 tree entries, 152 blobs, 145 Markdown files, 3 YAML files and 148 Markdown/YAML candidates.
