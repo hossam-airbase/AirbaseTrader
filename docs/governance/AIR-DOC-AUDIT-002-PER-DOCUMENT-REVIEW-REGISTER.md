@@ -2,7 +2,7 @@
 
 **Document ID:** AIR-DOC-AUDIT-002  
 **Version:** 0.1.0-proposed  
-**Status:** Partial evidence register; 110 of 142 candidates individually inspected  
+**Status:** Partial evidence register; 120 of 142 candidates individually inspected  
 **Owner:** Engineering Governance (proposed; owner approval pending)  
 **Inventory snapshot:** `842da3333ec5d3618e89fb57b01bc10d49d0d744`  
 **Inventory authority:** Recursive Git tree at the snapshot above  
@@ -69,7 +69,8 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 9 | 81–90 | 10 | Inspected |
 | 10 | 91–100 | 10 | Inspected |
 | 11 | 101–110 | 10 | Inspected |
-| Remaining | 111–142 | 32 | Pending |
+| 12 | 111–120 | 10 | Inspected |
+| Remaining | 121–142 | 22 | Pending |
 
 This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
 
@@ -306,4 +307,29 @@ This register is not a sign-off. The remaining candidates require the same evide
 | DOC-REG-034 | Critical | 104, 107, 109 | ITM/Position Management/Risk responsibilities require canonical split; ITM remains proposal-only. |
 | DOC-REG-035 | Critical | 105, 107, 106 | Order lifecycle, position projection and accounting postings must remain separate aggregates with traceable broker facts. |
 | DOC-REG-036 | High | 102, 106, 110 | Analytics/attribution/signal data must preserve source, event-time, model and ledger provenance. |
+
+
+
+## 12. Individual review records — batch 12 (candidates 111–120)
+
+| # | Repository path | Source metadata (observed) | Role and authority | Dependencies / cross-references | Findings and required corrections | Verification / disposition |
+|---:|---|---|---|---|---|---|
+| 111 | `docs/research/FRONTEND-TRADING-WORKSTATION-REFERENCE-REVIEW.md` | ID AIRBASE-RESEARCH-UX-001; version 1.0.0-proposed; status reference map/source pins and focused tests open; no UI adoption approved; owner missing | Comparative operator-workstation and UI pattern review. | UI architecture, design system, frontend specs, reference projects, account/risk/reconciliation semantics. | Keep pattern-only status; pin source/test paths for any referenced component, review licenses/accessibility and compare against Airbase's own state and safety model. | Content inspected; source pins/focused tests remain open. **PARTIAL / NO ADOPTION** |
+| 112 | `docs/research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md` | ID AIR-RE-NT-001; version 1.1.0-detailed-design; review date 2026-12-24; status public-documentation analysis only/no code copied or dependency adopted | Historical upstream documentation-level architecture review. | AIR-NT-RE-002, compatibility spec, engine architecture, ADR-020, LGPL legal review. | Clearly superseded for source-level claims by pinned AIR-NT-RE-002. Keep historical scope explicit; do not treat docs review as source/test audit or performance/license conclusion. | Content inspected; historical documentation review only. **PARTIAL / HISTORICAL** |
+| 113 | `docs/research/NOTIFICATION-REFERENCE-ENGINE-COMPONENT-REVIEW.md` | ID AIRBASE-RESEARCH-NOTIFY-001; review date 2026-12-24; status preliminary source review/no dependency adoption; version/owner missing | Notification/eventing reference component analysis. | Notification specs, upstream event/queue/persistence source, licenses, security, tests. | Add version/owner and exact commit/source/test references per component; distinguish inspected tests from executed tests; no dependency adoption without ADR/SBOM/security/legal evidence. | Review says no upstream tests/SBOM/vulnerability scan claimed. **PARTIAL / NO ADOPTION** |
+| 114 | `docs/research/PERFORMANCE-REFERENCE-ENGINE-RESEARCH.md` | ID AIRBASE-RE-PERF-001; version 1.0.0-proposed; status research plan, comparative benchmark execution pending; owner missing | Comparative performance/reliability reverse-engineering plan. | Performance SLO spec, engine architecture, source review, benchmark harness, license/security. | Require exact upstream commit, workloads, environment, raw histograms and reproducible commands; no project popularity or upstream benchmark comment is Airbase evidence. | Plan only; new comparative benchmark not executed. **PARTIAL** |
+| 115 | `docs/research/PRODUCTION-ENGINEERING-REFERENCE-RESEARCH.md` | ID AIRBASE-RE-ENG-001; version 1.0.0-proposed; status research protocol/evidence map, not adoption approval; owner missing | Component-level reference research protocol for NautilusTrader, LEAN, Freqtrade and Hummingbot. | Production engineering standard, component specs, source/test/benchmark/license/security reviews. | Add explicit evidence status for every candidate; require executed tests, benchmark, legal/security and ADR before adoption. Keep Airbase contracts and invariants authoritative. | Protocol inspected; complete evidence bundle absent. **PARTIAL** |
+| 116 | `docs/research/QUANT-REFERENCE-COMPONENT-MAPPING.md` | ID AIRBASE-RESEARCH-QUANT-001; version 1.0.0-proposed; status preliminary mapping/exact pinned-source test audit pending; no adoption; owner missing | Quant strategy/indicator/execution/backtest component mapping across reference engines. | Quant specs, SDK, source/test paths, licensing, security, operational complexity and ADRs. | Every mapped candidate needs immutable commit and corresponding test path, executed result, license/SBOM/security and Airbase interface spike; unknown remains OPEN. | Source/test audit pending; adoption none. **PARTIAL / NO ADOPTION** |
+| 117 | `docs/research/REFERENCE-ENGINE-ANALYSIS.md` | ID AIR-ENG-REF-001; version 1.2.0-proposed; status candidate analysis plan/no third-party code imported; owner missing | High-level reference-engine register and method. | Reference evaluation, source review, implementation plan, claims/provenance, legal and security. | Maintain as historical index/plan; ensure current pinned source review and evidence matrix supersede generic candidate descriptions. Avoid treating root license labels as full dependency clearance. | Content inspected; source links mutable and per-candidate current checks remain. **PARTIAL** |
+| 118 | `docs/research/REFERENCE-ENGINE-EVALUATION.md` | ID AIRBASE-RESEARCH-ENG-001; version 1.0.0-proposed; status initial desk review, pinned-source/spikes pending; owner missing | Comparative engine evaluation framework and initial desk review. | NautilusTrader, LEAN, Freqtrade, Hummingbot; technology ADR, benchmarks, tests, license/security. | Distinguish observed, inferred and hypothesized claims; refresh exact versions and dependencies for adoption; benchmark only equivalent workloads. | Initial desk review only; not adoption or production suitability. **PARTIAL / HISTORICAL BASELINE** |
+| 119 | `docs/research/REFERENCE-ENGINE-SOURCE-REVIEW-2026-12-24.md` | ID AIRBASE-RESEARCH-ENG-002; version 1.0.0-proposed; status preliminary source inspection/full pinned-commit test audit pending; no adoption | Dated historical source inspection; blob SHAs explicitly not repository commit SHAs. | Current pinned source research, upstream licenses, tests, dependencies and security advisories. | Preserve distinction between blob and commit SHAs; supersede findings with commit-pinned source audit and exact test paths. No source/test execution inferred. | Historical preliminary review; not complete source audit. **PARTIAL / HISTORICAL** |
+| 120 | `docs/research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md` | ID AIR-RE-PLAN-002; version 1.2.0-proposed; status engineering plan/no third-party code imported; owners Engine Architecture, Execution, Quant Research, Security, Release Engineering | Work plan converting reference research into Airbase-owned implementation work. | Reference evaluations, technology ADR, compatibility specs, source/test/license/security, account preservation and broker verification. | Keep implementation gated by approved Airbase contracts and ADRs; distinguish third-party product claims from Airbase facts; preserve VERIFY_AGAINST_BROKER_SPEC. No source adoption or implementation authorization from this plan. | Plan inspected; implementation spikes/adoption remain open. **PARTIAL** |
+
+### Batch 12 cross-record findings
+
+| Finding ID | Severity | Affected records | Required disposition |
+|---|---|---|---|
+| DOC-REG-037 | High | 111–120 | Consolidate overlapping research plans and historical reviews into one provenance index with exact revision, source, test, execution, license and security evidence status. |
+| DOC-REG-038 | High | 112, 114, 118, 119 | Distinguish documentation review, source inspection, test-source inspection, executed tests and benchmark evidence; never promote one evidence class into another. |
+| DOC-REG-039 | Critical | 115–120 | No upstream code/dependency adoption until mapped ownership, compatibility, tests, license, security/SBOM and approved ADR are complete. |
 
