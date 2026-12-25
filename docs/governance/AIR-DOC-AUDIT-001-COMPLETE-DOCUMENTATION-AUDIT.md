@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.38.0-proposed  
+**Version:** 0.39.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -647,7 +647,7 @@ The original 15 audit-level themes are mapped to the 54 row-level findings in AI
 | AUD-07 Capital.com capability verification | DOC-REG-013, 014, 016, 060 | OPEN | Official broker spec revision, account/region/instrument scope, fixtures, controlled DEMO evidence and named broker reviewer; all unverified claims retain VERIFY_AGAINST_BROKER_SPEC. |
 | AUD-08 Requirement atomization and traceability | DOC-REG-025, 036, 040, 048, 050 | OPEN | Every atomic requirement mapped to owner, contract/schema, test ID, exact run/artifact, metric/runbook and release gate; full reference validation. |
 | AUD-09 C4 and diagram authority | DOC-REG-006, 007, 008, 021, 026, 043 | OPEN | Stable diagram IDs, owner/revision, canonical source mapping, rendered Mermaid/Figma validation and semantic boundary review. |
-| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 058 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, escaped-newline/formatting, state-machine and payload validation; exact-head CI evidence. |
+| AUD-10 CI governance versus semantic proof | DOC-REG-001, 025, 037, 038, 043, 058, 062 | OPEN | Registry-driven document/contract checks plus schema, anchor, diagram, escaped-newline/formatting, state-machine and payload validation; exact-head CI evidence. |
 | AUD-11 Rust/Python FFI and process isolation | DOC-REG-018, 037, 039 | OPEN | ABI/interpreter support matrix, GIL/callback ownership, panic/error/cancellation semantics, thread/process isolation, crash and memory-boundary tests. |
 | AUD-12 Status vocabulary and maturity | DOC-REG-002, 007, 024, 052 | PARTIAL | Audit snapshots and compatibility metadata corrected; normalize status definitions across all documents and ensure “approved”, “normative”, “baseline” and “implemented” are not conflated. |
 | AUD-13 Strategy SDK intent-only boundary | DOC-REG-018, 022, 033, 054 | PARTIAL | NautilusTrader direct order API mismatch documented and compatibility metadata corrected; Airbase worker isolation, intent gateway, Risk Authority and negative tests remain required. |
@@ -857,3 +857,14 @@ These are upstream CI results, not tests run by Airbase. The earlier “not exec
 ## 50. Latest scoped link validation
 
 At canonical branch head `5021e0edc6e5528e40d3710f1c8c17f55c4a7e9f`, a refreshed relative-path check covered 20 documents and 142 Markdown links. It found zero missing relative path targets, including all 127 links in `docs/README.md`. This does not establish heading-anchor validity, external URL reachability, rendered Markdown correctness or repository-wide link closure.
+
+
+## 51. Quality, market-data, instrument and operations review pass 14
+
+AIR-DOC-AUDIT-002 v0.4.9-proposed records substantive review of ten artifacts covering validation, broker test/deployment gates, deterministic simulation, performance/reliability, charting/analytics, data catalog, instrument model, data architecture, real-capital release gates and incident runbooks.
+
+The review reconfirmed that performance targets remain provisional until benchmarked, broker facts require official source/DEMO evidence, instrument capabilities are unsupported until verified, and account lifecycle remains separate from Airbase authorization. No benchmark, broker DEMO, restore/failover drill, fault-injection test or LIVE gate was executed.
+
+DOC-REG-062 records two escaped-newline defects in Validation Strategy and Deterministic Simulation. Both were corrected, versioned and re-fetched; zero literal backslash-n sequences remain in those two files. A repository-wide formatting scan remains pending.
+
+The discrepancy register now contains 62 records: eight limited-scope resolved, one partially resolved and 53 open.
