@@ -128,7 +128,7 @@ No overlapping file is marked APPROVED by this record. The decisions below are p
 
 | Check | Required evidence | Current disposition |
 |---|---|---|
-| Relative links and anchors | Exact integration-head link/anchor check | Pending |
+| Relative links and anchors | Exact-head relative target check for the eight selected documents plus five audit/governance documents and two release-pinned research records | Relative path targets verified for 15 scoped documents at commit `b8eb11f455a0794b597e22fdaf50ecec6d0e3d5e`; zero missing targets after correcting four stale references. Anchor-fragment validation and repository-wide link validation remain pending |
 | ADR status and release pin | Owner-approved ADR with both pins clearly scoped | Pending |
 | Compatibility matrix | Source-backed mapping and executed Airbase differential tests | Pending; no compatibility certification |
 | Event mapping | Exact event IDs/payload schemas/producers/consumers from canonical registry | Pending |
@@ -164,3 +164,8 @@ The proposed source versions listed below were integrated on `docs/airbase-canon
 | `docs/trading/PORTFOLIO-ACCOUNTING.md` | PR #20 head | `41e128fb2f095e477e2aaebf57e9637364f76d23` | Integrated; schema/event/golden-fixture checks pending |
 
 The separate v1.231.0 historical evidence was imported from PR #21 source blob `f9d11a8c2aa0063ac8cdcb034d55c2d69fa80ef6` and assigned the distinct record ID AIR-NT-RE-003. No claim is made that either upstream test suite or Airbase differential tests were executed.
+
+
+## 8. Scoped link validation evidence
+
+At canonical integration branch commit `b8eb11f455a0794b597e22fdaf50ecec6d0e3d5e`, the Markdown relative-link target check covered the eight selected overlapping documents, AIR-DOC-AUDIT-001 through AIR-DOC-AUDIT-005, and the two release-pinned NautilusTrader research records (15 files total). Four stale target paths were identified in the imported README/accounting content and corrected to existing canonical authorities. The final scoped pass reported zero missing relative-path targets. This check did not validate heading anchors, external URL reachability, rendered Markdown, or links in the remaining repository documents; those remain open.
