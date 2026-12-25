@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.21.0-proposed  
+**Version:** 0.22.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 first-pass register records populated; exhaustive content review, discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -619,7 +619,7 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
-**NautilusTrader source evidence:** AIR-NT-RE-002 v0.9.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.8.0-proposed includes NT-COMP-001 through NT-COMP-025. All 30 Airbase differential tests remain proposed; none is marked passed.
+**NautilusTrader source evidence:** AIR-NT-RE-002 v0.10.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.9.0-proposed includes NT-COMP-001 through NT-COMP-025. All 31 Airbase differential tests remain proposed; none is marked passed.
 
 **Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 52 cross-record discrepancy findings (4 limited-scope resolved, 1 partially resolved, 47 open) or authorize architecture changes.
 
@@ -719,3 +719,8 @@ Deep-review pass 7 adds:
 - DOC-REG-052: Model Integration and Model Evaluation define differing lifecycle/evaluation sequences without a clear state-machine crosswalk.
 
 These map to AUD-06 (event contract governance) and AUD-12 (status/maturity vocabulary). The row-level discrepancy total is now 52: four limited-scope resolved, one partially resolved and 47 open.
+
+
+## 34. Additional NautilusTrader queue lifecycle finding
+
+AIR-NT-RE-002 v0.10.0-proposed records that ThrottledEnqueuer has an explicit cancel_pending_tasks() method, but the inspected Live ExecutionEngine and RiskEngine kill paths cancel consumer tasks without visibly invoking that method. Existing upstream queue saturation/kill test sources do not establish pending producer-task cleanup. NT-COMP-031 requires explicit Airbase proof of bounded backlog and deterministic pending-task shutdown. This remains source evidence, not an upstream defect verdict, until all call sites and ownership are reviewed.
