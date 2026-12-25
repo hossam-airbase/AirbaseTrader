@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.31.0-proposed  
+**Version:** 0.32.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -796,3 +796,10 @@ AIR-DOC-AUDIT-002 v0.4.3-proposed records independent re-fetch of ten additional
 No NautilusTrader test, build, benchmark, runtime or Airbase differential test was executed. These are pinned source/test-source findings only. The v2 tag remains an unsigned/unverified prerelease; v1.231.0 remains a separate historical reference. License/provenance review, complete subsystem/test coverage, actual authorized test execution and Airbase conformance evidence remain open. This pass does not close any row-level discrepancy or authorize dependency adoption.
 
 The discrepancy register remains at 60 row-level records: seven limited-scope resolved, one partially resolved and 52 open. Full 142-document substantive audit, owner approvals, exact-head CI and final integration review remain pending.
+
+
+## 44. Expanded scoped relative-link validation
+
+AIR-DOC-AUDIT-004 section 9 records a 20-document relative-link path check at canonical branch commit `7b266c7e66699f26301fc33af3881d54c0672954`. It inspected 145 Markdown relative links and found zero missing relative path targets. The scope includes the eight selected documents, six audit records, two pinned NautilusTrader research records, the canonical OMS state machine, Capital Allocation and three Capital.com broker specifications.
+
+This is not repository-wide link closure: heading-anchor validity, external URL reachability, rendered Markdown and the remaining repository links are still unverified. The audit register remains at 60 records: seven limited-scope resolved, one partially resolved and 52 open. No merge gate is satisfied by this scoped check alone.
