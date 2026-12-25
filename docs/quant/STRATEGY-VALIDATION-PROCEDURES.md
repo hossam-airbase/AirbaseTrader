@@ -104,3 +104,10 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 | Version | Date | Change |
 |---|---|---|
 | 1.0.1-proposed | 2026-12-25 | Aligns the illustrative schema version with the canonical SemVer 1.0.0 contract convention; no runtime contract or implementation changed. |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.1-proposed | 2026-12-25 | Aligns the illustrative schema version with the canonical SemVer 1.0.0 contract convention; no runtime contract or implementation changed. |
