@@ -1,7 +1,7 @@
 # Portfolio Accounting, Valuation and Reconciliation
 
 **Document ID:** AIRBASE-TRD-PORTFOLIO-001  
-**Version:** 1.1.0-proposed  
+**Version:** 1.1.1-proposed  
 **Status:** Proposed accounting authority; Accounting/Risk/Data owner approval and golden fixture execution pending  
 **Owner:** Portfolio Accounting / Quantitative Engineering  
 **Last reviewed:** 2026-12-24
@@ -58,7 +58,7 @@ Test long/short linear positions, partial/multiple fills, fees, financing, FX co
 
 ## Position lifecycle and ledger posting invariants
 
-Position aggregation and netting/hedging identity are defined by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). `position_projection` is a rebuildable projection; broker execution, financing and commission facts are immutable evidence. Synthetic reconciliation fills or inferred adjustments MUST NOT be represented as broker-confirmed execution facts. Corrections append linked compensating transactions and preserve original evidence.
+Position aggregate and position-state semantics are defined by [Active Position Management and ITME](POSITION-MANAGEMENT-ITME-SPEC.md); OMS order and EMS execution-attempt lifecycles are defined separately by [Canonical OMS and EMS State Machines](ORDER-LIFECYCLE-STATE-MACHINES.md). `position_projection` is a rebuildable projection; broker execution, financing and commission facts are immutable evidence. Synthetic reconciliation fills or inferred adjustments MUST NOT be represented as broker-confirmed execution facts. Corrections append linked compensating transactions and preserve original evidence.
 
 Posted financial transactions use `ledger_account`, `ledger_transaction` and `ledger_entry` from [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md). For each posted transaction and currency, total debits MUST equal total credits; each entry has exactly one positive debit or credit side. Posted entries are immutable; corrections use compensating transactions. Broker-reported balances/margin remain external facts and are not overwritten by internal projections.
 
@@ -72,3 +72,4 @@ This document owns ledger posting, valuation provenance and accounting invariant
 | Version | Date | Change |
 |---|---|---|
 | 1.1.0-proposed | 2026-12-24 | Links position state authority and defines double-entry posting and non-authoritative synthetic reconciliation boundaries. |
+| 1.1.1-proposed | 2026-12-25 | Removes references to unintegrated AIR-TRD-POSITION-STATE-001 and AIR-DB-001 paths; links to the existing position-management, OMS/EMS and canonical schema authorities without claiming absent artifacts. |
