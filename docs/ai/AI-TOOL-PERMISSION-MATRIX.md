@@ -1,8 +1,12 @@
 # AI Tool Permission Matrix
 
+**Document ID:** AIRBASE-AI-PERM-001  
+
 **Document ID:** AIRBASE-AI-TOOLS-001  
-**Version:** 1.0.0-proposed  
-**Status:** Security-critical authorization specification
+**Version:** 1.1.0-proposed  
+**Status:** Security-critical authorization specification  
+**Owner:** Security Engineering / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## 1. Enforcement principle
 
@@ -26,11 +30,13 @@ The Tool Gateway is the only route from an agent to tools. Every call is checked
 | Change risk policy/limits | Deny | Deny | Deny | Deny | Deny | Deny |
 | Grant/revoke own permissions | Deny | Deny | Deny | Deny | Deny | Deny |
 | Direct broker/order API | Deny | Deny | Deny | Deny | Deny | Deny |
+| Direct position mutation/close | Deny | Deny | Deny | Deny | Deny | Deny |
+| Change broker account preferences/hedging mode/leverage | Deny | Deny | Deny | Deny | Deny | Deny |
 | Disable/delete/close broker account | Deny | Deny | Deny | Deny | Deny | Deny |
 | Enable LIVE trading | Deny | Deny | Deny | Deny | Deny | Deny |
 | Rewrite/delete audit evidence | Deny | Deny | Deny | Deny | Deny | Deny |
 
-Scoped means an independently approved explicit resource/action grant, not inferred permission.
+Scoped means an independently approved explicit resource/action grant, not inferred permission. ManagementProposal is proposal-only and binds position ID, aggregate version and source watermark; deterministic Risk Authority must approve before OMS/EMS can create any execution command.
 
 ## 3. Grant schema
 
@@ -57,3 +63,10 @@ Revocation is monotonic and checked at dispatch. If revocation races with a requ
 ## 6. Negative tests
 
 Test privilege escalation, forged agent ID, prompt-injected tool request, argument smuggling, path traversal, SSRF, IDOR, cross-account/environment scope, stale grants, nonce replay, rate exhaustion, concurrent revocation, schema confusion and tool response injection.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds explicit denial of direct position mutation and broker preference changes; binds ManagementProposal to position version/watermark. |

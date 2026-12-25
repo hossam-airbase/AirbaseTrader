@@ -1,5 +1,11 @@
 # Order Management and Execution Specification
 
+**Document ID:** AIRBASE-TRD-EXEC-001  
+**Version:** 1.0.0-proposed  
+**Status:** Historical execution overview; canonical OMS/EMS specifications and state machines govern  
+**Owner:** OMS / EMS Engineering  
+**Last reviewed:** 2026-12-24  **Last reviewed:** 2026-12-24
+
 ## Responsibility split
 - OMS: canonical order intent, lifecycle, idempotency and reservation linkage.
 - EMS: dispatch, broker request mapping, response normalization and execution tracking.
@@ -12,7 +18,7 @@ Fields: intent ID, account reference, environment, instrument, side, order type,
 
 ## State machines
 
-The canonical lifecycle authority is [ORDER-LIFECYCLE-STATE-MACHINES.md](ORDER-LIFECYCLE-STATE-MACHINES.md). It defines two separate state machines: the OMS logical order aggregate and the EMS immutable execution attempt. The OMS state is the public order lifecycle; EMS states describe a single broker dispatch/confirmation attempt and are exposed only in privileged operational diagnostics.
+The canonical order/attempt lifecycle authority is [ORDER-LIFECYCLE-STATE-MACHINES.md](ORDER-LIFECYCLE-STATE-MACHINES.md). Position identity, netting/hedging, protection and broker-confirmed position transitions are owned by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). It defines two separate state machines: the OMS logical order aggregate and the EMS immutable execution attempt. The OMS state is the public order lifecycle; EMS states describe a single broker dispatch/confirmation attempt and are exposed only in privileged operational diagnostics.
 
 ### OMS order lifecycle (normative summary)
 

@@ -1,9 +1,10 @@
 # Execution Management System Specification
 
 **Document ID:** AIRBASE-QUANT-EMS-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
-**Owner:** Trading & Quantitative Engineering  
+**Owner:** EMS / Execution Engineering  
+**Last reviewed:** 2026-12-24  
 **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
 
 ## 1. Purpose and authority boundary
@@ -99,3 +100,19 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Position execution boundary
+
+EMS dispatches the authorized OMS close/modify command and records an immutable ExecutionAttempt. The attempt MUST bind the exact Airbase position ID, broker position reference where available, account mode, residual quantity, capability revision, risk authorization and idempotency identity. EMS does not update position quantity from a submit acknowledgement. Position quantity and state are updated only from idempotent broker execution facts and reconciled broker position reports. Unknown close submission outcome remains unknown and is reconciled before retry. See [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md), [EVENT-CONTRACTS.md](../interfaces/EVENT-CONTRACTS.md) and [SCHEMA-SPECIFICATION.md](../data/SCHEMA-SPECIFICATION.md).
+
+## Compatibility and canonical lifecycle references
+
+EMS owns dispatch attempts, broker mutation transport and normalized broker response ingestion; it does not own canonical intent/risk authorization or business order lifecycle. Canonical transitions are in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). NautilusTrader's integrated ExecutionEngine is mapped to the separate Airbase OMS/EMS boundary in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Dispatch persistence and unknown-submit behavior follow [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md).
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Defines position-scoped dispatch identity and broker-confirmed position projection updates. |

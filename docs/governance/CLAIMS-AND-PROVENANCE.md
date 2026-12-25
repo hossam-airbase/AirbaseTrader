@@ -2,7 +2,9 @@
 
 **Document ID:** AIR-GOV-CLAIMS-001  
 **Version:** 1.2.0-proposed  
-**Status:** Proposed governance control
+**Status:** Proposed governance control  
+**Owner:** Engineering Governance / Legal Review  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose
 
@@ -10,7 +12,7 @@ Prevent third-party product descriptions, biographies, company claims, performan
 
 ## 2. Supplied material disposition
 
-The recent product/engineering narrative includes detailed language and architecture descriptions that closely match publicly available NautilusTrader materials: Rust-native core, Python control plane, single event-driven architecture for research/backtest/live, deterministic replay, kernel/message bus/cache, asset-class list, and quality/certification descriptions. Treat those passages as third-party benchmark material pending source-level attribution and independent rewriting.
+The recent product/engineering narrative includes detailed language and architecture descriptions that closely match publicly available NautilusTrader materials: Rust-native core, Python control plane, single event-driven architecture for research/backtest/live, deterministic replay, kernel/message bus/cache, asset-class list, and quality/certification descriptions. Treat those passages as third-party benchmark material pending source-level attribution and independent rewriting. The component source-level attribution pass is now recorded in [AIR-NT-RE-002](../research/AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md) against v2.0.0rc11; this does not establish that Airbase has implemented, adopted or independently benchmarked those capabilities.
 
 The following statements are **not verified Airbase facts** and must not be placed on Airbase public pages, investor material, release notes or technical documentation as factual claims without evidence:
 - founded in 2025; self-funded; no external investors;

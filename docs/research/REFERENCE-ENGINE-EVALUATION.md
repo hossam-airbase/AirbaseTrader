@@ -1,13 +1,15 @@
 # Reference Trading Engine Component Evaluation
 
 **Document ID:** AIRBASE-RESEARCH-ENG-001  
-**Version:** 1.0.0-proposed  
-**Status:** Initial desk review; pinned-source inspection and reproducible spikes remain required  
+**Version:** 1.1.0-proposed
+**Status:** Initial desk review; NautilusTrader RC11 source inspection recorded; LEAN/Freqtrade/Hummingbot source audits and reproducible spikes remain required  
+**Owner:** Engineering Research / System Architecture  
+**Last reviewed:** 2026-12-24  
 **Review rule:** Reference architectures, not default dependencies.
 
 ## 1. Purpose and method
 
-Evaluate NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot at component level. Do not infer production suitability from repository popularity, feature lists or self-described maturity. Every adoption decision requires pinned commit/release, license review, security review, dependency/SBOM review, test inspection, benchmark and operational-cost assessment.
+NautilusTrader v2.0.0rc11 source-level findings are recorded in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md). Evaluate QuantConnect LEAN, Freqtrade and Hummingbot at component level; do not infer unreviewed source behavior. Do not infer production suitability from repository popularity, feature lists or self-described maturity. Every adoption decision requires pinned commit/release, license review, security review, dependency/SBOM review, test inspection, benchmark and operational-cost assessment.
 
 Evidence labels:
 - **Observed:** documented by upstream source/docs.
@@ -125,3 +127,10 @@ At minimum, every review must record:
 - Hummingbot connector documentation: https://hummingbot.org/docs/
 
 URLs and license labels must be rechecked at the exact version selected for any implementation.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Updates the source review status and links the pinned NautilusTrader RC11 evidence. |

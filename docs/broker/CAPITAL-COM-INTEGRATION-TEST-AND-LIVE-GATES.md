@@ -100,3 +100,10 @@ Any unknown, stale or failed criterion is NO-GO. LIVE connectivity/read-only vis
 ## 8. Mandatory account-preservation proof
 
 Static and dynamic tests must prove no broker account lifecycle endpoint/method is present or reachable from Airbase. Emergency drills must demonstrate: new exposure blocked; existing positions visible; broker reconciliation continues; permitted risk-reducing workflows remain available; DEMO and LIVE account existence/configuration remain unchanged.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Replaces assumed partial-close test with explicit rejection of undocumented partial-close requests and full-close fallback prevention. |

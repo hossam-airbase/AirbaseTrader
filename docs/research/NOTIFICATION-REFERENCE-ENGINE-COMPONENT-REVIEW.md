@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-RESEARCH-NOTIFY-001  
 **Review date:** 2026-12-24  
-**Status:** Preliminary source review; no dependency adoption  
+**Status:** Historical preliminary source review; NautilusTrader source semantics are superseded by AIR-NT-RE-002 RC11 audit; other engine source pins remain historical  
+**Owner:** Notifications / Engineering Research  
+**Last reviewed:** 2026-12-24  
 **Scope:** Notification/eventing components in NautilusTrader, LEAN, Freqtrade and Hummingbot.
 
 ## 1. Executive decision

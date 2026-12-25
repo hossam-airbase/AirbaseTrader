@@ -1,5 +1,11 @@
 # Threat Model and Security Requirements
 
+**Document ID:** AIRBASE-SEC-THREAT-001  
+**Version:** 1.0.0-proposed  
+**Status:** Initial threat model; implementation/deployment-specific STRIDE review and security approval pending  
+**Owner:** Security Engineering  
+**Last reviewed:** 2026-12-24
+
 **Status:** Initial threat model; update against actual implementation and deployment.
 
 ## 1. Security objectives

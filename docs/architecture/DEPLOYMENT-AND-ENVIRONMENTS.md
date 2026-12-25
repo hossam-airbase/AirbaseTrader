@@ -1,5 +1,11 @@
 # Deployment Architecture and Environment Isolation
 
+**Document ID:** AIRBASE-ARCH-DEPLOY-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed deployment architecture; provider and physical topology not selected  
+**Owner:** Platform Architecture / Security  
+**Last reviewed:** 2026-12-24
+
 **Status:** Proposed; hosting provider and physical topology remain unselected.
 
 ## 1. Principles

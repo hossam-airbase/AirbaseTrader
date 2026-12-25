@@ -1,8 +1,12 @@
 # AI Safety Controls
 
 **Document ID:** AIRBASE-AI-SAFETY-001  
-**Version:** 1.0.0-proposed  
-**Status:** Mandatory control baseline
+
+**Document ID:** AIRBASE-AI-SAFETY-001  
+**Version:** 1.1.0-proposed  
+**Status:** Mandatory control baseline  
+**Owner:** Security Engineering / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## 1. Threat model
 
@@ -27,10 +31,11 @@ AI MUST NOT:
 - invoke raw broker APIs or submit/amend/cancel orders;
 - create risk reservations or override deterministic risk;
 - modify risk limits, identity, grants or its own permissions;
+- modify Capital.com account preferences, hedging mode, leverage or other broker account configuration;
 - enable LIVE trading or change environment/account selection;
 - disable, delete, deactivate, close or modify the existence/configuration of Capital.com DEMO or LIVE accounts;
 - delete or rewrite audit evidence;
-- treat generated text as broker/accounting truth;
+- treat generated text as broker/accounting truth or infer position CLOSED/ACTIVE_CONFIRMED protection from a proposal;
 - autonomously install unreviewed models, tools, code or dependencies into production.
 
 ## 4. Trade-related guardrails
@@ -56,3 +61,10 @@ P2: elevated latency, low-quality retrieval or non-critical task failures. Degra
 ## 8. Verification
 
 Red-team prompt injection; secret canary exfiltration; SSRF/egress; tool permission escalation; environment confusion; stale context; model hallucination; agent loops; denial of service; provider outage; audit outage; and emergency quarantine with existing positions still observable.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds broker preference mutation and unconfirmed position/protection state to forbidden AI actions. |

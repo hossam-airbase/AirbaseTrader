@@ -1,7 +1,7 @@
 # Documentation Governance and Cross-Artifact Consistency Standard
 
 **Document ID:** AIRBASE-GOV-DOC-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.2.0-proposed  
 **Status:** Proposed governance standard; adoption and enforcement evidence pending  
 **Owner:** Engineering Governance / System Architecture  
 **Last reviewed:** 2026-12-24  
@@ -20,7 +20,7 @@ This standard supplements, and does not override, the system safety invariants, 
 
 The terms MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are normative.
 
-Every controlled artifact MUST declare: title, stable document ID, semantic version, status, owner, last-reviewed date, canonical authority (if derivative), applicable product/release baseline, and change history or Git history reference.
+Every controlled artifact MUST declare: title, stable document ID, semantic version, artifact status, owner, last-reviewed date, canonical authority (if derivative), applicable product/release baseline, and change history or Git history reference. A capability specification or document making implementation/operational claims MUST also declare capability maturity and link evidence; this is separate from artifact status.
 
 Allowed statuses:
 - **Draft:** incomplete and not approved for implementation.
@@ -32,6 +32,18 @@ Allowed statuses:
 - **Retired:** no longer valid; retained for historical traceability.
 
 Status is not inferred from a green CI run. A specification can be Approved without being Implemented; implementation can exist without being Verified.
+
+### 2.1 Capability maturity (independent of artifact status)
+
+Capability maturity describes the state of the product capability, not the review lifecycle of the document:
+- **Specified:** requirements, interfaces, state transitions and acceptance criteria are documented; no implementation claim is implied.
+- **Implemented:** code/configuration exists at a named commit; no test-success claim is implied.
+- **Tested:** identified automated tests executed and passed against the named commit/build; test run and environment are linked.
+- **Integrated:** required services/adapters/contracts are connected and integration/contract tests passed; evidence is linked.
+- **Operational:** deployed in a named supported environment with health, monitoring, recovery and runbook evidence.
+- **Production-approved:** all applicable release gates passed with independent Engineering, Risk, Security and Operations approval and explicit operator LIVE activation where applicable.
+
+Maturity MUST NOT be promoted by document approval, a green documentation-only CI run, a planned test, a test name found in third-party source, or an unverified broker statement. The highest claimed maturity is limited by the weakest mandatory dependency and evidence gate.
 
 ## 3. Source-of-truth hierarchy
 
@@ -57,6 +69,8 @@ The following hierarchy defines ownership, not permission to contradict safety c
 Safety invariants in the Master Engineering Mandate and Production Software Engineering Standards are cross-cutting constraints. No lower-level artifact can weaken them. Where authorities appear to conflict, the conflict is unresolved until the accountable owners record a decision.
 
 ## 4. Artifact identity, naming and versioning
+
+Finding identifiers are scoped to their owning register. A finding ID MUST NOT be reused across independent audit registers. Repository-wide inventory findings use the `AIR-AUD-NNN` namespace; the historical consistency review retains its own `DOC-NNN` identifiers. References MUST include the owning register or full identifier; unqualified `DOC-00x` references outside the owning review are prohibited. New registers MUST declare their identifier namespace and crosswalk any historical findings they supersede.
 
 ### 4.1 Document and service naming
 
@@ -174,6 +188,24 @@ CI MUST evolve in stages from presence/link checks to machine-checkable governan
 
 CI MUST report what it actually validates. Until a check is implemented, the registry marks it **manual/pending**; do not imply it is automated. Warnings and waivers require owner, rationale, expiry and tracked issue. Critical safety or contract failures are blocking.
 
+### 9.1 Initial CI enforcement status
+
+The initial static enforcement is introduced in `scripts/check_docs.py` and `scripts/check_doc_impact.py`:
+- Required-document and local-link integrity.
+- Controlled metadata fields and unique controlled document IDs.
+- Unique requirement definitions at their source documents.
+- Unique event contract IDs/types and event schema SemVer format.
+- Unique canonical lowercase kebab-case service IDs and public REST method/path pairs.
+- PR-base compatibility checks for public API route changes, event type/schema versions and logical database entity changes, enforcing SemVer major/minor rules.
+- Canonical OMS/EMS state-machine references and required state/event identifiers.
+- Canonical schema entity presence and explicit derivative/non-deployable backend DDL.
+- PostgreSQL migration filename/sequence checks when the approved migration root exists.
+- Structured change-impact fields on engineering pull requests.
+
+The following remain explicitly **pending**, not passed: OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration checksums/runner/schema drift; generated diagram conformance; model-checked state transition consistency; runtime producer/consumer contract tests. The checks report these gaps instead of silently treating absent artifacts as success.
+
+**Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
+
 ## 10. Testing, validation and acceptance baseline
 
 Every production component MUST have risk-based validation across:
@@ -225,22 +257,5 @@ A documentation PR is complete only when:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial integrated documentation governance framework. |
-
-
-## 9.1 Initial CI enforcement status
-
-The initial static enforcement is introduced in `scripts/check_docs.py` and `scripts/check_doc_impact.py`:
-- Required-document and local-link integrity.
-- Controlled metadata fields and unique controlled document IDs.
-- Unique requirement definitions at their source documents.
-- Unique event contract IDs/types and event schema SemVer format.
-- Unique canonical lowercase kebab-case service IDs and public REST method/path pairs.
-- PR-base compatibility checks for public API route changes, event type/schema versions and logical database entity changes, enforcing SemVer major/minor rules.
-- Canonical OMS/EMS state-machine references and required state/event identifiers.
-- Canonical schema entity presence and explicit derivative/non-deployable backend DDL.
-- PostgreSQL migration filename/sequence checks when the approved migration root exists.
-- Structured change-impact fields on engineering pull requests.
-
-The following remain explicitly **pending**, not passed: OpenAPI request/response payload compatibility; JSON Schema/AsyncAPI payload compatibility; physical migration root, migration checksums/runner/schema drift; generated diagram conformance; model-checked state transition consistency; runtime producer/consumer contract tests. The checks report these gaps instead of silently treating absent artifacts as success.
-
-**Current acceptance:** CI must pass the implemented static checks on the latest PR head. Domain-owner approval and implementation/runtime evidence remain separate gates.
+| 1.1.0-proposed | 2026-12-24 | Establishes finding-ID namespace isolation and cross-register traceability requirements. |
+| 1.2.0-proposed | 2026-12-24 | Separates artifact lifecycle status from evidence-backed capability maturity and defines promotion criteria. |

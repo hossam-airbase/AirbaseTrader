@@ -51,3 +51,10 @@ WebSocket is best-effort over durable event sources. Recover via REST snapshot +
 
 ## 7. Security and acceptance
 TLS 1.2+ (TLS 1.3 preferred), Origin validation, auth expiry, per-topic authorization, message size/schema limits, connection quotas, rate limits and redacted logs. Test auth expiry, invalid origin, unauthorized topic, cross DEMO/LIVE scope, sequence gaps, duplicates, expired replay cursor, restart, slow consumer, overflow, heartbeat timeout, malformed frame and confirm disconnect has zero trading side effects.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns streaming position events with canonical position fact IDs and freshness/correction metadata. |

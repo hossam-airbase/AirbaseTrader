@@ -1,26 +1,27 @@
 # Position Management Specification
 
 **Document ID:** AIRBASE-QUANT-POS-001  
-**Version:** 1.0.0-proposed  
+**Version:** 1.1.0-proposed  
 **Status:** Proposed engineering baseline — implementation and independent acceptance pending  
-**Owner:** Trading & Quantitative Engineering  
+**Owner:** Position / Portfolio Engineering  
+**Last reviewed:** 2026-12-24  **Last reviewed:** 2026-12-24  
 **Normative language:** SHALL/SHALL NOT indicate mandatory requirements; SHOULD indicates a default that requires documented deviation; MAY indicates optional capability.
 
 ## 1. Purpose and authority boundary
 
-Define canonical position projection, broker reconciliation, exposure aggregation, protection state and position lifecycle independently from order lifecycle and strategy-local state. The position lifecycle is a separate aggregate and MUST consume confirmed execution facts; order/attempt transitions remain owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
+Define position management domain behavior, broker reconciliation inputs, exposure aggregation and portfolio-facing projections independently from order lifecycle and strategy-local state. The canonical position aggregate states, netting/hedging semantics, protection state machine and transition authority are owned exclusively by [AIR-TRD-POSITION-STATE-001](../trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Order/attempt transitions remain owned by [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md). This document MUST NOT define alternative position state names or broker identity rules.
 
 **Authority rule:** Position, PositionLot, PositionSnapshot, ProtectionState, PositionAdjustment, BrokerPositionRef, ReconciliationDelta, ExposureVector. These contracts are platform-internal and broker-neutral. No strategy, model, indicator, backtest, simulator or analytics service may directly invoke a broker mutation. Risk Authority owns authorization and capacity reservation; OMS owns canonical order state; EMS owns dispatch; broker evidence and reconciliation establish external execution facts; Portfolio Accounting owns financial postings.
 
 ## 2. Domain model and lifecycle
 
-PENDING_OPEN → OPEN_PARTIAL/OPEN → REDUCTION_PENDING → CLOSE_PENDING → FLAT_PENDING_CONFIRMATION → CLOSED_CONFIRMED; discrepancies and unknowns are explicit overlays. Never declare flat from local close request alone.
+The canonical position lifecycle is `ABSENT → OPENING → OPEN → MODIFYING → PARTIALLY_CLOSING/CLOSING → CLOSED`, with `RECONCILIATION_REQUIRED` and `UNKNOWN` states as defined by AIR-TRD-POSITION-STATE-001. Do not use local aliases such as `FLAT_PENDING_CONFIRMATION` or `CLOSED_CONFIRMED`. Never declare CLOSED from a local close request, acknowledgement or timeout.
 
 Lifecycle transitions SHALL be explicit, versioned, validated and audited. Each aggregate has a stable identifier, optimistic concurrency version, created/updated timestamps, producer/actor identity, environment/account scope where relevant, correlation and causation IDs, and immutable transition history. Rejected transitions return a stable machine-readable reason and do not partially mutate state.
 
 ## 3. Required behavior and invariants
 
-Broker-confirmed executions and reconciliation are source evidence; projections are rebuildable. Model netting/hedging per verified account capability; distinguish gross/net exposure, realized/unrealized P&L, financing and currency conversion; aggregate lots and partial close; external/manual broker activity; stop/limit requested vs broker-confirmed; stale state; corporate actions/contract expiry; no double counting.
+Broker-confirmed executions and reconciliation are source evidence; projections are rebuildable. Model NETTING/HEDGING/UNKNOWN per verified account mode; distinguish gross/net exposure, realized/unrealized P&L, financing and currency conversion; aggregate lots and partial close only where the broker capability supports it; preserve external/manual broker activity; distinguish requested from broker-confirmed protection; represent stale/unknown state; handle corporate actions/contract expiry; prevent double counting. For Capital.com, the current official API docs do not document a partial-close quantity field; the adapter MUST reject partial-close requests rather than map them to full close.
 
 Additional invariants:
 - Financial values use decimal/fixed-point representations with explicit currency, unit, scale and rounding policy. Binary floating point SHALL NOT be authoritative for money, price, quantity, margin or P&L.
@@ -97,3 +98,14 @@ For each candidate component, record repository URL, exact commit/tag, source pa
 - Security, performance and operational trade-offs are measured or explicitly marked OPEN.
 - Documentation and diagrams match implementation; exact commit and CI evidence are retained.
 - Status remains **Specified** until code exists; **Implemented**, **Tested**, **Integrated**, **Operational** and **Production-approved** require separate evidence.
+
+
+## Canonical position-state authority
+
+This specification is subordinate to AIR-TRD-POSITION-STATE-001 for position states, netting/hedging, broker position identity, protection lifecycle, reconciliation transitions and event names. All consumers MUST use the canonical event family AIR-EVT-POS-001..008. Generic partial-close behavior is conditional on a verified broker capability; it is not a promise that every adapter supports partial close.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Removes duplicate position lifecycle states and delegates state authority to AIR-TRD-POSITION-STATE-001; records broker-specific partial-close capability gating. |

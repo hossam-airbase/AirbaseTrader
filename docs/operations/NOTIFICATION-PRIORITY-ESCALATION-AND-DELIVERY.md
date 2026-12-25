@@ -1,6 +1,10 @@
 # Notification Priority, Escalation and Delivery Policy
 
-**Document ID:** AIRBASE-OPS-NOTIFY-003 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-003  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed deterministic policy; operator severity mapping and delivery tests pending  
+**Owner:** Notifications / Site Reliability Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Policy model
 
@@ -26,7 +30,10 @@ Severity enum: CRITICAL, ERROR, WARNING, INFO, DEBUG. Unknown severity displays 
 | Unknown order submission outcome | P1; policy may raise P0 | Say unknown; never say failed/filled |
 | Broker order rejection | P1 | Preserve rejection authority and reason class |
 | Confirmed partial/full fill | P1/P2 | Materiality policy; never dedupe distinct fills |
-| Reconciled position open/closed | P1/P2 | Requires reconciliation evidence |
+| AIR-EVT-POS-002 position.opened / AIR-EVT-POS-005 position.closed | P1/P2 | Broker-confirmed fact; close requires zero quantity and current reconciliation |
+| AIR-EVT-POS-006 position.reconciliationrequired | P0/P1 | Unresolved position discrepancy; severity based on exposure/risk |
+| AIR-EVT-POS-007 position.correction.applied | P1 | Correction lineage and ledger impact must be visible |
+| AIR-EVT-POS-008 position.protectionstatechanged | P0/P1 | Missing/rejected protection escalates according to deterministic Risk policy |
 | Protection amendment rejected/unconfirmed | P1 | Requested differs from broker-confirmed |
 | Strategy quarantined for safety | P1 | State policy action |
 | Normal strategy transition / mission complete | P2 | Completion does not imply profitability |
@@ -102,3 +109,10 @@ P0/P1 shows event statement and semantic stage, affected environment/account (ma
 - Replay does not trigger live audio or external escalation by default.
 - Burst tests prove bounded queues, no P0/P1 loss and eventual recovery.
 - Provider acceptance is never represented as human receipt.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Maps position priority/escalation to registered position source events and risk-aware discrepancy/protection handling. |

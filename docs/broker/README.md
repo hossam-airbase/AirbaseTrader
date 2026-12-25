@@ -1,6 +1,10 @@
 # Broker Integration Engineering
 
-**Document ID:** AIRBASE-BRK-PKG-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-BRK-PKG-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed broker documentation index; official facts and DEMO evidence tracked in capability matrix  
+**Owner:** Broker Integration / Execution Engineering  
+**Last reviewed:** 2026-12-24
 
 ## Normative package
 
@@ -33,4 +37,11 @@ No component outside the adapter has broker credentials. No component outside EM
 
 ## Status
 
-All documents are proposed specifications. No API credentials, account identifiers, enabled mutation settings or LIVE authorization belong in this repository. Any unverified broker fact remains `VERIFY_AGAINST_BROKER_SPEC`.
+All documents are proposed specifications. No API credentials, account identifiers, enabled mutation settings or LIVE authorization belong in this repository. Officially documented route facts are separated from selected-account/runtime DEMO evidence in CAPITAL-COM-CAPABILITY-MATRIX.md. Current official docs verify hedgingMode observation, dealId position GET/full DELETE, protection-only PUT and dealReference/affectedDeals confirmation. Partial close is not documented and MUST NOT be assumed.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns package index with official-doc verified Capital.com capabilities and remaining DEMO gates. |

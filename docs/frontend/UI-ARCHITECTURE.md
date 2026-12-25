@@ -1,5 +1,11 @@
 # Frontend Information Architecture and Screen Inventory
 
+**Document ID:** AIRBASE-UX-ARCH-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed frontend architecture; implementation and E2E evidence pending  
+**Owner:** Frontend Architecture / Product Experience  
+**Last reviewed:** 2026-12-24
+
 ## Design principles
 Prioritize operational state, precision and recoverability. Critical status must use text/icon as well as color. Every financial action displays account, environment, instrument, side, size, risk and confirmation status.
 
@@ -45,3 +51,8 @@ Every panel shows source and last update. Distinguish empty data from missing pe
 ## Detailed command-center and workspace specification
 
 The complete module behavior, data-state taxonomy, API architecture, customizable workspace model, import/export safety, one-click action semantics, LIVE activation workflow, charting, notifications, accessibility, E2E validation and implementation epics are specified in [Command Center and Customizable Trading Workstation Specification](COMMAND-CENTER-AND-WORKSPACE-SPEC.md). This document remains the concise screen inventory.
+
+
+## Canonical position state authority
+
+Position screens, panels, charts and command previews consume AIR-TRD-POSITION-STATE-001 projections and AIR-EVT-POS-001..008 facts. UI state is read-only and cannot declare broker position closure, active protection or broker account mode from local intent/acknowledgement.

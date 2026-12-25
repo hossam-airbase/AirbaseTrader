@@ -321,3 +321,8 @@ These decisions require sign-off from OMS owner, EMS/Broker Integration owner, R
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Establish separate canonical OMS order and EMS execution-attempt state machines and cross-boundary invariants. |
+
+
+## NautilusTrader compatibility and financial persistence
+
+This state machine remains the canonical Airbase OMS aggregate and EMS attempt lifecycle. NautilusTrader's ExecutionEngine is a reference for routing and report application, not a reason to merge OMS and EMS. Compatibility mappings and differential tests are defined in [AIR-NT-COMPAT-001](../engine/AIR-NT-COMPAT-001-NAUTILUSTRADER-ENGINEERING-COMPATIBILITY.md). Persist aggregate transitions and broker execution facts according to [AIR-DB-001](../data/AIR-DB-001-UNIFIED-TRADING-DATABASE-AND-FINANCIAL-LEDGER.md); test generated transition sequences and races under [AIR-TEST-002](../quality/AIR-TEST-002-ENGINE-CONFORMANCE-AND-DIFFERENTIAL-TESTING.md).

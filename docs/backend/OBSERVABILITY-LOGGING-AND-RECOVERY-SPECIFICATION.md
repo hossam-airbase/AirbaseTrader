@@ -1,5 +1,9 @@
 # Logging, Monitoring, Backup and Recovery Specification
-**Document ID:** AIRBASE-BE-OPS-001 | **Version:** 1.0.0-proposed | **Status:** Operational design baseline; RPO/RTO and retention require decisions.
+**Document ID:** AIRBASE-BE-OPS-001  
+**Version:** 1.1.0-proposed  
+**Status:** Operational design baseline; RPO/RTO and retention require decisions  
+**Owner:** Site Reliability Engineering / Operations  
+**Last reviewed:** 2026-12-24
 
 ## 1. Observability
 Use OpenTelemetry-compatible structured logs, metrics and traces. Correlation propagates across HTTP/gRPC, outbox events, workers and adapter. Telemetry must not block execution. Telemetry outage does not excuse loss of durable financial audit; audit persistence is separate.
@@ -38,7 +42,7 @@ Do not invent numeric RPO/RTO before topology, storage tier and business impact 
 10. Re-enable exposure only after independent approval and safety preflight.
 
 ### Event transport
-Restore transport, inspect offsets/outbox age, resume consumers with inbox dedupe, quarantine poison events, reconcile aggregates. Never mark consumed before transaction commit. Replay of notification/analytics must not trigger orders.
+Restore transport, inspect offsets/outbox age, resume consumers with inbox dedupe, quarantine poison events, reconcile aggregates. Never mark consumed before transaction commit. Replay of notification/analytics must not trigger orders. NautilusTrader RC11 event-store replay is state reconstruction only and skips live engine/client/trader startup; Airbase must complete broker snapshot/order/position reconciliation and Risk Authority readiness independently before new exposure.
 
 ### Audit integrity
 Stop new exposure if mandatory evidence durability/integrity unavailable. Preserve copies, verify external signed checkpoints, identify missing ranges, reconstruct from independent evidence and record explicit gaps. Never rewrite or conceal gaps.
@@ -54,3 +58,10 @@ Proposed quarterly minimum and after material topology change: isolated DB resto
 
 ## 9. Runbooks
 Every critical alert links owner, severity, diagnosis, containment, evidence preservation, safe recovery, escalation and closure checklist. Postmortem records impact, timeline, root cause, contributing conditions, detection gap, corrective actions and verification. Destructive commands require environment guard and peer approval.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds explicit distinction between event-store replay and broker-connected recovery readiness. |

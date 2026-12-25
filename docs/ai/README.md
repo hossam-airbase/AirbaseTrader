@@ -1,8 +1,10 @@
 # AI Engineering Specifications
 
 **Document ID:** AIRBASE-AI-MASTER-001  
-**Version:** 1.0.0-proposed  
-**Status:** Normative design package; implementation and independent acceptance pending.
+**Version:** 1.1.0-proposed  
+**Status:** Normative design package; implementation and independent acceptance pending.  
+**Owner:** AI Platform / AI Governance  
+**Last reviewed:** 2026-12-24
 
 ## Mission and authority
 
@@ -72,3 +74,10 @@ flowchart LR
 ## Delivery and status
 
 Requirements REQ-AI-010–025 are registered in SRS and traceability. Epic E23 defines implementation and acceptance. The package is Specified, not Implemented, Tested, Integrated or Production-approved. Provider choices, retention/legal terms, SLOs, model thresholds and production scopes require evidence and approval.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Aligns AI package index to canonical position state authority and agent proposal-only boundaries. |

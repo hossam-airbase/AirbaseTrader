@@ -1,8 +1,10 @@
 # Canonical Instrument and Multi-Asset Domain Model
 
 **Document ID:** AIR-MKT-INSTRUMENT-001  
-**Version:** 1.1.0-detailed-design  
-**Status:** Extensible domain model; initial production scope remains broker-verified CFD instruments.
+**Version:** 1.2.0-detailed-design  
+**Status:** Extensible domain model; initial production scope remains broker-verified CFD instruments.  
+**Owner:** Market Data / Quantitative Domain Engineering  
+**Last reviewed:** 2026-12-24
 
 ## Design principle
 A common instrument identity and market-data contract must not erase economically meaningful differences between asset classes or venues. The model uses a shared identity plus typed contract specifications and capability declarations. Unknown economics are unsupported, not guessed.
@@ -30,7 +32,13 @@ The canonical model can represent these asset classes, but Airbase's initial exe
 Instrument adapter exposes validate_order(), pnl(quantity, entry, exit, side), convert_to_account_currency(amount, timestamped_fx), estimate_margin(), estimate_costs(), valid_quantity() and risk_scenarios(). Methods return provenance, assumptions and freshness. Nonlinear instruments may require full pricing/Greeks models; generic stop-distance sizing is not sufficient.
 
 ## Trading capability matrix
-Per account + instrument + environment, record order types, TIF, long/short, reduce-only, partial close, protection support, minimum distance, freeze distance, market hours, quantity/price increments, margin and financing. Unknown = unsupported until evidence verifies.
+Per account + instrument + environment, record order types, TIF, long/short, reduce-only, partial close, protection support, minimum distance, freeze distance, market hours, quantity/price increments, margin and financing. Unknown = unsupported until evidence verifies. Capital.com documents full close by dealId but no partial-close quantity field; partial close is not an enabled capability unless a separate official route and DEMO evidence are accepted.
 
 ## Acceptance
 Property tests for precision and increments; payoff test vectors per product; currency conversion freshness; metadata revision replay; unsupported capability rejection; broker instrument reconciliation and session-boundary tests.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0-detailed-design | 2026-12-24 | Adds owner metadata and records Capital.com partial-close capability limitation. |

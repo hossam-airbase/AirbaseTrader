@@ -1,5 +1,11 @@
 # Financial Risk Authority and Intelligent Trade Management
 
+**Document ID:** AIRBASE-TRD-RISK-ITME-001  
+**Version:** 1.0.0-proposed  
+**Status:** Supporting risk/ITME overview; canonical Risk Engine and ITME specifications govern  
+**Owner:** Risk Engineering / Quantitative Engineering  
+**Last reviewed:** 2026-12-24  **Last reviewed:** 2026-12-24
+
 ## Authority
 Risk service is deterministic and independent of strategies, AI and ITME. It owns policies, reservations and approval/denial. AI may explain or recommend; it cannot alter limits, reserve capacity or route orders.
 
@@ -23,7 +29,7 @@ Order/instrument notional; strategy/mission budget; gross/net portfolio exposure
 ## ITME lifecycle
 Inputs: broker-confirmed position, current market data, original thesis, feature snapshot, strategy version, portfolio state, protection state and execution quality. Output a ManagementProposal: position, action, quantity, reason codes, evidence refs, uncertainty, expiry, policy version and authorization class.
 
-Actions: HOLD, TIGHTEN_PROTECTION, REDUCE, PARTIAL_CLOSE, FULL_CLOSE, SUSPEND_ENTRIES, REQUEST_REASSESSMENT. Reallocation is not a direct action; it is a new intent after risk capacity is recalculated.
+Actions: HOLD, TIGHTEN_PROTECTION, REDUCE, PARTIAL_CLOSE, FULL_CLOSE, SUSPEND_ENTRIES, REQUEST_REASSESSMENT. These are proposals, not broker capabilities. Risk Authority MUST check the exact broker/instrument/account capability before authorization. Capital.com documents DELETE /positions/{dealId} as full close and PUT /positions/{dealId} as protection amendment; no partial-close quantity field is documented. A Capital.com PARTIAL_CLOSE proposal MUST be rejected unless a separately documented supported route and DEMO evidence are approved; it MUST NOT be converted into full close. Reallocation is not a direct action; it is a new intent after risk capacity is recalculated.
 
 ## Decision hierarchy
 1. Hard safety overrides: stale data, account mismatch, margin emergency, broker disconnect, risk breach, thesis invalidation or missing required protection.
@@ -46,3 +52,8 @@ Suspend new exposure first. Keep existing positions visible and monitored. Close
 
 ## Validation
 Property tests for sizing/rounding; boundary tests for minimum/step/maximum; concurrent reservation tests; state-machine tests for ambiguous submissions, reconciliation outcomes, partial fills and amendments; replay scenarios for gaps, spread expansion, disconnect, stop rejection, margin and correlated shocks; walk-forward management evaluation; demo soak and incident review.
+
+
+## Canonical position and broker capability references
+
+Position states are owned by [AIR-TRD-POSITION-STATE-001](AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md). Capital.com route/capability facts are owned by [CAPITAL-COM-CAPABILITY-MATRIX.md](../broker/CAPITAL-COM-CAPABILITY-MATRIX.md). Generic risk actions do not imply every broker adapter supports every action.

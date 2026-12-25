@@ -1,6 +1,10 @@
 # Audio Alert Catalog and Semantic Sound Mapping
 
-**Document ID:** AIRBASE-OPS-NOTIFY-004 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-OPS-NOTIFY-004  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed audio semantic catalog; asset licensing and device tests pending  
+**Owner:** Product Experience / Accessibility Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Principles
 
@@ -85,3 +89,20 @@ Each asset requires source/author, license or original-creation declaration, att
 - Missing asset, denied autoplay and OS mute produce visible fallback.
 - Ordinary preference updates cannot disable required critical routing.
 - Assets pass duration, loudness, provenance/license, hash and accessibility checks.
+
+
+## 8. Source-event mapping
+
+Sound IDs are presentation identifiers, not domain event types. Map only registered source events:
+- AIR-EVT-POS-002 `position.opened` -> `position.reconciled_open` after broker confirmation/reconciliation.
+- AIR-EVT-POS-004 `position.partiallyclosed` -> partial-reduction text/audio cue (never the full-close cue).
+- AIR-EVT-POS-005 `position.closed` -> `position.reconciled_closed` only after zero quantity and reconciliation.
+- AIR-EVT-POS-006 `position.reconciliationrequired` -> critical discrepancy cue, never a closure cue.
+- AIR-EVT-POS-008 `position.protectionstatechanged` -> protection-state cue that distinguishes ACTIVE_CONFIRMED from requested/rejected/unknown.
+- AIR-EVT-POS-001/003/007 update or correct position context and must not imply a new fill unless the source event itself contains the confirmed execution fact.
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Binds sound IDs to canonical position source events and forbids unconfirmed close/protection implications. |

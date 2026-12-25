@@ -2,11 +2,13 @@
 
 **Document ID:** AIRBASE-RE-PERF-001  
 **Version:** 1.0.0-proposed  
-**Status:** Research plan; new comparative benchmark execution pending
+**Status:** Research plan; NautilusTrader RC11 source review completed, comparative benchmark execution pending  
+**Owner:** Performance Engineering / Research  
+**Last reviewed:** 2026-12-24
 
 ## 1. Objective
 
-Continue component-level reverse engineering of NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot for performance and reliability patterns that may be independently adapted to Airbase. No repository is a dependency candidate by default. Prior source reviews are historical evidence only; selected source/test inspection does not prove current upstream behavior, full-suite success, comparative performance, security fitness or license clearance.
+Continue component-level reverse engineering of NautilusTrader, QuantConnect LEAN, Freqtrade and Hummingbot for performance and reliability patterns that may be independently adapted to Airbase. No repository is a dependency candidate by default. NautilusTrader source-level findings are in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md). Prior source reviews are historical evidence only; selected source/test inspection does not prove current upstream behavior, full-suite success, comparative performance, security fitness or license clearance.
 
 Before a new decision, revalidate exact upstream revision, source paths, tests, license files, dependency graph and security advisories.
 

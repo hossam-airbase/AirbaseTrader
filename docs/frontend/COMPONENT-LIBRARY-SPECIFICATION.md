@@ -1,6 +1,10 @@
 # Airbase Frontend Component Library Specification
 
-**Document ID:** AIRBASE-UX-COMP-001 | **Version:** 1.0.0-proposed
+**Document ID:** AIRBASE-UX-COMP-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed reusable component contract; implementation and visual/accessibility tests pending  
+**Owner:** Frontend Platform / Design Systems  
+**Last reviewed:** 2026-12-24
 
 ## 1. Component tiers
 
@@ -61,3 +65,10 @@ Preserves event order, source authority, event/ingest times, correction links an
 ## 5. Governance
 
 Publish versioned package artifacts, changelog, visual regression snapshots, accessibility report and migration notes. Breaking public API changes require major version; deprecations include removal target and codemod where practical. A component is not reusable merely because it appears in multiple screens; domain semantics must remain explicit.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position identity/mode/state/freshness requirements to reusable PositionSummary component. |

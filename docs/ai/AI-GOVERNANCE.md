@@ -1,10 +1,16 @@
 # AI Governance, Agent Runtime and Tool Authorization
 
+**Document ID:** AIRBASE-AI-GOV-001  
+**Version:** 1.1.0-proposed  
+**Status:** Proposed runtime specification; enforcement and independent security review pending  
+**Owner:** AI Governance / Security Engineering  
+**Last reviewed:** 2026-12-24
+
 **Status:** Proposed runtime specification. agent.md is the contributor contract; this document defines controls that software must enforce.
 
 ## 1. Governing rule
 
-Models produce analysis and proposals. Deterministic services own identity, permissions, risk, reservations, order state, broker execution and audit durability. Prompts are not security boundaries; structured model output is still untrusted input.
+Models produce analysis and proposals. Deterministic services own identity, permissions, risk, reservations, order state, broker execution, position lifecycle, reconciliation and audit durability. Canonical position states and broker position identity are owned by AIR-TRD-POSITION-STATE-001. Prompts are not security boundaries; structured model output is still untrusted input.
 
 ## 2. Components
 
@@ -27,7 +33,7 @@ Models produce analysis and proposals. Deterministic services own identity, perm
 - PROPOSE: typed TradeIntent candidate or ManagementProposal; never executable.
 - ENGINEERING: scoped code/document changes and pull requests.
 - OPERATE: narrowly approved actions such as pausing a worker or requesting reconciliation, subject to external policy.
-- FORBIDDEN: secret retrieval, risk-policy change, grant self-modification, broker-account disable/delete, audit rewrite, raw broker execution, LIVE activation or authorization bypass.
+- FORBIDDEN: secret retrieval, risk-policy change, grant self-modification, broker-account disable/delete/deactivate/close, broker preference mutation (including Capital.com PUT /accounts/preferences), audit rewrite, raw broker execution, direct position mutation, LIVE activation or authorization bypass.
 
 A grant binds agent, model/version where appropriate, environment, resource, action, argument schema, rate/compute budget, expiry, approver and revocation state. Enforcement occurs in gateway and service identity, not in the prompt.
 
@@ -71,3 +77,15 @@ Classify and minimize context before provider routing. Never send broker credent
 ## Normative AI engineering specifications
 
 This governance document is the policy overview. Detailed implementation contracts are indexed in [AI Engineering Specifications](README.md): system architecture, agent manifests/lifecycle, agent messaging, model/provider integration, inference APIs, tool permissions, context and memory, safety controls, model evaluation and decision audit. Prompts are never an authorization boundary; the Tool Gateway and domain services enforce policy.
+
+
+## Position and broker authority
+
+Agents may read scoped, broker-reconciled position projections and may emit ManagementProposal against a position ID, aggregate version and source watermark. They cannot transition a position to CLOSED, claim protection ACTIVE_CONFIRMED, create or release a risk reservation, or invoke BrokerPort. Risk Authority decides; OMS/EMS dispatches; broker facts and reconciliation update position state.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds document identity, position state authority and explicit prohibitions on broker preference mutation and direct position changes. |

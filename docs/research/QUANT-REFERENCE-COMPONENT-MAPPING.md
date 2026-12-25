@@ -1,13 +1,15 @@
 # Quantitative Reference-Engine Component Mapping
 
 **Document ID:** AIRBASE-RESEARCH-QUANT-001  
-**Version:** 1.0.0-proposed  
-**Status:** Preliminary component mapping; exact pinned-source/test audit pending  
+**Version:** 1.1.0-proposed
+**Status:** Preliminary component mapping; NautilusTrader RC11 source review completed; LEAN/Freqtrade/Hummingbot pinned-source/test audits pending  
+**Owner:** Quantitative Architecture / Research Engineering  
+**Last reviewed:** 2026-12-24  
 **Decision:** Pattern references only. No upstream runtime dependency or source adoption approved.
 
 ## 1. Evaluation standard
 
-Evaluate components at immutable upstream commits, not by project reputation or feature lists. Every candidate requires source and corresponding test paths, exact commit/tag, SPDX/license and transitive dependency analysis, security/advisory review, reproducible test commands/results, representative benchmarks, operational dependency/failure map and an ADR. Unknown behavior remains OPEN. A license conflict, critical security issue, unsafe execution semantics or missing recovery evidence is a hard rejection.
+NautilusTrader source-level findings are in [AIR-NT-RE-002](AIR-NT-RE-002-NAUTILUSTRADER-SOURCE-LEVEL-REVERSE-ENGINEERING.md); this matrix remains preliminary for other engines. Evaluate components at immutable upstream commits, not by project reputation or feature lists. Every candidate requires source and corresponding test paths, exact commit/tag, SPDX/license and transitive dependency analysis, security/advisory review, reproducible test commands/results, representative benchmarks, operational dependency/failure map and an ADR. Unknown behavior remains OPEN. A license conflict, critical security issue, unsafe execution semantics or missing recovery evidence is a hard rejection.
 
 ## 2. Component mapping
 
@@ -92,3 +94,10 @@ Strategies and AI agents cannot reach broker credentials or mutation endpoints. 
 | Representative benchmarks | OPEN |
 | Airbase interface spikes | OPEN |
 | Adoption | None |
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Updates NautilusTrader source status to RC11 inspected; LEAN/Freqtrade/Hummingbot audits remain pending. |

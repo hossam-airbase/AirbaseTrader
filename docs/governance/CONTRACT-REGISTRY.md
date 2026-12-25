@@ -1,7 +1,7 @@
 # Canonical Interface, Schema and State-Machine Registry
 
 **Document ID:** AIRBASE-GOV-REG-001  
-**Version:** 1.1.0-proposed  
+**Version:** 1.8.0-proposed  
 **Status:** Proposed; machine-readable contract artifacts and automated compatibility gates pending  
 **Owner:** Engineering Governance with domain contract owners  
 **Last reviewed:** 2026-12-24  
@@ -23,7 +23,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Contract family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.2.0-proposed`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
+| Client and internal HTTP API | `docs/interfaces/API-CONTRACTS.md` | `AIR-API-001 / 1.3.0-proposed`; route prefix `/api/v1` | API Platform | Proposed; OpenAPI generation and compatibility tests pending |
 | Backend internal protocols | `docs/backend/API-AND-INTERNAL-PROTOCOL-SPECIFICATION.md` | See owning document | Backend Platform | Proposed; protocol-to-canonical mapping review required |
 | Broker adapter port | `docs/backend/BROKER-ADAPTER-AND-INTERNAL-MESSAGING-CONTRACTS.md` and `docs/broker/BROKER-ABSTRACTION-AND-CAPITAL-COM-INTEGRATION-SPEC.md` | See owning documents | Broker Integration | Proposed; adapter contract tests and broker verification required |
 | Capital.com REST/WebSocket mapping | `docs/broker/CAPITAL-COM-API-ENDPOINT-AND-SCHEMA-MAP.md` and capability/session specifications | Broker revision must be recorded per evidence | Broker Integration | VERIFY_AGAINST_BROKER_SPEC; never infer live capability from this registry |
@@ -35,7 +35,7 @@ Interface classification and caller/provider trust boundaries are indexed in [IN
 
 | Event family | Canonical authority | Declared envelope baseline | Owner | Required controls |
 |---|---|---|---|---|
-| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 2.0.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
+| Platform event envelope and core catalogue | `docs/interfaces/EVENT-CONTRACTS.md` | `AIR-IF-EVENT-001 / 2.3.0-proposed`; per-event `schema_version: 1.0.0-proposed` baselines | Event Platform | Proposed taxonomy; machine-readable schemas and compatibility CI pending |
 | Broker execution and reconciliation | `docs/interfaces/EVENT-CONTRACTS.md` plus broker execution specification | Registered AIR-EVT-BRK-001..004; `1.0.0-proposed` | Broker Integration / OMS | Duplicate/out-of-order/partial/ambiguous execution tests |
 | Market data and quality | Event catalogue plus `docs/markets/DATA-CATALOG.md` and data architecture | Registered AIR-EVT-MKT-001..004; `1.0.0-proposed` | Market Data | Provenance, freshness, gaps, precision and replay |
 | Risk authorization and reservation | Event catalogue plus Risk Engine specification | Registered AIR-EVT-RSK-001..003; `1.0.0-proposed` | Risk Authority | Atomicity, policy version binding, denial and stale-state tests |
@@ -48,7 +48,7 @@ Event names are immutable facts, not command names. A breaking payload change re
 
 | Schema family | Canonical authority | Current declared baseline | Owner | Status / required validation |
 |---|---|---|---|---|
-| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 2.0.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
+| Core transactional logical schema and migration authority | `docs/data/SCHEMA-SPECIFICATION.md` | `AIR-DATA-SCHEMA-001 / 2.4.0-proposed`; proposed PostgreSQL migration root `database/migrations/postgresql/` | Data Platform | Canonical logical model proposed; physical migration directory does not yet exist |
 | Backend storage topology and DB implementation guide | `docs/backend/DATABASE-AND-DATA-MODEL-SPECIFICATION.md` | `AIRBASE-BE-DATA-001 / 1.1.0-proposed` | Data Platform | Derivative; illustrative DDL only, no independent schema authority |
 | Market data/catalog schema | `docs/markets/DATA-CATALOG.md`, `docs/markets/INSTRUMENT-MODEL.md`, `docs/data/DATA-ARCHITECTURE.md` | See owning documents | Market Data | Proposed; provenance/precision/retention validation pending |
 | Portfolio/accounting ledger | `docs/trading/PORTFOLIO-ACCOUNTING.md` | See owning document | Portfolio Accounting | Proposed; accounting golden fixtures and broker reconciliation pending |
@@ -64,7 +64,7 @@ Schema changes require immutable migration IDs, ordering, checksums, lock/availa
 | OMS order lifecycle | OMS | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; API projection in `docs/interfaces/API-CONTRACTS.md` | Public order state; ACK is not fill; unknown outcome blocks dispatch until reconciliation and fresh authorization |
 | EMS execution-attempt lifecycle | EMS / Broker Adapter | `docs/trading/ORDER-LIFECYCLE-STATE-MACHINES.md`; broker mapping in `docs/broker/CAPITAL-COM-EXECUTION-AND-POSITION-SYNC-SPEC.md` | Immutable attempt; no blind resend; asynchronous ack and ambiguous submit reconcile before new attempt |
 | Risk decision/reservation | Risk Authority | `docs/quant/RISK-ENGINE-SPECIFICATION.md`, schema specification | Atomic reservation; policy/request digest binding; stale state fails closed |
-| Position/protection | Position Management / ITME | `docs/quant/POSITION-MANAGEMENT-SPECIFICATION.md`, trading ITME specs | Broker-confirmed position truth; desired vs confirmed protection distinguished |
+| Position/protection | Position Management / Reconciliation | `docs/trading/AIR-TRD-POSITION-STATE-001-POSITION-LIFECYCLE-AND-NETTING-HEDGING.md`; projections in `docs/data/SCHEMA-SPECIFICATION.md`; management proposals in ITME specs | Broker-confirmed position truth; separate NETTING/HEDGING/UNKNOWN semantics; desired vs confirmed protection distinguished |
 | Strategy/worker lifecycle | Strategy Fleet | Strategy lifecycle and engine specifications | Immutable artifact; scoped grants; quarantine/revocation behavior |
 | Mission lifecycle | Command & Control | `docs/architecture/AUTONOMOUS-OPERATIONS-SPEC.md` | Explicit approvals, resource budgets and auditable transitions |
 | Broker session | Broker Adapter | Capital.com authentication/session specification | Session expiry/reconnect and rate-limit behavior; broker facts verified |
@@ -77,6 +77,9 @@ Each owning document must contain the complete transition table and tests. The r
 The canonical service/module catalogue is `docs/backend/SERVICE-AND-MODULE-SPECIFICATIONS.md`; stable lowercase kebab-case service IDs are used in deployment, workload identity, telemetry and contract ownership, while display names remain explanatory. C4 and deployment views must map to these IDs. Each service entry must declare its owner, aggregate authority, APIs, emitted/consumed events, data access, secrets, dependencies, failure policy, SLO, runbook and recovery evidence. A module must not be described as an independently deployed microservice unless deployment topology confirms it.
 
 ## 8. Known reconciliation items
+
+- Position event catalogue is extended in EVENT-CONTRACTS `AIR-EVT-POS-001..008`; all payloads remain proposed pending machine-readable schemas and producer/consumer tests.
+- AIR-DB-001 relational entity concepts map to SCHEMA-SPECIFICATION field-level entities; any name/field divergence must be resolved in SCHEMA-SPECIFICATION, not by adding a parallel table.
 
 DOC-004 establishes the interface classification in [INTERFACE-BOUNDARY-REGISTRY.md](INTERFACE-BOUNDARY-REGISTRY.md); public REST, internal application operations, worker/AI protocols, events, WebSocket and adapter-private BrokerPort are explicitly distinguished. Runtime enforcement and negative tests remain pending.
 
@@ -93,3 +96,10 @@ These are governance review findings, not assertions that runtime defects exist:
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial canonical registry and reconciliation backlog. |
+| 1.2.0-proposed | 2026-12-24 | Updates event/schema versions and registers canonical position lifecycle state and entity mapping. |
+| 1.3.0-proposed | 2026-12-24 | Updates the logical schema registry to AIR-DATA-SCHEMA-001 version 2.3.0 after cross-document field reconciliation. |
+| 1.4.0-proposed | 2026-12-24 | Registry links to AIR-NT-RE-002/AIR-NT-COMPAT-001 now reference the RC11 pinned source revision and 41-test compatibility plan. |
+| 1.5.0-proposed | 2026-12-24 | Updates the schema authority registry to logical schema version 2.4.0 after final key-attribute reconciliation. |
+| 1.6.0-proposed | 2026-12-24 | Updates public API contract version to 1.3.0 and records canonical position projection/management boundaries. |
+| 1.7.0-proposed | 2026-12-24 | Updates event catalogue to 2.2.0 after canonical event-type grammar validation. |
+| 1.8.0-proposed | 2026-12-24 | Aligns event catalogue registry to version 2.3.0 after prose/type consistency correction. |

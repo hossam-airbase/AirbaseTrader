@@ -2,7 +2,9 @@
 
 **Document ID:** AIRBASE-MKT-CHART-001  
 **Version:** 1.0.0-proposed  
-**Status:** Proposed engineering baseline
+**Status:** Proposed engineering baseline  
+**Owner:** Market Intelligence / Frontend Analytics Engineering  
+**Last reviewed:** 2026-12-24
 
 ## 1. Purpose and scope
 

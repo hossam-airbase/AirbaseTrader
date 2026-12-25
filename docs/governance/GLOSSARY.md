@@ -102,3 +102,27 @@ Use the defined term consistently. Do not use synonyms for distinct lifecycle st
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-24 | Initial canonical glossary. |
+
+
+## Position and broker identity vocabulary
+
+| Term | Canonical meaning |
+|---|---|
+| NETTING | Broker account mode where same-instrument opposing executions reduce, close or reverse a single broker-defined net position scope. |
+| HEDGING | Broker account mode where independent position identities may coexist for the same instrument, including opposing sides. |
+| UNKNOWN position mode | Account mode not yet read/verified for the selected broker account; never coerce to NETTING or HEDGING. |
+| Broker position reference | Stable broker identity for a confirmed position (Capital.com uses `dealId` for a confirmed trade). |
+| dealReference | Asynchronous broker command/confirmation reference; not a position ID or proof of final execution. |
+| affectedDeals | Broker confirmation list of affected deal IDs; one opening command may create multiple position identities. |
+| Position projection | Rebuildable Airbase view of broker-confirmed position facts and internal allocations; not the broker source of truth. |
+| Source watermark | Monotonic source sequence/version proving which broker facts have been applied to a projection. |
+| CLOSED | Terminal Airbase position state only after broker-confirmed zero remaining quantity and current reconciliation. |
+| PARTIALLY_CLOSING | A close is in flight or partially confirmed; confirmed residual exposure remains visible. |
+| ACTIVE_CONFIRMED protection | Stop/take-profit protection reported active by broker; a locally requested value is not active protection. |
+| Synthetic/inferred reconciliation fill | A reference-engine or reconciliation-generated adjustment; never a broker-confirmed execution fact unless separately confirmed by broker evidence. |
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0-proposed | 2026-12-24 | Adds canonical position mode, broker identity, confirmation, source watermark and protection vocabulary. |

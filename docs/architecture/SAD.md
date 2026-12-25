@@ -1,5 +1,11 @@
 # System Architecture Description
 
+**Document ID:** AIRBASE-ARCH-SAD-001  
+**Version:** 1.0.0-proposed  
+**Status:** Proposed system architecture; architecture-owner approval and implementation conformance pending  
+**Owner:** System Architecture  
+**Last reviewed:** 2026-12-24
+
 **Baseline:** 1.1.0-detailed-design | **Status:** proposed
 
 ## Drivers
