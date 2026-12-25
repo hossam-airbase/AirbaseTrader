@@ -861,3 +861,20 @@ The following v1.231.0 files were independently re-fetched from commit `27a8e54e
 The `v1.231.0` tag reference resolves to annotated tag object `d3e1685e979925d7b0ffacd1b3f442547686e18f`, targeting the pinned commit above. GitHub reports the tag signature as unsigned/unverified.
 
 **Interpretation boundary:** The absence of `cancel_pending_tasks` from the two complete engine files and their `kill()` methods is directly observed at this commit. The inspected unit tests do not create a backlog of pending producer `put()` tasks and assert their cancellation/drain behavior. The finding remains a source-level verification gap and proposed differential-test requirement, not proof of a runtime defect. Test source was inspected; no upstream tests or Airbase differential tests were executed.
+
+
+## 31. Additional independent v1.231.0 queue source/test re-fetch — 2026-12-25
+
+The following three files were independently re-fetched from exact commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
+
+| Pinned path | Blob SHA | Directly inspected evidence |
+|---|---|---|
+| `nautilus_trader/live/enqueue.py` | `0d339236c4d0feeeb58d199d5a0f0a8f5cf038c0` | At capacity, `enqueue()` creates asynchronous `queue.put(msg)` tasks and tracks them in a weak set. `cancel_pending_tasks()` iterates tracked pending tasks and cancels unfinished ones. |
+| `tests/unit_tests/live/test_execution_engine.py` | `5ed1185c7316f88f573eb70089bcbf67dc4b517a` | Kill tests cover running/no-message and stopped/queued-message cases; no assertion checks cancellation/drain of pending producer put tasks. |
+| `tests/unit_tests/live/test_risk_engine.py` | `2bb2c28d86c06af7d4ab87d99f93390c1100d5d9` | Kill tests cover running/no-message and queue-state cases; no assertion checks cancellation/drain of pending producer put tasks. |
+
+The complete pinned `execution_engine.py` and `risk_engine.py` files were also inspected. Their `kill()` methods cancel the command/event consumer tasks; neither file contains a call to `cancel_pending_tasks()`.
+
+**Interpretation:** This establishes a narrow source/test coverage gap at this commit: the helper has pending-producer cancellation support, but the inspected engine shutdown paths and selected kill tests do not demonstrate that it is invoked or that pending producer tasks are drained/cancelled. It is not a runtime defect verdict; full call-site ownership, task lifecycle and runtime behavior would require execution and broader context.
+
+**Execution boundary:** The three files and two engine files were source-inspected only. No Python test, runtime, queue-saturation stress test or Airbase differential test was executed. The finding remains a proposed Airbase test requirement, not proof that upstream tests fail.
