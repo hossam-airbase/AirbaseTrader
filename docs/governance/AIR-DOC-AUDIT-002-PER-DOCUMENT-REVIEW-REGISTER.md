@@ -74,7 +74,7 @@ This register is the row-level companion to AIR-DOC-AUDIT-001. It records actual
 | 14 | 131–140 | 10 | Inspected |
 | 15 | 141–142 | 2 | Inspected |
 
-This register is not a sign-off. The remaining candidates require the same evidence depth. Cross-record findings are provisional until all dependent documents have been inspected and the canonical authority map is reconciled.
+This register is not a sign-off. All 142 baseline candidates have individual content-review records; discrepancy closure, dependent-document corrections, semantic validation and owner acceptance remain open. Cross-record findings are provisional until those closure gates are evidenced.
 
 ## 5. Revision history
 
