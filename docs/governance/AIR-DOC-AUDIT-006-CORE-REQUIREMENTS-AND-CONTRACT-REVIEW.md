@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-006 — Core Requirements and Contract Review
 
 **Document ID:** AIR-DOC-AUDIT-006  
-**Version:** 1.3.0-proposed  
+**Version:** 1.4.0-proposed  
 **Status:** Substantive review recorded for the scoped core and trading/broker artifacts; DOC-REG-055, 056, 057, 060 and 061 remain open; owner disposition, broader audit and runtime evidence pending  
 **Owner:** Engineering Governance / Requirements / Architecture / API / Event / Data owners (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -237,3 +237,8 @@ Each affected document's version was advanced to `1.0.1-proposed` and its change
 ## 15. Notification position-event registration finding
 
 The notification taxonomy lists eight position event identifiers, but the canonical EVENT-CONTRACTS catalogue contains only `AIR-EVT-POS-001` / `position.reconciled`. Seven listed mappings are absent. Notification Architecture v1.1.2-proposed was corrected to mark POS-002..008 as proposed mappings only, pending Position and Event Platform owner approval and canonical event registration. This does not authorize producers or consumers to emit/accept the unregistered event types. DOC-REG-061 remains open.
+
+
+## 16. Quality and operational review note
+
+The quality, market-data, instrument and operations review pass 14 found no new trading-authority or account-lifecycle contradiction in the scoped ten documents. Performance budgets remain provisional, broker capability evidence remains unverified pending exact official source pins and DEMO runs, and release/restore/fault-injection gates remain planned rather than executed. DOC-REG-062 was closed after correcting escaped-newline formatting in Validation Strategy and Deterministic Simulation. No runtime, broker, benchmark or release-gate test was run in this documentation pass.
