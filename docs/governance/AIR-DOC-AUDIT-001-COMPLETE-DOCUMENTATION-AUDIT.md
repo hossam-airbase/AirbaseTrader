@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.6.0-proposed  
+**Version:** 0.7.0-proposed  
 **Status:** Baseline inventory reconciled; 142/142 individual review records completed; discrepancy closure and semantic validation remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -30,7 +30,7 @@ Rules:
 
 ## 2. Inventory summary
 
-The baseline figures below are historical and must not be presented as the current branch inventory. The original audit baseline snapshot is pinned to `842da3333ec5d3618e89fb57b01bc10d49d0d744` (142 candidates). The latest branch-head snapshot is pinned to `98a7b8bdabe93c78cbf2c679e50b4e9245308f0c` (143 candidates, including the post-snapshot AIR-DOC-AUDIT-002 register).
+The baseline figures below are historical and must not be presented as the current branch inventory. The original audit baseline snapshot is pinned to `842da3333ec5d3618e89fb57b01bc10d49d0d744` (142 candidates). The latest branch-head snapshot recorded for this revision is pinned to `bd3c0072e73e8f1c6174d313f15a7ad4b5384e7d` (143 candidates, including the post-snapshot AIR-DOC-AUDIT-002 register). Subsequent audit-document edits are content-only and do not change inventory cardinality.
 
 | Metric | Baseline result | Original audit snapshot | Latest branch head |
 |---|---:|
@@ -604,7 +604,7 @@ The row-level register is maintained in [AIR-DOC-AUDIT-002 — Per-Document Revi
 
 The register identifies provisional cross-record findings DOC-REG-001 through DOC-REG-042. These are not closed discrepancy dispositions: closure requires inspecting all affected documents, updating canonical authority mapping, validating dependent references and obtaining owner acceptance where required.
 
-**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. NT-COMP-011 through NT-COMP-023 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
+**NautilusTrader verification update:** AIR-NT-RE-002 v0.4.0-proposed now includes pinned-source line references for TradingNode lifecycle, Trader startup/rollback, execution-algorithm dispatch, live queue backpressure, MessageBus typed/Any routing, Python callback boundary, event-store durability/replay and upstream test sources. The live enqueuer path is `nautilus_trader/live/enqueue.py`; earlier `live/queue.py` references are corrected as path errors. NT-COMP-011 through NT-COMP-025 are proposed Airbase differential tests. No upstream or Airbase tests were executed.
 
 **Current phase gate:** No architecture reconciliation begins until all 142 individual records are complete, discrepancy closure is evidenced, remaining source verification is complete, and exact-head documentation CI is reviewed.
 
@@ -613,12 +613,12 @@ The register identifies provisional cross-record findings DOC-REG-001 through DO
 
 **Baseline per-document coverage:** AIR-DOC-AUDIT-002 maps 142 unique review-record IDs to all 142 paths in the original pinned baseline inventory. Path parity was programmatically compared against the recursive Git tree at `842da3333ec5d3618e89fb57b01bc10d49d0d744`: 142 candidates, 142 unique records, zero missing paths, zero extra paths.
 
-**Latest branch inventory:** The latest recursive tree at `98a7b8bdabe93c78cbf2c679e50b4e9245308f0c` contains 174 tree entries, 147 tracked blobs and 143 documentation/governance candidates (140 Markdown, 3 YAML). The additional candidate is AIR-DOC-AUDIT-002 itself, created after the original baseline inventory; it is explicitly recorded as a post-snapshot artifact.
+**Latest branch inventory:** The latest recursive tree at `bd3c0072e73e8f1c6174d313f15a7ad4b5384e7d` contains 174 tree entries, 147 tracked blobs and 143 documentation/governance candidates (140 Markdown, 3 YAML). The additional candidate is AIR-DOC-AUDIT-002 itself, created after the original baseline inventory; it is explicitly recorded as a post-snapshot artifact.
 
 **What is complete:** individual content-review record coverage for the 142 baseline candidates.
 
 **What remains open:** source/test verification completion; discrepancy closure and dependent-document corrections; requirement and contract traceability; field-level API/event/schema validation; state-machine and diagram consistency; Markdown anchors/Mermaid rendering; broker capability verification; legal and domain-owner acceptance; exact-head CI.
 
-**NautilusTrader source evidence:** AIR-NT-RE-002 v0.5.0-proposed now includes source-level financial type and CFD validation findings, and AIR-NT-COMP-001 v0.4.0-proposed includes NT-COMP-001 through NT-COMP-023. All 23 Airbase differential tests remain proposed; none is marked passed.
+**NautilusTrader source evidence:** AIR-NT-RE-002 v0.6.0-proposed now includes kernel state persistence/replay lifecycle and event-store writer/verifier/retention source/test review, plus CFD precision findings. AIR-NT-COMP-001 v0.5.0-proposed includes NT-COMP-001 through NT-COMP-025. All 25 Airbase differential tests remain proposed; none is marked passed.
 
 **Gate:** The architecture reconciliation phase remains blocked. The 142/142 content-review milestone does not close the 42 provisional discrepancy findings or authorize architecture changes.
