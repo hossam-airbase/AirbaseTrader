@@ -62,3 +62,21 @@ This is documentation governance only. It does not authorize application code ch
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0-proposed | 2026-12-25 | Recorded complete recursive-tree inventory and exact path delta for the canonical integration branch snapshot. |
+
+
+## 7. Current branch refresh
+
+A later exact recursive-tree snapshot was taken at canonical branch commit `b8eb11f455a0794b597e22fdaf50ecec6d0e3d5e`, tree SHA `758be14a32217794d767bf745b73d730f1771ab8`. The response was complete (`truncated=false`).
+
+| Measure | Current refresh |
+|---|---:|
+| Tree entries | 178 |
+| Tracked blobs | 151 |
+| Markdown files | 144 |
+| YAML files | 3 |
+| Markdown + YAML candidates | 147 |
+| Other tracked blob formats | 4 |
+
+Relative to the original 142-candidate pinned baseline, the current branch has five added paths and zero removed paths. The fifth addition is this AIR-DOC-AUDIT-005 snapshot document itself. Since the earlier `4ae0642...` snapshot, all remaining commits through `b8eb11f...` changed file contents only; no further paths were added or removed.
+
+The scoped relative-link target check covered 15 files (the eight selected documents, five audit records and two NautilusTrader research records) and found zero missing path targets after correcting four stale references. Heading-anchor validation, external-link reachability and repository-wide link validation remain pending. This refresh is an inventory and scoped-link result, not a full semantic audit or CI result.
