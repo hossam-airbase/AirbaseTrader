@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-001 — Complete Documentation Audit and Discrepancy Register
 
 **Document ID:** AIR-DOC-AUDIT-001  
-**Version:** 0.28.0-proposed  
+**Version:** 0.29.0-proposed  
 **Status:** Proposed audit baseline integrated for controlled review; 142/142 pinned baseline paths have first-pass records and documented deep-review coverage is partial; exhaustive content review, discrepancy closure, semantic validation and owner approval remain incomplete  
 **Owner:** Engineering Governance / System Architecture  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -750,7 +750,7 @@ The static crosswalk found 237 unique requirement/NFR identifiers in the pinned 
 
 Static inventory checks in this pass found 19 public API routes with no duplicate method/path pairs and no missing corresponding interface-registry entries, 37 unique canonical event IDs and 19 unique logical schema entity names in the inspected tables. These are text-level checks, not execution of repository scripts or runtime contracts.
 
-The discrepancy register now contains 58 row-level records: six limited-scope resolved (including the DOC-REG-053 false-positive closure and DOC-REG-058 formatting corrections), one partially resolved and 51 open. First-pass inventory coverage remains 142/142; this is not exhaustive semantic review of all 142 baseline documents. The broader audit, source verification, automated exact-head validation and owner approvals remain incomplete.
+The discrepancy register now contains 59 row-level records: seven limited-scope resolved (including the DOC-REG-053 false-positive closure, DOC-REG-058 formatting corrections and DOC-REG-059 schema-version example correction), one partially resolved and 51 open. First-pass inventory coverage remains 142/142; this is not exhaustive semantic review of all 142 baseline documents. The broader audit, source verification, automated exact-head validation and owner approvals remain incomplete.
 
 
 ## 39. Re-review correction and discrepancy count
@@ -771,3 +771,10 @@ Two additional findings were recorded:
 DOC-REG-053 was independently re-reviewed and closed as a false positive because EXECUTION_PENDING is a canonical OMS state and EXECUTION_PENDING → WORKING is an allowed transition. The previous incorrect discrepancy statement was removed from the open audit crosswalk.
 
 The discrepancy register now contains 58 row-level records: six limited-scope resolved, one partially resolved and 51 open. The 142 baseline records remain first-pass inventory coverage, not exhaustive review of all baseline documents. Architecture reconciliation and PR merge remain blocked.
+
+
+## 41. Contract example consistency correction
+
+DOC-REG-059 identified a non-SemVer `schema_version: "1.0"` in the Capital Allocation illustrative command envelope. The example was corrected to `"1.0.0"`, the document version was advanced to 1.0.1-proposed, and the corrected source was re-fetched. This is a limited-scope documentation correction only; no runtime schema or implementation is claimed.
+
+The discrepancy register now contains 59 row-level records: seven limited-scope resolved, one partially resolved and 51 open. The full audit and merge gates remain incomplete.
