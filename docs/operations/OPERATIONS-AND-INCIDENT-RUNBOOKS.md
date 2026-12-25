@@ -40,7 +40,9 @@ Incident commander coordinates; risk owner controls Airbase trading restrictions
 7. Resolve duplicates, gaps and external/manual activity without rewriting history.
 8. Resume only after completeness/freshness criteria pass and policy/operator permits.
 
-## 5. Ambiguous order submission\n\nFollow the canonical OMS/EMS lifecycle and evidence requirements in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
+## 5. Ambiguous order submission
+
+Follow the canonical OMS/EMS lifecycle and evidence requirements in [ORDER-LIFECYCLE-STATE-MACHINES.md](../trading/ORDER-LIFECYCLE-STATE-MACHINES.md).
 
 1. Set SUBMISSION_UNKNOWN; retain reservation and block duplicate dispatch.
 2. Record request digest, attempt ID, timestamps and transport outcome.
