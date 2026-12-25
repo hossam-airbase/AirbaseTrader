@@ -844,3 +844,20 @@ The inspected upstream tests cover child-order quantity restoration and lifecycl
 | NT-COMP-033 | Child order spawn after policy/grant expiry or parent authorization revocation | Dispatch is denied unless a fresh Risk Authority decision and reservation cover the child; inherited metadata cannot bypass current authorization. |
 
 NT-COMP-032 and NT-COMP-033 are proposed, not passed. This source confirms why execution-algorithm parity must not grant direct order authority to Airbase strategy workers.
+
+
+## 30. Independent pinned-source re-fetch — 2026-12-25
+
+The following v1.231.0 files were independently re-fetched from commit `27a8e54e7ac3c57d6cbf8891f0283dfbaee97317`.
+
+| Path | Re-fetched blob SHA | Verification result |
+|---|---|---|
+| `nautilus_trader/live/enqueue.py` | `0d339236c4d0feeeb58d199d5a0f0a8f5cf038c0` | `ThrottledEnqueuer` and `cancel_pending_tasks()` are present; cancellation iterates pending put tasks |
+| `nautilus_trader/live/execution_engine.py` | `fb98dadea3e4558a163084c8ec3a76f2894c14fe` | Full file contains no `cancel_pending_tasks` call; `kill()` cancels command/event consumer tasks |
+| `nautilus_trader/live/risk_engine.py` | `cfc133d0f8f61da804cfb02dc28e53ba23d1451e` | Full file contains no `cancel_pending_tasks` call; `kill()` cancels command/event consumer tasks |
+| `tests/unit_tests/live/test_execution_engine.py` | `5ed1185c7316f88f573eb70089bcbf67dc4b517a` | Kill tests cover no-message and stopped-engine/queued-message cases |
+| `tests/unit_tests/live/test_risk_engine.py` | `2bb2c28d86c06af7d4ab87d99f93390c1100d5d9` | Kill tests cover running/no-message and stopped/queue-state cases |
+
+The `v1.231.0` tag reference resolves to annotated tag object `d3e1685e979925d7b0ffacd1b3f442547686e18f`, targeting the pinned commit above. GitHub reports the tag signature as unsigned/unverified.
+
+**Interpretation boundary:** The absence of `cancel_pending_tasks` from the two complete engine files and their `kill()` methods is directly observed at this commit. The inspected unit tests do not create a backlog of pending producer `put()` tasks and assert their cancellation/drain behavior. The finding remains a source-level verification gap and proposed differential-test requirement, not proof of a runtime defect. Test source was inspected; no upstream tests or Airbase differential tests were executed.
