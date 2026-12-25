@@ -1,7 +1,7 @@
 # AIR-DOC-AUDIT-005 — Canonical Integration Branch Inventory Snapshot
 
 **Document ID:** AIR-DOC-AUDIT-005  
-**Version:** 1.3.0-proposed  
+**Version:** 1.4.0-proposed  
 **Status:** Inventory refreshed at pinned snapshot; expanded semantic audit, discrepancy closure, owner approval and exact-head CI evidence pending  
 **Owner:** Engineering Governance / Documentation Maintainers (approval pending)  
 **Repository:** `hossam-airbase/AirbaseTrader`  
@@ -154,3 +154,15 @@ The discrepancy register contains 61 records: seven limited-scope resolved, one 
 | Version | Date | Change |
 |---|---|---|
 | 1.3.0-proposed | 2026-12-25 | Refreshed exact canonical branch head/tree, exact-head CI status and open pull-request inventory. |
+
+
+## 12. Latest link validation refresh
+
+At canonical head `5021e0edc6e5528e40d3710f1c8c17f55c4a7e9f`, 20 scoped documents containing 142 relative Markdown links were checked against the complete recursive Git tree. No missing relative path target was found. This includes 127 documentation-index links and links across the audit, research, notification, UI, broker, quant and operations records. Heading anchors, external URL reachability and repository-wide link coverage remain unverified.
+
+
+## Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.4.0-proposed | 2026-12-25 | Records the latest 20-document/142-link path check at canonical head 5021e0e. |
