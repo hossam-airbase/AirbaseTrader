@@ -1,10 +1,10 @@
 # Engineering Documentation Index
 
 **Document ID:** AIRBASE-DOC-INDEX-001  
-**Version:** 1.5.3-proposed  
+**Version:** 1.5.4-proposed  
 **Status:** Canonical documentation index; review and link validation continuous  
 **Owner:** Engineering Governance / Documentation Maintainers  
-**Last reviewed:** 2026-12-25
+**Last reviewed:** 2026-12-27
 
 **Baseline:** 1.4.0-proposed | **Status:** comprehensive engineering specification baseline; implementation and independent architecture acceptance remain pending.
 
@@ -30,6 +30,7 @@
 | Frontend | [UI architecture](frontend/UI-ARCHITECTURE.md) · [Design system](frontend/DESIGN-SYSTEM.md) · [Command Center and workspace specification](frontend/COMMAND-CENTER-AND-WORKSPACE-SPEC.md) | 20-module trading workstation, customizable layouts, safety semantics and accessibility |
 | AI | [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model lifecycle and tool authorization |
 | AI engineering | [AI engineering package](ai/README.md) · [System architecture](ai/AI-SYSTEM-ARCHITECTURE.md) · [Agent specifications](ai/AI-AGENT-SPECIFICATIONS.md) · [Agent communication](ai/AGENT-COMMUNICATION-CONTRACTS.md) · [Model integration](ai/MODEL-INTEGRATION-SPECIFICATION.md) · [Inference APIs](ai/INFERENCE-API-CONTRACTS.md) · [Tool permissions](ai/AI-TOOL-PERMISSION-MATRIX.md) · [Context and memory](ai/CONTEXT-AND-MEMORY-ARCHITECTURE.md) · [Safety controls](ai/AI-SAFETY-CONTROLS.md) · [Model evaluation](ai/MODEL-EVALUATION-PROCEDURES.md) · [Decision audit](ai/AI-DECISION-AUDIT-SPECIFICATION.md) · [AI governance](ai/AI-GOVERNANCE.md) | Agent runtime, model/provider lifecycle, tool authorization, context isolation, evaluation and audit |
+| ChatGPT engineering environment | [ATP-AI-CER-001](engineering/registry/ATP-AI-CER-001-CHATGPT-ENGINEERING-CONFIGURATION-EXECUTION-REFERENCE.md) · [Prompt/component map](engineering/registry/prompt-component-mapping.yaml) · [Component/role/workflow/deliverable map](engineering/registry/component-role-workflow-deliverable-mapping.yaml) | ChatGPT workspace configuration, engineering roles, prompt execution, workflows, deliverables and mapping to the proposed component registry |
 | Research | [AI integration reference review](research/AI-INTEGRATION-REFERENCE-REVIEW.md) · [Frontend trading workstation reference review](research/FRONTEND-TRADING-WORKSTATION-REFERENCE-REVIEW.md) · [Reverse-engineering plan](research/REVERSE-ENGINEERING-IMPLEMENTATION-PLAN.md) · [Reference analysis](research/REFERENCE-ENGINE-ANALYSIS.md) · [Component evaluation](research/REFERENCE-ENGINE-EVALUATION.md) · [Source review 2026-12-24](research/REFERENCE-ENGINE-SOURCE-REVIEW-2026-12-24.md) · [NautilusTrader review](research/NAUTILUSTRADER-ARCHITECTURE-REVIEW.md) · [Quantitative reference component mapping](research/QUANT-REFERENCE-COMPONENT-MAPPING.md) | Component mapping, source/license snapshots, security, test evidence and independent adaptation |
 | Performance/reliability | [Performance, Latency, Throughput and Reliability](quality/PERFORMANCE-LATENCY-AND-RELIABILITY-SPEC.md) | Stage-level SLOs, benchmark workloads, backpressure, broker-aware latency, degradation and recovery |
 | Quality | [Validation](quality/VALIDATION-STRATEGY.md) · [Verification, validation and release strategy](quality/VALIDATION-STRATEGY.md) · [Broker testing and deployment](quality/BROKER-TESTING-DEPLOYMENT-SPEC.md) · [Deterministic simulation](quality/DETERMINISTIC-SIMULATION.md) | API contracts, paper trading, broker integration/reconciliation tests, fault simulation and controlled deployment |
