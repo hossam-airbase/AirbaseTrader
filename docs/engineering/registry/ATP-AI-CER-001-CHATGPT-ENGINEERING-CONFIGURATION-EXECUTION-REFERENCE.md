@@ -51,7 +51,7 @@ These concepts must not be conflated. One role may use many prompts; one prompt 
 | `docs/architecture/DOMAIN-MODEL.md` | 1.0.0-proposed | Proposed | Domain/aggregate ownership |
 | `docs/governance/SEVEN-DOMAIN-TRACEABILITY.md` | 1.1.0-proposed | Proposed | Seven-domain requirement crosswalk |
 | `docs/ai/README.md` | 1.1.0-proposed | Proposed | Airbase product AI architecture authority |
-| `docs/ai/AI-AGENT-SPECIFICATIONS.md` | 1.0.0-proposed (declared in source) | Proposed | Runtime agent roles and controls |
+| `docs/ai/AI-AGENT-SPECIFICATIONS.md` | 1.1.0-proposed | Proposed | Runtime agent roles and controls |
 | `docs/governance/CONTRACT-REGISTRY.md` | 1.8.0-proposed | Proposed | Contract-family authority index |
 
 The recovered ATP-CER-001 and ATP-PEF-001 are Library artifacts, not confirmed merged repository files. Their identifiers and mappings remain proposed until reconciled and accepted by the relevant owners.
