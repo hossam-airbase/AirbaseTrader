@@ -1,7 +1,7 @@
 # ATP-AI-CER-001 — ChatGPT Engineering Configuration & Execution Reference
 
 **Document ID:** ATP-AI-CER-001  
-**Version:** 0.1.0-proposed  
+**Version:** 0.1.1-proposed  
 **Status:** Proposed; pending Principal Architect and domain-owner review  
 **Date:** 2026-12-27  
 **Project:** Airbase Trader Pro (ATP)  
@@ -602,7 +602,7 @@ ATP-AI-CER-001 is ready for owner review when:
 | Attribute | Value |
 |---|---|
 | Document ID | ATP-AI-CER-001 |
-| Version | 0.1.0-proposed |
+| Version | 0.1.1-proposed |
 | Status | Proposed; pending review |
 | Owner | AI Engineering Governance (proposed) |
 | Review authority | Human Chief Engineer / Principal Architect and seven domain owners |
@@ -611,5 +611,12 @@ ATP-AI-CER-001 is ready for owner review when:
 | Scope | Documentation and configuration reference only |
 | Implementation authorization | Not granted |
 | LIVE authorization | Not granted |
+
+### Change history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1.0-proposed | 2026-12-27 | Initial ChatGPT engineering configuration, role/workflow/deliverable model and prompt/component mapping baseline. |
+| 0.1.1-proposed | 2026-12-27 | Reconciles PEF-013–017, PEF-022/024/030/031/033/043 to ensure all 60 proposed component records are referenced; adds exact change-control and verification reporting. |
 
 **End of document.**
