@@ -244,27 +244,27 @@ ATP-PEF-001 supplies 47 original prompts. ATP-CER-001 maps them to component rec
 | 10 | Converters and Canonicalization | MKT-001/002, EXE-003, OPS-008 |
 | 11 | Bar Builder / Multi-Timeframe Aggregator | MKT-003 |
 | 12 | Indicator Calculation Engine | MKT-004 |
-| 13 | Feature Engineering | MKT-004/006/007 |
-| 14 | Market Regime Detection | MKT-005 |
-| 15 | Volatility/Liquidity/Microstructure | MKT-006 |
-| 16 | Strategy Framework and Lifecycle | FLT-001–003 |
-| 17 | Strategy Research / Individual Strategy | FLT-001/002, LRN-004/006 |
+| 13 | Feature Engineering | MKT-004/006/007; MKT-008 opportunity context where applicable |
+| 14 | Market Regime Detection | MKT-005, MKT-008 (consumer context) |
+| 15 | Volatility/Liquidity/Microstructure | MKT-006, MKT-008 (ranking inputs) |
+| 16 | Strategy Framework and Lifecycle | FLT-001–004 |
+| 17 | Strategy Research / Individual Strategy | FLT-001/002/004, MKT-008, LRN-004/006 |
 | 18 | Portfolio Construction and Exposure | RSK-003, LRN-002, EXE-005 |
 | 19 | Backtesting and Walk-Forward | LRN-004, LRN-003 |
 | 20 | Simulation / Paper Operations | LRN-005, OPS-003 |
 | 21 | ITME | RSK-005, EXE-005 |
-| 22 | Risk Authority and Defense | RSK-001/003/004 |
+| 22 | Risk Authority and Defense | RSK-001/003/004, FLT-004 intent boundary |
 | 23 | Capital Allocation and Sizing | CMD-004, RSK-002, RSK-001 |
-| 24 | OMS | EXE-001 |
+| 24 | OMS | EXE-001, FLT-004 intent boundary |
 | 25 | EMS | EXE-002 |
 | 26 | Execution Algorithms / TCA | EXE-006/002, MKT-006 |
 | 27 | Broker Adapter / Capital.com | EXE-003, ACC-001 |
 | 28 | Broker Reconciliation | EXE-004/005, LRN-002 |
 | 29 | Position/Trade/Exposure Ledger | EXE-005, LRN-001/002, RSK-003 |
-| 30 | AI Gateway and Agent Governance | AI-001, FLT-003, IAM-001, LRN-006 |
-| 31 | API Gateway / Application Service | OPS-008, IAM-001 |
+| 30 | AI Gateway and Agent Governance | AI-001, FLT-003, IAM-001, FLT-004 proposal boundary, MKT-008 opportunity context, LRN-006 |
+| 31 | API Gateway / Application Service | OPS-008, IAM-001, FLT-004 typed intent boundary |
 | 32 | Persistence / Cache / Storage | OPS-004, OPS-002 |
-| 33 | Frontend / Trading Terminal | UI-001, OPS-008 |
+| 33 | Frontend / Trading Terminal | UI-001, OPS-008, MKT-008 opportunity presentation |
 | 34 | Notifications / Alerts | OPS-009 |
 | 35 | Security / Secrets / Identity | IAM-001, OPS-005, OPS-007 |
 | 36 | Deployment / Infrastructure | OPS-007/001/005 |
@@ -274,7 +274,7 @@ ATP-PEF-001 supplies 47 original prompts. ATP-CER-001 maps them to component rec
 | 40 | Test Engineering / Verification | GOV-008 + all components |
 | 41 | Glossary | GOV-002 |
 | 42 | Mathematical Equation Library | GOV-003 |
-| 43 | Integration / Contract Reconciliation | GOV-004/006 + integration endpoints |
+| 43 | Integration / Contract Reconciliation | GOV-004/006, FLT-004 and integration endpoints |
 | 44 | Traceability / Change Impact | GOV-006 |
 | 45 | Documentation / Diagram Package | GOV-001–008 + selected component |
 | 46 | Code Implementation | Selected component only; separately authorized |
@@ -289,7 +289,7 @@ ATP-PEF-001 supplies 47 original prompts. ATP-CER-001 maps them to component rec
 | 55 | Session, Calendar & Corporate-Action Context | MKT-009, OPS-003, MKT-002 |
 | 56 | Dataset & Experiment Provenance Registry | LRN-008, LRN-004, LRN-005, GOV-006 |
 
-### 6.2 Prompt usage rules
+**Coverage reconciliation:** The machine-readable crosswalk maps all 56 prompt IDs to all 60 proposed component records. It explicitly adds the previously omitted opportunity-ranking and trade-intent-gateway relationships where required by the component registry. This is mapping coverage, not owner approval of component IDs or authority boundaries.\n\n### 6.2 Prompt usage rules
 
 - PEF-002 is the reusable source-level reverse-engineering method; apply it to a named component, not as an unbounded repository rewrite.
 - PEF-003 records reference patterns and adoption dispositions; no reference project becomes a dependency by default.
