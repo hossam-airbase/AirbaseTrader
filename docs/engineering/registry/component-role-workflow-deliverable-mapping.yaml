@@ -1,0 +1,436 @@
+schema_version: "1.0"
+document_id: "ATP-AI-CER-001-COMPONENT-ROLE-MAP"
+status: "proposed"
+source_component_registry: "ATP-CER-001@0.1.0 (Library-recovered)"
+component_id_status: "proposed; domain-owner approval pending"
+count: 60
+role_catalog:
+  ATP-ROLE-001: "Human Chief Engineer / Product Owner"
+  ATP-ROLE-002: "AI Engineering Orchestrator"
+  ATP-ROLE-003: "Principal Systems Architect"
+  ATP-ROLE-004: "Requirements & Product Analyst"
+  ATP-ROLE-005: "Research & Reverse-Engineering Engineer"
+  ATP-ROLE-006: "Quantitative & Algorithm Engineer"
+  ATP-ROLE-007: "Strategy & Runtime Engineer"
+  ATP-ROLE-008: "Execution & Broker Engineer"
+  ATP-ROLE-009: "Backend & Data Engineer"
+  ATP-ROLE-010: "AI/ML & Agent Engineer"
+  ATP-ROLE-011: "Frontend & UX Engineer"
+  ATP-ROLE-012: "Security & IAM Engineer"
+  ATP-ROLE-013: "QA & Verification Engineer"
+  ATP-ROLE-014: "Independent Auditor / Red Team"
+  ATP-ROLE-015: "Technical Writer & Diagram Engineer"
+workflow_catalog:
+  ATP-WF-001: "Task intake and scope classification"
+  ATP-WF-002: "Baseline/context synchronization"
+  ATP-WF-003: "Component registration and boundary review"
+  ATP-WF-004: "Reference research and reverse engineering"
+  ATP-WF-005: "Architecture and behavioral specification"
+  ATP-WF-006: "Mathematical and algorithmic specification"
+  ATP-WF-007: "Contract and integration reconciliation"
+  ATP-WF-008: "Implementation planning"
+  ATP-WF-009: "Separately authorized implementation"
+  ATP-WF-010: "Verification and qualification"
+  ATP-WF-011: "Documentation and diagram production"
+  ATP-WF-012: "Change-impact and architecture audit"
+  ATP-WF-013: "AI agent/prompt lifecycle governance"
+  ATP-WF-014: "Release and operational readiness review"
+deliverable_catalog:
+  ATP-DEL-001: "Engineering Work Order"
+  ATP-DEL-002: "Component Registration Record"
+  ATP-DEL-003: "Reverse-Engineering Report"
+  ATP-DEL-004: "Reference Comparison Matrix"
+  ATP-DEL-005: "Architecture Specification"
+  ATP-DEL-006: "Engineering Diagram Package"
+  ATP-DEL-007: "Algorithm Specification"
+  ATP-DEL-008: "Mathematical Model Package"
+  ATP-DEL-009: "Contract Package"
+  ATP-DEL-010: "Data Model / Persistence Package"
+  ATP-DEL-011: "Security / Threat Model"
+  ATP-DEL-012: "Implementation Plan"
+  ATP-DEL-013: "Verification Plan"
+  ATP-DEL-014: "Verification Evidence Report"
+  ATP-DEL-015: "Requirements Traceability Update"
+  ATP-DEL-016: "ADR Proposal"
+  ATP-DEL-017: "Change-Impact Record"
+  ATP-DEL-018: "Operational Runbook"
+  ATP-DEL-019: "AI Agent Manifest & Evaluation Record"
+  ATP-DEL-020: "Independent Review Report"
+  ATP-DEL-021: "Component Acceptance Dossier"
+  ATP-DEL-022: "Glossary / Equation Registry Update"
+components:
+  # I — Command & Control
+  - id: "ATP-CMD-001"
+    name: "Command Center / Operator Command Surface"
+    domain: "I"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-003", "ATP-ROLE-004", "ATP-ROLE-011"]
+    workflows: ["ATP-WF-001", "ATP-WF-003", "ATP-WF-005", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-001", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009"]
+  - id: "ATP-CMD-002"
+    name: "Mission Control / Mission Lifecycle"
+    domain: "I"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-003", "ATP-ROLE-004", "ATP-ROLE-012"]
+    workflows: ["ATP-WF-003", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-015"]
+  - id: "ATP-CMD-003"
+    name: "Fleet Orchestrator / Runtime Supervisor"
+    domain: "I"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-003", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-003", "ATP-WF-005", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-005", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-018"]
+  - id: "ATP-CMD-004"
+    name: "Capital Allocator"
+    domain: "I"
+    roles: ["ATP-ROLE-004", "ATP-ROLE-006", "ATP-ROLE-003", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-013"]
+  - id: "ATP-CMD-005"
+    name: "Policy & Configuration Registry"
+    domain: "I"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-004", "ATP-ROLE-009", "ATP-ROLE-012"]
+    workflows: ["ATP-WF-003", "ATP-WF-005", "ATP-WF-007", "ATP-WF-012", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-016", "ATP-DEL-017"]
+  - id: "ATP-IAM-001"
+    name: "Identity & Access Management"
+    domain: "I"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-010", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-003", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-019"]
+  - id: "ATP-ACC-001"
+    name: "Account Boundary & Account Discovery"
+    domain: "I"
+    roles: ["ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-020"]
+  # II — Intelligence & Surveillance
+  - id: "ATP-MKT-001"
+    name: "Market Data Ingestion & Normalization"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013"]
+  - id: "ATP-MKT-002"
+    name: "Instrument Catalog / Master"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-007"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009"]
+  - id: "ATP-MKT-003"
+    name: "Bar Builder & Multi-Timeframe Aggregator"
+    domain: "II"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-011", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-007", "ATP-DEL-013", "ATP-DEL-014"]
+  - id: "ATP-MKT-004"
+    name: "Indicator & Feature Calculation"
+    domain: "II"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-011", "ATP-ROLE-013", "ATP-ROLE-015"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013", "ATP-DEL-022"]
+  - id: "ATP-MKT-005"
+    name: "Market Regime Intelligence"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  - id: "ATP-MKT-006"
+    name: "Volatility, Liquidity, Correlation & Microstructure"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  - id: "ATP-MKT-007"
+    name: "Sentiment & Event Intelligence"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-019"]
+  - id: "ATP-MKT-008"
+    name: "Opportunity Detection & Ranking"
+    domain: "II"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-007", "ATP-ROLE-010", "ATP-ROLE-011", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  - id: "ATP-MKT-009"
+    name: "Session, Calendar & Corporate-Action Context"
+    domain: "II"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  # III — Fleet & Strategy Operations
+  - id: "ATP-FLT-001"
+    name: "Strategy Registry & Artifact Store"
+    domain: "III"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-003", "ATP-WF-004", "ATP-WF-005", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-013", "ATP-DEL-015"]
+  - id: "ATP-FLT-002"
+    name: "Strategy Runtime / Strategy SDK"
+    domain: "III"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-009", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-009", "ATP-DEL-012", "ATP-DEL-013"]
+  - id: "ATP-FLT-003"
+    name: "Agent / Worker Supervisor & Sandbox"
+    domain: "III"
+    roles: ["ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-010", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-019"]
+  - id: "ATP-FLT-004"
+    name: "Trade Intent Gateway"
+    domain: "III"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-006", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-014"]
+  # IV — Execution & Engagement
+  - id: "ATP-EXE-001"
+    name: "Order Management System (OMS)"
+    domain: "IV"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-020"]
+  - id: "ATP-EXE-002"
+    name: "Execution Management System (EMS)"
+    domain: "IV"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014"]
+  - id: "ATP-EXE-003"
+    name: "Broker Adapter Framework / Capital.com Adapter"
+    domain: "IV"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-020"]
+  - id: "ATP-EXE-004"
+    name: "Broker Reconciliation"
+    domain: "IV"
+    roles: ["ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-014", "ATP-DEL-020"]
+  - id: "ATP-EXE-005"
+    name: "Position Management / Position Projection"
+    domain: "IV"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-013"]
+  - id: "ATP-EXE-006"
+    name: "Execution Analytics / Optional Smart Order Routing"
+    domain: "IV"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  # V — Defense & Risk
+  - id: "ATP-RSK-001"
+    name: "Risk Authority & Reservation Ledger"
+    domain: "V"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-020", "ATP-DEL-021"]
+  - id: "ATP-RSK-002"
+    name: "Position Sizer & Capital Allocation Calculation"
+    domain: "V"
+    roles: ["ATP-ROLE-004", "ATP-ROLE-006", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  - id: "ATP-RSK-003"
+    name: "Portfolio Risk, Exposure & Drawdown Guard"
+    domain: "V"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-020"]
+  - id: "ATP-RSK-004"
+    name: "Emergency Controller / Trading Restriction"
+    domain: "V"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-018", "ATP-DEL-020"]
+  - id: "ATP-RSK-005"
+    name: "Intelligent Trade Management Engine (ITME)"
+    domain: "V"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-020"]
+  # VI — Base Operations & Infrastructure
+  - id: "ATP-OPS-001"
+    name: "Runtime Kernel / Application Lifecycle"
+    domain: "VI"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-018"]
+  - id: "ATP-OPS-002"
+    name: "Event Platform / Event Bus / Outbox-Inbox"
+    domain: "VI"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-013", "ATP-DEL-014"]
+  - id: "ATP-OPS-003"
+    name: "Clock, Scheduler, Calendar & Replay Time"
+    domain: "VI"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
+  - id: "ATP-OPS-004"
+    name: "Data Platform: PostgreSQL, Event Ledger, Cache & Persistence"
+    domain: "VI"
+    roles: ["ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-018"]
+  - id: "ATP-OPS-005"
+    name: "Secret Vault & Environment Isolation"
+    domain: "VI"
+    roles: ["ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-013", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-020"]
+  - id: "ATP-OPS-006"
+    name: "Observability, SRE & Incident Management"
+    domain: "VI"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-002", "ATP-WF-005", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-018"]
+  - id: "ATP-OPS-007"
+    name: "Deployment, CI/CD & Environment Control"
+    domain: "VI"
+    roles: ["ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-009", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-011", "ATP-DEL-012", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-018"]
+  - id: "ATP-OPS-008"
+    name: "API Gateway / Backend-for-Frontend"
+    domain: "VI"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-011", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013"]
+  - id: "ATP-OPS-009"
+    name: "Notification & Alert Platform"
+    domain: "VI"
+    roles: ["ATP-ROLE-009", "ATP-ROLE-011", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-018"]
+  - id: "ATP-OPS-010"
+    name: "Contract Compatibility & Schema Governance"
+    domain: "VI"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-017", "ATP-DEL-020"]
+  - id: "ATP-OPS-011"
+    name: "Backup, Restore & Disaster Recovery"
+    domain: "VI"
+    roles: ["ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-005", "ATP-WF-010", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-010", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-018", "ATP-DEL-020"]
+  # VII — Mission Analysis & Learning
+  - id: "ATP-LRN-001"
+    name: "Black Box / Evidence Recorder"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-010", "ATP-WF-011", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-014", "ATP-DEL-020"]
+  - id: "ATP-LRN-002"
+    name: "Portfolio Accounting & Financial Ledger"
+    domain: "VII"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-013"]
+  - id: "ATP-LRN-003"
+    name: "Analytics, Attribution & Performance"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013", "ATP-DEL-014"]
+  - id: "ATP-LRN-004"
+    name: "Research, Backtesting & Walk-Forward"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-010", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-015"]
+  - id: "ATP-LRN-005"
+    name: "Simulation & Paper Operations"
+    domain: "VII"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013", "ATP-DEL-014"]
+  - id: "ATP-LRN-006"
+    name: "Model Evaluation & Strategy Promotion Governance"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-010", "ATP-WF-012", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-019", "ATP-DEL-020", "ATP-DEL-021"]
+  - id: "ATP-LRN-007"
+    name: "Mission/Trade Case Reconstruction & Attribution"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-010", "ATP-WF-011", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-010", "ATP-DEL-014", "ATP-DEL-020"]
+  - id: "ATP-LRN-008"
+    name: "Dataset & Experiment Provenance Registry"
+    domain: "VII"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-004", "ATP-WF-006", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-010", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-015"]
+  # Cross-cutting registries
+  - id: "ATP-GOV-001"
+    name: "Component Engineering Registry"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-003", "ATP-ROLE-015"]
+    workflows: ["ATP-WF-001", "ATP-WF-002", "ATP-WF-003", "ATP-WF-011", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-001", "ATP-DEL-002", "ATP-DEL-015", "ATP-DEL-017", "ATP-DEL-021"]
+  - id: "ATP-GOV-002"
+    name: "Technical Glossary & Nomenclature"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-015"]
+    workflows: ["ATP-WF-003", "ATP-WF-011", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-022"]
+  - id: "ATP-GOV-003"
+    name: "Mathematical Equation & Calculation Library"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-006", "ATP-ROLE-015", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-006", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013", "ATP-DEL-022"]
+  - id: "ATP-GOV-004"
+    name: "Contract & Schema Registry"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-003", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-002", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-017"]
+  - id: "ATP-GOV-005"
+    name: "ADR & Architecture Decision Register"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-001", "ATP-ROLE-002", "ATP-ROLE-003", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-001", "ATP-WF-005", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-016", "ATP-DEL-017", "ATP-DEL-020"]
+  - id: "ATP-GOV-006"
+    name: "Requirements Traceability & Evidence Registry"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-002", "ATP-ROLE-004", "ATP-ROLE-013", "ATP-ROLE-015"]
+    workflows: ["ATP-WF-001", "ATP-WF-002", "ATP-WF-003", "ATP-WF-010", "ATP-WF-011", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-001", "ATP-DEL-015", "ATP-DEL-017", "ATP-DEL-021"]
+  - id: "ATP-GOV-007"
+    name: "Reference Source & License Register"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-005", "ATP-ROLE-012", "ATP-ROLE-014"]
+    workflows: ["ATP-WF-004", "ATP-WF-010", "ATP-WF-012"]
+    deliverables: ["ATP-DEL-003", "ATP-DEL-004", "ATP-DEL-011", "ATP-DEL-020"]
+  - id: "ATP-GOV-008"
+    name: "Verification & Qualification Registry"
+    domain: "Cross-cutting"
+    roles: ["ATP-ROLE-013", "ATP-ROLE-014", "ATP-ROLE-003"]
+    workflows: ["ATP-WF-010", "ATP-WF-012", "ATP-WF-014"]
+    deliverables: ["ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-020", "ATP-DEL-021"]
+  # Explicit addendum records in recovered ATP-CER-001
+  - id: "ATP-AI-001"
+    name: "AI Gateway & Model Provider Registry"
+    domain: "VII / Cross-cutting"
+    roles: ["ATP-ROLE-003", "ATP-ROLE-010", "ATP-ROLE-012", "ATP-ROLE-013"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-013"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-019", "ATP-DEL-020"]
+  - id: "ATP-UI-001"
+    name: "Workstation UI, Charting & Overlay Projection"
+    domain: "I / II / IV / VI / VII"
+    roles: ["ATP-ROLE-004", "ATP-ROLE-009", "ATP-ROLE-011", "ATP-ROLE-013", "ATP-ROLE-015"]
+    workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-011"]
+    deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-018"]
+unregistered_candidates:
+  - candidate_id: "ATP-CMD-006"
+    referenced_by: "PEF-054"
+    provisional_existing_component_mapping: ["ATP-CMD-002", "ATP-CMD-005", "ATP-IAM-001", "ATP-RSK-004"]
+    status: "OPEN"
+    action: "Domain-owner review must decide whether this is a new bounded responsibility, an alias, or a workflow spanning existing components."
