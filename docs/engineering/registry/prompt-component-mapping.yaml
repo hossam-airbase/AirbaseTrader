@@ -100,35 +100,35 @@ prompts:
   - id: "PEF-013"
     number: 13
     title: "Feature Engineering"
-    components: ["ATP-MKT-004", "ATP-MKT-006", "ATP-MKT-007"]
+    components: ["ATP-MKT-004", "ATP-MKT-006", "ATP-MKT-007", "ATP-MKT-008"]
     roles: ["ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-013"]
     workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
     deliverables: ["ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
   - id: "PEF-014"
     number: 14
     title: "Market Regime Detection"
-    components: ["ATP-MKT-005"]
+    components: ["ATP-MKT-005", "ATP-MKT-008"]
     roles: ["ATP-ROLE-006", "ATP-ROLE-010", "ATP-ROLE-013"]
     workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
     deliverables: ["ATP-DEL-003", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
   - id: "PEF-015"
     number: 15
     title: "Volatility, Liquidity and Market Microstructure"
-    components: ["ATP-MKT-006"]
+    components: ["ATP-MKT-006", "ATP-MKT-008"]
     roles: ["ATP-ROLE-006", "ATP-ROLE-008", "ATP-ROLE-013"]
     workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
     deliverables: ["ATP-DEL-003", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
   - id: "PEF-016"
     number: 16
     title: "Strategy Framework and Lifecycle"
-    components: ["ATP-FLT-001", "ATP-FLT-002", "ATP-FLT-003"]
+    components: ["ATP-FLT-001", "ATP-FLT-002", "ATP-FLT-003", "ATP-FLT-004"]
     roles: ["ATP-ROLE-007", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
     workflows: ["ATP-WF-003", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010"]
     deliverables: ["ATP-DEL-002", "ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-013"]
   - id: "PEF-017"
     number: 17
     title: "Strategy Research / Individual Strategy"
-    components: ["ATP-FLT-001", "ATP-FLT-002", "ATP-LRN-004", "ATP-LRN-006"]
+    components: ["ATP-FLT-001", "ATP-FLT-002", "ATP-FLT-004", "ATP-MKT-008", "ATP-LRN-004", "ATP-LRN-006"]
     roles: ["ATP-ROLE-005", "ATP-ROLE-006", "ATP-ROLE-007"]
     workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-006", "ATP-WF-010"]
     deliverables: ["ATP-DEL-003", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-013"]
@@ -163,7 +163,7 @@ prompts:
   - id: "PEF-022"
     number: 22
     title: "Risk Authority and Risk Defense"
-    components: ["ATP-RSK-001", "ATP-RSK-003", "ATP-RSK-004"]
+    components: ["ATP-RSK-001", "ATP-RSK-003", "ATP-RSK-004", "ATP-FLT-004"]
     roles: ["ATP-ROLE-003", "ATP-ROLE-006", "ATP-ROLE-012", "ATP-ROLE-013", "ATP-ROLE-014"]
     workflows: ["ATP-WF-005", "ATP-WF-006", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
     deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-007", "ATP-DEL-008", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-014", "ATP-DEL-020"]
@@ -177,7 +177,7 @@ prompts:
   - id: "PEF-024"
     number: 24
     title: "Order Management System"
-    components: ["ATP-EXE-001"]
+    components: ["ATP-EXE-001", "ATP-FLT-004"]
     roles: ["ATP-ROLE-003", "ATP-ROLE-008", "ATP-ROLE-009", "ATP-ROLE-013"]
     workflows: ["ATP-WF-004", "ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
     deliverables: ["ATP-DEL-003", "ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013", "ATP-DEL-014"]
@@ -219,14 +219,14 @@ prompts:
   - id: "PEF-030"
     number: 30
     title: "AI Gateway, Agent Governance and Model Integration"
-    components: ["ATP-AI-001", "ATP-FLT-003", "ATP-IAM-001", "ATP-LRN-006"]
+    components: ["ATP-AI-001", "ATP-FLT-003", "ATP-IAM-001", "ATP-FLT-004", "ATP-MKT-008", "ATP-LRN-006"]
     roles: ["ATP-ROLE-010", "ATP-ROLE-012", "ATP-ROLE-013"]
     workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-013"]
     deliverables: ["ATP-DEL-005", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013", "ATP-DEL-019"]
   - id: "PEF-031"
     number: 31
     title: "API Gateway and Application Service Layer"
-    components: ["ATP-OPS-008", "ATP-IAM-001"]
+    components: ["ATP-OPS-008", "ATP-IAM-001", "ATP-FLT-004"]
     roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-012", "ATP-ROLE-013"]
     workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010"]
     deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-011", "ATP-DEL-013"]
@@ -310,7 +310,7 @@ prompts:
   - id: "PEF-043"
     number: 43
     title: "Integration and Contract Reconciliation"
-    components: ["ATP-GOV-004", "ATP-GOV-006", "INTEGRATION_ENDPOINT_COMPONENTS"]
+    components: ["ATP-GOV-004", "ATP-GOV-006", "ATP-FLT-004", "INTEGRATION_ENDPOINT_COMPONENTS"]
     roles: ["ATP-ROLE-003", "ATP-ROLE-009", "ATP-ROLE-013"]
     workflows: ["ATP-WF-007", "ATP-WF-010", "ATP-WF-012"]
     deliverables: ["ATP-DEL-009", "ATP-DEL-015", "ATP-DEL-017", "ATP-DEL-020"]
@@ -354,7 +354,7 @@ prompts:
   - id: "PEF-049"
     number: 49
     title: "Workstation UI, Charting and Overlay Projection"
-    components: ["ATP-UI-001", "ATP-OPS-008", "ATP-MKT-003", "ATP-MKT-004", "ATP-EXE-005"]
+    components: ["ATP-UI-001", "ATP-OPS-008", "ATP-MKT-003", "ATP-MKT-004", "ATP-MKT-008", "ATP-EXE-005"]
     roles: ["ATP-ROLE-004", "ATP-ROLE-011", "ATP-ROLE-009", "ATP-ROLE-013"]
     workflows: ["ATP-WF-005", "ATP-WF-007", "ATP-WF-010", "ATP-WF-011"]
     deliverables: ["ATP-DEL-005", "ATP-DEL-006", "ATP-DEL-009", "ATP-DEL-013"]
