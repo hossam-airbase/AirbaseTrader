@@ -34,7 +34,7 @@ Before the first run, verify that the three secrets already configured in this e
 
 ## 3. Run the workflow
 
-Open Actions → **OIL_CRUDE DEMO Historical Extraction** → Run workflow.
+GitHub requires a `workflow_dispatch` workflow file to exist on the repository's default branch before the Actions UI exposes the Run workflow control. This PR is still Draft, so the workflow cannot yet be dispatched from the branch. After the existing documentation audit and authorized merge, open Actions → **OIL_CRUDE DEMO Historical Extraction** → Run workflow.
 
 Inputs:
 - `account_id`: exact account ID selected by the operator. The worker enumerates all DEMO accounts and verifies that this ID is the current active API session account. It never calls `PUT /session`.
