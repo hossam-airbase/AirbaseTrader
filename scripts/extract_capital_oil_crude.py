@@ -11,7 +11,6 @@ import argparse
 import hashlib
 import json
 import os
-import random
 import sys
 import time
 import urllib.error
@@ -45,7 +44,7 @@ class DemoReadOnlyClient:
     def __init__(self) -> None:
         self.api_key = os.environ["CAP_API_KEY"]
         self.identifier = os.environ["CAP_IDENTIFIER"]
-        self.password = os.environ["CAP_API_PASSWORD"]
+        self.password = os.environ.get("CAP_API_PASSWORD") or os.environ["CAP_PASSWORD"]
         if os.environ.get("CAP_ENV", "").lower() != "demo":
             raise RuntimeError("CAP_ENV must equal demo; refusing non-DEMO environment")
         self.cst = None
@@ -166,14 +165,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--account-id", required=True,
                         help="Exact operator-selected DEMO account ID; no auto-selection")
-    parser.add_argument("--from", dest="start", required=True, help="UTC ISO timestamp")
+    parser.add_argument("--from", dest="start", required=True, help="UTC ISO timestamp or auto (probe backward to discover retention)")
     parser.add_argument("--to", dest="end", required=True, help="UTC ISO timestamp")
     parser.add_argument("--resolutions", default="MINUTE,MINUTE_5,MINUTE_15,MINUTE_30,HOUR,HOUR_4,DAY,WEEK")
     parser.add_argument("--output", default="oil-crude-extract")
     args = parser.parse_args()
 
-    start, end = utc(args.start), utc(args.end)
-    if start >= end:
+    end = utc(args.end)
+    auto_from = args.start.strip().lower() == "auto"
+    start = None if auto_from else utc(args.start)
+    if start is not None and start >= end:
         raise SystemExit("--from must be earlier than --to")
     resolutions = [x.strip().upper() for x in args.resolutions.split(",") if x.strip()]
     if not resolutions or any(x not in RESOLUTIONS for x in resolutions):
@@ -189,7 +190,7 @@ def main():
         "epic": EPIC,
         "environment": "DEMO",
         "account_fingerprint_sha256": account_fingerprint,
-        "requested_from_utc": start.isoformat(),
+        "requested_from_utc": "AUTO_RETENTION_PROBE" if auto_from else start.isoformat(),
         "requested_to_utc": end.isoformat(),
         "resolutions": resolutions,
         "method_allowlist": ["POST /api/v1/session (authentication only)", "GET /api/v1/accounts",
@@ -199,17 +200,54 @@ def main():
         "limitations": [
             "Broker response records are preserved without assuming OHLC price-side semantics.",
             "No missing bars are synthesized.",
+            "AUTO mode probes backwards by bounded blocks until three consecutive empty blocks or a 15-year safety ceiling; this is an empirical candidate retention boundary, not a guarantee of complete broker history.",
             "No account switching or trading endpoints are called.",
             "Broker API retention and complete historical availability must be measured.",
         ],
     }
 
+    block_days = {
+        "MINUTE": 1, "MINUTE_5": 2, "MINUTE_15": 5, "MINUTE_30": 10,
+        "HOUR": 20, "HOUR_4": 80, "DAY": 400, "WEEK": 2500,
+    }
     for resolution in resolutions:
-        stats = {"bars": 0, "windows": 0, "duplicates": 0, "saturated_windows": 0}
+        stats = {"bars": 0, "windows": 0, "duplicates": 0,
+                 "saturated_windows": 0, "empty_windows": 0,
+                 "timestamp_conflicts": 0}
         seen = set()
         path = outdir / f"OIL_CRUDE_{resolution}.jsonl"
         with path.open("w", encoding="utf-8") as handle:
-            extract_window(client, resolution, start, end, handle, seen, stats)
+            if not auto_from:
+                extract_window(client, resolution, start, end, handle, seen, stats)
+            else:
+                # Empirically probe backwards in bounded blocks. Three consecutive
+                # empty blocks mark a candidate retention boundary, not proof that
+                # the broker has no older data. A 15-year ceiling prevents runaway scans.
+                cursor = end
+                empty_streak = 0
+                earliest_nonempty = None
+                oldest_scan = end - timedelta(days=365 * 15)
+                block = timedelta(days=block_days[resolution])
+                while cursor > oldest_scan and empty_streak < 3:
+                    left = max(oldest_scan, cursor - block)
+                    before = stats["bars"]
+                    extract_window(client, resolution, left, cursor, handle, seen, stats)
+                    added = stats["bars"] - before
+                    if added == 0:
+                        empty_streak += 1
+                        stats["empty_windows"] += 1
+                    else:
+                        empty_streak = 0
+                        earliest_nonempty = left
+                    cursor = left
+                stats["retention_probe_stopped_at_utc"] = cursor.isoformat()
+                stats["retention_boundary_confidence"] = (
+                    "CANDIDATE_AFTER_THREE_EMPTY_BLOCKS" if empty_streak >= 3
+                    else "15_YEAR_SCAN_CEILING_REACHED"
+                )
+                stats["earliest_nonempty_block_start_utc"] = (
+                    earliest_nonempty.isoformat() if earliest_nonempty else None
+                )
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         stats.update({"file": path.name, "sha256": digest, "bytes": path.stat().st_size})
         manifest["results"][resolution] = stats
