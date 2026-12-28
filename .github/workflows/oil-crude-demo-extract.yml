@@ -38,7 +38,7 @@ jobs:
       CAP_ENV: demo
       CAP_API_KEY: ${{ secrets.CAP_API_KEY }}
       CAP_IDENTIFIER: ${{ secrets.CAP_IDENTIFIER }}
-      CAP_API_PASSWORD: ${{ secrets.CAP_API_PASSWORD }}
+      CAP_API_PASSWORD: ${{ secrets.CAP_API_PASSWORD || secrets.CAP_PASSWORD }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -55,7 +55,11 @@ jobs:
           test -n "$CAP_IDENTIFIER"
           test -n "$CAP_API_PASSWORD"
           test -n "$SELECTED_ACCOUNT_ID"
-          python3 -c 'from datetime import datetime; import os; a=datetime.fromisoformat(os.environ["FROM_UTC"].replace("Z","+00:00")); b=datetime.fromisoformat(os.environ["TO_UTC"].replace("Z","+00:00")); assert a.tzinfo and b.tzinfo and a < b'
+          if [[ "$FROM_UTC" != "auto" ]]; then
+            python3 -c 'from datetime import datetime; import os; a=datetime.fromisoformat(os.environ["FROM_UTC"].replace("Z","+00:00")); b=datetime.fromisoformat(os.environ["TO_UTC"].replace("Z","+00:00")); assert a.tzinfo and b.tzinfo and a < b'
+          else
+            python3 -c 'from datetime import datetime; import os; b=datetime.fromisoformat(os.environ["TO_UTC"].replace("Z","+00:00")); assert b.tzinfo'
+          fi
           echo "DEMO credentials present; selected account and UTC range syntactically valid."
 
       - name: Extract historical prices
