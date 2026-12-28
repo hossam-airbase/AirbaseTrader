@@ -58,6 +58,8 @@ The job uploads:
 
 Artifacts are retained for 30 days. Download and transfer approved research artifacts to the project's controlled data store before expiry. Do not commit raw account/trading data to this public repository.
 
+After downloading the artifact, run `python3 scripts/analyze_oil_crude_history.py --input <artifact-directory> --output oil-crude-analysis`. This offline tool validates bid/ask OHLC pairs, derives midpoint OHLC for descriptive indicators, computes ATR14/EMA9/EMA21, spread percentiles, UTC-hour spread buckets, timestamp conflicts and data gaps. It does not fit a futures interpolation model or optimize strategies; it is a first-pass descriptive analysis only.
+
 Historical API response records include `snapshotTime`, `snapshotTimeUTC`, and open/close/high/low bid and ask values in the currently published example, plus `lastTradedVolume`. Preserve these fields as broker evidence; validate their exact semantics and actual OIL_CRUDE response behavior before deriving a canonical bar. Source: https://open-api.capital.com/
 
 ## 6. Current limitations / acceptance gates
