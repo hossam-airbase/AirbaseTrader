@@ -23,13 +23,18 @@ All broker-specific implementation facts remain **VERIFY_AGAINST_BROKER_SPEC** u
 ## 3. Documents
 
 | Document | Purpose |
+| [Protected extraction runbook](EXTRACTION-RUNBOOK.md) | DEMO-only, method-allowlisted historical data extraction workflow and artifact handling |
 |---|---|
 | [Pricing model and data reconstruction](PRICING-MODEL-AND-DATA-RECONSTRUCTION.md) | Broker price formation hypotheses, REST/stream capture, historical backfill and data quality |
 | [Intraday strategy specification](INTRADAY-STRATEGY-SPECIFICATION.md) | Session-aware strategy families, formulas, entry/exit and risk sizing |
 | [Engine architecture and contracts](ENGINE-ARCHITECTURE-AND-CONTRACTS.md) | Components, event flow, domain models and interfaces |
 | [Validation and rollout](VALIDATION-AND-ROLLOUT.md) | Research methodology, acceptance gates, operational controls and phased delivery |
 
-## 4. Non-goals
+## 4. Extraction implementation
+
+A dispatch-only GitHub Actions workflow and standard-library Python worker are provided. The worker permits only session bootstrap and GET account/session/history reads, verifies the operator-selected active DEMO account without switching accounts, and supports `from_utc=auto` retention probing. No actual broker extraction has yet been run; the first run must validate secret names, account response schema, OIL_CRUDE history coverage and artifact integrity. See [Extraction Runbook](EXTRACTION-RUNBOOK.md).
+
+## 5. Non-goals
 
 - No guaranteed return, win rate or profit target.
 - No claim that spot CFD prices equal a single NYMEX futures contract.
@@ -37,7 +42,7 @@ All broker-specific implementation facts remain **VERIFY_AGAINST_BROKER_SPEC** u
 - No order submission, account switching, credential rotation or account lifecycle operation in this programme.
 - No production strategy activation or LIVE authorization.
 
-## 5. Status vocabulary
+## 6. Status vocabulary
 
 Specified, implemented, tested, integrated, operational and production-approved are distinct states. This package is **specified only** until implementation evidence is attached.
 
