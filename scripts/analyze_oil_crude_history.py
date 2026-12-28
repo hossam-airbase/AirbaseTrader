@@ -82,16 +82,20 @@ def analyze(path, outdir):
     unique, duplicates = [], 0
     by_time = {}
     conflicts = 0
+    conflict_times = set()
     for row in rows:
         key = row["time"].isoformat()
         if key in by_time:
             duplicates += 1
             if by_time[key] != row:
                 conflicts += 1
+                conflict_times.add(key)
             continue
         by_time[key] = row
         unique.append(row)
-    rows = unique
+    # Conflicting broker observations at one timestamp are quarantined from
+    # canonical feature calculations; the raw JSONL remains unchanged.
+    rows = [row for row in unique if row["time"].isoformat() not in conflict_times]
 
     closes = [r["close"] for r in rows]
     trs, returns = [], []
