@@ -8,8 +8,9 @@ on:
         required: true
         type: string
       from_utc:
-        description: Start UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)
+        description: Start UTC timestamp or auto to probe available retention
         required: true
+        default: auto
         type: string
       to_utc:
         description: End UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)
