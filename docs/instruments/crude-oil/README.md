@@ -32,7 +32,7 @@ All broker-specific implementation facts remain **VERIFY_AGAINST_BROKER_SPEC** u
 
 ## 4. Extraction implementation
 
-A dispatch-only GitHub Actions workflow and standard-library Python worker are provided. The worker permits only session bootstrap and GET account/session/history reads, verifies the operator-selected active DEMO account without switching accounts, and supports `from_utc=auto` retention probing. No actual broker extraction has yet been run; the first run must validate secret names, account response schema, OIL_CRUDE history coverage and artifact integrity. See [Extraction Runbook](EXTRACTION-RUNBOOK.md).
+A dispatch-only GitHub Actions workflow, standard-library Python extraction worker and offline analysis script (`scripts/analyze_oil_crude_history.py`) are provided. The worker permits only session bootstrap and GET account/session/history reads, verifies the operator-selected active DEMO account without switching accounts, and supports `from_utc=auto` retention probing. No actual broker extraction has yet been run; the first run must validate secret names, account response schema, OIL_CRUDE history coverage and artifact integrity. See [Extraction Runbook](EXTRACTION-RUNBOOK.md).
 
 ## 5. Non-goals
 
