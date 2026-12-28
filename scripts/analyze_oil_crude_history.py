@@ -100,7 +100,7 @@ def analyze(path, outdir):
         tr = row["high"] - row["low"]
         if prev_close is not None:
             tr = max(tr, abs(row["high"] - prev_close), abs(row["low"] - prev_close))
-            if prev_close > 0:
+            if prev_close > 0 and row["close"] > 0:
                 returns.append(math.log(row["close"] / prev_close))
         trs.append(tr)
         prev_close = row["close"]
@@ -128,7 +128,7 @@ def analyze(path, outdir):
                 "close_spread": row["spread_close"], "last_traded_volume": row["volume"],
                 "true_range": trs[i], "atr14_sma": atr[i],
                 "ema9": ema_fast[i], "ema21": ema_slow[i],
-                "log_return": "" if i == 0 else math.log(row["close"] / rows[i-1]["close"]),
+                "log_return": "" if i == 0 or row["close"] <= 0 or rows[i-1]["close"] <= 0 else math.log(row["close"] / rows[i-1]["close"]),
             })
 
     gaps = []
@@ -165,6 +165,7 @@ def analyze(path, outdir):
             "p95": pct(spread_pct, .95), "p99": pct(spread_pct, .99),
         },
         "return_log_std": statistics.stdev(returns) if len(returns) > 1 else None,
+        "nonpositive_close_count": sum(1 for r in rows if r["close"] <= 0),
         "atr14_mean": statistics.fmean(atr),
         "spread_by_utc_hour_mean": {
             str(k): statistics.fmean(v) for k, v in sorted(hour_stats.items())
@@ -175,6 +176,7 @@ def analyze(path, outdir):
             "Historical candles do not reconstruct intrabar tick paths or actual fills.",
             "UTC-hour buckets are descriptive only; broker session calendar and DST mapping remain unverified.",
             "ATR14 is a simple rolling mean of true range, not Wilder smoothing.",
+            "Log returns are omitted when either adjacent midpoint close is non-positive; crude oil can exhibit unusual/negative-price episodes in some reference markets.",
             "No strategy parameters are optimized and no profitability claim is made.",
         ],
     }
