@@ -1,0 +1,83 @@
+name: OIL_CRUDE DEMO Historical Extraction
+
+on:
+  workflow_dispatch:
+    inputs:
+      account_id:
+        description: Exact DEMO account ID selected by the operator in Capital.com
+        required: true
+        type: string
+      from_utc:
+        description: Start UTC timestamp or auto to probe available retention
+        required: true
+        default: auto
+        type: string
+      to_utc:
+        description: End UTC timestamp (YYYY-MM-DDTHH:MM:SSZ)
+        required: true
+        type: string
+      resolutions:
+        description: Comma-separated Capital.com resolutions
+        required: true
+        default: MINUTE,MINUTE_5,MINUTE_15,MINUTE_30,HOUR,HOUR_4,DAY,WEEK
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oil-crude-demo-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    name: Read-only DEMO OIL_CRUDE history
+    runs-on: ubuntu-latest
+    environment: capital-demo-acceptance
+    timeout-minutes: 360
+    env:
+      CAP_ENV: demo
+      CAP_API_KEY: ${{ secrets.CAP_API_KEY }}
+      CAP_IDENTIFIER: ${{ secrets.CAP_IDENTIFIER }}
+      CAP_API_PASSWORD: ${{ secrets.CAP_API_PASSWORD || secrets.CAP_PASSWORD }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+
+      - name: Validate protected inputs
+        shell: bash
+        env:
+          SELECTED_ACCOUNT_ID: ${{ inputs.account_id }}
+          FROM_UTC: ${{ inputs.from_utc }}
+          TO_UTC: ${{ inputs.to_utc }}
+        run: |
+          set -euo pipefail
+          test -n "$CAP_API_KEY"
+          test -n "$CAP_IDENTIFIER"
+          test -n "$CAP_API_PASSWORD"
+          test -n "$SELECTED_ACCOUNT_ID"
+          if [[ "$FROM_UTC" != "auto" ]]; then
+            python3 -c 'from datetime import datetime; import os; a=datetime.fromisoformat(os.environ["FROM_UTC"].replace("Z","+00:00")); b=datetime.fromisoformat(os.environ["TO_UTC"].replace("Z","+00:00")); assert a.tzinfo and b.tzinfo and a < b'
+          else
+            python3 -c 'from datetime import datetime; import os; b=datetime.fromisoformat(os.environ["TO_UTC"].replace("Z","+00:00")); assert b.tzinfo'
+          fi
+          echo "DEMO credentials present; selected account and UTC range syntactically valid."
+
+      - name: Extract historical prices
+        env:
+          SELECTED_ACCOUNT_ID: ${{ inputs.account_id }}
+        run: |
+          python3 scripts/extract_capital_oil_crude.py \
+            --account-id "$SELECTED_ACCOUNT_ID" \
+            --from "${{ inputs.from_utc }}" \
+            --to "${{ inputs.to_utc }}" \
+            --resolutions "${{ inputs.resolutions }}" \
+            --output oil-crude-extract
+
+      - name: Upload immutable research artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: OIL_CRUDE-DEMO-${{ github.run_id }}-${{ github.run_attempt }}
+          path: oil-crude-extract/
+          if-no-files-found: error
+          retention-days: 30
